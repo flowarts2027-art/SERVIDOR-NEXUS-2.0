@@ -1,3 +1,4 @@
+import { clientWhatsapp } from "./client-approval-notify.js";
 import { clientGroup, isFixedGroupMember } from "./clients.js";
 import { ensureGroupClients, groupChoice, groupNiche, savedGroups } from "./client-groups.js";
 import { accessMessage } from "./client-access.js";
@@ -92,6 +93,8 @@ function masterClientView(client) {
     leads: config.leads && typeof config.leads === "object" ? config.leads : { total:0, hot:0, warm:0, cold:0 },
     usage: { openaiPercent: Number(config.usage?.openaiPercent || 0) },
     openaiDailyTokenLimit: Number(config.openaiDailyTokenLimit || 30000),
+    // 28/11/2026: mostra só se o cliente tem número para o aviso de arte (nunca o número em si).
+    hasWhatsapp: Boolean(clientWhatsapp(config)),
     vendor: clientGroup(client)?.vendor || "",
     vendorLabel: clientGroup(client)?.vendorLabel || "Vendedor",
     group: clientGroup(client)?.id || "",

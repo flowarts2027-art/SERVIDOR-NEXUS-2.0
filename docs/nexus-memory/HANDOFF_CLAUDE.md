@@ -200,3 +200,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Correção: o form da campanha manda `origem=agente-ia`; o `masterUpload` grava `createdBy: agente-ia` e `source: agente:foto-ia`, sempre pendente. A SQL do silêncio continua só `master`/`mcp`.
 - As artes geradas na rodada de 27/11 às 21h (antes do deploy) ficaram com `createdBy: master`: revisar e decidir na auditoria das 21h45.
 - Testes: 1082/1082.
+
+## 28/11/2026 (14h10) — Claude: aviso de arte no WhatsApp para todos (menos Flow Arts e Nexus AI)
+- Conferido em produção: o aviso (`client-approval-notify.js`) está ligado desde 16/11; o Adimax recebeu 5 avisos, 4 voltaram com o erro 130497 da Meta (conta impedida de mandar mensagem no país). Desde 26/11 os envios saem; hoje não havia arte pendente.
+- Pedido do Rodrigo: avisar todos os clientes, menos Flow Arts e Nexus AI (são dele). `SKIP_CLIENTS` = primeiro-teste, nexus-ai, demo-cafe; a Maskara volta a receber.
+- `/api/clients` passa a mostrar `hasWhatsapp` (só sim/não, nunca o número) para conferir quem está sem número.
+- Testes: 1082/1082. Próximo: depois do merge, ver quem está com `hasWhatsapp: false` e pedir o número ao Rodrigo.
