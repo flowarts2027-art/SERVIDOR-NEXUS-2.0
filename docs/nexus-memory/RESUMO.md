@@ -30,7 +30,10 @@ em vez de só acrescentar texto no fim.
 - `maskara-assessoria` (despachante de armas de fogo; ver `REGRA_IMAGENS_MASKARA.md`).
 - `quatree-dog` (ração Quatree; foco em venda, ver `QUATREE_DIRETRIZ_VENDAS.md`), `adimax-eduardo-soares` (Adimax).
 - GILTEC (locação de equipamentos): `giltec` (Rose, **pausada** em `NEXUS_PAUSED_CLIENTS`), `giltec-locacoes` (Sheila),
-  `giltec-neto`. Artes da GILTEC já chegam com texto: só recebem a logo.
+  `giltec-neto`. Artes da GILTEC já chegam com texto: só recebem a logo. **Sheila não ganha imagem nova:**
+  `cloudflare/src/repeat-arts.js` repete todo dia 1 post e 1 story que ela já publicou (o mais antigo, nunca antes de
+  5 dias), no mesmo horário, com legenda nova do nicho (o Publisher barra legenda repetida). Roda 21h–23h (amanhã)
+  e 6h–8h (hoje).
 - Outros com briefing: `grafica-flash-color`, `trevo-cosmeticos`. Sem briefing (sem moldura): Luciana Carvalho,
   Sabor do Campo, Café Brisa, Meta Review.
 - Travados para publicar: Ragnar, Global Play, `demo-cafe` (`BLOCKED_PUBLISH_CLIENTS` em `publisher.js`).
@@ -74,6 +77,7 @@ em vez de só acrescentar texto no fim.
 - Embalagens reais (27/11): Adimax (56 produtos) e Quatree (40) em `public/catalogo/`; o Nexus cola a embalagem no cenário da IA. Supreme Natural da Quatree (15) pelo site oficial.
 
 ## Pendências abertas
+- Depois do merge da repetição da Sheila (28/11): conferir às 21h15 se o post e o story de 30/11 em diante apareceram.
 - Rodrigo: trocar o link da bio do @nexusai_system para flowarts.com.br/brinde (só pelo celular).
 - Conferir 1 arte real com o fundo desfocado do post (o blur do Cloudflare Images não tem teste local).
 - Antes de reconfigurar o webhook do Instagram na Meta: conferir o segredo `INSTAGRAM_WEBHOOK_VERIFY_TOKEN`.
