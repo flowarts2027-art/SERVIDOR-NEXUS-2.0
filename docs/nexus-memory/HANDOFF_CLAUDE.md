@@ -206,3 +206,7 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Pedido do Rodrigo: avisar todos os clientes, menos Flow Arts e Nexus AI (são dele). `SKIP_CLIENTS` = primeiro-teste, nexus-ai, demo-cafe; a Maskara volta a receber.
 - `/api/clients` passa a mostrar `hasWhatsapp` (só sim/não, nunca o número) para conferir quem está sem número.
 - Testes: 1082/1082. Próximo: depois do merge, ver quem está com `hasWhatsapp: false` e pedir o número ao Rodrigo.
+## 28/11/2026 (14h) — Claude: GILTEC da Sheila repete as artes já publicadas
+- Achado: não existia nenhum caminho repetindo as artes da Sheila. A agenda dela era o resto de lotes enviados pelo conector em 12/11 e 18/11 (último story 28/11, último post 01/12). O post de 29/11 tinha a mesma legenda do de 28/11, e o Publisher ia barrar (duplicate_caption_blocked).
+- Novo `cloudflare/src/repeat-arts.js` (cron de 15 min, `REPEAT_ART_CLIENTS = giltec-locacoes`): se o dia não tem post/story, copia no R2 a arte publicada usada há mais tempo (mínimo 5 dias), mesmo horário (09:32 / 17:37), aprovada, `createdBy: agente-repete`, `repeatOf`, sem moldura nem logo de novo; legenda nova do nicho. Post já agendado com legenda já publicada ganha legenda nova.
+- Testes: 1090/1090 (8 novos em `test/repeat-arts.test.mjs`). Próximo: depois do merge, conferir a agenda da Sheila às 21h15.

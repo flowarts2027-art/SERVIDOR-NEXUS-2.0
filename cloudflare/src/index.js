@@ -5,6 +5,7 @@ import { maestroProgress } from "./maestro-continuity.js";
 import { handleLibrary, runLibraryAutoSchedule } from "./art-library.js";
 import { getClient as getClientById } from "./clients.js";
 import { usesGeneratedImage, GENERATION_BLOCKED } from "./no-generation.js";
+import { runRepeatArts } from "./repeat-arts.js";
 import { runGeminiDaily, geminiDailyClients, campaignStatus, testOneImage, queueCampaign, runQueuedCampaigns, cloudflareImage } from "./gemini-campaign.js";
 import { DurableObject } from "cloudflare:workers";
 import { handleMcpRequest } from "./mcp-server.js";
@@ -663,6 +664,10 @@ export default {
     // Campanha diária com o Gemini (28/10): entre 6h e 8h gera as artes dos clientes ligados e manda ao painel, esperando aprovação.
     ctx.waitUntil(runGeminiDaily(env, at).catch(error =>
       console.warn("gemini_daily_failed", String(error?.message || error).slice(0, 140))
+    ));
+    // Repetição das artes já publicadas (27/11): a GILTEC da Sheila repete 1 post e 1 story por dia, sem imagem nova.
+    ctx.waitUntil(runRepeatArts(env, at).then(out => { if (out.ran && out.results.length) console.log("repeat_arts", JSON.stringify(out)); }).catch(error =>
+      console.warn("repeat_arts_failed", String(error?.message || error).slice(0, 140))
     ));
     // Biblioteca de artes (28/10): de hora em hora, imagens livres ganham os horários livres dos próximos 7 dias.
     if (at.getUTCMinutes() < 15) {
