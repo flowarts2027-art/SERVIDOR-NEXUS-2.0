@@ -22,9 +22,9 @@ import { ensureWhatsAppSchema, sendAndRecord } from "./whatsapp-agent.js";
 export const BATCH_SETTLE_MINUTES = 10;
 export const DEFAULT_PANEL_URL = "https://painel.flowarts.com.br/";
 const MAX_CLIENTS_PER_RUN = 10;
-// Flow Arts é do próprio Rodrigo (ele aprova no Master) e o Café Brisa é demonstração.
-// Maskara Assessoria não recebe aviso nenhum (pedido do Rodrigo, 16/11/2026).
-export const SKIP_CLIENTS = new Set(["primeiro-teste", "demo-cafe", "maskara-assessoria"]);
+// Flow Arts e Nexus AI são do próprio Rodrigo (ele aprova no Master) e o Café Brisa é demonstração.
+// 28/11/2026: a Maskara volta a receber o aviso (pedido do Rodrigo: "avise a todos menos o Nexus AI e a Flow Arts").
+export const SKIP_CLIENTS = new Set(["primeiro-teste", "nexus-ai", "demo-cafe"]);
 
 function parseConfig(raw) {
   try { return JSON.parse(String(raw || "{}")) || {}; } catch { return {}; }

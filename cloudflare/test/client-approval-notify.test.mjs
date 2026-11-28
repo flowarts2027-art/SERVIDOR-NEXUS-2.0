@@ -145,11 +145,12 @@ test("cliente que desligou o aviso não recebe", async () => {
   assert.equal(sent.length, 0);
 });
 
-test("Maskara Assessoria nunca recebe aviso", async () => {
+test("Flow Arts e Nexus AI (do Rodrigo) nunca recebem aviso", async () => {
   const { env, addClient, addPost, sent } = fixture();
-  addClient("maskara-assessoria", { contact: { name: "Maskara", phone: "22 99999-8888" } });
-  addPost("maskara-assessoria");
-  addPost("maskara-assessoria", "pending", null);
+  addClient("primeiro-teste", { contact: { phone: "22 99999-8888" } });
+  addClient("nexus-ai", { agentProfile: { whatsapp: "5522999996666" } });
+  addPost("primeiro-teste");
+  addPost("nexus-ai");
   await runClientApprovalNotices(env, AT);
   await runClientApprovalNotices(env, new Date(AT.getTime() + 60 * 60 * 1000));
   assert.equal(sent.length, 0);
@@ -246,12 +247,12 @@ test("marca antiga de sem_numero é ignorada; lote já enviado nunca é reenviad
   assert.equal(sent.length, 1);
 });
 
-test("Maskara com número real continua fora do aviso", async () => {
+test("Maskara com número volta a receber o aviso (28/11/2026)", async () => {
   const { env, addClient, addPost, sent } = fixture();
   addClient("maskara-assessoria", { agentProfile: { whatsapp: "5522999997777" } });
   addPost("maskara-assessoria");
   await runClientApprovalNotices(env, AT);
-  assert.equal(sent.length, 0);
+  assert.equal(sent.length, 1);
 });
 
 test("o aviso não liga o David", async () => {
