@@ -270,7 +270,7 @@ export async function cloudflareImage(env, prompt, aspect) {
   // Se as 3 saírem com defeito, fica a com menos defeitos; o cliente ainda aprova antes de sair.
   const conferir = async bytes => {
     // A conferência (5 perguntas, ~30 neurônios cada) também sai da cota das imagens. Sem cota, não confere.
-    try { await reserveImageNeurons(env, 150); } catch { return { defeitos: [], respostas: {}, semCota: true }; }
+    if (String(env.NEXUS_DEFECT_CHECK ?? "1") === "0") return { defeitos: [], respostas: {}, semCota: true }; try { await reserveImageNeurons(env, 150); } catch { return { defeitos: [], respostas: {}, semCota: true }; }
     return findDefects(env, bytes, visionText, parseHasText);
   };
   let check = await conferir(img.bytes);
