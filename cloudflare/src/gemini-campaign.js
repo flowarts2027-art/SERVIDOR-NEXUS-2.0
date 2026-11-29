@@ -301,20 +301,20 @@ async function cloudflareImageRaw(env, prompt, aspect) {
       multipart: { body: packed.body, contentType: packed.headers.get("content-type") }
     }), 90000, "timeout_90s");
     if (out?.image) return { bytes: b64ToBytes(out.image), mime: "image/png", model: "flux-2-klein-4b" };
-    errors.push("klein_sem_imagem");
+    errors.push("klein_sem_imagem"); await reserveImageNeurons(env, -imageNeurons(model, width, height)).catch(() => {});
   } catch (error) {
-    errors.push("klein:" + String(error?.message || error).slice(0, 60));
+    await reserveImageNeurons(env, -imageNeurons(model, width, height)).catch(() => {}); errors.push("klein:" + String(error?.message || error).slice(0, 60));
     // A própria Cloudflare disse que a cota acabou: não tenta o modelo reserva.
-    if (isQuotaError(error)) throw new Error(QUOTA_ERROR);
+    if (isQuotaError(error)) throw new Error(QUOTA_ERROR + ":" + String(error?.message || error).slice(0, 60));
   }
   try {
     await reserveImageNeurons(env, imageNeurons(CF_FALLBACK_MODEL, 1024, 1024, 8));
     const out = await withTimeout(env.AI.run(CF_FALLBACK_MODEL, { prompt: String(prompt).slice(0, 2000), steps: 8 }), 60000, "timeout_60s");
     if (out?.image) return { bytes: b64ToBytes(out.image), mime: "image/jpeg", model: "flux-1-schnell" };
-    errors.push("schnell_sem_imagem");
+    errors.push("schnell_sem_imagem"); await reserveImageNeurons(env, -imageNeurons(CF_FALLBACK_MODEL, 1024, 1024, 8)).catch(() => {});
   } catch (error) {
-    if (isQuotaError(error)) throw new Error(QUOTA_ERROR);
-    errors.push("schnell:" + String(error?.message || error).slice(0, 60));
+    if (isQuotaError(error)) throw new Error(QUOTA_ERROR + ":" + String(error?.message || error).slice(0, 60));
+    await reserveImageNeurons(env, -imageNeurons(CF_FALLBACK_MODEL, 1024, 1024, 8)).catch(() => {}); errors.push("schnell:" + String(error?.message || error).slice(0, 60));
   }
   throw new Error("cf_image_failed:" + errors.join("|").slice(0, 120));
 }
@@ -537,7 +537,7 @@ export async function runGeminiCampaign(env, clientId, date, deps = {}) {
     } catch (error) {
       const code = String(error?.message || error).slice(0, 80);
       result.failed.push(piece.key + ":" + code);
-      if (code === "limite_mensal" || code === "gemini_key_missing" || code.startsWith("gemini_http_429") || code.startsWith("cf_image_failed:") && code.includes("4006") || code === QUOTA_ERROR) break;
+      if (code === "limite_mensal" || code === "gemini_key_missing" || code.startsWith("gemini_http_429") || code.startsWith("cf_image_failed:") && code.includes("4006") || code.startsWith(QUOTA_ERROR)) break;
     }
   }
   return result;
