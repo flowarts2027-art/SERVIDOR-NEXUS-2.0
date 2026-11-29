@@ -19,7 +19,7 @@ const HASHTAGS_PER_NICHE = 2;
 const RUN_EVERY_DAYS = 7;
 const KEEP_PER_NICHE = 8;
 const MAX_AGE_DAYS = 90;
-export const FB_SCOPES = ["instagram_basic", "pages_show_list", "pages_read_engagement", "business_management"];
+export const FB_SCOPES = ["instagram_basic", "pages_show_list", "pages_read_engagement", "business_management", "ads_read"];
 
 // Flow Arts vende para donos de pequenos negócios: o "nicho" dela é marketing para pequeno negócio.
 const MARKETING_TAGS = ["marketingdigital", "empreendedorismo", "pequenosnegocios"];
