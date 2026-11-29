@@ -79,7 +79,7 @@ export async function fetchProfileMedia(access, env, handle, fetcher = fetch) {
   url.searchParams.set("fields", "business_discovery.username(" + handle + "){username,name,followers_count,media.limit(" + MEDIA_PER_PROFILE + "){caption,comments_count,like_count,timestamp,permalink,media_type}}");
   let response;
   try {
-    response = await fetcher(url.toString(), { headers: { authorization: "Bearer " + access.token, accept: "application/json" }, redirect: "error", signal: AbortSignal.timeout(10000) });
+    response = await fetcher(url.toString(), { headers: { authorization: "Bearer " + access.token, accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(10000) });
   } catch { return { ok: false, error: "meta_request_failed" }; }
   const body = await response.json().catch(() => ({}));
   if (!response.ok || body.error) return { ok: false, error: "meta_business_discovery_unavailable" };
