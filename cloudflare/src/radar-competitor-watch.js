@@ -82,7 +82,7 @@ export async function fetchProfileMedia(access, env, handle, fetcher = fetch) {
     response = await fetcher(url.toString(), { headers: { authorization: "Bearer " + access.token, accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(10000) });
   } catch { return { ok: false, error: "meta_request_failed" }; }
   const body = await response.json().catch(() => ({}));
-  if (!response.ok || body.error) return { ok: false, error: "meta_business_discovery_unavailable" };
+  if (!response.ok || body.error) return { ok: false, error: "meta_business_discovery_unavailable", detail: clean(body?.error?.message || ("HTTP " + response.status), 200) };
   const d = body.business_discovery;
   if (!d || goodHandle(d.username) !== handle) return { ok: false, error: "profile_not_accessible" };
   return { ok: true, name: clean(d.name, 120), followers: Number(d.followers_count || 0), media: Array.isArray(d.media?.data) ? d.media.data : [] };
@@ -104,7 +104,7 @@ export async function runCompetitorWatch(env, now = new Date(), fetcher = fetch,
     const handle = goodHandle(row.instagram);
     if (!handle) continue;
     const res = await fetchProfileMedia(access, env, handle, fetcher);
-    if (!res.ok) { out.profiles.push({ instagram: handle, ok: false, error: res.error }); continue; }
+    if (!res.ok) { out.profiles.push({ instagram: handle, ok: false, error: res.error, detail: res.detail || "" }); continue; }
     const hot = hotPosts(res.media, now);
     out.profiles.push({ instagram: handle, ok: true, name: res.name, followers: res.followers, checkedPosts: res.media.length, hot: hot.length });
     for (const p of hot) out.posts.push({ competitor: handle, ...p });
