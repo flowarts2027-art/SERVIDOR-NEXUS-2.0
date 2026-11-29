@@ -251,7 +251,7 @@ const CF_SIZES = { "4:5": [1024, 1280], "9:16": [1008, 1792] };
 
 export function imageProvider(env) {
   const pick = String(env?.NEXUS_FREE_IMAGE_PROVIDER || "").trim().toLowerCase();
-  if (pick === "gemini") return "gemini";
+  if (pick === "gemini") return "gemini"; const geminiUntil = Date.parse(String(env?.NEXUS_GEMINI_UNTIL || "")); if (Number.isFinite(geminiUntil) && Date.now() < geminiUntil && String(env?.GEMINI_API_KEY || "").trim()) return "gemini";
   return env?.AI ? "cloudflare" : "gemini";
 }
 
