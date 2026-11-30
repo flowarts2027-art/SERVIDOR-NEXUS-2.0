@@ -11,7 +11,7 @@ const row = (id, day, time, status = "published", extra = {}) => ({
 });
 
 test("só a Sheila repete artes; a Rose (giltec) não", () => {
-  assert.deepEqual([...REPEAT_ART_CLIENTS], ["giltec-locacoes"]);
+  assert.deepEqual([...REPEAT_ART_CLIENTS], ["giltec-locacoes", "sabor-do-campo"]);
 });
 
 test("formato: post e story de imagem; story em vídeo fica de fora", () => {
