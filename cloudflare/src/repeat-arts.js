@@ -11,7 +11,8 @@ import { nextCaption } from "./master-upload.js";
 import { withOrderCode } from "./caption-templates.js";
 import { brasiliaToIso } from "./manual-reel.js";
 
-export const REPEAT_ART_CLIENTS = Object.freeze(["giltec-locacoes"]);
+// Sabor do Campo (Rodrigo, 30/11/2026): sem foto nova; repete as artes já publicadas.
+export const REPEAT_ART_CLIENTS = Object.freeze(["giltec-locacoes", "sabor-do-campo"]);
 export const MIN_GAP_DAYS = 5; // a mesma arte não volta antes de 5 dias
 const DAY_MS = 86400000;
 const OPEN = new Set(["ready", "scheduled", "publishing", "published"]);
