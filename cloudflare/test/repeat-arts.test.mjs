@@ -55,7 +55,8 @@ function fakeEnv(rows) {
   const DB = {
     prepare(sql) {
       const stmt = { args: [], bind(...a) { stmt.args = a; return stmt; } };
-      stmt.first = async () => sql.includes("FROM clients")
+      // Só a GILTEC existe neste banco falso (o Sabor do Campo também está na lista).
+      stmt.first = async () => sql.includes("FROM clients") && !stmt.args.includes("sabor-do-campo")
         ? { id: "giltec-locacoes", name: "Giltec Locações", niche: "locação de equipamentos para construção", instagram: "giltec", status: "online", config_json: "{}" }
         : null;
       stmt.all = async () => sql.includes("FROM post_ledger WHERE client_id=?1 ORDER BY")
