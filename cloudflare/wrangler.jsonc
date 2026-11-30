@@ -21,7 +21,7 @@
   },
   "vars": {
     "APP_NAME": "Servidor Nexus",
-    "GEMINI_DAILY_CLIENTS": "primeiro-teste nexus-ai daniela-martins maskara-assessoria sabor-do-campo adimax-eduardo-soares quatree-dog",
+    "GEMINI_DAILY_CLIENTS": "primeiro-teste nexus-ai daniela-martins maskara-assessoria adimax-eduardo-soares quatree-dog",
     "GEMINI_MONTHLY_LIMIT_USD": "20",
     "NEXUS_FREE_IMAGE_PROVIDER": "cloudflare",
     "NEXUS_AI_IMAGE_NEURONS": "7000", "NEXUS_DEFECT_CHECK": "0", "NEXUS_GEMINI_UNTIL": "2026-11-29T23:00:00Z",
