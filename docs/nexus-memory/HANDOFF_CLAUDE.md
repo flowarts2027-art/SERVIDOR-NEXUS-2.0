@@ -210,3 +210,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Achado: não existia nenhum caminho repetindo as artes da Sheila. A agenda dela era o resto de lotes enviados pelo conector em 12/11 e 18/11 (último story 28/11, último post 01/12). O post de 29/11 tinha a mesma legenda do de 28/11, e o Publisher ia barrar (duplicate_caption_blocked).
 - Novo `cloudflare/src/repeat-arts.js` (cron de 15 min, `REPEAT_ART_CLIENTS = giltec-locacoes`): se o dia não tem post/story, copia no R2 a arte publicada usada há mais tempo (mínimo 5 dias), mesmo horário (09:32 / 17:37), aprovada, `createdBy: agente-repete`, `repeatOf`, sem moldura nem logo de novo; legenda nova do nicho. Post já agendado com legenda já publicada ganha legenda nova.
 - Testes: 1090/1090 (8 novos em `test/repeat-arts.test.mjs`). Próximo: depois do merge, conferir a agenda da Sheila às 21h15.
+
+## 02/12/2026 (7h30) — Claude: direct do QUERO não responde (diagnóstico)
+- Produção (status do Master): Flow Arts — 2 comentários "Quero" em 01/12 falharam 2x com "The comment is invalid for a private reply"; último direct que saiu foi em 15/10. Nexus AI — resposta automática nunca foi ligada no painel (nenhum registro). Os avisos de mensagens da Meta chegam; aviso de comentário não chegou desde 01/12 09h22.
+- Defeito achado: `ig-send.js` só guardava o erro do caminho de reserva (`{id}/messages`), escondendo o erro real do `me/messages`. Agora guarda os dois, com código/subcódigo da Meta.
+- Testes: 1091/1091. Próximo: depois do merge, o Rodrigo comenta QUERO num post novo da Flow Arts e eu leio o erro completo em `/api/master/clients/primeiro-teste/autoreply-status`.
