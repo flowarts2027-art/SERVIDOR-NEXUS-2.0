@@ -33,14 +33,15 @@ test("02/12: legenda Adimax fala só do produto, com Natal até 25/12 e Ano Novo
   const p = matchCatalogProduct(catalog, "adimax", "Fórmula Natural Life Gatos Filhotes");
   const natal = adimaxCaption(p, new Date("2026-12-05T12:00:00Z"));
   assert.match(natal, /^🎄 Fórmula Natural Life Gatos Filhotes/);
-  assert.match(natal, /seu gato/);
+  assert.match(natal, /quem tem gato vai passar na sua loja/, "fala com o lojista, não com o tutor");
   assert.match(natal, /#Natal/);
-  assert.match(natal, /Comente QUERO/);
+  assert.match(natal, /WhatsApp: link no perfil/);
+  assert.match(natal, /representante Adimax/);
   assert.doesNotMatch(natal, /Origens|Magnus|Qualidy|R\$/);
   const ano = adimaxCaption(p, new Date("2026-12-28T12:00:00Z"));
   assert.match(ano, /Comece 2027/);
   assert.match(ano, /#AnoNovo/);
-  assert.doesNotMatch(productCaption("adimax", null, new Date("2026-12-05T12:00:00Z")), /Fórmula|Origens|Magnus/, "sem produto lido não cita produto nenhum");
+  assert.doesNotMatch(productCaption("adimax", null, new Date("2026-12-05T12:00:00Z")), /Fresh Meat|Select|Magnus Cat|Todo Dia|Filhotes|Adultos/, "sem produto lido não cita produto nenhum");
   assert.equal(displayName("FÓRMULA NATURAL FRESH MEAT 20 505G Cães Filhotes Portes Mini e Pequeno Sabor Frango, Mandi"), "Fórmula Natural Fresh Meat Cães Filhotes Portes Mini e Pequeno Sabor Frango");
 });
 

@@ -188,29 +188,32 @@ export function displayName(nome) {
 }
 
 const ADIMAX_LINES = [["Fórmula Natural", "FormulaNatural"], ["Origens", "Origens"], ["Magnus", "Magnus"]];
+// Público do Eduardo (Rodrigo, 02/12/2026): ele é REPRESENTANTE da Adimax e vende para quem revende — pet shop,
+// casa de ração, agropecuária. A legenda fala com o LOJISTA (prateleira, pedido, região), nunca com o tutor.
+// Sem preço, sem benefício inventado, sem "mais vendido". CTA: WhatsApp no link do perfil.
+export const ADIMAX_CTA = "Chame o Eduardo no WhatsApp: link no perfil 📲";
 export function adimaxCaption(produto = {}, now = new Date()) {
   const nome = displayName(produto.nome);
   if (!nome) return "";
   const gato = produto.especie === "gato" || /\bgat/i.test(nome);
-  const pet = gato ? "gato" : produto.especie === "cao" ? "cão" : "pet";
-  // Na frase vai o nome curto (linha + para quem); o nome completo fica na primeira linha.
   const curto = nome.replace(/\s+(Sabor|Portes?)\b.*$/i, "").trim() || nome;
-  const linha = ADIMAX_LINES.find(([l]) => nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(l.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")));
+  const linha = ADIMAX_LINES.find(([l]) => nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(l.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
   const season = seasonFor(now);
   const ano = new Date(now.getTime() - 3 * 3600000).getUTCFullYear() + 1;
+  const tutor = gato ? "quem tem gato" : produto.especie === "cao" ? "quem tem cachorro" : "o tutor";
   const abertura = season === "natal"
-    ? `Neste Natal, o presente do seu ${pet} já tem nome: ${curto}.`
+    ? `Natal chegando e ${tutor} vai passar na sua loja. Tem ${curto} na prateleira?`
     : season === "ano-novo"
-      ? `Comece ${ano} com ${curto} no pote do seu ${pet}.`
-      : `Para o seu ${pet}: ${curto}.`;
-  const tags = ["#Adimax", linha ? "#" + linha[1] : "", gato ? "#RaçãoParaGatos" : pet === "cão" ? "#RaçãoParaCães" : "#RaçãoAdimax", "#PetShop", season === "natal" ? "#Natal" : season === "ano-novo" ? "#AnoNovo" : ""].filter(Boolean);
+      ? `Comece ${ano} com a prateleira abastecida: ${curto} para ${tutor} da sua região.`
+      : `Sua loja tem ${curto} para ${tutor}?`;
+  const tags = ["#Adimax", linha ? "#" + linha[1] : "", "#PetShop", "#CasaDeRação", "#RevendaAdimax", season === "natal" ? "#Natal" : season === "ano-novo" ? "#AnoNovo" : ""].filter(Boolean);
   return [
     (season === "natal" ? "🎄 " : season === "ano-novo" ? "🥂 " : "") + nome,
     "",
     abertura,
-    season ? "Faça o pedido com o Eduardo, vendedor Adimax, e garanta a ração das festas." : "Faça o pedido com o Eduardo, vendedor Adimax.",
+    "Faça o pedido com o Eduardo, representante Adimax na sua região.",
     "",
-    "Comente QUERO e faça seu pedido com o Eduardo 📩",
+    ADIMAX_CTA,
     "",
     tags.join(" ")
   ].join("\n");
@@ -222,13 +225,14 @@ export function productCaption(marca, produto, now = new Date()) {
     if (produto?.nome) return adimaxCaption(produto, now);
     const season = seasonFor(now);
     return [
-      (season === "natal" ? "🎄 " : season === "ano-novo" ? "🥂 " : "") + "Ração Adimax para o seu pet",
+      (season === "natal" ? "🎄 " : season === "ano-novo" ? "🥂 " : "") + "Adimax para a sua loja",
       "",
-      season === "natal" ? "Neste Natal, garanta a ração do seu pet com o Eduardo, vendedor Adimax." : season === "ano-novo" ? "Ano novo começa com o pote cheio: faça o pedido com o Eduardo, vendedor Adimax." : "Faça o pedido com o Eduardo, vendedor Adimax.",
+      season === "natal" ? "Natal chegando: abasteça a sua loja com Fórmula Natural, Origens e Magnus." : season === "ano-novo" ? "Comece o ano com a prateleira abastecida de Adimax." : "Fórmula Natural, Origens e Magnus para a sua loja.",
+      "Faça o pedido com o Eduardo, representante Adimax na sua região.",
       "",
-      "Comente QUERO e faça seu pedido com o Eduardo 📩",
+      ADIMAX_CTA,
       "",
-      "#Adimax #PetShop" + (season === "natal" ? " #Natal" : season === "ano-novo" ? " #AnoNovo" : "")
+      "#Adimax #PetShop #CasaDeRação #RevendaAdimax" + (season === "natal" ? " #Natal" : season === "ano-novo" ? " #AnoNovo" : "")
     ].join("\n");
   }
   return produto?.nome ? packshotCaption(produto, now) : "";
