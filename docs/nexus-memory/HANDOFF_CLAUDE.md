@@ -236,3 +236,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Rodrigo escolheu usar as artes do catálogo GILTEC (25 equipamentos) e só mudar o tema para Natal no Gemini (conta zyclow171), em vez de fotos novas. A IA apaga a logo da arte; o Nexus cola a logo oficial do Master ao subir (`jaTemTexto=1`). Legendas de Natal escritas por equipamento.
 - Subido pelo Master (`/api/master/upload`, aprovação do cliente): 03/12 a 08/12 conferidos um a um (3 por dia: 09:32 e 12:32 post, 17:37 story). 09 a 25/12 rodando no navegador quando este registro foi feito — conferir no painel. O dia 08 subiu 2 vezes por erro meu; as 3 cópias foram apagadas.
 - Pedido: Sheila sai da repetição de artes (`REPEAT_ART_CLIENTS` = só sabor-do-campo). Teste ajustado.
+
+## 02/12/2026 (16h20) — Claude: Sheila fechada até 31/12 (Natal + Ano Novo)
+- Painel `giltec-locacoes`: 86 artes de 03/12 a 31/12 (2 posts 09:32 e 12:32 + 1 story 17:37 por dia; 26/12 só 2 posts), todas esperando aprovação. 03–25/12 tema de Natal; 26–31/12 tema de Ano Novo (fogos, champanhe, balões sem número), legendas de Ano Novo.
+- Erros achados e trocados antes de subir: balões com "2024", logo redesenhada pela IA, texto inventado ("Réveillon", "Serra Sawalt"). Story do soprador de 25/12 (homem sem cabeça) virou betoneira; story do exaustor de 26/12 excluído a pedido (Rodrigo diz que o exaustor do catálogo não é o modelo real; posts de 07/12 e 24/12 com exaustor ficaram — ele mandou deixar).
+- Gemini edita a arte inteira: sempre conferir letra por letra, topo sem logo e sem ano escrito.
