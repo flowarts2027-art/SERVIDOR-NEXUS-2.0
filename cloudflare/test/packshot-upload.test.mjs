@@ -27,3 +27,19 @@ test("02/12: resposta da IA sobre gato", () => {
   assert.equal(parseIsCat("NO"), false);
   assert.equal(parseIsCat(null), false);
 });
+
+import { packshotCaption } from "../src/packshot.js";
+test("02/12: legenda da embalagem cita o produto exato e o Natal em dezembro, sem preço", () => {
+  const p = { nome: "Quatree Supreme Natural Gato Castrado Sênior +7 Salmão e Frango", especie: "gato" };
+  const dez = packshotCaption(p, new Date("2026-12-03T12:00:00Z"));
+  assert.match(dez, /^🎄 Quatree Supreme Natural Gato Castrado/);
+  assert.match(dez, /gato na sua loja/);
+  assert.match(dez, /Comente QUERO/);
+  assert.match(dez, /#QuatreeSupreme/);
+  assert.match(dez, /#Natal/);
+  assert.doesNotMatch(dez, /R\$|desconto|entrega/i);
+  const jan = packshotCaption({ nome: "Quatree Life Adultos Rmg Frango & Arroz", especie: "cao" }, new Date("2027-01-10T12:00:00Z"));
+  assert.doesNotMatch(jan, /Natal|🎄/);
+  assert.match(jan, /cão na sua loja/);
+  assert.equal(packshotCaption({}, new Date()), "");
+});

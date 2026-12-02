@@ -947,6 +947,20 @@ export async function handleMaster(request, env, url) {
   }
 
   // Aprovar ou recusar um post criado pelos agentes (botões do painel Master).
+  // Trocar só a legenda de um post que ainda não saiu (02/12/2026). Não mexe na aprovação nem na imagem.
+  if (url.pathname === "/api/master/posts/caption" && request.method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const clientId = String(body?.clientId || "").trim();
+    const postId = String(body?.postId || "").trim();
+    const caption = String(body?.caption || "").trim().slice(0, 2200);
+    if (!clientId || !postId || !caption) return json({ error: "client_post_and_caption_required" }, 400);
+    const result = await env.DB.prepare(
+      "UPDATE post_ledger SET caption=?1, updated_at=CURRENT_TIMESTAMP WHERE id=?2 AND client_id=?3 AND COALESCE(media_id,'')='' AND COALESCE(status,'') NOT IN ('published','publishing')"
+    ).bind(caption, postId, clientId).run();
+    const changed = Number(result?.meta?.changes || 0);
+    return changed ? json({ ok: true, postId }) : json({ error: "post_not_editable" }, 409);
+  }
+
   if (url.pathname === "/api/master/posts/decision" && request.method === "POST") {
     const body = await request.json().catch(() => ({}));
     const clientId = String(body?.clientId || "").trim();

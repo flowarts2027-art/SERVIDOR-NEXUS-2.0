@@ -99,3 +99,27 @@ export async function packshotOnUpload(env, { marca, clientId, bytes, story, ask
   if (!produto) return null;
   return { bytes: await composeProduct(env, bytes, produto, story ? "9:16" : "4:5"), produto };
 }
+
+// Legenda de venda da embalagem colada (02/12/2026, pedido do Rodrigo): diz o nome EXATO do produto do catálogo,
+// segue o modelo de QUATREE_DIRETRIZ_VENDAS.md e, em dezembro, puxa o Natal. Nada de preço, benefício ou promessa.
+const LINHAS = ["Supreme", "Life", "Select", "Gourmet", "Premium", "Hotdog", "Hotcat", "Carne"];
+export function packshotCaption(produto = {}, now = new Date()) {
+  const nome = String(produto.nome || "").trim();
+  if (!nome) return "";
+  const linha = LINHAS.find(l => new RegExp("\\b" + l + "\\b", "i").test(nome)) || "";
+  const pet = produto.especie === "gato" ? "gato" : "cão";
+  const natal = now.getUTCMonth() === 11;
+  const tag = linha ? " #Quatree" + linha : "";
+  return [
+    (natal ? "🎄 " : "") + nome + ".",
+    "",
+    natal
+      ? `Natal chegando: tem cliente com ${pet} na sua loja? Deixe a ${nome.replace(/^Quatree\s+/i, "Quatree ")} na prateleira para as compras de fim de ano.`
+      : `Tem cliente com ${pet} na sua loja? Coloque essa linha Quatree na prateleira.`,
+    "Faça o pedido com o representante Quatree da região.",
+    "",
+    "Comente QUERO que a gente te chama no direct 📩",
+    "",
+    ("#Quatree" + tag + " #PetShop #CasaDeRacao #Agropecuaria" + (natal ? " #Natal" : "")).trim()
+  ].join("\n");
+}

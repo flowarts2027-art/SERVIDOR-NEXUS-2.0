@@ -220,3 +220,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Pedido: campanha de 7 dias da 4Dog com fotos feitas no Gemini pelo navegador (não pela API), tema de Natal.
 - Antes, a embalagem real (packshot.js) só entrava nas fotos da API. Agora, foto limpa (fotoLimpa=1) de quatree-dog/adimax que chega pela Biblioteca ganha a embalagem do catálogo do mesmo bicho (a IA grátis só diz se é gato), girando os produtos; depois vem a moldura e a logo.
 - Pedir ao Gemini: pet à esquerda e espaço vazio embaixo à direita (onde entra o saco). Testes 1094/1094.
+
+## 02/12/2026 (8h10) — Claude: 4Dog — 20 fotos de Natal no painel + legenda com o produto
+- 20 fotos de Natal feitas no Gemini (conta Plus; parou no limite curto, volta às 9h39) subiram pela Biblioteca para quatree-dog: 10 posts + 10 stories de 02/12 a 05/12, todos com a embalagem real certa (gato→ração de gato). Conferidas uma a uma: 1080x1350 e 1080x1920, nenhum texto cortado.
+- As legendas da IA saíram genéricas (falavam da raça). Agora, com embalagem colada, a legenda cita o nome exato do produto e o Natal em dezembro (`packshotCaption`); rota nova `/api/master/posts/caption` troca só a legenda de post não publicado. Testes 1095/1095.
+- Próximo: após o merge, trocar as legendas dos 10 posts já enviados; 8 fotos (dias 6 e 7) depois das 9h39; investigar a conta @flowarts2026 (direct recusado #100/2534025, Nexus AI funciona).
