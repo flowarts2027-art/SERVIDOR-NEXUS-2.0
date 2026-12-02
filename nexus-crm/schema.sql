@@ -28,6 +28,12 @@ CREATE TABLE IF NOT EXISTS accounts (
   fu_days INTEGER NOT NULL DEFAULT 2,
   fu_max INTEGER NOT NULL DEFAULT 3,
   fu_message TEXT NOT NULL DEFAULT 'Olá {nome}, tudo bem? Passando para saber se ficou alguma dúvida. Posso te ajudar?',
+  rem_enabled INTEGER NOT NULL DEFAULT 0,
+  rem_before INTEGER NOT NULL DEFAULT 2,
+  rem_after INTEGER NOT NULL DEFAULT 1,
+  rem_msg_before TEXT NOT NULL DEFAULT '',
+  rem_msg_day TEXT NOT NULL DEFAULT '',
+  rem_msg_after TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS clients (
@@ -56,6 +62,13 @@ CREATE TABLE IF NOT EXISTS charges (
   UNIQUE(client_id, reference_month)
 );
 CREATE INDEX IF NOT EXISTS idx_clients_due ON clients(due_day);
+-- Lembrete automático (02/12/2026): cada lembrete (antes, dia, depois) sai uma vez por cobrança
+CREATE TABLE IF NOT EXISTS charge_reminders (
+  charge_id INTEGER NOT NULL REFERENCES charges(id) ON DELETE CASCADE,
+  stage TEXT NOT NULL CHECK (stage IN ('antes','dia','depois')),
+  sent_at TEXT NOT NULL,
+  PRIMARY KEY (charge_id, stage)
+);
 CREATE INDEX IF NOT EXISTS idx_charges_client ON charges(client_id);
 CREATE INDEX IF NOT EXISTS idx_charges_status ON charges(status);
 CREATE INDEX IF NOT EXISTS idx_charges_month ON charges(reference_month);

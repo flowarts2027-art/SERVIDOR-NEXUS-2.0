@@ -373,6 +373,22 @@
           </label>
         </div>
         <div id="clients" class="stack"></div>
+        <div class="panel stack" style="max-width:52rem">
+          <h2>Lembrete automático de pagamento</h2>
+          <p class="muted">O CRM gera a cobrança Pix e manda no WhatsApp sozinho: antes do vencimento, no dia e depois de vencido. Cada lembrete sai uma vez só, das 8h às 20h. Quem já pagou ou apertou "Já paguei" não recebe.</p>
+          <form id="remForm">
+            <label style="display:flex;align-items:center;gap:.6rem;font-size:16px"><input type="checkbox" name="enabled" style="width:22px;height:22px"> Ligado</label>
+            <div class="row" style="flex-wrap:nowrap">
+              <label style="flex:1">Quantos dias ANTES do vencimento (0 = não manda)<input name="before" type="number" min="0" max="15" required></label>
+              <label style="flex:1">Quantos dias DEPOIS de vencido (0 = não manda)<input name="after" type="number" min="0" max="30" required></label>
+            </div>
+            <p class="muted">Pode usar: {nome}, {valor}, {vencimento} e {link} (link do Pix).</p>
+            <label>Mensagem ANTES do vencimento<textarea name="msg_before" rows="3" required></textarea></label>
+            <label>Mensagem NO DIA do vencimento<textarea name="msg_day" rows="3" required></textarea></label>
+            <label>Mensagem DEPOIS de vencido<textarea name="msg_after" rows="3" required></textarea></label>
+            <div class="row"><button class="primary">Salvar</button><button type="button" id="remRun">Mandar agora</button></div>
+          </form>
+        </div>
       </section>
 
       <section id="whatsapp" class="panel narrow stack" hidden>
@@ -584,6 +600,10 @@
           const result = await api('/api/clients','GET',undefined,signal);
           if (epoch !== token) return;
           clients = result.clients; today = result.today; renderClients();
+          if (!$('remForm').dataset.dirty) {
+            const rc = await api('/api/reminders','GET',undefined,signal);
+            if (epoch === token) { fill($('remForm'), rc); $('remForm').elements.enabled.checked = !!rc.enabled; }
+          }
         } else if (view === 'whatsapp') {
           const result = await api('/api/whatsapp','GET',undefined,signal);
           if (epoch === token) renderWhatsApp(result);
@@ -1147,6 +1167,16 @@
     $('fuRun').onclick = () => run($('fuRun'), async () => {
       const r = await api('/api/followup/run','POST');
       notice(r.sent ? r.sent + ' mensagem(ns) de follow-up na fila de envio.' : 'Nenhum lead para receber follow-up agora' + (r.reason ? ' (' + r.reason + ')' : '') + '.'); refresh();
+    });
+    $('remForm').oninput = () => { $('remForm').dataset.dirty = '1'; };
+    submit($('remForm'), async () => {
+      const f = $('remForm').elements;
+      await api('/api/reminders','PUT',{enabled:f.enabled.checked,before:+f.before.value,after:+f.after.value,msg_before:f.msg_before.value,msg_day:f.msg_day.value,msg_after:f.msg_after.value});
+      delete $('remForm').dataset.dirty; notice('Lembrete salvo.');
+    });
+    $('remRun').onclick = () => run($('remRun'), async () => {
+      const r = await api('/api/reminders/run','POST');
+      notice(r.sent ? r.sent + ' lembrete(s) na fila de envio.' : 'Nenhum lembrete para mandar hoje' + (r.reason ? ' (' + r.reason + ')' : '') + '.'); refresh();
     });
     $('boardSearch').oninput = () => { boardSnapshot = ''; renderBoard(); };
     $('deleteLead').onclick = () => run($('deleteLead'), async () => {

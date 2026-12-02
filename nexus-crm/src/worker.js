@@ -1,5 +1,6 @@
 /* Nexus CRM de Cobrança — Cloudflare Workers + D1. Valores em centavos. */
 import { bridgeApi, crmApi, waState, queueMessage, runFollowup, seedTemplates } from './crm.js';
+import { reminderCfg, remindersFor, runReminders, REMINDER_DEFAULTS } from './lembretes.js';
 const enc = new TextEncoder();
 const json = (data, status=200) => new Response(JSON.stringify(data), {status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 const error = (message,status=400) => json({error:message},status);
@@ -39,8 +40,7 @@ async function settings(env, acc) { return env.DB.prepare('SELECT company_name,p
 async function input(req){try{return await req.json();}catch{throw Error('JSON inválido.');}}
 function validClient(x){const name=clean(x.name,150),whatsapp=digits(x.whatsapp),amount=Number(x.monthly_amount),day=Number(x.due_day),notes=clean(x.notes,2000);if(!name||!/^\d{10,13}$/.test(whatsapp)||!Number.isSafeInteger(amount)||amount<=0||!Number.isInteger(day)||day<1||day>31)throw Error('Dados do cliente inválidos.');return{name,whatsapp,amount,day,notes};}
 async function client(env, acc, id) { return env.DB.prepare('SELECT * FROM clients WHERE id=? AND account_id=?').bind(id, acc).first(); }
-async function charge(env, acc, c) {
-  const month = today().slice(0, 7);
+async function charge(env, acc, c, month = today().slice(0, 7)) {
   let ch = await env.DB.prepare('SELECT * FROM charges WHERE client_id=? AND reference_month=?').bind(c.id, month).first();
   if (ch) return ch;
   const token = crypto.randomUUID().replace(/-/g, '');
@@ -191,14 +191,32 @@ async function api(req, env, url) {
     const x = await env.DB.prepare('SELECT id,reference_month,amount,due_date,status,created_at,reported_at,paid_at FROM charges WHERE client_id=? ORDER BY reference_month DESC').bind(Number(hm[1])).all();
     return json({ history: x.results });
   }
+  // Lembrete automático de pagamento (02/12/2026): antes, no dia e depois do vencimento
+  if (p === '/api/reminders' && m === 'GET') return json({ ...(await reminderCfg(env, acc)), defaults: REMINDER_DEFAULTS });
+  if (p === '/api/reminders' && m === 'PUT') {
+    const x = await input(req), before = Number(x.before), after = Number(x.after);
+    if (!Number.isInteger(before) || before < 0 || before > 15 || !Number.isInteger(after) || after < 0 || after > 30) return error('Dias inválidos (antes: 0 a 15; depois: 0 a 30).');
+    const msgs = [x.msg_before, x.msg_day, x.msg_after].map(v => clean(v, 1000));
+    if (msgs.some(v => !v)) return error('Preencha as três mensagens.');
+    if (x.enabled && !(await settings(env, acc))?.pix_key) return error('Configure os dados Pix antes de ligar o lembrete.');
+    await env.DB.prepare('UPDATE accounts SET rem_enabled=?,rem_before=?,rem_after=?,rem_msg_before=?,rem_msg_day=?,rem_msg_after=? WHERE id=?')
+      .bind(x.enabled ? 1 : 0, before, after, ...msgs, acc).run();
+    return json({ ok: true });
+  }
+  if (p === '/api/reminders/run' && m === 'POST') return json(await remindersFor(env, acc, reminderHelpers, { manual: true }));
   const crm = await crmApi(req, env, url, acc, { validClient });
   if (crm) return crm;
   return error('Rota não encontrada.', 404);
 }
 
+const reminderHelpers = { chargeFor: charge, currency };
+export const __reminderHelpers = reminderHelpers; // usado nos testes
 const PAY_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'";
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(runFollowup(env).catch(e => console.error('followup', e))); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runFollowup(env).catch(e => console.error('followup', e)));
+    ctx.waitUntil(runReminders(env, reminderHelpers).catch(e => console.error('lembretes', e)));
+  },
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname;
     try {
