@@ -9,7 +9,7 @@ import { brasiliaToIso } from "./manual-reel.js";
 import { toInstagramJpeg } from "./manual-carousel.js";
 import { VISUAL_REVIEW_POLICY } from "./visual-review.js";
 import { loadFrames, hasFrames, pickFrame, composeFramed, imageHasText, imageTextAnswer, TEXT_ART_CLIENTS_RE, TEXT_CHECK_VERSION, NEXUS_WRITES_TEXT_ON_ARRIVAL, stampLogo, logoPositionFor, hasPanel, pickPanel, composePanel, panelThemeFor, nextPanelCounter, visionText } from "./art-frame.js";
-import { packshotOnUpload } from "./packshot.js";
+import { packshotOnUpload, packshotCaption } from "./packshot.js";
 import { PHOTO_CAMPAIGNS } from "./client-photo-plans.js";
 import { ART_MESSAGES, artShape, assertArtFits, assertVideoFits, keepArt, readImageSize } from "./art-format.js";
 
@@ -57,7 +57,7 @@ export async function createClientUpload(env, client, form, now = new Date(), op
 
   const type = String(form.get("type") || "").trim();
   if (!UPLOAD_TYPES.includes(type)) throw new Error("type_invalid");
-  const caption = type === "story" ? "" : String(form.get("caption") || "").trim().slice(0, 2200);
+  let caption = type === "story" ? "" : String(form.get("caption") || "").trim().slice(0, 2200);
   if (type !== "story" && !caption) throw new Error("caption_required");
   const clientPicksDate = options.allowClientDate === true && String(form.get("when") || "") === "client";
   const time = clientPicksDate ? "" : String(form.get("time") || "");
@@ -81,6 +81,7 @@ export async function createClientUpload(env, client, form, now = new Date(), op
   // Logo do Master em toda arte que chega, com ou sem texto (Rodrigo, 18/11/2026). Sem logo no Master, vai como veio.
   const logoKey = options.skipLogo === true ? "" : await logoKeyOf(env, client);
   const textReport = [];
+  let packProduct = null;
   let frameSeed = Math.floor(now.getTime() / 3600000);
   const putImage = async (file, name, size, numero = null) => {
     const key = base + name;
@@ -103,7 +104,7 @@ export async function createClientUpload(env, client, form, now = new Date(), op
           if (marca) {
             try {
               const pack = await packshotOnUpload(env, { marca, clientId: frameClientId, bytes, story, askVision: (b, q) => visionText(env, b, q) });
-              if (pack) { bytes = pack.bytes; textReport.push("embalagem:" + String(pack.produto.nome || "").slice(0, 60)); }
+              if (pack) { bytes = pack.bytes; packProduct = packProduct || pack.produto; textReport.push("embalagem:" + String(pack.produto.nome || "").slice(0, 60)); }
             } catch (erro) {
               console.error("upload_packshot_failed", { clientId, error: String(erro?.message || erro) });
               textReport.push("sem-embalagem-erro");
@@ -215,6 +216,8 @@ export async function createClientUpload(env, client, form, now = new Date(), op
     }
   }
 
+  // 02/12/2026: com embalagem colada, a legenda passa a dizer o nome exato do produto (diretriz de venda da Quatree).
+  if (packProduct && type !== "story") caption = packshotCaption(packProduct, now) || caption;
   const requestedFormat = type === "feed" ? "post" : type;
   const title = (caption.split("\n").map(line => line.trim()).find(Boolean) || ({ story: "Story", reel: "Reel", feed: "Post", carousel: "Carrossel" })[type]).slice(0, 160);
   const payload = {
