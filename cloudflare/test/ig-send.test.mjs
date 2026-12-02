@@ -33,3 +33,17 @@ test("os dois caminhos recusados: devolve o erro da Meta", async () => {
   assert.deepEqual(messagePaths(""), ["me/messages"]);
   assert.deepEqual(messagePaths("me"), ["me/messages"]);
 });
+
+test("02/12: os dois caminhos recusados com motivos diferentes mostram os dois (com o código da Meta)", async () => {
+  const request = async url => url.endsWith("/me/messages")
+    ? Response.json({ error: { message: "Insufficient permission", code: 200, error_subcode: 2534066 } }, { status: 400 })
+    : Response.json({ error: { message: "The comment is invalid for a private reply", code: 100, error_subcode: 2534025 } }, { status: 400 });
+  await assert.rejects(
+    sendInstagramMessage({ request, token: "t", igUserId: "123", recipient: { comment_id: "c1" }, message: { text: "Oi" } }),
+    error => {
+      assert.match(error.message, /^me: Insufficient permission \(#200\/2534066\) \| conta: The comment is invalid for a private reply \(#100\/2534025\)$/);
+      assert.equal(error.attempts.length, 2);
+      return true;
+    }
+  );
+});

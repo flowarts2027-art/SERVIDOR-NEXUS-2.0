@@ -26,9 +26,13 @@ async function post(request, token, path, body) {
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(String(payload?.error?.message || "instagram_" + response.status).slice(0, 200));
+    const meta = payload?.error || {};
+    // 02/12/2026: guarda também o código e o subcódigo da Meta, para saber a causa real.
+    const codes = [meta.code, meta.error_subcode].filter(v => v !== undefined && v !== null && v !== "").join("/");
+    const error = new Error((String(meta.message || "instagram_" + response.status) + (codes ? " (#" + codes + ")" : "")).slice(0, 200));
     error.status = response.status;
-    error.code = payload?.error?.code;
+    error.code = meta.code;
+    error.subcode = meta.error_subcode;
     throw error;
   }
   return payload;
@@ -40,15 +44,27 @@ export function messagePaths(igUserId = "") {
 }
 
 // recipient: { comment_id } (resposta privada a um comentário) ou { id } (pessoa no direct).
+// 02/12/2026: quando os dois caminhos falham, o erro mostra os DOIS motivos.
+// Antes só aparecia o do caminho de reserva, que escondia o erro verdadeiro do me/messages.
 export async function sendInstagramMessage({ request = fetch, token, igUserId = "", recipient, message }) {
+  const failures = [];
   let lastError = null;
   for (const path of messagePaths(igUserId)) {
     try {
       return await post(request, token, path, { recipient, message });
     } catch (error) {
       lastError = error;
+      failures.push({ path: path.startsWith("me/") ? "me" : "conta", error });
       if (error.network) break;
     }
+  }
+  if (failures.length > 1 && new Set(failures.map(f => f.error.message)).size > 1) {
+    const combined = new Error(failures.map(f => f.path + ": " + f.error.message).join(" | ").slice(0, 300));
+    combined.status = failures[0].error.status;
+    combined.code = failures[0].error.code;
+    combined.subcode = failures[0].error.subcode;
+    combined.attempts = failures.map(f => ({ path: f.path, message: f.error.message, code: f.error.code, subcode: f.error.subcode }));
+    throw combined;
   }
   throw lastError || new Error("instagram_send_failed");
 }
