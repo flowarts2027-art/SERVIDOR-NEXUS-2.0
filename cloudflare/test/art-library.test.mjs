@@ -178,3 +178,19 @@ test("fillSlots completa até 2 posts e 2 stories por dia sem usar horário ocup
   assert.deepEqual(s.story.filter(x => x.day === "2026-11-21").map(x => x.time), ["12:00", "19:00"]);
   assert.equal(s.feed.some(x => x.day === "2026-11-23"), false);
 });
+
+test("02/12: artes com texto e dia/hora escolhidos — vão no horário pedido, com jaTemTexto e sem fotoLimpa", async () => {
+  const env = fakeEnv();
+  const form = new FormData();
+  form.set("origem", "gemini");
+  form.set("jaTemTexto", "1");
+  form.set("agenda", JSON.stringify([{ date: "2026-12-10", time: "09:00", type: "post" }, { date: "2026-12-10", time: "17:00", type: "story" }]));
+  form.append("images", new File([png(1080, 1350, 41)], "p.png", { type: "image/png" }));
+  form.append("images", new File([png(1080, 1920, 42)], "s.png", { type: "image/png" }));
+  const now = new Date("2026-12-02T22:00:00Z");
+  assert.equal((await addToLibrary(env, client, form, now)).added, 2);
+  const forms = [];
+  await organizeLibrary(env, client, now, { upload: async (e, f) => { forms.push(f); return { id: "p" + forms.length }; }, caption: async () => "Legenda", removeDuplicates: false });
+  assert.deepEqual(forms.map(f => f.get("type") + "@" + f.get("date") + " " + f.get("time")), ["post@2026-12-10 09:00", "story@2026-12-10 17:00"]);
+  assert.ok(forms.every(f => f.get("jaTemTexto") === "1" && f.get("fotoLimpa") !== "1"));
+});

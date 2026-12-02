@@ -1,3 +1,4 @@
+import { recaptionTextArts } from "./text-art-captions.js";
 import { clientWhatsapp } from "./client-approval-notify.js";
 import { clientGroup, isFixedGroupMember } from "./clients.js";
 import { ensureGroupClients, groupChoice, groupNiche, savedGroups } from "./client-groups.js";
@@ -959,6 +960,20 @@ export async function handleMaster(request, env, url) {
     ).bind(caption, postId, clientId).run();
     const changed = Number(result?.meta?.changes || 0);
     return changed ? json({ ok: true, postId }) : json({ error: "post_not_editable" }, 409);
+  }
+
+  // Refazer as legendas das artes com texto pelo produto escrito nelas (02/12/2026, Adimax). dryRun=true só mostra.
+  if (url.pathname === "/api/master/posts/recaption" && request.method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const client = await getClient(env, String(body?.clientId || "").trim());
+    if (!client) return json({ error: "client_not_found" }, 404);
+    const from = new Date(String(body?.from || "")), to = new Date(String(body?.to || ""));
+    if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime()) || to <= from) return json({ error: "period_invalid" }, 400);
+    try {
+      return json(await recaptionTextArts(env, client, { from: from.toISOString(), to: to.toISOString(), dryRun: body?.dryRun === true }));
+    } catch (error) {
+      return json({ error: String(error?.message || error).slice(0, 60) }, 400);
+    }
   }
 
   if (url.pathname === "/api/master/posts/decision" && request.method === "POST") {

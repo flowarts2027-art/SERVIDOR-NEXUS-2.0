@@ -276,10 +276,11 @@ async function visionAsk(env, bytes, question) {
 }
 
 // Resposta crua da IA grátis (ex.: "ESQUERDA"), ou null quando não deu para perguntar.
-export async function visionText(env, bytes, question) {
+// options (03/12/2026): ler o nome do produto escrito na arte pede foto maior e resposta mais longa.
+export async function visionText(env, bytes, question, { maxTokens = 5, width = 512 } = {}) {
   if (!env?.AI || !env?.IMAGES) return null;
   try {
-    const small = await (await env.IMAGES.input(stream(bytes)).transform({ width: 512, height: 640, fit: "scale-down" })
+    const small = await (await env.IMAGES.input(stream(bytes)).transform({ width, height: Math.round(width * 1.25), fit: "scale-down" })
       .output({ format: "image/jpeg", quality: 80 })).response();
     if (!small.ok) return null;
     const dataUrl = "data:image/jpeg;base64," + toBase64(new Uint8Array(await small.arrayBuffer()));
@@ -289,7 +290,7 @@ export async function visionText(env, bytes, question) {
           { type: "text", text: question },
           { type: "image_url", image_url: { url: dataUrl } }
         ] }],
-        max_tokens: 5
+        max_tokens: maxTokens
       }),
       new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 15000))
     ]);

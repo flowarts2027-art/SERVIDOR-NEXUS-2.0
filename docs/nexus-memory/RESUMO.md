@@ -75,6 +75,12 @@ em vez de só acrescentar texto no fim.
 
 - Embalagens reais (27/11): Adimax (56 produtos) e Quatree (40) em `public/catalogo/`; o Nexus cola a embalagem no cenário da IA. Supreme Natural da Quatree (15) pelo site oficial.
 
+- Adimax (02/12): arte do Gemini que JÁ TEM texto não ganha moldura nem embalagem, só a logo (`TEXT_FIRST_CLIENTS` em
+  `client-uploads.js`); a legenda lê o nome do produto escrito na arte e cita só ele (`readArtProduct`/`productCaption` em
+  `packshot.js`), Natal até 25/12 e Ano Novo de 26 a 31/12 pelo dia em que o post sai. Rota `/api/master/posts/recaption`
+  refaz as legendas de um período. Biblioteca: fila com dia, hora e tipo de cada arte + "Preencher os dias" (pacote
+  Adimax 2 posts + 1 story) + "já têm texto". Linha Qualidy nunca.
+
 ## Pendências abertas
 - Depois do merge da repetição da Sheila (28/11): conferir às 21h15 se o post e o story de 30/11 em diante apareceram.
 - Rodrigo: trocar o link da bio do @nexusai_system para flowarts.com.br/brinde (só pelo celular).

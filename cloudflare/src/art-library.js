@@ -83,7 +83,8 @@ export function libraryView(items) {
   const order = { livre: 0, programado: 1, erro: 2 };
   return items.map(it => ({
     id: it.id, url: "/media/" + it.key, format: it.format, width: it.width, height: it.height,
-    status: it.status, when: it.when || null, postType: it.postType || null, error: it.error || "", name: it.name || "", withText: Boolean(it.withText)
+    status: it.status, when: it.when || null, postType: it.postType || null, error: it.error || "", name: it.name || "", withText: Boolean(it.withText),
+    fixed: it.fixed || null
   })).sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
 }
 
@@ -99,9 +100,13 @@ export async function addToLibrary(env, client, form, now = new Date()) {
   // Fotos do Gemini pelo botão "Enviar ao Nexus" (Rodrigo, 20/11/2026): são fotos limpas (sem texto) e cada
   // uma vira um post ou story separado, nunca carrossel.
   const fromGemini = String(form.get("origem") || "") === "gemini";
+  // Artes que já chegam com texto (Adimax, 02/12/2026): não são foto limpa; o Nexus só põe a logo.
+  const withText = String(form.get("jaTemTexto") || "") === "1";
+  // Dia e hora escolhidos para cada arte (Rodrigo, 02/12/2026): "agenda" é uma lista na ordem das imagens.
+  const agenda = parseAgenda(form.get("agenda"));
   const added = [], duplicates = [], invalid = [];
   let order = 0;
-  for (const file of files) {
+  for (const [index, file] of files.entries()) {
     const ext = TYPES[String(file.type || "").toLowerCase()];
     if (!ext || !file.size || file.size > MAX_BYTES) { invalid.push(String(file.name || "").slice(0, 60)); continue; }
     const bytes = new Uint8Array(await file.arrayBuffer());
@@ -114,7 +119,9 @@ export async function addToLibrary(env, client, form, now = new Date()) {
     const id = hash.slice(0, 16);
     const key = `library/${client.id}/artes/${id}.${ext}`;
     await env.MEDIA.put(key, bytes, { httpMetadata: { contentType: file.type }, customMetadata: { clientId: String(client.id), kind: "art-library" } });
-    const item = { id, hash, key, mime: file.type, width: size.width, height: size.height, format: formatFor(size), batch, order: order++, name: String(file.name || "").slice(0, 80), at: now.toISOString(), status: "livre", ...(fromGemini ? { clean: true, single: true } : {}) };
+    const item = { id, hash, key, mime: file.type, width: size.width, height: size.height, format: formatFor(size), batch, order: order++, name: String(file.name || "").slice(0, 80), at: now.toISOString(), status: "livre",
+      ...(fromGemini && !withText ? { clean: true, single: true } : {}), ...(withText ? { withText: true, single: true } : {}),
+      ...(agenda[index] ? { fixed: agenda[index], single: true } : {}) };
     items.push(item);
     added.push(item);
   }
@@ -151,6 +158,19 @@ export async function removeFromLibrary(env, client, id) {
 }
 
 // ---------- 2. horários livres ----------
+// { date: "AAAA-MM-DD", time: "HH:MM", type: "post"|"story" } por imagem; linha vazia = o Nexus escolhe o horário.
+export function parseAgenda(raw) {
+  let list = [];
+  try { list = JSON.parse(String(raw || "[]")); } catch { return []; }
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, MAX_FILES_PER_UPLOAD).map(row => {
+    const day = String(row?.date || ""), time = String(row?.time || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return null;
+    const type = row?.type === "story" ? "story" : row?.type === "post" ? "post" : "";
+    return { day, time, ...(type ? { type } : {}) };
+  });
+}
+
 function brasiliaDay(date) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(date);
 }
@@ -241,10 +261,14 @@ export async function fillSlots(env, clientId, until, now = new Date()) {
 // Stories: imagens verticais, na ordem em que chegaram. Feed: no horário das 09h, se o lote tiver
 // 2 ou mais imagens livres, vira carrossel (até 5); nos outros horários, post de uma imagem.
 export function planLibrary(items, slots) {
-  const stories = items.filter(i => i.status === "livre" && i.format === "story");
-  const feed = items.filter(i => i.status === "livre" && i.format !== "story")
+  // Arte com dia e hora escolhidos vai exatamente ali (o servidor só ajusta o minuto do cliente).
+  const fixedPlan = items.filter(i => i.status === "livre" && i.fixed)
+    .map(i => ({ day: i.fixed.day, time: i.fixed.time, iso: new Date(`${i.fixed.day}T${i.fixed.time}:00-03:00`).toISOString(),
+      type: i.fixed.type || (i.format === "story" ? "story" : "post"), items: [i] }));
+  const stories = items.filter(i => i.status === "livre" && !i.fixed && i.format === "story");
+  const feed = items.filter(i => i.status === "livre" && !i.fixed && i.format !== "story")
     .sort((a, b) => (a.at || "").localeCompare(b.at || "") || a.order - b.order);
-  const plan = [];
+  const plan = [...fixedPlan];
   for (const slot of slots.story) {
     const next = stories.shift();
     if (!next) break;
@@ -329,6 +353,7 @@ export async function organizeLibrary(env, client, now = new Date(), options = {
       form.set("time", piece.time);
       form.set("noDuplicate", "1");
       if (piece.items.every(it => it.clean)) form.set("fotoLimpa", "1");
+      if (piece.items.every(it => it.withText)) form.set("jaTemTexto", "1");
       let first = null;
       for (const it of piece.items) {
         const obj = await env.MEDIA.get(it.key);
