@@ -671,6 +671,62 @@
         ],
         "caixa": "Chame a GILTEC Locações",
         "frase": "Parceira da sua obra."
+      },
+      {
+        "tema": "natal",
+        "titulo": [
+          "Natal com a obra",
+          "em dia"
+        ],
+        "topicos": [
+          "Equipamentos revisados",
+          "Entrega no canteiro",
+          "Orçamento pelo WhatsApp"
+        ],
+        "caixa": "Peça seu orçamento à GILTEC",
+        "frase": "Feliz Natal da GILTEC Locações!"
+      },
+      {
+        "tema": "natal",
+        "titulo": [
+          "Reforma para",
+          "as festas?"
+        ],
+        "topicos": [
+          "Martelete e cortadora de piso",
+          "Gerador e compactador",
+          "Pague só pelo tempo de uso"
+        ],
+        "caixa": "Fale com a GILTEC Locações",
+        "frase": "Casa pronta para o Natal."
+      },
+      {
+        "tema": "natal",
+        "titulo": [
+          "Sua obra não para",
+          "no fim de ano"
+        ],
+        "topicos": [
+          "Locação rápida e segura",
+          "Máquinas para cada etapa",
+          "Atendimento em todo o RJ"
+        ],
+        "caixa": "Solicite seu orçamento hoje",
+        "frase": "Boas festas e bons negócios!"
+      },
+      {
+        "tema": "natal",
+        "titulo": [
+          "Presente certo",
+          "para a sua obra"
+        ],
+        "topicos": [
+          "Alugue em vez de comprar",
+          "Sem gasto com manutenção",
+          "Equipamento sempre em dia"
+        ],
+        "caixa": "Chame a GILTEC Locações",
+        "frase": "Feliz Natal e um ótimo Ano-Novo!"
       }
     ],
     "story": [
@@ -692,6 +748,30 @@
         ],
         "topicos": [
           "Sem gasto com manutenção",
+          "Pague só pelo uso"
+        ],
+        "caixa": "Fale com a GILTEC"
+      },
+      {
+        "tema": "natal",
+        "titulo": [
+          "Natal com a obra",
+          "em dia"
+        ],
+        "topicos": [
+          "Máquinas revisadas",
+          "Entrega no canteiro"
+        ],
+        "caixa": "Peça seu orçamento"
+      },
+      {
+        "tema": "natal",
+        "titulo": [
+          "Feliz Natal da",
+          "GILTEC Locações"
+        ],
+        "topicos": [
+          "Alugue em vez de comprar",
           "Pague só pelo uso"
         ],
         "caixa": "Fale com a GILTEC"

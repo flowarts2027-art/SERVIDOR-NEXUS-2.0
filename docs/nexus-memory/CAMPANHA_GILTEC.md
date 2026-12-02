@@ -23,7 +23,11 @@ Pasta: `agendamentos/clientes/giltec/AAAA-MM-DD/HHMM/` (sempre com a data). Nunc
 - Antes de criar, leia a última entrada da GILTEC em `HANDOFF_CHATGPT.md` e **não repita o equipamento principal do dia anterior no mesmo horário**.
 - Ao terminar, registre em `HANDOFF_CHATGPT.md` a lista: horário → equipamento → cena.
 
-### Equipamentos confirmados (nas legendas da GILTEC)
+### Catálogo oficial GILTEC (novembro/2026, enviado pelo Rodrigo em 02/12/2026) — 25 equipamentos confirmados
+Compressor a diesel · Geradores de energia (Toyama, MWM, Stemac; 8 a 250 kVA) · Betoneira · Lavadora de alta pressão · Compactador de placa · Rolo compactador · Cortadora de piso · Escarificadora de piso · Alisadora de piso · Mangote vibratório · Guincho de coluna · Mini grua · Condutor de entulho · Exaustor industrial · Nível a laser · Pistola finca-pino · Máquina de solda · Mini escavadeira · Soprador costal · Roçadeira Toyama · Motosserra Toyama · Serra mármore · Traçador de concreto · Lixadeiras · Enceradeira industrial.
+Também aparecem nas artes publicadas da Sheila: martelete/rompedor e compactador de solo (sapo).
+
+### Equipamentos confirmados (nas legendas da GILTEC, lista antiga)
 compactador (placa vibratória / sapo) · martelete / rompedor · gerador · betoneira
 
 > Outros equipamentos só depois que o Rodrigo confirmar que a GILTEC aluga (ex.: andaime, escora, cortadora de piso, serra, vibrador de concreto, compressor, alisadora de piso). Sem confirmação, varie a **cena**, não invente produto.

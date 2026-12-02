@@ -225,3 +225,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - 20 fotos de Natal feitas no Gemini (conta Plus; parou no limite curto, volta às 9h39) subiram pela Biblioteca para quatree-dog: 10 posts + 10 stories de 02/12 a 05/12, todos com a embalagem real certa (gato→ração de gato). Conferidas uma a uma: 1080x1350 e 1080x1920, nenhum texto cortado.
 - As legendas da IA saíram genéricas (falavam da raça). Agora, com embalagem colada, a legenda cita o nome exato do produto e o Natal em dezembro (`packshotCaption`); rota nova `/api/master/posts/caption` troca só a legenda de post não publicado. Testes 1095/1095.
 - Próximo: após o merge, trocar as legendas dos 10 posts já enviados; 8 fotos (dias 6 e 7) depois das 9h39; investigar a conta @flowarts2026 (direct recusado #100/2534025, Nexus AI funciona).
+
+## 02/12/2026 (15h) — Claude: GILTEC (Sheila) — Natal até 25/12
+- Pedido: campanha de Natal para `giltec-locacoes` de 03/12 a 25/12, **2 posts + 1 story por dia** (69 fotos). Agenda dela estava vazia nesse período.
+- Catálogo oficial (25 equipamentos) registrado em `CAMPANHA_GILTEC.md`; um equipamento diferente por peça.
+- Moldura: textos com `"tema": "natal"` na GILTEC (`textos_clientes.json`: 4 feed + 2 story). `panelThemeFor` usa "natal" de 1º a 25/12 (Brasília) para quem tem esses textos (Sheila, Rose e Neto); depois volta ao "geral". Testes 1096/1096.
+- Próximo: Rodrigo aprova os textos e faz o merge (publica o Nexus); depois fotos limpas no Gemini (equipamento à esquerda, cenário de Natal) e envio pela Biblioteca com fotoLimpa=1, esperando aprovação.

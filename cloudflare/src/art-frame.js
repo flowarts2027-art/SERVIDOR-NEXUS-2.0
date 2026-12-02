@@ -91,8 +91,22 @@ export function hasPanel(meta, clientId) {
   return c?.estilo === "painel" && Boolean(c?.feed?.length && c?.story?.length);
 }
 
+// Natal (Rodrigo, 02/12/2026): de 1º a 25 de dezembro (Brasília), quem tem textos com tema "natal"
+// no textos_clientes.json usa só eles. Primeiro cliente: GILTEC (Sheila, Rose e Neto usam a mesma moldura).
+export function isChristmasSeason(now = new Date()) {
+  const [m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", month: "2-digit", day: "2-digit" })
+    .format(now).split("-").map(Number);
+  return m === 12 && d <= 25;
+}
+
+export function hasTheme(meta, clientId, theme) {
+  const c = meta?.clientes?.[String(clientId || "")];
+  return Boolean(c?.feed?.some(f => f.tema === theme) && c?.story?.some(f => f.tema === theme));
+}
+
 // Só a Daniela separa depilação de sobrancelha; os outros clientes usam um tema só ("geral").
-export async function panelThemeFor(env, clientId, bytes) {
+export async function panelThemeFor(env, clientId, bytes, { meta = null, now = new Date() } = {}) {
+  if (meta && isChristmasSeason(now) && hasTheme(meta, clientId, "natal")) return "natal";
   if (String(clientId || "") !== "daniela-martins") return "geral";
   return (await isEyebrowPhoto(env, bytes)) ? "sobrancelha" : "depilacao";
 }
