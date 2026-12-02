@@ -231,3 +231,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Catálogo oficial (25 equipamentos) registrado em `CAMPANHA_GILTEC.md`; um equipamento diferente por peça.
 - Moldura: textos com `"tema": "natal"` na GILTEC (`textos_clientes.json`: 4 feed + 2 story). `panelThemeFor` usa "natal" de 1º a 25/12 (Brasília) para quem tem esses textos (Sheila, Rose e Neto); depois volta ao "geral". Testes 1096/1096.
 - Próximo: Rodrigo aprova os textos e faz o merge (publica o Nexus); depois fotos limpas no Gemini (equipamento à esquerda, cenário de Natal) e envio pela Biblioteca com fotoLimpa=1, esperando aprovação.
+
+## 02/12/2026 (15h40) — Claude: Sheila — Natal com artes do catálogo e fim da repetição
+- Rodrigo escolheu usar as artes do catálogo GILTEC (25 equipamentos) e só mudar o tema para Natal no Gemini (conta zyclow171), em vez de fotos novas. A IA apaga a logo da arte; o Nexus cola a logo oficial do Master ao subir (`jaTemTexto=1`). Legendas de Natal escritas por equipamento.
+- Subido pelo Master (`/api/master/upload`, aprovação do cliente): 03/12 a 08/12 conferidos um a um (3 por dia: 09:32 e 12:32 post, 17:37 story). 09 a 25/12 rodando no navegador quando este registro foi feito — conferir no painel. O dia 08 subiu 2 vezes por erro meu; as 3 cópias foram apagadas.
+- Pedido: Sheila sai da repetição de artes (`REPEAT_ART_CLIENTS` = só sabor-do-campo). Teste ajustado.

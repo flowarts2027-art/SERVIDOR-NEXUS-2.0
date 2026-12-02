@@ -12,7 +12,8 @@ import { withOrderCode } from "./caption-templates.js";
 import { brasiliaToIso } from "./manual-reel.js";
 
 // Sabor do Campo (Rodrigo, 30/11/2026): sem foto nova; repete as artes já publicadas.
-export const REPEAT_ART_CLIENTS = Object.freeze(["giltec-locacoes", "sabor-do-campo"]);
+// Sheila (giltec-locacoes) saiu da repetição em 02/12/2026, a pedido do Rodrigo: ela ganhou a campanha de Natal.
+export const REPEAT_ART_CLIENTS = Object.freeze(["sabor-do-campo"]);
 export const MIN_GAP_DAYS = 5; // a mesma arte não volta antes de 5 dias
 const DAY_MS = 86400000;
 const OPEN = new Set(["ready", "scheduled", "publishing", "published"]);
