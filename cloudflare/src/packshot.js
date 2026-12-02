@@ -123,3 +123,113 @@ export function packshotCaption(produto = {}, now = new Date()) {
     ("#Quatree" + tag + " #PetShop #CasaDeRacao #Agropecuaria" + (natal ? " #Natal" : "")).trim()
   ].join("\n");
 }
+
+// ---------- Arte que JÁ CHEGA com texto (Adimax, Rodrigo 02/12/2026) ----------
+// A arte do Gemini já traz a embalagem e o nome do produto escrito (subtítulo). O Nexus não cola embalagem nem
+// moldura: só lê o nome do produto, acha no catálogo e escreve a legenda DESSE produto (nunca de outro).
+
+// Natal até 25/12 e Ano Novo de 26 a 31/12 (horário de Brasília).
+export function seasonFor(now = new Date()) {
+  const br = new Date(now.getTime() - 3 * 3600000);
+  if (br.getUTCMonth() !== 11) return "";
+  return br.getUTCDate() <= 25 ? "natal" : "ano-novo";
+}
+
+const STOP = new Set(["de", "e", "com", "sabor", "racao", "para", "seu", "sua", "adimax", "quatree", "a", "o", "do", "da", "nova", "novo"]);
+const SAME = { caes: "cao", cães: "cao", gatos: "gato", filhotes: "filhote", adultos: "adulto", castrados: "castrado", portes: "porte", senior: "senior", "senio": "senior", medios: "medio", grandes: "grande", pequenos: "pequeno" };
+export function productTokens(text) {
+  return new Set(String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9+ ]+/g, " ").split(/\s+/)
+    .map(w => SAME[w] || w)
+    .filter(w => w && !STOP.has(w) && !/^\d+(g|kg)?$/.test(w)));
+}
+
+// Produto do catálogo cujo nome mais combina com o texto lido na arte. null se nenhum combina com segurança.
+export function matchCatalogProduct(catalog, marca, text) {
+  const read = productTokens(text);
+  if (read.size < 2) return null;
+  const list = (catalog?.[marca] || []).filter(p => p?.nome && !QUALIDY.test(String(p.nome)));
+  let best = null, second = 0;
+  for (const p of list) {
+    const name = productTokens(p.nome);
+    let inter = 0;
+    for (const w of read) if (name.has(w)) inter++;
+    const score = inter / (read.size + name.size - inter);
+    if (!best || score > best.score) { second = best?.score || 0; best = { produto: p, score }; }
+    else if (score > second) second = score;
+  }
+  if (!best || best.score < 0.34 || best.score - second < 0.04) return null;
+  return best.produto;
+}
+
+export const READ_PRODUCT_PROMPT = "This is a pet food advertisement with text written on it. Copy EXACTLY the name of the pet food product "
+  + "written in the text (product line plus who it is for: dog or cat, puppy/adult/senior, size). Do not copy the big title, "
+  + "the button or the brand slogan. Answer only with the product name, in the original language.";
+
+// Lê a arte e devolve { lido, produto }. produto vem do catálogo (nome exato) ou null.
+export async function readArtProduct(env, { marca, bytes, askVision }) {
+  if (!marca || !askVision) return { lido: "", produto: null };
+  const lido = String(await askVision(bytes, READ_PRODUCT_PROMPT).catch(() => "") || "").replace(/\s+/g, " ").trim().slice(0, 160);
+  if (!lido || QUALIDY.test(lido)) return { lido, produto: null };
+  const catalog = await loadCatalog(env);
+  const produto = matchCatalogProduct(catalog, marca, lido);
+  if (produto) return { lido, produto };
+  // Não achou um só produto no catálogo (ex.: o nome lido serve para cão e gato), mas o texto é de uma linha da marca:
+  // a legenda usa o nome como está escrito na arte. Nunca troca por outro produto.
+  const linhas = marca === "adimax" ? /f[oó]rmula natural|origens|magnus/i : /quatree/i;
+  return { lido, produto: linhas.test(lido) && lido.length <= 90 ? { nome: lido, especie: /\bgat/i.test(lido) ? "gato" : /\bc[aã](o|es)\b/i.test(lido) ? "cao" : "", lido: true } : null };
+}
+
+// Nome bonito para a legenda: sem gramatura, sem pedaço cortado do catálogo, maiúsculas só no começo das palavras.
+export function displayName(nome) {
+  let t = String(nome || "").replace(/\s\d+[,.]?\d*\s?(G|KG)\b/gi, "").replace(/\sDE\s[\d,]+.*$/i, "").replace(/\s20\s/g, " ").replace(/\s+/g, " ").trim();
+  if (String(nome || "").length >= 85) t = t.replace(/,\s*[^,]*$/, "").trim();
+  return t.split(" ").map(w => (w.length > 2 && w === w.toUpperCase() && /[A-ZÀ-Ú]/.test(w)) ? w[0] + w.slice(1).toLowerCase() : w).join(" ");
+}
+
+const ADIMAX_LINES = [["Fórmula Natural", "FormulaNatural"], ["Origens", "Origens"], ["Magnus", "Magnus"]];
+export function adimaxCaption(produto = {}, now = new Date()) {
+  const nome = displayName(produto.nome);
+  if (!nome) return "";
+  const gato = produto.especie === "gato" || /\bgat/i.test(nome);
+  const pet = gato ? "gato" : produto.especie === "cao" ? "cão" : "pet";
+  // Na frase vai o nome curto (linha + para quem); o nome completo fica na primeira linha.
+  const curto = nome.replace(/\s+(Sabor|Portes?)\b.*$/i, "").trim() || nome;
+  const linha = ADIMAX_LINES.find(([l]) => nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(l.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")));
+  const season = seasonFor(now);
+  const ano = new Date(now.getTime() - 3 * 3600000).getUTCFullYear() + 1;
+  const abertura = season === "natal"
+    ? `Neste Natal, o presente do seu ${pet} já tem nome: ${curto}.`
+    : season === "ano-novo"
+      ? `Comece ${ano} com ${curto} no pote do seu ${pet}.`
+      : `Para o seu ${pet}: ${curto}.`;
+  const tags = ["#Adimax", linha ? "#" + linha[1] : "", gato ? "#RaçãoParaGatos" : pet === "cão" ? "#RaçãoParaCães" : "#RaçãoAdimax", "#PetShop", season === "natal" ? "#Natal" : season === "ano-novo" ? "#AnoNovo" : ""].filter(Boolean);
+  return [
+    (season === "natal" ? "🎄 " : season === "ano-novo" ? "🥂 " : "") + nome,
+    "",
+    abertura,
+    season ? "Faça o pedido com o Eduardo, vendedor Adimax, e garanta a ração das festas." : "Faça o pedido com o Eduardo, vendedor Adimax.",
+    "",
+    "Comente QUERO e faça seu pedido com o Eduardo 📩",
+    "",
+    tags.join(" ")
+  ].join("\n");
+}
+
+// Legenda de venda do produto, pela marca. Sem produto reconhecido: legenda da marca, sem citar produto nenhum.
+export function productCaption(marca, produto, now = new Date()) {
+  if (marca === "adimax") {
+    if (produto?.nome) return adimaxCaption(produto, now);
+    const season = seasonFor(now);
+    return [
+      (season === "natal" ? "🎄 " : season === "ano-novo" ? "🥂 " : "") + "Ração Adimax para o seu pet",
+      "",
+      season === "natal" ? "Neste Natal, garanta a ração do seu pet com o Eduardo, vendedor Adimax." : season === "ano-novo" ? "Ano novo começa com o pote cheio: faça o pedido com o Eduardo, vendedor Adimax." : "Faça o pedido com o Eduardo, vendedor Adimax.",
+      "",
+      "Comente QUERO e faça seu pedido com o Eduardo 📩",
+      "",
+      "#Adimax #PetShop" + (season === "natal" ? " #Natal" : season === "ano-novo" ? " #AnoNovo" : "")
+    ].join("\n");
+  }
+  return produto?.nome ? packshotCaption(produto, now) : "";
+}

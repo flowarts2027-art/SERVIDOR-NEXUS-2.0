@@ -189,7 +189,7 @@
     const livres = items.filter(i => i.status === "livre").length;
     box.innerHTML = `
       <section class="block bib">
-        <p class="muted">Suba várias imagens de uma vez. O Nexus <strong>apaga as repetidas</strong>, decide o que é <strong>story</strong> (imagem em pé), <strong>post</strong> ou <strong>carrossel</strong> (imagens enviadas juntas), <strong>escreve a legenda</strong> e coloca nos <strong>próximos dias livres</strong> (9h, 12h e 19h; dia que já tem postagem fica de fora). Tudo fica esperando aprovação.</p>
+        <p class="muted">Suba várias imagens de uma vez. O Nexus <strong>apaga as repetidas</strong>, decide o que é <strong>story</strong> (imagem em pé), <strong>post</strong> ou <strong>carrossel</strong> (imagens enviadas juntas), <strong>escreve a legenda</strong> e coloca no <strong>dia e hora que você escolher</strong> (ou nos <strong>próximos dias livres</strong> 9h, 12h e 19h). Tudo fica esperando aprovação.</p>
         ${window.UploadRules?.html("story post carrossel") || ""}
         <label class="btn bib-enviar">＋ Escolher imagens
           <input type="file" id="bib-files" accept="image/jpeg,image/png,image/webp" multiple hidden>
@@ -213,13 +213,15 @@
   // Envio em lotes de 5 (Rodrigo, 20/11/2026): o servidor não aguenta montar ~15 molduras num pedido só
   // (em 27 fotos, metade saiu sem moldura). Cada lote vai num pedido, um depois do outro, e o resultado é somado.
   const LOTE = 5;
-  async function enviarEmLotes(arquivos, extras, avisar) {
+  async function enviarEmLotes(arquivos, extras, avisar, agenda = null) {
     const total = { added: 0, duplicates: [], invalid: [], organized: { scheduled: [], duplicatesRemoved: 0, leftover: 0 } };
     let ultimo = null;
     for (let i = 0; i < arquivos.length; i += LOTE) {
       const form = new FormData();
       for (const [k, v] of Object.entries(extras || {})) form.set(k, v);
       for (const f of arquivos.slice(i, i + LOTE)) form.append("images", f, f.name);
+      // Dia e hora de cada arte (02/12/2026): a lista vai na mesma ordem das imagens do lote.
+      if (agenda) form.set("agenda", JSON.stringify(agenda.slice(i, i + LOTE)));
       avisar(Math.min(i + LOTE, arquivos.length), arquivos.length);
       const r = await call("/enviar", { method: "POST", body: form });
       ultimo = r;
@@ -260,27 +262,19 @@
 
   document.addEventListener("change", async ev => {
     if (ev.target?.id === "bib-files") {
-      const files = [...ev.target.files];
-      if (!files.length) return;
-      const prontos = [];
-      let escritas = 0;
-      const lista = files.slice(0, 30);
-      try {
-        const base = Date.now() % 997;
-        for (const [i, f] of lista.entries()) {
-          $("#bib-status").textContent = `Conferindo os textos: imagem ${i + 1} de ${lista.length}…`;
-          const r = await comTexto(f, base + i);
-          if (r.escrito) escritas++;
-          prontos.push(r.file);
-        }
-        const r = await enviarEmLotes(prontos, {}, (feito, de) => {
-          $("#bib-status").textContent = `Enviando e programando: ${feito} de ${de} imagem(ns)…`;
-        });
-        render(r.items, (escritas ? `${escritas} imagem(ns) sem texto: o Nexus escreveu o título e o botão · ` : "") + resumo(r));
-      }
-      catch (e) { $("#bib-status").textContent = e.message; }
+      const files = [...ev.target.files].slice(0, 30);
+      ev.target.value = "";
+      if (files.length) abrirFila(files, "");
     }
-    if (ev.target?.id === "bib-cliente") { clientId = ev.target.value; history.replaceState(null, "", "?clientId=" + encodeURIComponent(clientId)); load(); }
+    if (ev.target?.matches?.("[data-fila-tipo],[data-fila-data],[data-fila-hora],[data-fila-on],#fila-texto")) lerFila();
+    if (ev.target?.id === "bib-cliente") {
+      clientId = ev.target.value;
+      const extra = new URLSearchParams(location.search);
+      extra.set("clientId", clientId);
+      history.replaceState(null, "", "?" + extra.toString());
+      load();
+      if (fila.length) { lerFila(); desenharFila(); }
+    }
   });
 
   document.addEventListener("click", async ev => {
@@ -321,6 +315,137 @@
     }
   });
 
+  // ---------- Fila: dia e hora de cada arte (Rodrigo, 02/12/2026) ----------
+  // Antes de enviar, cada arte ganha tipo (post ou story), dia e hora. "Preencher os dias" monta o pacote do
+  // cliente (ex.: Adimax, 2 posts + 1 story por dia). Linha sem dia fica com o Nexus (próximo horário livre).
+  // "Já têm texto": o Nexus só põe a logo (sem moldura, sem embalagem) e a legenda fala do produto escrito na arte.
+  const PACOTES = { "adimax-eduardo-soares": { posts: ["09:00", "12:00"], stories: ["19:00"], texto: true } };
+  const PACOTE_PADRAO = { posts: ["09:00", "12:00"], stories: ["19:00", "20:00"], texto: false };
+  let fila = [], filaOrigem = "", filaTexto = null;
+  const pacote = () => PACOTES[clientId] || PACOTE_PADRAO;
+  const hojeBr = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+  const maisDias = (dia, n) => { const d = new Date(dia + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+  async function abrirFila(files, origem) {
+    filaOrigem = origem;
+    filaTexto = null;
+    fila = [];
+    for (const f of files) {
+      let story = /story/i.test(f.name);
+      try { const b = await createImageBitmap(f); story = b.height / b.width >= 1.5; b.close?.(); } catch { /* fica pelo nome */ }
+      fila.push({ file: f, url: URL.createObjectURL(f), tipo: story ? "story" : "post", data: "", hora: "", on: true });
+    }
+    desenharFila();
+  }
+
+  function lerFila() {
+    const caixa = $("#fila-texto");
+    if (caixa) filaTexto = caixa.checked;
+    fila.forEach((it, i) => {
+      it.tipo = document.querySelector(`[data-fila-tipo="${i}"]`)?.value || it.tipo;
+      it.data = document.querySelector(`[data-fila-data="${i}"]`)?.value || "";
+      it.hora = document.querySelector(`[data-fila-hora="${i}"]`)?.value || "";
+      it.on = document.querySelector(`[data-fila-on="${i}"]`)?.checked !== false;
+    });
+  }
+
+  function desenharFila(aviso = "") {
+    let card = $("#bib-fila");
+    if (!fila.length) { card?.remove(); return; }
+    if (!card) {
+      card = document.createElement("section");
+      card.id = "bib-fila";
+      card.className = "card block";
+      ($("#gemini-card") || $("#biblioteca"))?.before(card);
+    }
+    const p = pacote();
+    const posts = fila.filter(i => i.tipo !== "story").length;
+    card.innerHTML = `
+      <h2>Programar ${fila.length} arte(s): ${posts} post(s) e ${fila.length - posts} story(s)</h2>
+      <p>Escolha o dia e a hora de cada arte. Arte sem dia fica com o Nexus (próximo horário livre).</p>
+      <label class="fila-linha"><input type="checkbox" id="fila-texto" ${(filaTexto ?? p.texto) ? "checked" : ""}> As artes <strong>já têm texto</strong> (o Nexus só põe a logo e a legenda fala do produto da arte)</label>
+      <fieldset class="fila-pacote"><legend>Preencher os dias sozinho</legend>
+        <label>Começar em <input type="date" id="fila-inicio" value="${esc(maisDias(hojeBr(), 1))}"></label>
+        <label>Horários dos posts <input id="fila-hp" value="${esc(p.posts.join(", "))}" size="14"></label>
+        <label>Horários dos stories <input id="fila-hs" value="${esc(p.stories.join(", "))}" size="14"></label>
+        <button type="button" class="btn ghost" id="fila-preencher">Preencher os dias</button>
+      </fieldset>
+      <div class="bib-grade">${fila.map((it, i) => `
+        <figure class="bib-item"><img src="${esc(it.url)}" alt="Arte ${i + 1}">
+          <figcaption>
+            <label><input type="checkbox" data-fila-on="${i}" ${it.on ? "checked" : ""}> Enviar a arte ${i + 1}</label>
+            <select data-fila-tipo="${i}" aria-label="Tipo da arte ${i + 1}"><option value="post" ${it.tipo !== "story" ? "selected" : ""}>Post</option><option value="story" ${it.tipo === "story" ? "selected" : ""}>Story</option></select>
+            <input type="date" data-fila-data="${i}" value="${esc(it.data)}" aria-label="Dia da arte ${i + 1}">
+            <input type="time" data-fila-hora="${i}" value="${esc(it.hora)}" aria-label="Hora da arte ${i + 1}">
+          </figcaption>
+        </figure>`).join("")}</div>
+      <button type="button" class="btn" id="fila-enviar">Enviar${MASTER ? " para o cliente escolhido" : ""}</button>
+      <button type="button" class="btn ghost" id="fila-cancelar">Cancelar</button>
+      <p id="fila-status" class="muted" role="status">${esc(aviso)}</p>`;
+  }
+
+  // Pacote: posts e stories em ordem, dia a dia (ex.: 2 posts + 1 story por dia).
+  function preencher() {
+    lerFila();
+    const inicio = $("#fila-inicio")?.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(inicio || "")) return desenharFila("Escolha o dia de começar.");
+    const horas = id => String($(id)?.value || "").split(/[,\s]+/).filter(h => /^([01]\d|2[0-3]):[0-5]\d$/.test(h));
+    const hp = horas("#fila-hp"), hs = horas("#fila-hs");
+    let np = 0, ns = 0;
+    for (const it of fila.filter(x => x.on)) {
+      const lista = it.tipo === "story" ? hs : hp;
+      if (!lista.length) continue;
+      const n = it.tipo === "story" ? ns++ : np++;
+      it.data = maisDias(inicio, Math.floor(n / lista.length));
+      it.hora = lista[n % lista.length];
+    }
+    const ultimo = fila.filter(x => x.on && x.data).map(x => x.data).sort().pop();
+    desenharFila(ultimo ? `Pronto: de ${inicio.split("-").reverse().join("/")} até ${ultimo.split("-").reverse().join("/")}. Confira e clique em Enviar.` : "");
+  }
+
+  async function enviarFila(botao) {
+    lerFila();
+    const status = $("#fila-status");
+    if (MASTER && !clientId) { status.textContent = "Escolha o cliente na lista."; return; }
+    const escolhidas = fila.filter(it => it.on);
+    if (!escolhidas.length) { status.textContent = "Marque pelo menos uma arte."; return; }
+    const meiaData = escolhidas.find(it => Boolean(it.data) !== Boolean(it.hora));
+    if (meiaData) { status.textContent = "Falta o dia ou a hora em alguma arte."; return; }
+    const texto = $("#fila-texto")?.checked === true;
+    botao.disabled = true;
+    try {
+      const prontos = [];
+      let escritas = 0;
+      for (const [i, it] of escolhidas.entries()) {
+        // Arte com texto ou foto do Gemini vai como está; arte comum passa pela conferência das faixas vazias.
+        if (texto || filaOrigem === "gemini") { prontos.push(it.file); continue; }
+        status.textContent = `Conferindo os textos: imagem ${i + 1} de ${escolhidas.length}…`;
+        const r = await comTexto(it.file, (Date.now() % 997) + i);
+        if (r.escrito) escritas++;
+        prontos.push(r.file);
+      }
+      const extras = {};
+      if (filaOrigem === "gemini") extras.origem = "gemini";
+      if (texto) extras.jaTemTexto = "1";
+      if (/^\d{4}-\d{2}-\d{2}$/.test(COMPLETAR)) extras.completar = COMPLETAR;
+      const agenda = escolhidas.map(it => it.data && it.hora ? { date: it.data, time: it.hora, type: it.tipo } : null);
+      const r = await enviarEmLotes(prontos, extras, (feito, de) => { status.textContent = `Enviando e programando: ${feito} de ${de} arte(s)…`; },
+        agenda.some(Boolean) ? agenda : null);
+      fila = [];
+      desenharFila();
+      $("#gemini-card")?.remove();
+      render(r.items, (escritas ? `${escritas} imagem(ns) sem texto: o Nexus escreveu o título e o botão · ` : "") + resumo(r));
+    } catch (e) { status.textContent = e.message; botao.disabled = false; }
+  }
+
+  document.addEventListener("click", ev => {
+    const t = ev.target instanceof Element ? ev.target : null;
+    if (!t) return;
+    if (t.id === "fila-preencher") preencher();
+    if (t.id === "fila-enviar") enviarFila(t);
+    if (t.id === "fila-cancelar") { fila = []; desenharFila(); }
+  });
+
   // ---------- Fotos do Gemini pelo botão "Enviar ao Nexus" (Rodrigo, 20/11/2026) ----------
   // O favorito roda na página do Gemini, abre esta página com ?gemini=1 e manda as fotos (já no tamanho certo).
   // Aqui o Rodrigo escolhe o cliente, desmarca o que não quer e envia. Cada foto vira post ou story separado.
@@ -359,7 +484,10 @@
         clearInterval(ping);
         geminiFiles = ev.data.files.filter(f => f?.blob instanceof Blob && f.blob.size).slice(0, 30)
           .map(f => ({ name: String(f.name || "gemini.jpg").slice(0, 60), blob: f.blob, url: URL.createObjectURL(f.blob) }));
-        geminiCard();
+        // 02/12/2026: as fotos vão para a fila, onde cada uma ganha dia e hora.
+        const card = $("#gemini-card");
+        if (card) card.innerHTML = `<h2>Chegaram ${geminiFiles.length} foto(s) do Gemini</h2><p>Escolha o cliente aqui embaixo, o dia e a hora de cada uma, e clique em <strong>Enviar</strong>.</p>`;
+        abrirFila(geminiFiles.map(f => new File([f.blob], f.name, { type: f.blob.type || "image/jpeg" })), "gemini");
       });
     });
     document.addEventListener("click", async ev => {

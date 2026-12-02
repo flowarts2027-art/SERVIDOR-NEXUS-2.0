@@ -778,6 +778,10 @@ body { background: var(--paper); }
 .bib-item.erro { border-color:#ef4444; }
 .bib-item img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
 .bib-item figcaption { padding:8px; font-size:15px; display:flex; flex-direction:column; gap:4px; }
+.fila-pacote { display:flex; flex-wrap:wrap; gap:10px; align-items:end; border:1px solid rgba(127,127,127,.3); border-radius:12px; padding:10px; margin:10px 0; }
+.fila-pacote label, .fila-linha { display:flex; flex-direction:column; gap:4px; font-size:16px; }
+.fila-linha { flex-direction:row; align-items:center; gap:8px; margin:8px 0; }
+.bib-item figcaption select, .bib-item figcaption input[type=date], .bib-item figcaption input[type=time] { font-size:16px; padding:6px; width:100%; }
 .bib-item .link { background:none; border:0; padding:0; color:inherit; text-decoration:underline; cursor:pointer; text-align:left; font-size:14px; }
 .tester-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:passo}
 .tester-steps li{counter-increment:passo;display:grid;gap:8px;padding:16px 16px 16px 60px;position:relative;border-radius:14px;border:2px solid rgba(61,155,255,.45);background:rgba(61,155,255,.08);font-size:17px;line-height:1.5}

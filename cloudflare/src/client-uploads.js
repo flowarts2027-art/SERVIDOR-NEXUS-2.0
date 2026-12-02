@@ -9,11 +9,16 @@ import { brasiliaToIso } from "./manual-reel.js";
 import { toInstagramJpeg } from "./manual-carousel.js";
 import { VISUAL_REVIEW_POLICY } from "./visual-review.js";
 import { loadFrames, hasFrames, pickFrame, composeFramed, imageHasText, imageTextAnswer, TEXT_ART_CLIENTS_RE, TEXT_CHECK_VERSION, NEXUS_WRITES_TEXT_ON_ARRIVAL, stampLogo, logoPositionFor, hasPanel, pickPanel, composePanel, panelThemeFor, nextPanelCounter, visionText } from "./art-frame.js";
-import { packshotOnUpload, packshotCaption } from "./packshot.js";
+import { packshotOnUpload, packshotCaption, readArtProduct, productCaption } from "./packshot.js";
 import { PHOTO_CAMPAIGNS } from "./client-photo-plans.js";
+import { withOrderCode } from "./caption-templates.js";
 import { ART_MESSAGES, artShape, assertArtFits, assertVideoFits, keepArt, readImageSize } from "./art-format.js";
 
 export const UPLOAD_TYPES = Object.freeze(["feed", "carousel", "reel", "story"]);
+// Clientes cujas artes do Gemini JÁ CHEGAM com texto (Rodrigo, 02/12/2026): mesmo marcadas como "foto limpa",
+// o Nexus pergunta à IA se tem texto; na dúvida (IA fora), trata como arte com texto: só a logo, sem moldura e sem embalagem.
+export const TEXT_FIRST_CLIENTS = Object.freeze(new Set(["adimax-eduardo-soares"]));
+
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const VIDEO_TYPES = new Set(["video/mp4", "video/quicktime"]);
 const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
@@ -78,6 +83,17 @@ export async function createClientUpload(env, client, form, now = new Date(), op
   const canPanel = Boolean(frames && hasPanel(frames, frameClientId));
   // Foto limpa garantida (Gemini pelo botão "Enviar ao Nexus"): não pergunta à IA se tem texto.
   const cleanPhoto = String(form.get("fotoLimpa") || "") === "1";
+  const textFirst = TEXT_FIRST_CLIENTS.has(String(frameClientId || clientId));
+  // Arte com texto de cliente com catálogo (Adimax, Quatree): a legenda fala do produto escrito na arte.
+  const marcaCatalogo = PHOTO_CAMPAIGNS[frameClientId]?.packshot === true ? String(PHOTO_CAMPAIGNS[frameClientId].marca || "") : "";
+  let artHasText = alreadyText;
+  let productRead = null;
+  const readProduct = async bytes => {
+    if (!marcaCatalogo || productRead) return;
+    productRead = await readArtProduct(env, { marca: marcaCatalogo, bytes, askVision: (b, q) => visionText(env, b, q, { maxTokens: 60, width: 1024 }) })
+      .catch(() => ({ lido: "", produto: null }));
+    textReport.push("produto:" + String(productRead.produto?.nome || (productRead.lido ? "nao-achado" : "nao-lido")).slice(0, 60));
+  };
   // Logo do Master em toda arte que chega, com ou sem texto (Rodrigo, 18/11/2026). Sem logo no Master, vai como veio.
   const logoKey = options.skipLogo === true ? "" : await logoKeyOf(env, client);
   const textReport = [];
@@ -89,18 +105,19 @@ export async function createClientUpload(env, client, form, now = new Date(), op
     if (canPanel) {
       let bytes = new Uint8Array(await file.arrayBuffer());
       // null = a IA grátis não respondeu. Foto pura (todos menos GILTEC e Quatree) segue para a moldura.
-      let hasText = cleanPhoto ? false : await imageTextAnswer(env, bytes);
+      let hasText = cleanPhoto && !textFirst ? false : await imageTextAnswer(env, bytes);
       if (hasText === null) {
         textReport.push("ia-indisponivel");
-        hasText = TEXT_ART_CLIENTS_RE.test(String(frameClientId || clientId));
+        hasText = textFirst || TEXT_ART_CLIENTS_RE.test(String(frameClientId || clientId));
       }
       if (hasText) {
         textReport.push("ja-tinha-texto");
+        artHasText = true;
       } else {
         const story = size.height > 1500;
         try {
           // 02/12/2026: Quatree/Adimax — foto limpa do Gemini ganha a embalagem REAL do catálogo antes da moldura.
-          const marca = cleanPhoto && PHOTO_CAMPAIGNS[frameClientId]?.packshot === true ? PHOTO_CAMPAIGNS[frameClientId].marca : "";
+          const marca = cleanPhoto && !textFirst && PHOTO_CAMPAIGNS[frameClientId]?.packshot === true ? PHOTO_CAMPAIGNS[frameClientId].marca : "";
           if (marca) {
             try {
               const pack = await packshotOnUpload(env, { marca, clientId: frameClientId, bytes, story, askVision: (b, q) => visionText(env, b, q) });
@@ -143,6 +160,7 @@ export async function createClientUpload(env, client, form, now = new Date(), op
         }
       }
     }
+    if (artHasText) await readProduct(new Uint8Array(await file.arrayBuffer()));
     if (!body && logoKey) {
       try {
         body = await stampLogo(env, new Uint8Array(await file.arrayBuffer()), logoKey, { story: size.height > 1500, position: logoPositionFor(clientId) });
@@ -217,7 +235,11 @@ export async function createClientUpload(env, client, form, now = new Date(), op
   }
 
   // 02/12/2026: com embalagem colada, a legenda passa a dizer o nome exato do produto (diretriz de venda da Quatree).
-  if (packProduct && type !== "story") caption = packshotCaption(packProduct, now) || caption;
+  // A estação (Natal até 25/12, Ano Novo de 26 a 31/12) é a do dia em que o post SAI, não a do envio.
+  const captionDay = scheduledFor ? new Date(scheduledFor) : now;
+  if (packProduct && type !== "story") caption = withOrderCode(client, packshotCaption(packProduct, captionDay)) || caption;
+  // Arte que já chegou com texto: legenda do produto escrito nela (nunca de outro); sem produto lido, legenda da marca.
+  else if (productRead && type !== "story") caption = withOrderCode(client, productCaption(marcaCatalogo, productRead.produto, captionDay)) || caption;
   const requestedFormat = type === "feed" ? "post" : type;
   const title = (caption.split("\n").map(line => line.trim()).find(Boolean) || ({ story: "Story", reel: "Reel", feed: "Post", carousel: "Carrossel" })[type]).slice(0, 160);
   const payload = {
