@@ -4,14 +4,14 @@ import { pickSource, dayHas, captionRepeats, artFormat, runRepeatArts, REPEAT_AR
 
 const ORIGIN = "https://painel.example";
 const row = (id, day, time, status = "published", extra = {}) => ({
-  id, client_id: "giltec-locacoes", status, approval_status: "approved",
+  id, client_id: "sabor-do-campo", status, approval_status: "approved",
   scheduled_for: new Date(day + "T" + time + ":00-03:00").toISOString(),
   caption: extra.caption ?? (id.includes("story") ? "" : "Legenda " + id),
-  payload: { imageUrl: ORIGIN + "/media/posts/giltec-locacoes/" + id + "/x.jpg", ...(extra.payload || {}) }
+  payload: { imageUrl: ORIGIN + "/media/posts/sabor-do-campo/" + id + "/x.jpg", ...(extra.payload || {}) }
 });
 
-test("só a Sheila repete artes; a Rose (giltec) não", () => {
-  assert.deepEqual([...REPEAT_ART_CLIENTS], ["giltec-locacoes", "sabor-do-campo"]);
+test("só o Sabor do Campo repete artes; a Sheila e a Rose (GILTEC) não", () => {
+  assert.deepEqual([...REPEAT_ART_CLIENTS], ["sabor-do-campo"], "Sheila saiu da repetição em 02/12/2026");
 });
 
 test("formato: post e story de imagem; story em vídeo fica de fora", () => {
@@ -55,9 +55,9 @@ function fakeEnv(rows) {
   const DB = {
     prepare(sql) {
       const stmt = { args: [], bind(...a) { stmt.args = a; return stmt; } };
-      // Só a GILTEC existe neste banco falso (o Sabor do Campo também está na lista).
-      stmt.first = async () => sql.includes("FROM clients") && !stmt.args.includes("sabor-do-campo")
-        ? { id: "giltec-locacoes", name: "Giltec Locações", niche: "locação de equipamentos para construção", instagram: "giltec", status: "online", config_json: "{}" }
+      // Só o Sabor do Campo existe neste banco falso (desde 02/12/2026 é o único da lista).
+      stmt.first = async () => sql.includes("FROM clients") && stmt.args.includes("sabor-do-campo")
+        ? { id: "sabor-do-campo", name: "Sabor do Campo", niche: "locação de equipamentos para construção", instagram: "giltec", status: "online", config_json: "{}" }
         : null;
       stmt.all = async () => sql.includes("FROM post_ledger WHERE client_id=?1 ORDER BY")
         ? { results: rows.map(r => ({ ...r, payload_json: JSON.stringify(r.payload) })) }
