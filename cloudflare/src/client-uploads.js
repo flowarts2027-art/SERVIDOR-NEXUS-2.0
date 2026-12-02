@@ -8,7 +8,9 @@ import { brandClientId } from "./clients.js";
 import { brasiliaToIso } from "./manual-reel.js";
 import { toInstagramJpeg } from "./manual-carousel.js";
 import { VISUAL_REVIEW_POLICY } from "./visual-review.js";
-import { loadFrames, hasFrames, pickFrame, composeFramed, imageHasText, imageTextAnswer, TEXT_ART_CLIENTS_RE, TEXT_CHECK_VERSION, NEXUS_WRITES_TEXT_ON_ARRIVAL, stampLogo, logoPositionFor, hasPanel, pickPanel, composePanel, panelThemeFor, nextPanelCounter } from "./art-frame.js";
+import { loadFrames, hasFrames, pickFrame, composeFramed, imageHasText, imageTextAnswer, TEXT_ART_CLIENTS_RE, TEXT_CHECK_VERSION, NEXUS_WRITES_TEXT_ON_ARRIVAL, stampLogo, logoPositionFor, hasPanel, pickPanel, composePanel, panelThemeFor, nextPanelCounter, visionText } from "./art-frame.js";
+import { packshotOnUpload } from "./packshot.js";
+import { PHOTO_CAMPAIGNS } from "./client-photo-plans.js";
 import { ART_MESSAGES, artShape, assertArtFits, assertVideoFits, keepArt, readImageSize } from "./art-format.js";
 
 export const UPLOAD_TYPES = Object.freeze(["feed", "carousel", "reel", "story"]);
@@ -84,7 +86,7 @@ export async function createClientUpload(env, client, form, now = new Date(), op
     const key = base + name;
     let body = null;
     if (canPanel) {
-      const bytes = new Uint8Array(await file.arrayBuffer());
+      let bytes = new Uint8Array(await file.arrayBuffer());
       // null = a IA grátis não respondeu. Foto pura (todos menos GILTEC e Quatree) segue para a moldura.
       let hasText = cleanPhoto ? false : await imageTextAnswer(env, bytes);
       if (hasText === null) {
@@ -96,6 +98,17 @@ export async function createClientUpload(env, client, form, now = new Date(), op
       } else {
         const story = size.height > 1500;
         try {
+          // 02/12/2026: Quatree/Adimax — foto limpa do Gemini ganha a embalagem REAL do catálogo antes da moldura.
+          const marca = cleanPhoto && PHOTO_CAMPAIGNS[frameClientId]?.packshot === true ? PHOTO_CAMPAIGNS[frameClientId].marca : "";
+          if (marca) {
+            try {
+              const pack = await packshotOnUpload(env, { marca, clientId: frameClientId, bytes, story, askVision: (b, q) => visionText(env, b, q) });
+              if (pack) { bytes = pack.bytes; textReport.push("embalagem:" + String(pack.produto.nome || "").slice(0, 60)); }
+            } catch (erro) {
+              console.error("upload_packshot_failed", { clientId, error: String(erro?.message || erro) });
+              textReport.push("sem-embalagem-erro");
+            }
+          }
           const theme = await panelThemeFor(env, frameClientId, bytes);
           const frame = pickPanel(frames, frameClientId, story, theme, await nextPanelCounter(env, frameClientId, story));
           // Envio grande (27 fotos, 20/11/2026): a montagem às vezes falha por um instante. Tenta de novo 2 vezes.
