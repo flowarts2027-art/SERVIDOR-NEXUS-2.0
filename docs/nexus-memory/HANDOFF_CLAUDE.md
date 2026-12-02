@@ -215,3 +215,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Produção (status do Master): Flow Arts — 2 comentários "Quero" em 01/12 falharam 2x com "The comment is invalid for a private reply"; último direct que saiu foi em 15/10. Nexus AI — resposta automática nunca foi ligada no painel (nenhum registro). Os avisos de mensagens da Meta chegam; aviso de comentário não chegou desde 01/12 09h22.
 - Defeito achado: `ig-send.js` só guardava o erro do caminho de reserva (`{id}/messages`), escondendo o erro real do `me/messages`. Agora guarda os dois, com código/subcódigo da Meta.
 - Testes: 1091/1091. Próximo: depois do merge, o Rodrigo comenta QUERO num post novo da Flow Arts e eu leio o erro completo em `/api/master/clients/primeiro-teste/autoreply-status`.
+- 02/12 (7h25): com o OK do Rodrigo, liguei a resposta automática do Nexus AI (palavra QUERO) e salvei no perfil dele a oferta e o WhatsApp comercial da Flow Arts (necessário para o botão do direct).
