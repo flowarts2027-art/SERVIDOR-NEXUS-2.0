@@ -443,8 +443,8 @@
     "feed": [
       {
         "titulo": [
-          "Nutrição completa",
-          "para o seu pet"
+          "Natal com o pet",
+          "bem alimentado"
         ],
         "topicos": [
           "Ingredientes selecionados",
@@ -452,16 +452,16 @@
           "Para cada fase da vida"
         ],
         "caixa": "Peça sua Quatree com o Ericsson",
-        "frase": "Seu pet merece o melhor."
+        "frase": "Seu pet também ganha presente."
       },
       {
         "titulo": [
-          "Pelo bonito",
-          "e saúde em dia"
+          "Presente de Natal",
+          "para o seu pet"
         ],
         "topicos": [
           "Ração com nutrientes de qualidade",
-          "Mais energia no dia a dia",
+          "Mais energia nas festas",
           "Sabor que o pet adora"
         ],
         "caixa": "Garanta a Quatree do seu pet",
@@ -469,12 +469,12 @@
       },
       {
         "titulo": [
-          "Tem pet shop",
-          "ou agropecuária?"
+          "Prateleira cheia",
+          "para o Natal"
         ],
         "topicos": [
           "Revenda a linha Quatree",
-          "Marca que gira no estoque",
+          "Marca que gira no fim de ano",
           "Atendimento do vendedor"
         ],
         "caixa": "Seja revendedor Quatree",
@@ -482,8 +482,8 @@
       },
       {
         "titulo": [
-          "Cães e gatos",
-          "bem alimentados"
+          "Feliz Natal para",
+          "cães e gatos"
         ],
         "topicos": [
           "Filhotes, adultos e sêniores",
@@ -491,14 +491,14 @@
           "Qualidade que você confia"
         ],
         "caixa": "Fale com o vendedor Quatree",
-        "frase": "Alimento de verdade."
+        "frase": "Alimento de verdade nas festas."
       }
     ],
     "story": [
       {
         "titulo": [
-          "Nutrição completa",
-          "para o seu pet"
+          "Natal com o pet",
+          "bem alimentado"
         ],
         "topicos": [
           "Linhas para cães e gatos",
@@ -508,14 +508,25 @@
       },
       {
         "titulo": [
-          "Tem pet shop?",
-          "Revenda Quatree"
+          "Prateleira cheia",
+          "para o Natal"
         ],
         "topicos": [
-          "Marca que gira no estoque",
+          "Marca que gira no fim de ano",
           "Atendimento do vendedor"
         ],
         "caixa": "Seja revendedor Quatree"
+      },
+      {
+        "titulo": [
+          "O melhor presente",
+          "para o seu pet"
+        ],
+        "topicos": [
+          "Nutrição completa",
+          "Sabor que o pet adora"
+        ],
+        "caixa": "Peça sua Quatree"
       }
     ]
   },
