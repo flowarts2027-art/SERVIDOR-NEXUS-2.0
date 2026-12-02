@@ -215,3 +215,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Produção (status do Master): Flow Arts — 2 comentários "Quero" em 01/12 falharam 2x com "The comment is invalid for a private reply"; último direct que saiu foi em 15/10. Nexus AI — resposta automática nunca foi ligada no painel (nenhum registro). Os avisos de mensagens da Meta chegam; aviso de comentário não chegou desde 01/12 09h22.
 - Defeito achado: `ig-send.js` só guardava o erro do caminho de reserva (`{id}/messages`), escondendo o erro real do `me/messages`. Agora guarda os dois, com código/subcódigo da Meta.
 - Testes: 1091/1091. Próximo: depois do merge, o Rodrigo comenta QUERO num post novo da Flow Arts e eu leio o erro completo em `/api/master/clients/primeiro-teste/autoreply-status`.
+
+## 02/12/2026 (7h35) — Claude: foto do Gemini da Quatree/Adimax ganha a embalagem real
+- Pedido: campanha de 7 dias da 4Dog com fotos feitas no Gemini pelo navegador (não pela API), tema de Natal.
+- Antes, a embalagem real (packshot.js) só entrava nas fotos da API. Agora, foto limpa (fotoLimpa=1) de quatree-dog/adimax que chega pela Biblioteca ganha a embalagem do catálogo do mesmo bicho (a IA grátis só diz se é gato), girando os produtos; depois vem a moldura e a logo.
+- Pedir ao Gemini: pet à esquerda e espaço vazio embaixo à direita (onde entra o saco). Testes 1094/1094.

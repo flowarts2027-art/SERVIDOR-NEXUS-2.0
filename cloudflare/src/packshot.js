@@ -60,3 +60,42 @@ export async function composeProduct(env, sceneBytes, item, aspect) {
   if (!out.ok) throw new Error("packshot_compose_http_" + out.status);
   return new Uint8Array(await out.arrayBuffer());
 }
+
+// Fotos do Gemini pelo navegador (Rodrigo, 02/12/2026): a foto chega pela Biblioteca (fotoLimpa=1) sem embalagem.
+// Para Quatree e Adimax o Nexus cola a embalagem REAL do catálogo, do mesmo bicho da foto (cão ou gato).
+// A IA grátis só responde "tem gato?"; na dúvida, cão. O contador gira os produtos de cada bicho.
+export function pickProductBySpecies(catalog, marca, especie, n) {
+  const all = (catalog?.[marca] || []).filter(p => (p?.arquivo || p?.url) && !QUALIDY.test(String(p.nome || "")));
+  const list = all.filter(p => p.especie === especie);
+  const pool = list.length ? list : all;
+  if (!pool.length) return null;
+  const k = pool.length;
+  return pool[(((Number(n) || 0) * 7) % k + k) % k];
+}
+
+async function nextPackshotCounter(env, clientId, especie) {
+  const key = "packshot-estado/" + String(clientId) + ".json";
+  let state = {};
+  try { const obj = await env.MEDIA.get(key); if (obj) state = await obj.json(); } catch { /* começa do zero */ }
+  const n = Number(state[especie]) || 0;
+  state[especie] = n + 1;
+  await env.MEDIA.put(key, JSON.stringify(state), { httpMetadata: { contentType: "application/json" } }).catch(() => {});
+  return n;
+}
+
+export function parseIsCat(answer) {
+  const t = String(answer || "").trim().toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return /^(SIM|YES)\b/.test(t);
+}
+
+// Devolve { bytes, produto } ou null (cliente sem catálogo, ou sem foto de embalagem).
+export async function packshotOnUpload(env, { marca, clientId, bytes, story, askVision }) {
+  if (!marca) return null;
+  const catalog = await loadCatalog(env);
+  if (!catalog?.[marca]?.length) return null;
+  const answer = askVision ? await askVision(bytes, "Is there a CAT (not a dog) in this photo? Answer only YES or NO.").catch(() => null) : null;
+  const especie = parseIsCat(answer) ? "gato" : "cao";
+  const produto = pickProductBySpecies(catalog, marca, especie, await nextPackshotCounter(env, clientId, especie));
+  if (!produto) return null;
+  return { bytes: await composeProduct(env, bytes, produto, story ? "9:16" : "4:5"), produto };
+}
