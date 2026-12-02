@@ -117,3 +117,25 @@ test("moldura de painel vale para qualquer cliente com estilo painel", async () 
   assert.equal(await panelThemeFor({}, "maskara-assessoria", new Uint8Array([1])), "geral");
   assert.equal(await panelThemeFor({}, "daniela-martins", new Uint8Array([1])), "depilacao");
 });
+
+test("Natal (02/12/2026): GILTEC usa os textos de Natal de 1º a 25/12 e volta ao normal depois", async () => {
+  const { panelThemeFor, pickPanel, isChristmasSeason } = await import("../src/art-frame.js");
+  const fr = t => ({ arquivo: "giltec/" + t + ".png", tema: t });
+  const meta = { clientes: {
+    "giltec-locacoes": { estilo: "painel", feed: [fr("geral"), fr("natal")], story: [fr("geral"), fr("natal")] },
+    "maskara-assessoria": { estilo: "painel", feed: [fr("geral")], story: [fr("geral")] },
+  } };
+  const dia = s => new Date(s);
+  assert.equal(isChristmasSeason(dia("2026-12-01T12:00:00Z")), true);
+  assert.equal(isChristmasSeason(dia("2026-12-26T02:00:00Z")), true, "25/12 às 23h em Brasília ainda é Natal");
+  assert.equal(isChristmasSeason(dia("2026-12-26T12:00:00Z")), false);
+  assert.equal(isChristmasSeason(dia("2026-11-30T12:00:00Z")), false);
+  const t = (id, d) => panelThemeFor({}, id, new Uint8Array([1]), { meta, now: dia(d) });
+  assert.equal(await t("giltec-locacoes", "2026-12-10T12:00:00Z"), "natal");
+  assert.equal(await t("giltec-locacoes", "2026-12-27T12:00:00Z"), "geral");
+  assert.equal(await t("maskara-assessoria", "2026-12-10T12:00:00Z"), "geral", "sem textos de Natal, fica igual");
+  for (let i = 0; i < 4; i++) {
+    assert.equal(pickPanel(meta, "giltec-locacoes", false, "natal", i).tema, "natal");
+    assert.equal(pickPanel(meta, "giltec-locacoes", true, "geral", i).tema, "geral", "fora do Natal, nunca sai texto de Natal");
+  }
+});

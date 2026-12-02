@@ -110,7 +110,7 @@ export async function createClientUpload(env, client, form, now = new Date(), op
               textReport.push("sem-embalagem-erro");
             }
           }
-          const theme = await panelThemeFor(env, frameClientId, bytes);
+          const theme = await panelThemeFor(env, frameClientId, bytes, { meta: frames });
           const frame = pickPanel(frames, frameClientId, story, theme, await nextPanelCounter(env, frameClientId, story));
           // Envio grande (27 fotos, 20/11/2026): a montagem às vezes falha por um instante. Tenta de novo 2 vezes.
           for (let tentativa = 0; ; tentativa++) {
