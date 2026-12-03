@@ -76,7 +76,8 @@ async function crm(p, method = 'GET', body) {
 }
 
 async function report() {
-  try { await crm('/api/bridge/status', 'POST', { state, qr }); }
+  const phone = String(sock?.user?.id || '').split(':')[0].split('@')[0];
+  try { await crm('/api/bridge/status', 'POST', { state, qr, phone }); }
   catch (e) { log('Sem conexão com o CRM:', e.message); }
 }
 

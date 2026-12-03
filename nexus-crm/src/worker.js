@@ -1,4 +1,5 @@
 /* Nexus CRM de Cobrança — Cloudflare Workers + D1. Valores em centavos. */
+import { roboApi } from './robo.js';
 import { bridgeApi, crmApi, waState, queueMessage, runFollowup, seedTemplates } from './crm.js';
 import { reminderCfg, remindersFor, runReminders, REMINDER_DEFAULTS } from './lembretes.js';
 const enc = new TextEncoder();
@@ -204,6 +205,8 @@ async function api(req, env, url) {
     return json({ ok: true });
   }
   if (p === '/api/reminders/run' && m === 'POST') return json(await remindersFor(env, acc, reminderHelpers, { manual: true }));
+  const robo = await roboApi(req, env, url, acc);
+  if (robo) return robo;
   const crm = await crmApi(req, env, url, acc, { validClient });
   if (crm) return crm;
   return error('Rota não encontrada.', 404);
@@ -244,7 +247,7 @@ export default {
       return env.ASSETS.fetch(req);
     } catch (e) {
       console.error(e);
-      if (/inválid|Configure os dados Pix|Preencha|muito longo|Digite/.test(e.message)) return error(e.message);
+      if (/inválid|Configure os dados Pix|Preencha|muito longo|Digite|Link inválido/.test(e.message)) return error(e.message);
       return error('Não foi possível concluir a operação.', 500);
     }
   }

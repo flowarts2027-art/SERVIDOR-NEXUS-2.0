@@ -1,6 +1,7 @@
 /* Nexus CRM — leads do WhatsApp, conversas e ponte do QR Code (21/11/2026).
    Desde 22/11/2026 tudo é separado por conta (account_id). A conta vem do login
    (painel) ou da chave da ponte (PC de cada cliente). */
+import { onIncoming } from './robo.js';
 const STAGES = ['novo', 'conversa', 'agendado', 'pagamento', 'pago', 'perdido'];
 export const TAGS = ['novo', 'quente', 'qualificado', 'urgente', 'frio'];
 const cleanTags = v => [...new Set((Array.isArray(v) ? v : String(v || '').split(',')).map(t => String(t).trim()).filter(t => TAGS.includes(t)))].join(',');
@@ -74,6 +75,9 @@ export async function bridgeApi(req, env, url) {
     const x = await input(req);
     const state = ['qr', 'connecting', 'online'].includes(x.state) ? x.state : 'connecting';
     await env.DB.prepare('UPDATE accounts SET wa_state=?,wa_qr=?,wa_seen_at=? WHERE id=?').bind(state, clean(x.qr, 2000), nowIso(), acc).run();
+    // Número do próprio WhatsApp conectado (vai para o site do robô, como no BotBot)
+    const own = digits(x.phone);
+    if (/^\d{10,15}$/.test(own)) await env.DB.prepare('UPDATE accounts SET wa_phone=? WHERE id=?').bind(own, acc).run();
     return json({ ok: true });
   }
 
@@ -100,6 +104,11 @@ export async function bridgeApi(req, env, url) {
         .bind(when, body.slice(0, 300), when, when, fromMe || old ? 0 : 1, fromMe ? 1 : 0, lead.id).run();
       if (!fromMe) await env.DB.prepare(`UPDATE leads SET last_in_at=CASE WHEN last_in_at IS NULL OR ?>last_in_at THEN ? ELSE last_in_at END,
         followup_count=CASE WHEN ? THEN followup_count ELSE 0 END WHERE id=?`).bind(when, when, old ? 1 : 0, lead.id).run();
+      // Robô de respostas automáticas: só mensagem nova de contato (nunca histórico nem nossa)
+      if (!fromMe && !old) {
+        try { await onIncoming(env, acc, { phone: lead.phone, name: lead.name || clean(msg.name, 150), body }, (to, text) => queueMessage(env, acc, to, text)); }
+        catch (e) { console.error('robo', e); }
+      }
     }
     return json({ ok: true, saved });
   }

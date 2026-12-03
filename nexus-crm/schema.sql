@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS accounts (
   rem_msg_before TEXT NOT NULL DEFAULT '',
   rem_msg_day TEXT NOT NULL DEFAULT '',
   rem_msg_after TEXT NOT NULL DEFAULT '',
+  wa_phone TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS clients (
@@ -158,3 +159,29 @@ CREATE INDEX IF NOT EXISTS idx_templates_account ON templates(account_id);
 INSERT INTO templates(title, body) SELECT 'Boas-vindas', 'Olá {nome}! Obrigado pelo contato. Como posso te ajudar?' WHERE NOT EXISTS (SELECT 1 FROM templates WHERE account_id = 1);
 INSERT INTO templates(title, body) SELECT 'Preço', 'Oi {nome}! Vou te passar os valores agora. Você prefere plano mensal ou trimestral?' WHERE (SELECT COUNT(*) FROM templates WHERE account_id = 1) = 1;
 INSERT INTO templates(title, body) SELECT 'Retorno', 'Oi {nome}, tudo bem? Passando para saber se você conseguiu ver a proposta.' WHERE (SELECT COUNT(*) FROM templates WHERE account_id = 1) = 2;
+
+-- Robô de respostas automáticas (03/12/2026): palavra -> texto pronto ou consulta a um site (ex.: painel Sigma)
+CREATE TABLE IF NOT EXISTS auto_replies (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  account_id INTEGER NOT NULL,
+  keyword TEXT NOT NULL,
+  match_mode TEXT NOT NULL DEFAULT 'exact' CHECK (match_mode IN ('exact','contains','any_of')),
+  kind TEXT NOT NULL DEFAULT 'text' CHECK (kind IN ('text','site')),
+  body TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL DEFAULT '',
+  method TEXT NOT NULL DEFAULT 'POST' CHECK (method IN ('POST','GET')),
+  active INTEGER NOT NULL DEFAULT 1,
+  hits INTEGER NOT NULL DEFAULT 0,
+  last_at TEXT,
+  last_status INTEGER,
+  last_info TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_auto_replies_account ON auto_replies(account_id, active);
+CREATE TABLE IF NOT EXISTS auto_reply_hits (
+  account_id INTEGER NOT NULL,
+  rule_id INTEGER NOT NULL,
+  phone TEXT NOT NULL,
+  at TEXT NOT NULL,
+  PRIMARY KEY (rule_id, phone)
+);
