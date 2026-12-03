@@ -93,6 +93,7 @@ jobs:
           npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN rem_msg_before TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
           npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN rem_msg_day TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
           npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN rem_msg_after TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN wa_phone TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
 
       - name: Publicar o Worker nexus-crm
         env:
