@@ -308,7 +308,7 @@
             <div id="tplMenu" hidden></div>
             <form id="compose" hidden>
               <button type="button" id="tplBtn" title="Mensagens prontas" aria-label="Mensagens prontas">⚡</button>
-              <label>Mensagem<textarea id="draft" rows="2" required></textarea></label>
+              <label>Mensagem<textarea id="draft" rows="2" required placeholder="Digite e aperte Enter para enviar (Shift+Enter pula linha)"></textarea></label>
               <button class="primary">Enviar</button>
             </form>
           </section>
@@ -1265,6 +1265,12 @@
     $('convert').onclick = () => clientForm(null,selected);
     $('leadForm').oninput = () => { detailDirty = true; };
     $('draft').oninput = () => drafts.set(selected,$('draft').value);
+    // Enter envia a mensagem; Shift+Enter pula linha (04/12/2026)
+    $('draft').addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+      e.preventDefault();
+      if ($('draft').value.trim()) $('compose').requestSubmit();
+    });
     submit($('leadForm'),async () => {
       const id = selected, data = values($('leadForm'));
       const payload = {name:data.name,stage:data.stage,notes:data.notes,value:brlToCents(data.value_brl)};
