@@ -276,9 +276,13 @@
     .contact-card { display: flex; align-items: center; gap: .6rem; padding: .4rem .2rem .5rem; border-bottom: 1px solid #0000001a; margin-bottom: .3rem; min-width: 220px }
     .contact-card .av { width: 40px; height: 40px; border-radius: 50%; background: #dfe5e7; display: grid; place-items: center; font-size: 20px }
     .contact-card a { font-size: 14px }
-    .pick-list { max-height: 45vh; overflow-y: auto; display: grid; gap: 2px; margin: .5rem 0 }
-    .pick-list button { text-align: left; border: 0; background: #f7f8fa; border-radius: 8px; padding: .55rem .8rem; min-height: 0; font-size: 15px }
+    .pick-list { max-height: 45vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin: .5rem 0; padding-right: 4px }
+    .pick-list button { display: flex; align-items: center; gap: .7rem; flex: 0 0 auto; width: 100%; height: auto; min-height: 56px; text-align: left; border: 0; background: #f7f8fa; border-radius: 10px; padding: .5rem .8rem; font-size: 16px; line-height: 1.3; white-space: normal }
     .pick-list button:hover { background: #e9edef }
+    .pick-list .pav { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: #dfe5e7; display: grid; place-items: center; font-size: 18px; overflow: hidden }
+    .pick-list .pav img { width: 100%; height: 100%; object-fit: cover }
+    .pick-list .pname { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    .pick-list .pphone { display: block; font-size: 14px; color: #667781 }
     #nav { overflow-y: auto; scrollbar-width: thin }
     .ticks { font-size: 13px; margin-left: .35rem; color: #8696a0; letter-spacing: -2px; font-weight: bold }
     .ticks.read { color: #34b7f1 }
@@ -361,6 +365,7 @@
               <button type="button" data-kind="catalog"><span class="ic" style="background:#54656f">🏪</span>Catálogo</button>
               <button type="button" data-kind="quick"><span class="ic" style="background:#ffbc38">⚡</span>Resposta rápida</button>
               <button type="button" data-kind="charge"><span class="ic" style="background:#1663e0">🧾</span>Cobrar</button>
+              <button type="button" data-kind="template"><span class="ic" style="background:#25d366">📋</span>Modelo (API oficial)</button>
             </div>
             <form id="compose" hidden>
               <button type="button" id="tplBtn" title="Mensagens prontas" aria-label="Mensagens prontas">⚡</button>
@@ -539,6 +544,32 @@
         <p id="waHelp"></p><div id="qr" hidden></div>
         <p id="seen" class="muted"></p>
         <button id="waLogout" class="danger" type="button" hidden>Desconectar este WhatsApp</button>
+        <div class="panel stack" id="waModeBox">
+          <h3>Como conectar o WhatsApp</h3>
+          <div class="row" style="gap:.5rem;flex-wrap:wrap">
+            <button type="button" id="modeQr">📱 QR Code</button>
+            <button type="button" id="modeCloud">✅ API oficial da Meta</button>
+          </div>
+          <p id="modeInfo" class="muted"></p>
+          <details id="cloudBox">
+            <summary><strong>Dados da API oficial da Meta</strong></summary>
+            <ol class="muted" style="line-height:1.6">
+              <li>No <strong>developers.facebook.com</strong>, abra o seu app e o produto <strong>WhatsApp</strong>.</li>
+              <li>Em <strong>Configuração da API</strong>, copie o <strong>ID do número de telefone</strong> e o <strong>ID da conta do WhatsApp Business</strong>.</li>
+              <li>Crie um <strong>token permanente</strong> (Usuário do sistema, permissões whatsapp_business_messaging e whatsapp_business_management).</li>
+              <li>Cole abaixo e clique em <strong>Salvar e testar</strong>.</li>
+              <li>Em <strong>WhatsApp &gt; Configuração &gt; Webhook</strong>, cole o endereço e o token de verificação abaixo e marque <strong>messages</strong>.</li>
+            </ol>
+            <form id="cloudForm" class="stack">
+              <label>ID do número de telefone (Phone number ID)<input name="phone_id" inputmode="numeric" required autocomplete="off"></label>
+              <label>ID da conta do WhatsApp Business (WABA ID)<input name="waba_id" inputmode="numeric" autocomplete="off"></label>
+              <label>Token permanente<input name="token" type="password" autocomplete="new-password" placeholder="Cole o token (vazio = manter o salvo)"></label>
+              <label>Chave secreta do app (opcional, mais segurança)<input name="app_secret" type="password" autocomplete="new-password" placeholder="vazio = manter"></label>
+              <button class="primary">Salvar e testar</button>
+            </form>
+            <div id="cloudHook" class="stack" style="margin-top:.8rem"></div>
+          </details>
+        </div>
       </section>
 
       <section id="contas" class="stack narrow" hidden style="max-width:52rem">
@@ -590,7 +621,7 @@
     const path = (group, id) => '/api/' + group + '/' + encodeURIComponent(String(id));
     let page = '', epoch = 0, timer, controller, session = 0;
     let leads = [], clients = [], today = '', selected = '', dragging = '';
-    let products = [];
+    let products = [], cloudLoaded = false, cloudInfo = null;
     let messageSnapshot = '', boardSnapshot = '', listSnapshot = '', lastQR = '', agCfgLoaded = false;
     let detailDirty = false, refreshAgain = false, refreshing = 0;
     let dialogVersion = 0;
@@ -1150,8 +1181,13 @@
         const label = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento|👤 Contato|📊 Enquete)/.test(m.body) && m.media_kind;
         if (!label) item.append(el('p',m.body,'wrap'));
         const t = el('time',dateText(m.created_at));
-        if (m.direction === 'out') t.append(ticks(m.status));
-        item.append(t); return item;
+        if (m.direction === 'out') { const tk = ticks(m.status); if (m.error) tk.title = m.error; t.append(tk); }
+        item.append(t);
+        if (m.status === 'failed' && m.error) {
+          item.append(el('p','⚠ ' + m.error,'muted'));
+          if (/24 horas/.test(m.error)) item.append(button('Enviar modelo aprovado', templateForm,'primary'));
+        }
+        return item;
       }));
       if (!messages.length) box.append(el('p','Ainda não há mensagens.','muted'));
       if (atEnd) box.scrollTop = box.scrollHeight;
@@ -1315,6 +1351,51 @@
       try { await api('/api/whatsapp/logout','POST',{}); notice('Desconectando… o QR Code novo aparece em até 1 minuto.'); refresh(); }
       catch (err) { report(err); }
     };
+    // API oficial da Meta (04/12/2026)
+    async function loadCloud() {
+      cloudInfo = await api('/api/whatsapp/cloud');
+      const c = cloudInfo, f = $('cloudForm');
+      f.elements.phone_id.value = c.phone_id; f.elements.waba_id.value = c.waba_id; f.elements.token.value = ''; f.elements.app_secret.value = '';
+      $('modeQr').className = c.mode === 'qr' ? 'primary' : ''; $('modeCloud').className = c.mode === 'cloud' ? 'primary' : '';
+      $('modeInfo').textContent = c.mode === 'cloud'
+        ? 'Usando a API oficial' + (c.name ? ' (' + c.name + ' · ' + c.number + ')' : '') + '. Sem risco de banimento. Depois de 24 horas sem resposta do cliente, só dá para mandar modelo aprovado.'
+        : 'Usando o QR Code (WhatsApp Web). ' + (c.ok ? 'A API oficial está pronta: clique nela para trocar.' : 'Para a API oficial, preencha os dados abaixo.');
+      const copyRow = (label, value) => { const r = el('div',null,'row'); const i = el('input'); i.value = value; i.readOnly = true; i.style.flex = '1'; r.append(el('strong',label), i, button('Copiar', async () => { await navigator.clipboard.writeText(value); notice('Copiado.'); })); return r; };
+      $('cloudHook').replaceChildren(el('p','Para o webhook da Meta:','muted'), copyRow('Endereço', c.webhook_url), copyRow('Token de verificação', c.verify_token),
+        el('p', c.ok ? '✅ Dados testados com a Meta' + (c.name ? ': ' + c.name + ' · ' + c.number : '') : '⚪ Ainda não testado', c.ok ? '' : 'muted'));
+      if (c.mode !== 'cloud' && !c.ok) $('cloudBox').open = false;
+    }
+    async function setMode(mode) {
+      if (mode === 'cloud' && !cloudInfo?.ok) { $('cloudBox').open = true; throw new Error('Primeiro preencha os dados da API oficial e clique em Salvar e testar.'); }
+      if (!confirm(mode === 'cloud' ? 'Trocar para a API oficial da Meta? O QR Code desta conta para de ser usado.' : 'Voltar para o QR Code? Depois é só ler o QR Code com o celular.')) return;
+      await api('/api/whatsapp/mode','POST',{mode}); notice(mode === 'cloud' ? 'Agora usando a API oficial.' : 'Agora usando o QR Code.'); await loadCloud(); refresh();
+    }
+    $('modeQr').onclick = () => run($('modeQr'), () => setMode('qr'));
+    $('modeCloud').onclick = () => run($('modeCloud'), () => setMode('cloud'));
+    submit($('cloudForm'), async () => {
+      const d = values($('cloudForm'));
+      await api('/api/whatsapp/cloud','PUT',{phone_id:d.phone_id, waba_id:d.waba_id, token:d.token, app_secret:d.app_secret});
+      notice('A Meta aceitou os dados. ✔'); await loadCloud();
+    });
+    // Modelo aprovado (API oficial)
+    async function templateForm() {
+      const lead = currentLead(); if (!lead) return;
+      const r = await api('/api/whatsapp/cloud/templates');
+      const box = modal('Enviar modelo aprovado'), list = el('div',null,'pick-list');
+      if (!r.templates.length) list.append(el('p','Nenhum modelo aprovado. Crie no Gerenciador do WhatsApp da Meta.','muted'));
+      list.append(...r.templates.map(t => button(t.name + ' · ' + t.body.slice(0,60), async () => {
+        const form = el('form'), inputs = [];
+        form.append(el('p',t.body,'wrap'));
+        for (let i = 1; i <= t.params; i++) { const x = field(form,'Texto {{' + i + '}}','p' + i,'text',true); if (i === 1) x.value = (lead.name || '').split(' ')[0]; inputs.push(x); }
+        formButton(form,'Enviar modelo'); box.replaceChildren(form);
+        submit(form, async () => {
+          const params = inputs.map(i => i.value.trim()), preview = t.body.replace(/\{\{(\d+)\}\}/g, (_, n) => params[n - 1] || '');
+          await api(path('leads',lead.id) + '/template','POST',{name:t.name, language:t.language, params, preview});
+          $('modal').close(); notice('Modelo enviado.'); messageSnapshot = ''; refresh();
+        });
+      })));
+      box.append(list);
+    }
     function renderWhatsApp(data) {
       const state = data.state, qr = $('qr');
       const labels = {offline:'Desconectado',qr:'Conectar pelo QR Code',connecting:'Conectando…',online:'Conectado'};
@@ -1325,7 +1406,12 @@
       $('seen').textContent = data.seen_at ? 'Último contato: ' + dateText(data.seen_at) : '';
       if (data.logout_pending) { $('waState').textContent = 'Desconectando…'; $('waHelp').textContent = 'O QR Code novo aparece aqui em até 1 minuto. Aí é só ler com o outro WhatsApp.'; }
       else if (state === 'online' && data.phone) $('waHelp').textContent = 'Número conectado: ' + data.phone;
-      $('waLogout').hidden = data.logout_pending || !['online','connecting'].includes(state);
+      $('waLogout').hidden = data.mode === 'cloud' || data.logout_pending || !['online','connecting'].includes(state);
+      if (data.mode === 'cloud') {
+        $('waState').textContent = state === 'online' ? 'Conectado pela API oficial da Meta' : 'API oficial: dados não testados';
+        $('waHelp').textContent = data.phone ? 'Número: ' + data.phone : '';
+      }
+      if (!cloudLoaded) { cloudLoaded = true; loadCloud().catch(report); }
       qr.hidden = state !== 'qr' || !data.qr;
       if (qr.hidden) { lastQR = ''; qr.replaceChildren(); return; }
       if (lastQR === data.qr) return;
@@ -1461,7 +1547,7 @@
     const MENU = {
       contact: () => contactPicker(), camera: () => cameraModal(), poll: () => pollForm(), event: () => eventForm(),
       sticker: () => $('stickerInput').click(), pix: () => pixForm(false), charge: () => pixForm(true),
-      catalog: () => catalogPicker(), quick: () => run($('tplBtn'), openTplMenu),
+      catalog: () => catalogPicker(), quick: () => run($('tplBtn'), openTplMenu), template: () => run($('attachBtn'), templateForm),
     };
     $('attachMenu').querySelectorAll('button').forEach(b => b.onclick = () => {
       $('attachMenu').hidden = true;
@@ -1604,7 +1690,12 @@
       const draw = () => {
         const t = normalize(q.value);
         const items = leads.filter(l => phoneOf(l) && !isGroup(l) && (normalize(l.name).includes(t) || String(l.phone).includes(t.replace(/\D/g,'') || '#'))).slice(0,30);
-        list.replaceChildren(...items.map(l => button(nameOf(l) + ' · ' + fmtPhone(phoneOf(l)), () => sendContact(l.name || fmtPhone(phoneOf(l)), phoneOf(l)))));
+        list.replaceChildren(...items.map(l => {
+          const b = button('', () => sendContact(l.name || fmtPhone(phoneOf(l)), phoneOf(l)));
+          const av = el('span',null,'pav'); if (l.avatar) { const i = el('img'); i.src = l.avatar; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => { i.remove(); av.textContent = '👤'; }; av.append(i); } else av.textContent = '👤';
+          const txt = el('span'); txt.style.minWidth = '0'; txt.append(el('span',nameOf(l),'pname'), el('span',fmtPhone(phoneOf(l)),'pphone'));
+          b.append(av, txt); b.title = 'Enviar este contato'; return b;
+        }));
         if (!items.length) list.append(el('p','Nenhum contato encontrado. Digite abaixo.','muted'));
       };
       q.oninput = draw; draw();
