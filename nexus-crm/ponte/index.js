@@ -7,8 +7,9 @@ const readline = require('readline');
 const pino = require('pino');
 const {
   default: makeWASocket, useMultiFileAuthState, DisconnectReason,
-  fetchLatestBaileysVersion, Browsers
+  fetchLatestBaileysVersion, Browsers, downloadMediaMessage
 } = require('@whiskeysockets/baileys');
+const MAX_MEDIA = 1_900_000; // mesmo limite do CRM
 
 // No servidor (servidor.js) cada conta roda com a própria pasta e a própria chave.
 const DIR = process.env.PONTE_DIR || __dirname;
@@ -161,12 +162,49 @@ async function onHistory({ messages, contacts }) {
 async function onMessages({ messages, type }) {
   if (type === 'append') return onHistory({ messages });
   if (type !== 'notify') return;
-  const out = [];
+  const out = [], withMedia = [];
   for (const m of messages) {
     const x = pack(m, false);
-    if (x) out.push(x);
+    if (x) { out.push(x); if (mediaInfo(m)) withMedia.push(m); }
   }
   await sendBatches(out, 'mensagem(ns) nova(s) levada(s) ao CRM');
+  for (const m of withMedia) await uploadMedia(m);
+}
+
+/* Foto, áudio, vídeo, figurinha ou documento que chegou (04/12/2026): leva o arquivo ao CRM */
+function mediaInfo(m) {
+  const x = m.message || {};
+  const inner = x.ephemeralMessage?.message || x.viewOnceMessage?.message || x.viewOnceMessageV2?.message || x.documentWithCaptionMessage?.message || x;
+  for (const k of ['imageMessage', 'videoMessage', 'audioMessage', 'documentMessage', 'stickerMessage']) {
+    const v = inner[k];
+    if (v) return { mime: String(v.mimetype || (k === 'stickerMessage' ? 'image/webp' : 'application/octet-stream')).split(';')[0], name: v.fileName || '', size: Number(v.fileLength?.low ?? v.fileLength) || 0 };
+  }
+  return null;
+}
+async function uploadMedia(m) {
+  const info = mediaInfo(m);
+  if (!info || (info.size && info.size > MAX_MEDIA)) return;
+  try {
+    const buf = await downloadMediaMessage(m, 'buffer', {}, { logger: pino({ level: 'silent' }), reuploadRequest: sock.updateMediaMessage });
+    if (!buf?.length || buf.length > MAX_MEDIA) return;
+    await crm('/api/bridge/media', 'POST', { wa_id: m.key.id, mime: info.mime, name: info.name, data: buf.toString('base64') });
+  } catch (e) { log('Não consegui baixar o arquivo:', e.message); }
+}
+
+/* Tracinhos (04/12/2026): 2 = enviado, 3 = entregue, 4/5 = lido. Junta e manda ao CRM a cada 3 s. */
+const ACK = { 2: 'sent', 3: 'delivered', 4: 'read', 5: 'read' };
+let acks = new Map();
+function onUpdates(list) {
+  for (const u of list || []) {
+    const st = ACK[u.update?.status];
+    if (st && u.key?.fromMe && u.key.id) acks.set(u.key.id, st);
+  }
+}
+async function flushAcks() {
+  if (!acks.size) return;
+  const items = [...acks].map(([wa_id, status]) => ({ wa_id, status }));
+  acks = new Map();
+  try { await crm('/api/bridge/acks', 'POST', { items }); } catch (e) { log('Erro ao levar os tracinhos ao CRM:', e.message); }
 }
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -197,7 +235,17 @@ async function sendQueue() {
           if (!r?.exists) throw new Error('número sem WhatsApp');
           to = r.jid;
         }
-        const res = await sock.sendMessage(to, { text: m.body });
+        let content = { text: m.body };
+        if (m.media_id) {
+          const f = await crm('/api/bridge/media/' + m.media_id);
+          const buf = Buffer.from(f.data, 'base64');
+          const caption = m.caption || undefined;
+          if (f.kind === 'image') content = { image: buf, caption, mimetype: f.mime };
+          else if (f.kind === 'video') content = { video: buf, caption, mimetype: f.mime };
+          else if (f.kind === 'audio') content = { audio: buf, mimetype: f.mime, ptt: /ogg|opus/.test(f.mime) };
+          else content = { document: buf, mimetype: f.mime, fileName: f.name || 'arquivo', caption };
+        }
+        const res = await sock.sendMessage(to, content);
         if (res?.key?.id) sentByMe.add(res.key.id);
         await crm('/api/bridge/outbox/' + m.id, 'POST', { ok: true, wa_id: res?.key?.id });
         log('Mensagem enviada para', m.phone);
@@ -253,6 +301,7 @@ async function connect() {
   });
   sock.ev.on('creds.update', saveCreds);
   sock.ev.on('messages.upsert', onMessages);
+  sock.ev.on('messages.update', onUpdates);
   sock.ev.on('messaging-history.set', onHistory);
   sock.ev.on('contacts.upsert', learn);
   sock.ev.on('contacts.update', learn);
@@ -293,5 +342,6 @@ async function connect() {
   await connect();
   setInterval(report, 10000);     // sinal de vida para o CRM (e pedido de desconectar)
   setInterval(sendQueue, 3000);   // envia o que sair do CRM
+  setInterval(flushAcks, 3000);   // tracinhos de entregue e lido
   setInterval(fillInfo, 120000);  // fotos e nomes dos contatos novos
 })().catch(e => { console.error('Erro:', e); process.exit(1); });

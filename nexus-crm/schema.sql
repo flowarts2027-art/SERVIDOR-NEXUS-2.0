@@ -97,6 +97,11 @@ CREATE TABLE IF NOT EXISTS leads (
   last_message TEXT NOT NULL DEFAULT '',
   last_at TEXT,
   unread INTEGER NOT NULL DEFAULT 0,
+  email TEXT NOT NULL DEFAULT '',
+  document TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL DEFAULT '',
+  birthday TEXT NOT NULL DEFAULT '',
+  source TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE(account_id, phone)
 );
@@ -107,6 +112,7 @@ CREATE TABLE IF NOT EXISTS messages (
   body TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'sent',
   wa_id TEXT,
+  media_id INTEGER,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE(lead_id, wa_id)
 );
@@ -206,3 +212,36 @@ CREATE TABLE IF NOT EXISTS plan_payments (
 );
 CREATE INDEX IF NOT EXISTS plan_payments_account ON plan_payments(account_id, id);
 CREATE INDEX IF NOT EXISTS plan_payments_mp ON plan_payments(mp_id);
+
+-- 04/12/2026: fotos/áudios/arquivos, agenda e lembrete da agenda (o CRM também cria sozinho, em src/esquema.js)
+CREATE TABLE IF NOT EXISTS media (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  account_id INTEGER NOT NULL,
+  mime TEXT NOT NULL DEFAULT 'application/octet-stream',
+  name TEXT NOT NULL DEFAULT '',
+  size INTEGER NOT NULL DEFAULT 0,
+  data BLOB,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_media_created ON media(created_at);
+CREATE TABLE IF NOT EXISTS appointments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  account_id INTEGER NOT NULL,
+  lead_id INTEGER,
+  name TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL DEFAULT '',
+  title TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  starts_at TEXT NOT NULL,
+  minutes INTEGER NOT NULL DEFAULT 30,
+  status TEXT NOT NULL DEFAULT 'marcado',
+  reminded INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_appt_account ON appointments(account_id, starts_at);
+CREATE TABLE IF NOT EXISTS appt_cfg (
+  account_id INTEGER PRIMARY KEY,
+  enabled INTEGER NOT NULL DEFAULT 0,
+  hours INTEGER NOT NULL DEFAULT 24,
+  message TEXT NOT NULL DEFAULT ''
+);

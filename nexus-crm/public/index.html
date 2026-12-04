@@ -255,6 +255,24 @@
     .thread { position: relative }
     #compose #tplBtn { background: transparent; border: 0; color: #54656f; font-size: 22px; width: 46px; height: 46px; padding: 0; border-radius: 50% }
     #compose #tplBtn:hover { background: #e1e4e7 }
+    /* 04/12/2026: anexo, tracinhos, mídia, agenda */
+    #compose #attachBtn { background: transparent; border: 0; color: #54656f; font-size: 22px; width: 46px; height: 46px; padding: 0; border-radius: 50% }
+    #compose #attachBtn:hover { background: #e1e4e7 }
+    #nav { overflow-y: auto; scrollbar-width: thin }
+    .ticks { font-size: 13px; margin-left: .35rem; color: #8696a0; letter-spacing: -2px; font-weight: bold }
+    .ticks.read { color: #34b7f1 }
+    .ticks.fail { color: #e5483f; letter-spacing: 0 }
+    .bubble img.media, .bubble video.media { display: block; max-width: 100%; max-height: 320px; border-radius: 6px; margin-bottom: .3rem; cursor: zoom-in }
+    .bubble audio { display: block; width: 280px; max-width: 100%; margin-bottom: .2rem }
+    .bubble a.file { display: inline-block; padding: .45rem .7rem; background: #0000000d; border-radius: 6px; margin-bottom: .3rem; color: inherit }
+    .appt { display: grid; grid-template-columns: 78px 1fr auto; gap: .7rem; align-items: center; padding: .7rem .4rem; border-bottom: 1px solid var(--line) }
+    .appt .hr { font-weight: bold; font-size: 19px }
+    .appt .who { font-weight: bold; font-size: 17px; cursor: pointer }
+    .appt .act { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end }
+    .appt .act button { min-height: 34px; padding: .1rem .6rem; font-size: 14px }
+    .st { display: inline-block; padding: .05rem .55rem; border-radius: 10px; font-size: 13px; color: white; background: var(--sc, #4a5160); margin-left: .3rem }
+    .day-title { margin: 1rem 0 .1rem; font-size: 16px; color: #1663e0 }
+    @media (max-width: 760px) { .appt { grid-template-columns: 62px 1fr } .appt .act { grid-column: 1 / -1; justify-content: flex-start } }
     .lead-tasks { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .6rem }
     .lead-tasks .task-add { grid-template-columns: 1fr; }
     @media (max-width: 760px) { .task-add { grid-template-columns: 1fr } }
@@ -277,16 +295,17 @@
   <div id="app" hidden>
     <nav id="nav" aria-label="Menu principal">
       <div class="brand"><img src="/assets/logo.png" alt=""><span>NEXUS<small>CRM</small></span></div>
+      <button data-page="contas" id="navContas" title="Meus clientes do CRM" hidden><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/></svg></span><span class="lbl">Meus clientes</span></button>
       <button data-page="funil" title="Leads"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg></span><span class="lbl">Leads</span></button>
       <button data-page="conversas" title="Conversas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="lbl">Conversas</span></button>
       <button data-page="followup" title="Follow-up"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5M12 7v5l3 2"/></svg></span><span class="lbl">Follow-up</span></button>
       <button data-page="tarefas" title="Tarefas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></span><span class="lbl">Tarefas</span><span id="taskBadge" class="navbadge" hidden></span></button>
+      <button data-page="agenda" title="Agenda"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><circle cx="12" cy="15.5" r="2.5"/></svg></span><span class="lbl">Agenda</span><span id="apptBadge" class="navbadge" hidden></span></button>
       <button data-page="respostas" title="Mensagens prontas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="lbl">Mensagens prontas</span></button>
       <button data-page="robo" title="Robô de respostas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><span class="lbl">Robô</span></button>
       <button data-page="cobranca" title="Cobrança"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><span class="lbl">Cobrança</span></button>
       <button data-page="whatsapp" title="WhatsApp"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="lbl">WhatsApp</span></button>
       <button data-page="config" title="Configurações"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="lbl">Configurações</span></button>
-      <button data-page="contas" id="navContas" title="Contas" hidden><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/></svg></span><span class="lbl">Contas</span></button>
       <button id="logout" title="Sair"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="lbl">Sair</span></button>
     </nav>
     <main>
@@ -308,6 +327,8 @@
             <div id="tplMenu" hidden></div>
             <form id="compose" hidden>
               <button type="button" id="tplBtn" title="Mensagens prontas" aria-label="Mensagens prontas">⚡</button>
+              <button type="button" id="attachBtn" title="Enviar foto, vídeo, áudio ou arquivo" aria-label="Enviar foto, vídeo, áudio ou arquivo">📎</button>
+              <input type="file" id="attachInput" hidden accept="image/*,video/*,audio/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip">
               <label>Mensagem<textarea id="draft" rows="2" required placeholder="Digite e aperte Enter para enviar (Shift+Enter pula linha)"></textarea></label>
               <button class="primary">Enviar</button>
             </form>
@@ -322,12 +343,20 @@
                 <label>Nome<input name="name"></label>
                 <label>Etapa<select name="stage" id="stage"></select></label>
                 <label>Valor da venda (R$)<input name="value_brl" inputmode="decimal" placeholder="0,00"></label>
+                <label>E-mail<input name="email" type="email" autocomplete="off"></label>
+                <label>CPF ou CNPJ<input name="document" inputmode="numeric" autocomplete="off"></label>
+                <label>Aniversário<input name="birthday" type="date"></label>
+                <label>Endereço<input name="address" autocomplete="off"></label>
+                <label>De onde veio<input name="source" list="sourceList" placeholder="Ex.: Instagram, indicação"></label>
+                <datalist id="sourceList"><option value="Instagram"><option value="Facebook"><option value="Google"><option value="Indicação"><option value="Site"><option value="WhatsApp"><option value="Anúncio"></datalist>
                 <label>Anotações<textarea name="notes" rows="3"></textarea></label>
                 <button class="primary">Salvar contato</button>
               </form>
               <button id="convert">Virar cliente de cobrança</button>
               <div class="lead-tasks"><h3>Tarefas</h3><div id="leadTasks"></div>
                 <form id="leadTaskForm" class="task-add"><input name="title" placeholder="Nova tarefa para este contato" required><input name="due_at" type="datetime-local" required><button class="primary">Adicionar tarefa</button></form></div>
+              <div class="lead-tasks"><h3>Agenda</h3><div id="leadAppts"></div>
+                <button type="button" id="leadApptBtn" class="primary">Agendar horário</button></div>
               <button id="deleteLead" class="danger">Excluir lead</button>
             </details>
           </aside>
@@ -359,6 +388,25 @@
           <button class="primary">Adicionar</button>
         </form>
         <div class="panel" id="taskList"></div>
+      </section>
+
+      <section id="agenda" class="stack" hidden style="max-width:60rem">
+        <div class="panel row" style="align-items:end;gap:.6rem;flex-wrap:wrap">
+          <label style="flex:0 0 auto">Mostrar a partir de<input type="date" id="agFrom"></label>
+          <button type="button" id="agToday">Hoje</button>
+          <button type="button" id="agNew" class="primary">+ Novo horário</button>
+        </div>
+        <div class="panel" id="agList"></div>
+        <details class="panel">
+          <summary><strong>Lembrete automático no WhatsApp</strong></summary>
+          <form id="agCfg" class="stack" style="margin-top:.8rem">
+            <label style="display:flex;align-items:center;gap:.6rem;font-size:16px"><input type="checkbox" name="enabled" style="width:22px;height:22px"> Ligado</label>
+            <label>Mandar quantas horas antes<input name="hours" type="number" min="1" max="72" required></label>
+            <label>Mensagem (use {nome}, {data}, {hora} e {servico})<textarea name="message" rows="3" required></textarea></label>
+            <p class="muted">Se o cliente responder SIM, o horário fica como confirmado. Os lembretes saem das 7h às 22h.</p>
+            <button class="primary">Salvar lembrete</button>
+          </form>
+        </details>
       </section>
 
       <section id="respostas" class="stack" hidden style="max-width:52rem">
@@ -482,14 +530,14 @@
       agendado: ['Agendado', '#7359a2'], pagamento: ['Pagamento pendente', '#a26c19'],
       pago: ['Pago', '#1f9d5c'], perdido: ['Perdido', '#98524c']
     };
-    const pages = {funil:'Leads', followup:'Follow-up', tarefas:'Tarefas', respostas:'Mensagens prontas', robo:'Robô de respostas', conversas:'Conversas', cobranca:'Cobrança', whatsapp:'WhatsApp', contas:'Contas', config:'Configurações'};
+    const pages = {funil:'Leads', followup:'Follow-up', tarefas:'Tarefas', agenda:'Agenda', respostas:'Mensagens prontas', robo:'Robô de respostas', conversas:'Conversas', cobranca:'Cobrança', whatsapp:'WhatsApp', contas:'Meus clientes do CRM', config:'Configurações'};
     const statuses = {pending:'Pendente', awaiting:'Aguardando pagamento', paid:'Pago'};
     const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
     const reais = cents => money.format(Number(cents) / 100);
     const path = (group, id) => '/api/' + group + '/' + encodeURIComponent(String(id));
     let page = '', epoch = 0, timer, controller, session = 0;
     let leads = [], clients = [], today = '', selected = '', dragging = '';
-    let messageSnapshot = '', boardSnapshot = '', listSnapshot = '', lastQR = '';
+    let messageSnapshot = '', boardSnapshot = '', listSnapshot = '', lastQR = '', agCfgLoaded = false;
     let detailDirty = false, refreshAgain = false, refreshing = 0;
     let dialogVersion = 0;
     const drafts = new Map();
@@ -559,7 +607,7 @@
     }
     function showLogin() {
       stopView(); session++; page = ''; selected = '';
-      leads = []; clients = []; drafts.clear();
+      leads = []; clients = []; drafts.clear(); agCfgLoaded = false;
       $('app').hidden = true; $('login').hidden = false; $('navContas').hidden = true;
       $('password').value = ''; $('password').focus();
       $('search').value = '';
@@ -619,6 +667,12 @@
               if (Number(lead.unread)) { lead.unread = 0; renderContacts(); }
             }
           }
+        } else if (view === 'agenda') {
+          if (!agCfgLoaded) { const c = await api('/api/agenda/config','GET',undefined,signal); if (epoch === token) { fill($('agCfg'), c); $('agCfg').elements.enabled.checked = !!c.enabled; agCfgLoaded = true; } }
+          if (!$('agFrom').value) $('agFrom').value = localInput(new Date()).slice(0,10);
+          const from = new Date($('agFrom').value + 'T00:00'), to = new Date(from); to.setDate(to.getDate() + 14);
+          const r = await api('/api/agenda?from=' + encodeURIComponent(from.toISOString()) + '&to=' + encodeURIComponent(to.toISOString()),'GET',undefined,signal);
+          if (epoch === token) renderAgenda(r.appointments, from);
         } else if (view === 'tarefas') {
           const r = await api('/api/tasks','GET',undefined,signal);
           if (epoch === token) renderTasks(r.tasks);
@@ -652,8 +706,8 @@
         if (epoch === token) {
           refreshing = 0;
           if (refreshAgain) { refreshAgain = false; timer = setTimeout(refresh, 0); }
-          else if (['funil','conversas','whatsapp','tarefas'].includes(view))
-            timer = setTimeout(refresh, view === 'whatsapp' ? 3000 : view === 'tarefas' ? 30000 : 5000);
+          else if (['funil','conversas','whatsapp','tarefas','agenda'].includes(view))
+            timer = setTimeout(refresh, view === 'whatsapp' ? 3000 : view === 'tarefas' || view === 'agenda' ? 30000 : 3000);
         }
       }
     }
@@ -989,7 +1043,7 @@
       $('compose').hidden = $('leadDetails').hidden = $('back').hidden = !lead;
       $('leadDetails').open = true; $('chat').classList.remove('info-open'); $('emptyChat').hidden = Boolean(lead); $('messages').hidden = !lead;
       $('threadTitle').textContent = lead ? nameOf(lead) : 'Selecione uma conversa';
-      if (lead) { updateDetails(lead); $('leadTaskForm').elements.due_at.value = defaultDue(); loadLeadTasks().catch(report); }
+      if (lead) { updateDetails(lead); $('leadTaskForm').elements.due_at.value = defaultDue(); loadLeadTasks().catch(report); loadLeadAppts().catch(report); }
       $('tplMenu').hidden = true;
       renderContacts();
       if (reload) refresh();
@@ -999,6 +1053,19 @@
       renderTagPick(lead);
       if (!detailDirty) fill($('leadForm'), {...lead,stage:lead.stage || 'novo',value_brl:+lead.value ? (lead.value/100).toFixed(2).replace('.',',') : ''});
     }
+    // Tracinhos como no WhatsApp Web: 🕓 saindo, ✓ enviado, ✓✓ entregue, ✓✓ azul lido
+    function ticks(status) {
+      const map = {pending:['🕓','Enviando'], sending:['🕓','Enviando'], sent:['✓','Enviada'], delivered:['✓✓','Entregue'], read:['✓✓','Lida'], failed:['⚠ não enviada','Não foi enviada']};
+      const [txt,title] = map[status] || map.sent;
+      const t = el('span',txt,'ticks' + (status === 'read' ? ' read' : status === 'failed' ? ' fail' : '')); t.title = title; return t;
+    }
+    function mediaNode(m) {
+      const url = '/api/media/' + encodeURIComponent(m.media_id);
+      if (m.media_kind === 'image') { const i = el('img',null,'media'); i.src = url; i.alt = 'Foto'; i.loading = 'lazy'; i.onclick = () => window.open(url,'_blank','noopener'); return i; }
+      if (m.media_kind === 'video') { const v = el('video',null,'media'); v.src = url; v.controls = true; v.preload = 'metadata'; return v; }
+      if (m.media_kind === 'audio') { const a = el('audio'); a.src = url; a.controls = true; a.preload = 'none'; return a; }
+      const a = el('a','📄 ' + (m.media_name || 'Abrir arquivo'),'file'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
+    }
     function renderMessages(messages) {
       const snap = JSON.stringify(messages);
       if (snap === messageSnapshot) return;
@@ -1007,7 +1074,13 @@
       box.replaceChildren(...messages.map(m => {
         const item = el('div',null,'bubble' + (m.direction === 'out' ? ' out' : ''));
         item.setAttribute('aria-label',m.direction === 'out' ? 'Mensagem enviada' : 'Mensagem recebida');
-        item.append(el('p',m.body,'wrap'),el('time',dateText(m.created_at))); return item;
+        if (m.media_kind) item.append(mediaNode(m));
+        else if (m.media_gone) item.append(el('p','(arquivo não está mais disponível)','muted'));
+        const label = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento)/.test(m.body) && m.media_kind;
+        if (!label) item.append(el('p',m.body,'wrap'));
+        const t = el('time',dateText(m.created_at));
+        if (m.direction === 'out') t.append(ticks(m.status));
+        item.append(t); return item;
       }));
       if (!messages.length) box.append(el('p','Ainda não há mensagens.','muted'));
       if (atEnd) box.scrollTop = box.scrollHeight;
@@ -1273,7 +1346,8 @@
     });
     submit($('leadForm'),async () => {
       const id = selected, data = values($('leadForm'));
-      const payload = {name:data.name,stage:data.stage,notes:data.notes,value:brlToCents(data.value_brl)};
+      const payload = {name:data.name,stage:data.stage,notes:data.notes,value:brlToCents(data.value_brl),
+        email:data.email,document:data.document,birthday:data.birthday,address:data.address,source:data.source};
       await api(path('leads',id),'PUT',payload);
       if (page === 'conversas' && id === selected &&
           JSON.stringify(data) === JSON.stringify(values($('leadForm')))) {
@@ -1288,7 +1362,7 @@
       await api(path('leads',id) + '/messages','POST',{text});
       if (drafts.get(id) === original) drafts.delete(id);
       if (page === 'conversas' && selected === id && $('draft').value === original) $('draft').value = '';
-      if (page === 'conversas') refresh();
+      messageSnapshot = ''; if (page === 'conversas') refresh();
     });
     submit($('settings'),async () => {
       await api('/api/settings','PUT',values($('settings'))); notice('Configurações salvas.');
@@ -1298,6 +1372,106 @@
       $('password').value = ''; $('notice').hidden = true; await loadMe(); go('funil');
     });
     // Contas (só a master vê a aba)
+    /* ===== Anexo: foto, vídeo, áudio ou arquivo (04/12/2026) ===== */
+    const MAX_FILE = 1900000;
+    function readB64(blob) { return new Promise((ok,bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => bad(new Error('Não consegui ler o arquivo.')); r.readAsDataURL(blob); }); }
+    async function shrinkImage(file) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size <= 900000) return file;
+      const img = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'});
+    }
+    $('attachBtn').onclick = () => { if (selected) $('attachInput').click(); };
+    $('attachInput').onchange = () => run($('attachBtn'), async () => {
+      let file = $('attachInput').files[0]; $('attachInput').value = '';
+      if (!file || !selected) return;
+      file = await shrinkImage(file);
+      if (file.size > MAX_FILE) throw new Error('Arquivo grande demais. O máximo é 1,9 MB.');
+      const id = selected, caption = $('draft').value.trim();
+      notice('Enviando ' + file.name + '…');
+      await api(path('leads',id) + '/media','POST',{name:file.name, mime:file.type || 'application/octet-stream', data:await readB64(file), caption});
+      if (caption && selected === id) { $('draft').value = ''; drafts.delete(id); }
+      notice('Arquivo na fila de envio.'); messageSnapshot = ''; if (page === 'conversas') refresh();
+    });
+
+    /* ===== Agenda (04/12/2026) ===== */
+    const AG_STATUS = {marcado:['Marcado','#1663e0'], confirmado:['Confirmado','#1fa855'], feito:['Feito','#7a8aa6'], faltou:['Faltou','#e5483f'], cancelado:['Cancelado','#9aa3ad']};
+    function apptStatus(st) { const [t,c] = AG_STATUS[st] || AG_STATUS.marcado; const b = el('span',t,'st'); b.style.setProperty('--sc',c); return b; }
+    async function saveAppt(url, method, data) {
+      try { return await api(url, method, data); }
+      catch (e) {
+        if (!/Marcar mesmo assim/.test(e.message) || !confirm(e.message)) throw e;
+        return api(url, method, {...data, force:true});
+      }
+    }
+    function apptForm(a, lead) {
+      const box = modal(a ? 'Editar horário' : 'Novo horário'), form = el('form');
+      const name = field(form,'Nome do cliente','name','text',true); name.value = a?.name || (lead ? nameOf(lead) : '');
+      let phone = null;
+      if (!a && !lead) { phone = field(form,'WhatsApp com DDD (para o lembrete)','phone','tel'); phone.placeholder = '21 99999-9999'; }
+      const when = field(form,'Dia e hora','starts_at','datetime-local',true);
+      when.value = a ? localInput(new Date(a.starts_at)) : defaultDue();
+      const min = field(form,'Duração (minutos)','minutes','number',true); min.min = 5; min.max = 600; min.value = a?.minutes || 30;
+      field(form,'Serviço','title').value = a?.title || '';
+      field(form,'Observação','notes','textarea').value = a?.notes || '';
+      formButton(form, a ? 'Salvar horário' : 'Marcar horário'); box.append(form);
+      submit(form, async () => {
+        const d = values(form), data = {name:d.name.trim(), starts_at:new Date(d.starts_at).toISOString(), minutes:Number(d.minutes), title:d.title, notes:d.notes};
+        if (a) await saveAppt(path('agenda',a.id),'PUT',data);
+        else await saveAppt('/api/agenda','POST',{...data, lead_id:lead ? lead.id : undefined, phone:phone ? phone.value : undefined});
+        $('modal').close(); notice(a ? 'Horário atualizado.' : 'Horário marcado. ✔');
+        if (page === 'conversas') loadLeadAppts().catch(report); refresh();
+      });
+    }
+    function apptRow(a, showLead) {
+      const row = el('div',null,'appt'), d = new Date(a.starts_at);
+      row.append(el('div',d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),'hr'));
+      const mid = el('div');
+      const who = el('span',a.name || 'Cliente','who'); if (showLead && a.lead_id) { who.title = 'Abrir conversa'; who.onclick = () => { selected = String(a.lead_id); go('conversas'); }; }
+      mid.append(who, apptStatus(a.status));
+      const info = [a.title, a.minutes + ' min', showLead ? '' : d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}), a.reminded ? 'lembrete enviado' : ''].filter(Boolean).join(' · ');
+      mid.append(el('p',info,'muted')); if (a.notes) mid.append(el('p',a.notes,'wrap'));
+      const act = el('div',null,'act');
+      const set = st => async () => { await api(path('agenda',a.id),'PUT',{status:st}); notice('Horário: ' + AG_STATUS[st][0].toLowerCase() + '.'); refresh(); if (page === 'conversas') loadLeadAppts(); };
+      if (a.status === 'marcado') act.append(button('Confirmar', set('confirmado')));
+      if (['marcado','confirmado'].includes(a.status)) act.append(button('Feito', set('feito'),'primary'), button('Faltou', set('faltou')), button('Cancelar', set('cancelado')));
+      act.append(button('Editar', async () => apptForm(a, null)));
+      act.append(button('Excluir', async () => { if (!confirm('Excluir o horário de ' + a.name + '?')) return; await api(path('agenda',a.id),'DELETE'); notice('Horário excluído.'); refresh(); if (page === 'conversas') loadLeadAppts(); },'danger'));
+      row.append(mid, act); return row;
+    }
+    function renderAgenda(list, from) {
+      const out = [], byDay = new Map();
+      for (const a of list) { const k = new Date(a.starts_at).toDateString(); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(a); }
+      const todayKey = new Date().toDateString();
+      for (const [k, items] of byDay) {
+        const d = new Date(k);
+        out.push(el('h3',(k === todayKey ? 'Hoje · ' : '') + d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}) + ' (' + items.length + ')','day-title'));
+        out.push(...items.map(a => apptRow(a,true)));
+      }
+      if (!out.length) out.push(el('p','Nenhum horário nos próximos 14 dias. Clique em "+ Novo horário" ou marque pela conversa do cliente.','muted'));
+      $('agList').replaceChildren(...out);
+      const n = list.filter(a => new Date(a.starts_at).toDateString() === todayKey && ['marcado','confirmado'].includes(a.status)).length;
+      $('apptBadge').textContent = n; $('apptBadge').hidden = !n;
+    }
+    async function loadLeadAppts() {
+      const id = selected; if (!id) return;
+      const r = await api('/api/agenda?lead_id=' + encodeURIComponent(id));
+      if (id !== selected) return;
+      $('leadAppts').replaceChildren(...r.appointments.map(a => apptRow(a,false)));
+      if (!r.appointments.length) $('leadAppts').append(el('p','Nenhum horário marcado.','muted'));
+    }
+    $('leadApptBtn').onclick = () => { const l = currentLead(); if (l) apptForm(null, l); };
+    $('agNew').onclick = () => apptForm(null, null);
+    $('agToday').onclick = () => { $('agFrom').value = localInput(new Date()).slice(0,10); refresh(); };
+    $('agFrom').onchange = () => refresh();
+    submit($('agCfg'), async () => {
+      const d = values($('agCfg'));
+      await api('/api/agenda/config','PUT',{enabled:$('agCfg').elements.enabled.checked, hours:Number(d.hours), message:d.message});
+      notice('Lembrete da agenda salvo.');
+    });
+
     async function loadMe() {
       const me = await api('/api/me');
       $('navContas').hidden = !me.is_master;
