@@ -92,6 +92,17 @@ jobs:
           npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN plan_price INTEGER NOT NULL DEFAULT 0" || echo "coluna já existe"
           npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN plan_days INTEGER NOT NULL DEFAULT 30" || echo "coluna já existe"
           npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN wa_logout INTEGER NOT NULL DEFAULT 0" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN wa_mode TEXT NOT NULL DEFAULT 'qr'" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_phone_id TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_waba_id TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_token TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_secret TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_verify TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_hook TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_ok INTEGER NOT NULL DEFAULT 0" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_number TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE accounts ADD COLUMN cloud_name TEXT NOT NULL DEFAULT ''" || echo "coluna já existe"
+          npx --yes wrangler@4 d1 execute nexus_crm --remote --yes --command "ALTER TABLE messages ADD COLUMN error TEXT" || echo "coluna já existe"
 
       - name: Publicar o Worker nexus-crm
         env:

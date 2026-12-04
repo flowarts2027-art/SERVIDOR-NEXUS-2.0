@@ -5,6 +5,7 @@ import { onIncoming } from './robo.js';
 import { agendaApi, confirmByReply } from './agenda.js';
 import { bridgeMedia, panelMedia, saveMedia, kindOf, labelOf } from './midia.js';
 import { catalogApi, productText, brl } from './catalogo.js';
+import { cloudApi, sendTemplate, cloudFlush } from './meta.js';
 const STAGES = ['novo', 'conversa', 'agendado', 'pagamento', 'pago', 'perdido'];
 export const TAGS = ['novo', 'quente', 'qualificado', 'urgente', 'frio'];
 const cleanTags = v => [...new Set((Array.isArray(v) ? v : String(v || '').split(',')).map(t => String(t).trim()).filter(t => TAGS.includes(t)))].join(',');
@@ -25,6 +26,11 @@ export function fullPhone(v) {
 
 /* Estado real: se a ponte não dá sinal há 90 s, está desligada */
 export async function waState(env, acc) {
+  // API oficial da Meta (04/12/2026): conectada quando os dados foram testados
+  try {
+    const c = await env.DB.prepare('SELECT wa_mode,cloud_ok,cloud_number FROM accounts WHERE id=?').bind(acc).first();
+    if (c?.wa_mode === 'cloud') return { state: c.cloud_ok ? 'online' : 'offline', qr: '', seen_at: null, bridge_key: '', phone: c.cloud_number || '', logout_pending: false, mode: 'cloud' };
+  } catch {}
   const s = await env.DB.prepare('SELECT wa_state,wa_qr,wa_seen_at,bridge_key FROM accounts WHERE id=?').bind(acc).first();
   if (!s) return { state: 'offline', qr: '', seen_at: null, bridge_key: '', phone: '', logout_pending: false };
   // Colunas novas: se o banco ainda não tiver, o resto continua funcionando
@@ -63,6 +69,40 @@ export async function queueMessage(env, acc, phone, text) {
   await env.DB.prepare("INSERT INTO messages(lead_id,direction,body,status,created_at) VALUES(?,'out',?,'pending',?)").bind(lead.id, body, nowIso()).run();
   await env.DB.prepare('UPDATE leads SET last_message=?,last_at=? WHERE id=?').bind(body.slice(0, 300), nowIso(), lead.id).run();
   return lead;
+}
+
+/* Mensagens que chegam (ponte do QR Code ou API oficial da Meta) */
+export async function saveInbound(env, acc, list) {
+  const x = { messages: list };
+    let saved = 0;
+    for (const msg of (Array.isArray(x.messages) ? x.messages : []).slice(0, 60)) {
+      const phone = digits(msg.phone);
+      const body = clean(msg.body, 4000);
+      if (!phone || !body || !msg.wa_id) continue;
+      const fromMe = Boolean(msg.from_me);
+      const old = Boolean(msg.history);
+      const lead = await leadByPhone(env, acc, phone, clean(msg.jid, 120), fromMe ? '' : msg.name);
+      const when = msg.ts ? new Date(Number(msg.ts) * 1000).toISOString() : nowIso();
+      const r = await env.DB.prepare('INSERT OR IGNORE INTO messages(lead_id,direction,body,status,wa_id,created_at) VALUES(?,?,?,?,?,?)')
+        .bind(lead.id, fromMe ? 'out' : 'in', body, fromMe ? 'sent' : 'received', clean(msg.wa_id, 120), when).run();
+      if (!r.meta.changes) continue;
+      saved++;
+      await env.DB.prepare(`UPDATE leads SET
+        last_message=CASE WHEN last_at IS NULL OR ?>=last_at THEN ? ELSE last_message END,
+        last_at=CASE WHEN last_at IS NULL OR ?>=last_at THEN ? ELSE last_at END,
+        unread=unread+?,
+        stage=CASE WHEN stage='novo' AND ?=1 THEN 'conversa' ELSE stage END WHERE id=?`)
+        .bind(when, body.slice(0, 300), when, when, fromMe || old ? 0 : 1, fromMe ? 1 : 0, lead.id).run();
+      if (!fromMe) await env.DB.prepare(`UPDATE leads SET last_in_at=CASE WHEN last_in_at IS NULL OR ?>last_in_at THEN ? ELSE last_in_at END,
+        followup_count=CASE WHEN ? THEN followup_count ELSE 0 END WHERE id=?`).bind(when, when, old ? 1 : 0, lead.id).run();
+      // Robô de respostas automáticas: só mensagem nova de contato (nunca histórico nem nossa)
+      if (!fromMe && !old && !lead.jid.endsWith('@g.us')) {   // robô e agenda nunca respondem em grupo
+        try { await confirmByReply(env, acc, lead.id, body); } catch (e) { console.error('agenda', e); }
+        try { await onIncoming(env, acc, { phone: lead.phone, name: lead.name || clean(msg.name, 150), body }, (to, text) => queueMessage(env, acc, to, text)); }
+        catch (e) { console.error('robo', e); }
+      }
+    }
+  return saved;
 }
 
 async function input(req) {
@@ -113,35 +153,7 @@ export async function bridgeApi(req, env, url) {
 
   if (p === '/api/bridge/inbound' && m === 'POST') {
     const x = await input(req);
-    let saved = 0;
-    for (const msg of (Array.isArray(x.messages) ? x.messages : []).slice(0, 60)) {
-      const phone = digits(msg.phone);
-      const body = clean(msg.body, 4000);
-      if (!phone || !body || !msg.wa_id) continue;
-      const fromMe = Boolean(msg.from_me);
-      const old = Boolean(msg.history);
-      const lead = await leadByPhone(env, acc, phone, clean(msg.jid, 120), fromMe ? '' : msg.name);
-      const when = msg.ts ? new Date(Number(msg.ts) * 1000).toISOString() : nowIso();
-      const r = await env.DB.prepare('INSERT OR IGNORE INTO messages(lead_id,direction,body,status,wa_id,created_at) VALUES(?,?,?,?,?,?)')
-        .bind(lead.id, fromMe ? 'out' : 'in', body, fromMe ? 'sent' : 'received', clean(msg.wa_id, 120), when).run();
-      if (!r.meta.changes) continue;
-      saved++;
-      await env.DB.prepare(`UPDATE leads SET
-        last_message=CASE WHEN last_at IS NULL OR ?>=last_at THEN ? ELSE last_message END,
-        last_at=CASE WHEN last_at IS NULL OR ?>=last_at THEN ? ELSE last_at END,
-        unread=unread+?,
-        stage=CASE WHEN stage='novo' AND ?=1 THEN 'conversa' ELSE stage END WHERE id=?`)
-        .bind(when, body.slice(0, 300), when, when, fromMe || old ? 0 : 1, fromMe ? 1 : 0, lead.id).run();
-      if (!fromMe) await env.DB.prepare(`UPDATE leads SET last_in_at=CASE WHEN last_in_at IS NULL OR ?>last_in_at THEN ? ELSE last_in_at END,
-        followup_count=CASE WHEN ? THEN followup_count ELSE 0 END WHERE id=?`).bind(when, when, old ? 1 : 0, lead.id).run();
-      // Robô de respostas automáticas: só mensagem nova de contato (nunca histórico nem nossa)
-      if (!fromMe && !old && !lead.jid.endsWith('@g.us')) {   // robô e agenda nunca respondem em grupo
-        try { await confirmByReply(env, acc, lead.id, body); } catch (e) { console.error('agenda', e); }
-        try { await onIncoming(env, acc, { phone: lead.phone, name: lead.name || clean(msg.name, 150), body }, (to, text) => queueMessage(env, acc, to, text)); }
-        catch (e) { console.error('robo', e); }
-      }
-    }
-    return json({ ok: true, saved });
+    return json({ ok: true, saved: await saveInbound(env, acc, x.messages) });
   }
 
   if (p === '/api/bridge/outbox' && m === 'GET') {
@@ -244,6 +256,8 @@ export async function crmApi(req, env, url, acc, helpers) {
   const cat = await catalogApi(req, env, url, acc, input);
   if (cat) return cat;
 
+  const cloud = await cloudApi(req, env, url, acc, input);
+  if (cloud) return cloud;
   if (p === '/api/whatsapp' && m === 'GET') return json(await waState(env, acc));
   // Botão "Desconectar este WhatsApp": a ponte sai da conta e mostra um QR Code novo para ligar outro número
   if (p === '/api/whatsapp/logout' && m === 'POST') {
@@ -335,7 +349,7 @@ export async function crmApi(req, env, url, acc, helpers) {
     return json({ ok: true, id: r.meta.last_row_id }, 201);
   }
 
-  const lm = p.match(/^\/api\/leads\/(\d+)(\/messages|\/client|\/media|\/pix|\/catalogo\/\d+)?$/);
+  const lm = p.match(/^\/api\/leads\/(\d+)(\/messages|\/client|\/media|\/pix|\/template|\/catalogo\/\d+)?$/);
   if (!lm) return null;
   const lead = await leadById(env, acc, Number(lm[1]));
   if (!lead) return fail('Contato não encontrado.', 404);
@@ -366,7 +380,7 @@ export async function crmApi(req, env, url, acc, helpers) {
   }
 
   if (lm[2] === '/messages' && m === 'GET') {
-    const r = await env.DB.prepare(`SELECT * FROM (SELECT m.id,m.direction,m.body,m.status,m.created_at,m.media_id,md.mime AS media_mime,md.name AS media_name,
+    const r = await env.DB.prepare(`SELECT * FROM (SELECT m.id,m.direction,m.body,m.status,m.error,m.created_at,m.media_id,md.mime AS media_mime,md.name AS media_name,
       CASE WHEN m.media_id IS NOT NULL AND md.id IS NULL THEN 1 ELSE 0 END AS media_gone
       FROM messages m LEFT JOIN media md ON md.id=m.media_id WHERE m.lead_id=? ORDER BY m.created_at DESC, m.id DESC LIMIT 300) ORDER BY created_at, id`).bind(lead.id).all();
     for (const x of r.results) if (x.media_id && !x.media_gone) x.media_kind = kindOf(x.media_mime);
@@ -384,6 +398,12 @@ export async function crmApi(req, env, url, acc, helpers) {
     await env.DB.prepare("UPDATE leads SET last_message=?,last_at=?,stage=CASE WHEN stage='novo' THEN 'conversa' ELSE stage END WHERE id=?")
       .bind(text.slice(0, 300), nowIso(), lead.id).run();
     return json({ ok: true });
+  }
+
+  // Modelo aprovado da API oficial (para quando passaram 24 horas)
+  if (lm[2] === '/template' && m === 'POST') {
+    try { await sendTemplate(env, acc, lead, await input(req)); } catch (e) { return fail(e.message); }
+    return json({ ok: true }, 201);
   }
 
   // Pix e Cobrar pelo clipe (04/12/2026): manda o copia e cola do Pix da conta, com ou sem valor

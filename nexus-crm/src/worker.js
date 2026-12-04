@@ -6,6 +6,7 @@ import { planApi, planInfo, mpWebhook, runPlanChecks, validDate } from './plano.
 import { ensureSchema } from './esquema.js';
 import { runAgendaReminders } from './agenda.js';
 import { cleanOldMedia } from './midia.js';
+import { metaWebhook, cloudFlush, runCloud } from './meta.js';
 const enc = new TextEncoder();
 const json = (data, status=200) => new Response(JSON.stringify(data), {status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 const error = (message,status=400) => json({error:message},status);
@@ -199,7 +200,7 @@ async function api(req, env, url) {
     const ch = await charge(env, acc, c), link = `${url.origin}/pagar/${ch.public_token}`, phone = c.whatsapp.startsWith('55') ? c.whatsapp : '55' + c.whatsapp;
     const msg = `Olá ${c.name}, sua mensalidade de ${currency(ch.amount)} vence dia ${ch.due_date.slice(8, 10)}. Para pagar pelo Pix, acesse: ${link}`;
     let sent = false;
-    if ((await waState(env, acc)).state === 'online') { await queueMessage(env, acc, c.whatsapp, msg); sent = true; }
+    if ((await waState(env, acc)).state === 'online') { await queueMessage(env, acc, c.whatsapp, msg); sent = true; try { await cloudFlush(env, acc); } catch {} }
     return json({ charge: ch, payment_url: link, message: msg, sent, whatsapp_url: `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` });
   }
   const pm = p.match(/^\/api\/clients\/(\d+)\/paid$/);
@@ -234,7 +235,11 @@ async function api(req, env, url) {
   const crm = await crmApi(req, env, url, acc, { validClient,
     // Pix e Cobrar pelo clipe da conversa (04/12/2026)
     pixFor: async (cents, txid) => { const cfg = await settings(env, acc); return { code: pix(cfg, cents, txid), key: cfg.pix_key, name: cfg.receiver_name, currency }; } });
-  if (crm) return crm;
+  if (crm) {
+    // API oficial: manda na hora o que acabou de entrar na fila
+    if (req.method !== 'GET' && crm.ok) { try { await cloudFlush(env, acc); } catch (e) { console.error('cloud', e?.message); } }
+    return crm;
+  }
   return error('Rota não encontrada.', 404);
 }
 
@@ -249,6 +254,7 @@ const exported = {
     ctx.waitUntil(runFollowup(env).catch(e => console.error('followup', e)));
     ctx.waitUntil(runReminders(env, reminderHelpers).catch(e => console.error('lembretes', e)));
     ctx.waitUntil(runPlanChecks(env).catch(e => console.error('plano', e)));
+    ctx.waitUntil(new Promise(r => setTimeout(r, 5000)).then(() => runCloud(env)).catch(e => console.error('cloud', e)));
   },
   /* Velocidade (04/12/2026): o banco só é conferido quando falta coluna/tabela (antes era em todo pedido) */
   async fetch(req, env) {
@@ -263,13 +269,18 @@ const exported = {
   async handle(req, env) {
     const url = new URL(req.url), p = url.pathname;
     try {
+      // Webhook da API oficial da Meta (cada conta tem o próprio endereço secreto)
+      if (p.startsWith('/api/meta/webhook/')) return await metaWebhook(req, env, url);
       if (p.startsWith('/api/bridge/')) return await bridgeApi(req, env, url);
       // Aviso de pagamento do Mercado Pago (sem login; o status é conferido na API dele)
       if (p === '/api/mp/webhook' && req.method === 'POST') return await mpWebhook(req, env, url);
       // Servidor da ponte 24h: pega a lista de contas ativas para ligar o WhatsApp de cada uma
       if (p === '/api/ponte-servidor/contas' && req.method === 'GET') {
         if (!env.ADMIN_PASSWORD || !equal(req.headers.get('x-server-key') || '', await serverKey(env))) return error('Chave do servidor inválida.', 401);
-        const r = await env.DB.prepare('SELECT id, bridge_key FROM accounts WHERE active=1 ORDER BY id').all();
+        // Conta na API oficial da Meta não usa a ponte do QR Code
+        let r;
+        try { r = await env.DB.prepare("SELECT id, bridge_key FROM accounts WHERE active=1 AND COALESCE(wa_mode,'qr')<>'cloud' ORDER BY id").all(); }
+        catch { r = await env.DB.prepare('SELECT id, bridge_key FROM accounts WHERE active=1 ORDER BY id').all(); }
         return json({ accounts: r.results });
       }
       if (p.startsWith('/api/')) return await api(req, env, url);

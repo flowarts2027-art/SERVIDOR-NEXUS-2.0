@@ -10,6 +10,17 @@ const COLUMNS = [
   "ALTER TABLE leads ADD COLUMN source TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE accounts ADD COLUMN wa_logout INTEGER NOT NULL DEFAULT 0",
   "ALTER TABLE accounts ADD COLUMN wa_phone TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE messages ADD COLUMN error TEXT",
+  "ALTER TABLE accounts ADD COLUMN wa_mode TEXT NOT NULL DEFAULT 'qr'",
+  "ALTER TABLE accounts ADD COLUMN cloud_phone_id TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE accounts ADD COLUMN cloud_waba_id TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE accounts ADD COLUMN cloud_token TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE accounts ADD COLUMN cloud_secret TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE accounts ADD COLUMN cloud_verify TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE accounts ADD COLUMN cloud_hook TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE accounts ADD COLUMN cloud_ok INTEGER NOT NULL DEFAULT 0",
+  "ALTER TABLE accounts ADD COLUMN cloud_number TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE accounts ADD COLUMN cloud_name TEXT NOT NULL DEFAULT ''",
 ];
 const TABLES = [
   `CREATE TABLE IF NOT EXISTS media (
