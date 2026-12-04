@@ -707,7 +707,7 @@
           refreshing = 0;
           if (refreshAgain) { refreshAgain = false; timer = setTimeout(refresh, 0); }
           else if (['funil','conversas','whatsapp','tarefas','agenda'].includes(view))
-            timer = setTimeout(refresh, view === 'whatsapp' ? 3000 : view === 'tarefas' || view === 'agenda' ? 30000 : 3000);
+            timer = setTimeout(refresh, view === 'whatsapp' ? 3000 : view === 'tarefas' || view === 'agenda' ? 30000 : 4000);
         }
       }
     }

@@ -1535,3 +1535,8 @@ frequencia: "1 post por dia bem feito vale mais que 3 fracos; os 3 de hoje segue
 - Menu: "Contas" virou **Meus clientes** e foi para o topo; menu rola em tela pequena.
 - Testes do CRM: 36/36 (novo `test/midia-agenda.test.mjs`). Depois do merge: enviar o `ponte/index.js` novo para a Square Cloud (Arquivos > Enviar arquivos, raiz, reiniciar).
 - 04/12 12h40 (mesmo PR): **grupos do WhatsApp** entram no CRM. A ponte manda a lista de grupos ao conectar (`/api/bridge/groups`) e as mensagens de grupo ("Fulano: texto"); a conversa do grupo tem o nome do grupo (atualiza se mudar), dá para achar na pesquisa e responder; fica fora do funil de Leads; robô, agenda e follow-up nunca mandam em grupo. Testes 37/37.
+
+## 04/12/2026 (13h) — Claude: CRM — lentidão e mensagem que não chega
+- Rodrigo: "digito, envio e não chega, está lento". Achado nos logs da ponte (Square Cloud): `Erro ao buscar fotos/nomes: CRM respondeu 500`. Causa: em `/api/bridge/info`, juntar o contato de número escondido (@lid) com o do telefone real batia no UNIQUE(lead_id, wa_id) e derrubava o lote inteiro; os contatos @lid nunca viravam telefone e o envio ia para o @lid (marca enviado, não chega). Corrigido: `UPDATE OR IGNORE` + apaga as sobras, cada contato num try/catch.
+- Velocidade: `ensureSchema` saiu de todo pedido (só roda se der "no such column/table", e no cron); `placement = smart` no wrangler.toml (Worker perto do D1, que fica na América do Norte: /api/leads levava ~700 ms); conversa atualiza a cada 4 s; a ponte busca a versão do WhatsApp Web uma vez só.
+- Testes 37/37. PR para `crm-deploy`. Depois do merge: subir o `ponte/index.js` novo na Square Cloud (já com mídia, tracinhos e grupos do PR #714).
