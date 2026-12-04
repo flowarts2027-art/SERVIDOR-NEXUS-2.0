@@ -194,6 +194,7 @@ async function onMessages({ messages, type }) {
 function mediaInfo(m) {
   const x = m.message || {};
   const inner = x.ephemeralMessage?.message || x.viewOnceMessage?.message || x.viewOnceMessageV2?.message || x.documentWithCaptionMessage?.message || x;
+  if (inner.contactMessage?.vcard) return { mime: 'text/vcard', name: inner.contactMessage.displayName || '', size: 0, vcard: inner.contactMessage.vcard };
   for (const k of ['imageMessage', 'videoMessage', 'audioMessage', 'documentMessage', 'stickerMessage']) {
     const v = inner[k];
     if (v) return { mime: String(v.mimetype || (k === 'stickerMessage' ? 'image/webp' : 'application/octet-stream')).split(';')[0], name: v.fileName || '', size: Number(v.fileLength?.low ?? v.fileLength) || 0 };
@@ -203,11 +204,43 @@ function mediaInfo(m) {
 async function uploadMedia(m) {
   const info = mediaInfo(m);
   if (!info || (info.size && info.size > MAX_MEDIA)) return;
+  if (info.vcard) {   // contato recebido: guarda o cartão para o CRM mostrar o número
+    try { await crm('/api/bridge/media', 'POST', { wa_id: m.key.id, mime: info.mime, name: info.name, data: Buffer.from(info.vcard).toString('base64') }); } catch (e) { log('Contato:', e.message); }
+    return;
+  }
   try {
     const buf = await downloadMediaMessage(m, 'buffer', {}, { logger: pino({ level: 'silent' }), reuploadRequest: sock.updateMediaMessage });
     if (!buf?.length || buf.length > MAX_MEDIA) return;
     await crm('/api/bridge/media', 'POST', { wa_id: m.key.id, mime: info.mime, name: info.name, data: buf.toString('base64') });
   } catch (e) { log('Não consegui baixar o arquivo:', e.message); }
+}
+
+/* Áudio gravado no CRM (04/12/2026): o WhatsApp só toca como "áudio de voz" em OGG/Opus.
+   O Chrome grava em WebM, então a ponte converte com o ffmpeg. Sem ffmpeg, vai como arquivo de áudio. */
+function toOgg(buf) {
+  let bin = null;
+  try { bin = require('ffmpeg-static'); } catch {}
+  if (!bin) return Promise.resolve(null);
+  return new Promise(resolve => {
+    const { spawn } = require('child_process');
+    const p = spawn(bin, ['-hide_banner', '-loglevel', 'error', '-i', 'pipe:0', '-vn', '-ac', '1', '-c:a', 'libopus', '-b:a', '32k', '-f', 'ogg', 'pipe:1']);
+    const out = [];
+    p.stdout.on('data', d => out.push(d));
+    p.on('error', () => resolve(null));
+    p.on('close', code => resolve(code === 0 && out.length ? Buffer.concat(out) : null));
+    p.stdin.on('error', () => {});
+    p.stdin.end(buf);
+    setTimeout(() => { try { p.kill(); } catch {} }, 60000);
+  });
+}
+async function audioContent(buf, mime) {
+  if (/ogg/.test(mime)) return { audio: buf, mimetype: 'audio/ogg; codecs=opus', ptt: true };
+  if (/webm/.test(mime)) {
+    const ogg = await toOgg(buf);
+    if (ogg) return { audio: ogg, mimetype: 'audio/ogg; codecs=opus', ptt: true };
+    log('Sem ffmpeg: o áudio vai como arquivo.');
+  }
+  return { audio: buf, mimetype: mime.split(';')[0] };
 }
 
 /* Tracinhos (04/12/2026): 2 = enviado, 3 = entregue, 4/5 = lido. Junta e manda ao CRM a cada 3 s. */
@@ -261,7 +294,8 @@ async function sendQueue() {
           const caption = m.caption || undefined;
           if (f.kind === 'image') content = { image: buf, caption, mimetype: f.mime };
           else if (f.kind === 'video') content = { video: buf, caption, mimetype: f.mime };
-          else if (f.kind === 'audio') content = { audio: buf, mimetype: f.mime, ptt: /ogg|opus/.test(f.mime) };
+          else if (f.kind === 'audio') content = await audioContent(buf, f.mime);
+          else if (f.kind === 'contact') content = { contacts: { displayName: f.name || 'Contato', contacts: [{ vcard: buf.toString('utf8') }] } };
           else content = { document: buf, mimetype: f.mime, fileName: f.name || 'arquivo', caption };
         }
         const res = await sock.sendMessage(to, content);

@@ -10,12 +10,14 @@ const clean = (v, n = 255) => String(v ?? '').trim().slice(0, n);
 
 export function kindOf(mime) {
   const m = String(mime || '').toLowerCase();
+  if (m.startsWith('text/vcard') || m.startsWith('text/x-vcard')) return 'contact';
   if (m.startsWith('image/')) return 'image';
   if (m.startsWith('video/')) return 'video';
   if (m.startsWith('audio/')) return 'audio';
   return 'document';
 }
 export function labelOf(kind, name = '') {
+  if (kind === 'contact') return '👤 Contato' + (name ? ': ' + name : '');
   return { image: '📷 Foto', video: '🎬 Vídeo', audio: '🎤 Áudio' }[kind] || ('📄 Documento' + (name ? ': ' + name : ''));
 }
 export function fromBase64(b64) {

@@ -257,7 +257,22 @@
     #compose #tplBtn:hover { background: #e1e4e7 }
     /* 04/12/2026: anexo, tracinhos, mídia, agenda */
     #compose #attachBtn { background: transparent; border: 0; color: #54656f; font-size: 22px; width: 46px; height: 46px; padding: 0; border-radius: 50% }
-    #compose #attachBtn:hover { background: #e1e4e7 }
+    #compose #attachBtn:hover, #compose #micBtn:hover { background: #e1e4e7 }
+    #compose #micBtn { background: transparent; border: 0; color: #54656f; font-size: 22px; width: 46px; height: 46px; padding: 0; border-radius: 50% }
+    #attachMenu { position: absolute; bottom: 70px; left: 3.6rem; z-index: 6; background: white; border-radius: 14px; box-shadow: 0 10px 30px #0003; padding: .5rem; display: grid; gap: 2px; min-width: 230px }
+    #attachMenu button { display: flex; align-items: center; gap: .8rem; width: 100%; border: 0; background: transparent; border-radius: 8px; padding: .65rem .8rem; font-size: 16px; min-height: 0; text-align: left }
+    #attachMenu button:hover { background: #f0f2f5 }
+    #attachMenu .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 17px }
+    #recBar { display: flex; align-items: center; gap: .8rem; flex: 1; font-size: 17px; background: white; border-radius: 8px; padding: .5rem .9rem; min-height: 42px }
+    #recBar .dot { width: 12px; height: 12px; border-radius: 50%; background: #e5483f; animation: pisca 1s infinite }
+    @keyframes pisca { 50% { opacity: .2 } }
+    #compose #recCancel { background: transparent; border: 0; color: #e5483f; font-size: 15px; width: auto; height: 40px; padding: 0 .6rem; border-radius: 8px }
+    .contact-card { display: flex; align-items: center; gap: .6rem; padding: .4rem .2rem .5rem; border-bottom: 1px solid #0000001a; margin-bottom: .3rem; min-width: 220px }
+    .contact-card .av { width: 40px; height: 40px; border-radius: 50%; background: #dfe5e7; display: grid; place-items: center; font-size: 20px }
+    .contact-card a { font-size: 14px }
+    .pick-list { max-height: 45vh; overflow-y: auto; display: grid; gap: 2px; margin: .5rem 0 }
+    .pick-list button { text-align: left; border: 0; background: #f7f8fa; border-radius: 8px; padding: .55rem .8rem; min-height: 0; font-size: 15px }
+    .pick-list button:hover { background: #e9edef }
     #nav { overflow-y: auto; scrollbar-width: thin }
     .ticks { font-size: 13px; margin-left: .35rem; color: #8696a0; letter-spacing: -2px; font-weight: bold }
     .ticks.read { color: #34b7f1 }
@@ -325,12 +340,20 @@
             <div id="emptyChat" class="empty-chat"><div><img src="/assets/logo.png" alt=""><h2>Nexus CRM</h2><p>Escolha uma conversa na lista para começar.</p></div></div>
             <div id="messages" aria-label="Mensagens"></div>
             <div id="tplMenu" hidden></div>
+            <div id="attachMenu" hidden>
+              <button type="button" data-kind="doc"><span class="ic" style="background:#7f66ff">📄</span>Documento</button>
+              <button type="button" data-kind="photo"><span class="ic" style="background:#007bfc">🖼️</span>Fotos e vídeos</button>
+              <button type="button" data-kind="audio"><span class="ic" style="background:#fa6533">🎧</span>Áudio</button>
+              <button type="button" data-kind="contact"><span class="ic" style="background:#009de2">👤</span>Contato</button>
+            </div>
             <form id="compose" hidden>
               <button type="button" id="tplBtn" title="Mensagens prontas" aria-label="Mensagens prontas">⚡</button>
               <button type="button" id="attachBtn" title="Enviar foto, vídeo, áudio ou arquivo" aria-label="Enviar foto, vídeo, áudio ou arquivo">📎</button>
               <input type="file" id="attachInput" hidden accept="image/*,video/*,audio/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip">
-              <label>Mensagem<textarea id="draft" rows="2" required placeholder="Digite e aperte Enter para enviar (Shift+Enter pula linha)"></textarea></label>
-              <button class="primary">Enviar</button>
+              <div id="recBar" hidden><span class="dot"></span><span id="recTime">0:00</span><span class="muted">Gravando áudio…</span><button type="button" id="recCancel">Cancelar</button></div>
+              <label id="draftLabel">Mensagem<textarea id="draft" rows="2" required placeholder="Digite e aperte Enter para enviar (Shift+Enter pula linha)"></textarea></label>
+              <button type="button" id="micBtn" title="Gravar áudio" aria-label="Gravar áudio">🎤</button>
+              <button class="primary" id="sendBtn">Enviar</button>
             </form>
           </section>
           <aside class="details">
@@ -1065,6 +1088,13 @@
       if (m.media_kind === 'image') { const i = el('img',null,'media'); i.src = url; i.alt = 'Foto'; i.loading = 'lazy'; i.onclick = () => window.open(url,'_blank','noopener'); return i; }
       if (m.media_kind === 'video') { const v = el('video',null,'media'); v.src = url; v.controls = true; v.preload = 'metadata'; return v; }
       if (m.media_kind === 'audio') { const a = el('audio'); a.src = url; a.controls = true; a.preload = 'none'; return a; }
+      if (m.media_kind === 'contact') {
+        const c = el('div',null,'contact-card'), av = el('span','👤','av'), info = el('div');
+        info.append(el('strong',m.media_name || 'Contato'), el('br'));
+        const link = el('a','Ver número'); link.href = '#';
+        link.onclick = ev => { ev.preventDefault(); fetch(url).then(r => r.text()).then(t => { const tel = (t.match(/waid=(\d+)/) || t.match(/TEL[^:]*:\+?([\d ()-]+)/) || [])[1] || ''; link.replaceWith(el('span', tel ? fmtPhone(tel.replace(/\D/g,'')) : 'sem número','muted')); }).catch(() => {}); };
+        info.append(link); c.append(av, info); return c;
+      }
       const a = el('a','📄 ' + (m.media_name || 'Abrir arquivo'),'file'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
     }
     function renderMessages(messages) {
@@ -1077,7 +1107,7 @@
         item.setAttribute('aria-label',m.direction === 'out' ? 'Mensagem enviada' : 'Mensagem recebida');
         if (m.media_kind) item.append(mediaNode(m));
         else if (m.media_gone) item.append(el('p','(arquivo não está mais disponível)','muted'));
-        const label = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento)/.test(m.body) && m.media_kind;
+        const label = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento|👤 Contato)/.test(m.body) && m.media_kind;
         if (!label) item.append(el('p',m.body,'wrap'));
         const t = el('time',dateText(m.created_at));
         if (m.direction === 'out') t.append(ticks(m.status));
@@ -1384,7 +1414,79 @@
       const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
       return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'});
     }
-    $('attachBtn').onclick = () => { if (selected) $('attachInput').click(); };
+    // Menu do clipe, igual ao WhatsApp Web (04/12/2026)
+    const ACCEPT = {doc:'*/*', photo:'image/*,video/*', audio:'audio/*'};
+    $('attachBtn').onclick = e => { e.stopPropagation(); if (selected) $('attachMenu').hidden = !$('attachMenu').hidden; };
+    document.addEventListener('click', e => { if (!$('attachMenu').hidden && !$('attachMenu').contains(e.target)) $('attachMenu').hidden = true; });
+    $('attachMenu').querySelectorAll('button').forEach(b => b.onclick = () => {
+      $('attachMenu').hidden = true;
+      if (b.dataset.kind === 'contact') return contactPicker();
+      $('attachInput').accept = ACCEPT[b.dataset.kind]; $('attachInput').click();
+    });
+    // Contato: escolhe um contato do CRM ou digita nome e número; vai como cartão de contato do WhatsApp
+    function vcard(name, phone) {
+      const d = String(phone).replace(/\D/g,''), full = d.length === 10 || d.length === 11 ? '55' + d : d;
+      return 'BEGIN:VCARD\nVERSION:3.0\nFN:' + name.replace(/[\r\n]/g,' ') + '\nTEL;type=CELL;type=VOICE;waid=' + full + ':+' + full + '\nEND:VCARD';
+    }
+    const b64text = t => { const u = new TextEncoder().encode(t); let s = ''; for (const c of u) s += String.fromCharCode(c); return btoa(s); };
+    async function sendContact(name, phone) {
+      const id = selected; if (!id) return;
+      const digits = String(phone).replace(/\D/g,'');
+      if (!name.trim() || digits.length < 10) throw new Error('Escreva o nome e o WhatsApp com DDD.');
+      await api(path('leads',id) + '/media','POST',{name:name.trim(), mime:'text/vcard', data:b64text(vcard(name.trim(), digits))});
+      if ($('modal').open) $('modal').close();
+      notice('Contato na fila de envio.'); messageSnapshot = ''; if (page === 'conversas') refresh();
+    }
+    function contactPicker() {
+      const box = modal('Enviar contato'), q = el('input'); q.type = 'search'; q.placeholder = 'Pesquisar contato do CRM';
+      const list = el('div',null,'pick-list');
+      const draw = () => {
+        const t = normalize(q.value);
+        const items = leads.filter(l => phoneOf(l) && !isGroup(l) && (normalize(l.name).includes(t) || String(l.phone).includes(t.replace(/\D/g,'') || '#'))).slice(0,30);
+        list.replaceChildren(...items.map(l => button(nameOf(l) + ' · ' + fmtPhone(phoneOf(l)), () => sendContact(l.name || fmtPhone(phoneOf(l)), phoneOf(l)))));
+        if (!items.length) list.append(el('p','Nenhum contato encontrado. Digite abaixo.','muted'));
+      };
+      q.oninput = draw; draw();
+      const form = el('form'); form.append(el('h3','Ou digite o contato'));
+      field(form,'Nome','name','text',true); field(form,'WhatsApp com DDD','phone','tel',true);
+      formButton(form,'Enviar contato');
+      submit(form, async () => { const d = values(form); await sendContact(d.name, d.phone); });
+      box.append(q, list, form); q.focus();
+    }
+    // Gravar áudio (até 5 minutos). A ponte transforma em áudio de voz do WhatsApp.
+    let rec = null, recChunks = [], recStart = 0, recTimer = 0, recSend = false;
+    function recUI(on) {
+      $('recBar').hidden = !on; $('draftLabel').hidden = on; $('attachBtn').hidden = on; $('tplBtn').hidden = on;
+      $('micBtn').textContent = on ? '⏹️' : '🎤'; $('micBtn').title = on ? 'Parar e enviar' : 'Gravar áudio';
+    }
+    async function startRec() {
+      if (!selected) return;
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('Este navegador não grava áudio. Use o Chrome.');
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const type = MediaRecorder.isTypeSupported('audio/ogg;codecs=opus') ? 'audio/ogg;codecs=opus' : 'audio/webm;codecs=opus';
+      rec = new MediaRecorder(stream, {mimeType:type, audioBitsPerSecond:32000}); recChunks = []; recSend = false;
+      const leadId = selected;
+      rec.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+      rec.onstop = () => run($('micBtn'), async () => {
+        stream.getTracks().forEach(t => t.stop()); clearInterval(recTimer); recUI(false);
+        if (!recSend || !recChunks.length) return;
+        const blob = new Blob(recChunks, {type});
+        if (blob.size > MAX_FILE) throw new Error('Áudio grande demais. Grave até 5 minutos.');
+        notice('Enviando áudio…');
+        await api(path('leads',leadId) + '/media','POST',{name:'audio.' + (type.includes('ogg') ? 'ogg' : 'webm'), mime:type, data:await readB64(blob)});
+        notice('Áudio na fila de envio.'); messageSnapshot = ''; if (page === 'conversas') refresh();
+      });
+      rec.start(1000); recStart = Date.now(); recUI(true);
+      recTimer = setInterval(() => {
+        const s = Math.floor((Date.now() - recStart) / 1000); $('recTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2,'0');
+        if (s >= 300) { recSend = true; rec.stop(); }
+      }, 500);
+    }
+    $('micBtn').onclick = () => {
+      if (rec && rec.state === 'recording') { recSend = true; rec.stop(); return; }
+      run($('micBtn'), startRec);
+    };
+    $('recCancel').onclick = () => { if (rec && rec.state === 'recording') { recSend = false; rec.stop(); } };
     $('attachInput').onchange = () => run($('attachBtn'), async () => {
       let file = $('attachInput').files[0]; $('attachInput').value = '';
       if (!file || !selected) return;

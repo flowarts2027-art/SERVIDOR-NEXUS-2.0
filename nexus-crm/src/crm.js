@@ -150,7 +150,7 @@ export async function bridgeApi(req, env, url) {
     const rows = await env.DB.prepare(`SELECT m.id, m.body, m.media_id, md.mime AS media_mime, md.name AS media_name, l.phone, l.jid
       FROM messages m JOIN leads l ON l.id=m.lead_id LEFT JOIN media md ON md.id=m.media_id
       WHERE l.account_id=? AND m.direction='out' AND m.status='pending' ORDER BY m.id LIMIT 10`).bind(acc).all();
-    for (const r of rows.results) if (r.media_id) { r.media_kind = kindOf(r.media_mime); r.caption = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento)/.test(r.body) ? '' : r.body; }
+    for (const r of rows.results) if (r.media_id) { r.media_kind = kindOf(r.media_mime); r.caption = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento|👤 Contato)/.test(r.body) ? '' : r.body; }
     for (const r of rows.results) await env.DB.prepare("UPDATE messages SET status='sending' WHERE id=?").bind(r.id).run();
     return json({ messages: rows.results });
   }

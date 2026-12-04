@@ -151,3 +151,15 @@ test('grupos: entram com o nome, dá para achar, robô não responde e o envio v
   const out = (await t.bridge(t.key(1), '/api/bridge/outbox')).data.messages;
   assert.equal(out.length, 1); assert.equal(out[0].jid, '120363111222333@g.us');
 });
+
+test('contato e áudio gravado: vão para a fila com o tipo certo', async () => {
+  const t = app(); await master(t);
+  const lead = (await t.call('m', '/api/leads', 'POST', { name: 'Ana', phone: '21999990009' })).data.id;
+  const vc = 'BEGIN:VCARD\nVERSION:3.0\nFN:João Silva\nTEL;type=CELL;waid=5521988887777:+5521988887777\nEND:VCARD';
+  assert.equal((await t.call('m', `/api/leads/${lead}/media`, 'POST', { name: 'João Silva', mime: 'text/vcard', data: Buffer.from(vc).toString('base64') })).status, 201);
+  assert.equal((await t.call('m', `/api/leads/${lead}/media`, 'POST', { name: 'audio.webm', mime: 'audio/webm;codecs=opus', data: Buffer.from('abc').toString('base64') })).status, 201);
+  const out = (await t.bridge(t.key(1), '/api/bridge/outbox')).data.messages;
+  assert.deepEqual(out.map(m => [m.media_kind, m.body, m.caption]), [['contact', '👤 Contato: João Silva', ''], ['audio', '🎤 Áudio', '']]);
+  const f = (await t.bridge(t.key(1), '/api/bridge/media/' + out[1].media_id)).data;
+  assert.equal(f.mime, 'audio/webm;codecs=opus');
+});
