@@ -11,6 +11,7 @@ const clean = (v, n = 255) => String(v ?? '').trim().slice(0, n);
 export function kindOf(mime) {
   const m = String(mime || '').toLowerCase();
   if (m.startsWith('text/vcard') || m.startsWith('text/x-vcard')) return 'contact';
+  if (m === 'application/x-wa-poll') return 'poll';
   if (m.startsWith('image/')) return 'image';
   if (m.startsWith('video/')) return 'video';
   if (m.startsWith('audio/')) return 'audio';
@@ -18,6 +19,7 @@ export function kindOf(mime) {
 }
 export function labelOf(kind, name = '') {
   if (kind === 'contact') return '👤 Contato' + (name ? ': ' + name : '');
+  if (kind === 'poll') return '📊 Enquete' + (name ? ': ' + name : '');
   return { image: '📷 Foto', video: '🎬 Vídeo', audio: '🎤 Áudio' }[kind] || ('📄 Documento' + (name ? ': ' + name : ''));
 }
 export function fromBase64(b64) {
@@ -87,5 +89,6 @@ export async function panelMedia(req, env, url, acc) {
 /* Limpeza diária: arquivos com mais de MEDIA_DAYS dias */
 export async function cleanOldMedia(env) {
   const limit = new Date(Date.now() - MEDIA_DAYS * 86400_000).toISOString();
-  await env.DB.prepare('DELETE FROM media WHERE created_at < ?').bind(limit).run();
+  // fotos do Catálogo nunca são apagadas
+  await env.DB.prepare('DELETE FROM media WHERE created_at < ? AND id NOT IN (SELECT media_id FROM products WHERE media_id IS NOT NULL)').bind(limit).run();
 }

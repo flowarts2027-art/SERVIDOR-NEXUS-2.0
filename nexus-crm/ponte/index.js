@@ -124,6 +124,9 @@ function textOf(m) {
   if (inner.stickerMessage) return '🙂 Figurinha';
   if (inner.locationMessage) return '📍 Localização';
   if (inner.contactMessage) return '👤 Contato: ' + (inner.contactMessage.displayName || '');
+  const poll = inner.pollCreationMessage || inner.pollCreationMessageV2 || inner.pollCreationMessageV3;
+  if (poll) return '📊 Enquete: ' + (poll.name || '') + '\n' + (poll.options || []).map(o => '◻️ ' + o.optionName).join('\n');
+  if (inner.eventMessage) return '📅 Evento: ' + (inner.eventMessage.name || '');
   if (inner.buttonsResponseMessage?.selectedDisplayText) return inner.buttonsResponseMessage.selectedDisplayText;
   if (inner.listResponseMessage?.title) return inner.listResponseMessage.title;
   return '';
@@ -292,7 +295,12 @@ async function sendQueue() {
           const f = await crm('/api/bridge/media/' + m.media_id);
           const buf = Buffer.from(f.data, 'base64');
           const caption = m.caption || undefined;
-          if (f.kind === 'image') content = { image: buf, caption, mimetype: f.mime };
+          if (f.kind === 'image' && f.mime === 'image/webp' && f.name === 'figurinha.webp') content = { sticker: buf };
+          else if (f.kind === 'image') content = { image: buf, caption, mimetype: f.mime };
+          else if (f.kind === 'poll') {
+            const poll = JSON.parse(buf.toString('utf8'));
+            content = { poll: { name: String(poll.name).slice(0, 255), values: poll.options.slice(0, 12).map(String), selectableCount: poll.multiple ? 0 : 1 } };
+          }
           else if (f.kind === 'video') content = { video: buf, caption, mimetype: f.mime };
           else if (f.kind === 'audio') content = await audioContent(buf, f.mime);
           else if (f.kind === 'contact') content = { contacts: { displayName: f.name || 'Contato', contacts: [{ vcard: buf.toString('utf8') }] } };

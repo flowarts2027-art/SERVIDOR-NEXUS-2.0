@@ -262,6 +262,12 @@
     #attachMenu { position: absolute; bottom: 70px; left: 3.6rem; z-index: 6; background: white; border-radius: 14px; box-shadow: 0 10px 30px #0003; padding: .5rem; display: grid; gap: 2px; min-width: 230px }
     #attachMenu button { display: flex; align-items: center; gap: .8rem; width: 100%; border: 0; background: transparent; border-radius: 8px; padding: .65rem .8rem; font-size: 16px; min-height: 0; text-align: left }
     #attachMenu button:hover { background: #f0f2f5 }
+    #attachMenu { max-height: 70vh; overflow-y: auto }
+    #attachMenu hr { border: 0; border-top: 1px solid var(--line); margin: .3rem 0 }
+    #camVideo { width: 100%; max-height: 55vh; background: #000; border-radius: 8px }
+    .prod { display: grid; grid-template-columns: 64px 1fr auto; gap: .8rem; align-items: center; padding: .6rem .3rem; border-bottom: 1px solid var(--line) }
+    .prod img, .prod .noimg { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #eef1f3; display: grid; place-items: center; font-size: 24px }
+    .prod.off { opacity: .5 }
     #attachMenu .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 17px }
     #recBar { display: flex; align-items: center; gap: .8rem; flex: 1; font-size: 17px; background: white; border-radius: 8px; padding: .5rem .9rem; min-height: 42px }
     #recBar .dot { width: 12px; height: 12px; border-radius: 50%; background: #e5483f; animation: pisca 1s infinite }
@@ -316,6 +322,7 @@
       <button data-page="followup" title="Follow-up"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5M12 7v5l3 2"/></svg></span><span class="lbl">Follow-up</span></button>
       <button data-page="tarefas" title="Tarefas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></span><span class="lbl">Tarefas</span><span id="taskBadge" class="navbadge" hidden></span></button>
       <button data-page="agenda" title="Agenda"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><circle cx="12" cy="15.5" r="2.5"/></svg></span><span class="lbl">Agenda</span><span id="apptBadge" class="navbadge" hidden></span></button>
+      <button data-page="catalogo" title="Catálogo"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg></span><span class="lbl">Catálogo</span></button>
       <button data-page="respostas" title="Mensagens prontas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="lbl">Mensagens prontas</span></button>
       <button data-page="robo" title="Robô de respostas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><span class="lbl">Robô</span></button>
       <button data-page="cobranca" title="Cobrança"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><span class="lbl">Cobrança</span></button>
@@ -343,12 +350,22 @@
             <div id="attachMenu" hidden>
               <button type="button" data-kind="doc"><span class="ic" style="background:#7f66ff">📄</span>Documento</button>
               <button type="button" data-kind="photo"><span class="ic" style="background:#007bfc">🖼️</span>Fotos e vídeos</button>
+              <button type="button" data-kind="camera"><span class="ic" style="background:#ff2e74">📷</span>Câmera</button>
               <button type="button" data-kind="audio"><span class="ic" style="background:#fa6533">🎧</span>Áudio</button>
               <button type="button" data-kind="contact"><span class="ic" style="background:#009de2">👤</span>Contato</button>
+              <button type="button" data-kind="poll"><span class="ic" style="background:#ffbc38">📊</span>Enquete</button>
+              <button type="button" data-kind="event"><span class="ic" style="background:#ff2e74">📅</span>Evento</button>
+              <button type="button" data-kind="sticker"><span class="ic" style="background:#02a698">✨</span>Nova figurinha</button>
+              <hr>
+              <button type="button" data-kind="pix"><span class="ic" style="background:#32bcad">💠</span>Pix</button>
+              <button type="button" data-kind="catalog"><span class="ic" style="background:#54656f">🏪</span>Catálogo</button>
+              <button type="button" data-kind="quick"><span class="ic" style="background:#ffbc38">⚡</span>Resposta rápida</button>
+              <button type="button" data-kind="charge"><span class="ic" style="background:#1663e0">🧾</span>Cobrar</button>
             </div>
             <form id="compose" hidden>
               <button type="button" id="tplBtn" title="Mensagens prontas" aria-label="Mensagens prontas">⚡</button>
               <button type="button" id="attachBtn" title="Enviar foto, vídeo, áudio ou arquivo" aria-label="Enviar foto, vídeo, áudio ou arquivo">📎</button>
+              <input type="file" id="stickerInput" hidden accept="image/*">
               <input type="file" id="attachInput" hidden accept="image/*,video/*,audio/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip">
               <div id="recBar" hidden><span class="dot"></span><span id="recTime">0:00</span><span class="muted">Gravando áudio…</span><button type="button" id="recCancel">Cancelar</button></div>
               <label id="draftLabel">Mensagem<textarea id="draft" rows="2" required placeholder="Digite e aperte Enter para enviar (Shift+Enter pula linha)"></textarea></label>
@@ -430,6 +447,19 @@
             <button class="primary">Salvar lembrete</button>
           </form>
         </details>
+      </section>
+
+      <section id="catalogo" class="stack" hidden style="max-width:52rem">
+        <form id="prodForm" class="panel stack">
+          <h2 id="prodTitle">Novo item do catálogo</h2>
+          <input type="hidden" name="id">
+          <label>Nome do produto ou serviço<input name="name" required maxlength="120"></label>
+          <label>Preço (R$)<input name="price" inputmode="decimal" placeholder="0,00"></label>
+          <label>Descrição<textarea name="description" rows="3" maxlength="1000"></textarea></label>
+          <label>Foto<input name="photo" type="file" accept="image/*"></label>
+          <div class="row"><button class="primary">Salvar item</button><button type="button" id="prodCancel" hidden>Cancelar edição</button></div>
+        </form>
+        <div class="panel" id="prodList"></div>
       </section>
 
       <section id="respostas" class="stack" hidden style="max-width:52rem">
@@ -553,13 +583,14 @@
       agendado: ['Agendado', '#7359a2'], pagamento: ['Pagamento pendente', '#a26c19'],
       pago: ['Pago', '#1f9d5c'], perdido: ['Perdido', '#98524c']
     };
-    const pages = {funil:'Leads', followup:'Follow-up', tarefas:'Tarefas', agenda:'Agenda', respostas:'Mensagens prontas', robo:'Robô de respostas', conversas:'Conversas', cobranca:'Cobrança', whatsapp:'WhatsApp', contas:'Meus clientes do CRM', config:'Configurações'};
+    const pages = {funil:'Leads', followup:'Follow-up', tarefas:'Tarefas', agenda:'Agenda', catalogo:'Catálogo', respostas:'Mensagens prontas', robo:'Robô de respostas', conversas:'Conversas', cobranca:'Cobrança', whatsapp:'WhatsApp', contas:'Meus clientes do CRM', config:'Configurações'};
     const statuses = {pending:'Pendente', awaiting:'Aguardando pagamento', paid:'Pago'};
     const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
     const reais = cents => money.format(Number(cents) / 100);
     const path = (group, id) => '/api/' + group + '/' + encodeURIComponent(String(id));
     let page = '', epoch = 0, timer, controller, session = 0;
     let leads = [], clients = [], today = '', selected = '', dragging = '';
+    let products = [];
     let messageSnapshot = '', boardSnapshot = '', listSnapshot = '', lastQR = '', agCfgLoaded = false;
     let detailDirty = false, refreshAgain = false, refreshing = 0;
     let dialogVersion = 0;
@@ -690,6 +721,9 @@
               if (Number(lead.unread)) { lead.unread = 0; renderContacts(); }
             }
           }
+        } else if (view === 'catalogo') {
+          const r = await api('/api/catalogo','GET',undefined,signal);
+          if (epoch === token) { products = r.products; renderCatalog(); }
         } else if (view === 'agenda') {
           if (!agCfgLoaded) { const c = await api('/api/agenda/config','GET',undefined,signal); if (epoch === token) { fill($('agCfg'), c); $('agCfg').elements.enabled.checked = !!c.enabled; agCfgLoaded = true; } }
           if (!$('agFrom').value) $('agFrom').value = localInput(new Date()).slice(0,10);
@@ -1088,6 +1122,12 @@
       if (m.media_kind === 'image') { const i = el('img',null,'media'); i.src = url; i.alt = 'Foto'; i.loading = 'lazy'; i.onclick = () => window.open(url,'_blank','noopener'); return i; }
       if (m.media_kind === 'video') { const v = el('video',null,'media'); v.src = url; v.controls = true; v.preload = 'metadata'; return v; }
       if (m.media_kind === 'audio') { const a = el('audio'); a.src = url; a.controls = true; a.preload = 'none'; return a; }
+      if (m.media_kind === 'poll') {
+        const c = el('div',null,'contact-card'); c.append(el('span','📊','av'));
+        const info = el('div'); info.append(el('strong','Enquete: ' + (m.media_name || ''))); c.append(info);
+        fetch(url).then(r => r.json()).then(p => { for (const o of p.options || []) info.append(el('div','◻️ ' + o)); }).catch(() => {});
+        return c;
+      }
       if (m.media_kind === 'contact') {
         const c = el('div',null,'contact-card'), av = el('span','👤','av'), info = el('div');
         info.append(el('strong',m.media_name || 'Contato'), el('br'));
@@ -1107,7 +1147,7 @@
         item.setAttribute('aria-label',m.direction === 'out' ? 'Mensagem enviada' : 'Mensagem recebida');
         if (m.media_kind) item.append(mediaNode(m));
         else if (m.media_gone) item.append(el('p','(arquivo não está mais disponível)','muted'));
-        const label = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento|👤 Contato)/.test(m.body) && m.media_kind;
+        const label = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento|👤 Contato|📊 Enquete)/.test(m.body) && m.media_kind;
         if (!label) item.append(el('p',m.body,'wrap'));
         const t = el('time',dateText(m.created_at));
         if (m.direction === 'out') t.append(ticks(m.status));
@@ -1418,10 +1458,131 @@
     const ACCEPT = {doc:'*/*', photo:'image/*,video/*', audio:'audio/*'};
     $('attachBtn').onclick = e => { e.stopPropagation(); if (selected) $('attachMenu').hidden = !$('attachMenu').hidden; };
     document.addEventListener('click', e => { if (!$('attachMenu').hidden && !$('attachMenu').contains(e.target)) $('attachMenu').hidden = true; });
+    const MENU = {
+      contact: () => contactPicker(), camera: () => cameraModal(), poll: () => pollForm(), event: () => eventForm(),
+      sticker: () => $('stickerInput').click(), pix: () => pixForm(false), charge: () => pixForm(true),
+      catalog: () => catalogPicker(), quick: () => run($('tplBtn'), openTplMenu),
+    };
     $('attachMenu').querySelectorAll('button').forEach(b => b.onclick = () => {
       $('attachMenu').hidden = true;
-      if (b.dataset.kind === 'contact') return contactPicker();
+      if (MENU[b.dataset.kind]) return MENU[b.dataset.kind]();
       $('attachInput').accept = ACCEPT[b.dataset.kind]; $('attachInput').click();
+    });
+    async function sendMedia(payload, msg) {
+      const id = selected; if (!id) return;
+      await api(path('leads',id) + '/media','POST',payload);
+      if ($('modal').open) $('modal').close();
+      notice(msg || 'Na fila de envio.'); messageSnapshot = ''; if (page === 'conversas') refresh();
+    }
+    // Câmera: tira a foto pela webcam e envia
+    async function cameraModal() {
+      if (!navigator.mediaDevices?.getUserMedia) return report(new Error('Este navegador não abre a câmera.'));
+      let stream;
+      try { stream = await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720}}); } catch { return report(new Error('Não consegui abrir a câmera. Libere a câmera no navegador.')); }
+      const box = modal('Câmera'), v = el('video'); v.id = 'camVideo'; v.autoplay = true; v.playsInline = true; v.srcObject = stream;
+      const cap = el('input'); cap.placeholder = 'Legenda (opcional)';
+      const stop = () => stream.getTracks().forEach(t => t.stop());
+      const shot = button('📸 Tirar foto e enviar', async () => {
+        const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+        const blob = await new Promise(r => c.toBlob(r,'image/jpeg',0.85)); stop();
+        await sendMedia({name:'foto.jpg', mime:'image/jpeg', data:await readB64(blob), caption:cap.value.trim()}, 'Foto na fila de envio.');
+      },'primary');
+      $('modal').addEventListener('close', stop, {once:true});
+      box.append(v, cap, shot);
+    }
+    // Enquete
+    function pollForm() {
+      const box = modal('Criar enquete'), form = el('form');
+      field(form,'Pergunta','name','text',true);
+      const opts = el('div','', 'stack'); form.append(el('p','Opções (de 2 a 12)','muted'), opts);
+      const addOpt = () => { if (opts.children.length >= 12) return; const i = el('input'); i.name = 'opt'; i.placeholder = 'Opção ' + (opts.children.length + 1); i.oninput = () => { if (i === opts.lastChild && i.value) addOpt(); }; opts.append(i); };
+      addOpt(); addOpt();
+      const multi = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.name = 'multiple'; cb.style.width = '20px'; multi.append(cb, ' Permitir várias respostas'); multi.style.display = 'flex'; multi.style.gap = '.5rem'; form.append(multi);
+      formButton(form,'Enviar enquete'); box.append(form);
+      submit(form, async () => {
+        const options = [...form.querySelectorAll('input[name=opt]')].map(i => i.value.trim()).filter(Boolean);
+        const name = form.elements.name.value.trim();
+        if (options.length < 2) throw new Error('Escreva pelo menos 2 opções.');
+        await sendMedia({name, mime:'application/x-wa-poll', data:b64text(JSON.stringify({name, options, multiple:cb.checked}))}, 'Enquete na fila de envio.');
+      });
+    }
+    // Evento: manda o convite e, se quiser, marca na Agenda
+    function eventForm() {
+      const lead = currentLead(); if (!lead) return;
+      const box = modal('Criar evento'), form = el('form');
+      field(form,'Nome do evento','title','text',true);
+      const when = field(form,'Dia e hora','when','datetime-local',true); when.value = defaultDue();
+      field(form,'Local ou link','place');
+      field(form,'Descrição','desc','textarea');
+      const lab = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = true; cb.style.width = '20px'; lab.append(cb, ' Marcar também na minha Agenda'); lab.style.display = 'flex'; lab.style.gap = '.5rem'; form.append(lab);
+      formButton(form,'Enviar evento'); box.append(form);
+      submit(form, async () => {
+        const d = values(form), dt = new Date(d.when);
+        const text = ['📅 *' + d.title.trim() + '*', '🗓️ ' + dt.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}) + ' às ' + dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), d.place ? '📍 ' + d.place.trim() : '', d.desc ? '\n' + d.desc.trim() : ''].filter(Boolean).join('\n');
+        await api(path('leads',lead.id) + '/messages','POST',{text});
+        if (cb.checked) await saveAppt('/api/agenda','POST',{lead_id:lead.id, name:nameOf(lead), starts_at:dt.toISOString(), minutes:60, title:d.title.trim(), notes:d.place || ''});
+        $('modal').close(); notice('Evento enviado.'); messageSnapshot = ''; refresh(); loadLeadAppts().catch(() => {});
+      });
+    }
+    // Nova figurinha: a imagem vira figurinha 512x512 (WebP)
+    $('stickerInput').onchange = () => run($('attachBtn'), async () => {
+      const file = $('stickerInput').files[0]; $('stickerInput').value = '';
+      if (!file || !selected) return;
+      const img = await createImageBitmap(file), c = document.createElement('canvas'); c.width = c.height = 512;
+      const k = Math.min(512 / img.width, 512 / img.height), w = img.width * k, h = img.height * k;
+      c.getContext('2d').drawImage(img, (512 - w) / 2, (512 - h) / 2, w, h);
+      const blob = await new Promise(r => c.toBlob(r,'image/webp',0.8));
+      if (!blob || blob.type !== 'image/webp') throw new Error('Este navegador não faz figurinha. Use o Chrome.');
+      await sendMedia({name:'figurinha.webp', mime:'image/webp', data:await readB64(blob)}, 'Figurinha na fila de envio.');
+    });
+    // Pix (sem valor) e Cobrar (com valor): usam os dados Pix de Configurações
+    function pixForm(charge) {
+      const lead = currentLead(); if (!lead) return;
+      const box = modal(charge ? 'Cobrar' : 'Enviar Pix'), form = el('form');
+      const v = field(form, charge ? 'Valor (R$)' : 'Valor (R$) — opcional','amount','text',charge); v.inputMode = 'decimal'; v.placeholder = '0,00';
+      if (charge) field(form,'Descrição (ex.: Mensalidade de dezembro)','description');
+      form.append(el('p','O cliente recebe a sua chave Pix e o código Pix copia e cola' + (charge ? ' com o valor.' : '.'),'muted'));
+      formButton(form, charge ? 'Enviar cobrança' : 'Enviar Pix'); box.append(form);
+      submit(form, async () => {
+        const d = values(form);
+        await api(path('leads',lead.id) + '/pix','POST',{amount:brlToCents(d.amount), description:d.description || '', charge});
+        $('modal').close(); notice(charge ? 'Cobrança enviada.' : 'Pix enviado.'); messageSnapshot = ''; refresh();
+      });
+    }
+    // Catálogo pela conversa
+    async function catalogPicker() {
+      const lead = currentLead(); if (!lead) return;
+      const r = await api('/api/catalogo'); products = r.products;
+      const box = modal('Enviar do catálogo'), list = el('div',null,'pick-list');
+      const items = products.filter(p => p.active);
+      list.replaceChildren(...items.map(p => button((p.media_id ? '🖼️ ' : '') + p.name + (p.price ? ' · ' + brl(p.price) : ''), async () => {
+        await api(path('leads',lead.id) + '/catalogo/' + p.id,'POST',{});
+        $('modal').close(); notice('Item do catálogo enviado.'); messageSnapshot = ''; refresh();
+      })));
+      if (!items.length) list.append(el('p','O catálogo está vazio.','muted'));
+      box.append(list, button('Cadastrar itens no Catálogo', async () => { $('modal').close(); go('catalogo'); }));
+    }
+    function renderCatalog() {
+      $('prodList').replaceChildren(...products.map(p => {
+        const row = el('div',null,'prod' + (p.active ? '' : ' off'));
+        if (p.media_id) { const i = el('img'); i.src = '/api/media/' + p.media_id; i.alt = ''; i.loading = 'lazy'; row.append(i); } else row.append(el('span','🏪','noimg'));
+        const mid = el('div'); mid.append(el('strong',p.name), el('p',(p.price ? brl(p.price) : 'Sem preço') + (p.active ? '' : ' · escondido'),'muted')); if (p.description) mid.append(el('p',p.description,'wrap'));
+        const act = el('div',null,'row');
+        act.append(button('Editar', async () => { fill($('prodForm'), {...p, price:p.price ? (p.price/100).toFixed(2).replace('.',',') : '', photo:''}); $('prodTitle').textContent = 'Editar item'; $('prodCancel').hidden = false; $('prodForm').scrollIntoView(); }));
+        act.append(button(p.active ? 'Esconder' : 'Mostrar', async () => { await api(path('catalogo',p.id),'PUT',{...p, active:!p.active}); refresh(); }));
+        act.append(button('Excluir', async () => { if (!confirm('Excluir ' + p.name + '?')) return; await api(path('catalogo',p.id),'DELETE'); notice('Item excluído.'); refresh(); },'danger'));
+        row.append(mid, act); return row;
+      }));
+      if (!products.length) $('prodList').append(el('p','Nenhum item ainda. Cadastre acima e envie pela conversa no clipe 📎 > Catálogo.','muted'));
+    }
+    const resetProd = () => { $('prodForm').reset(); $('prodForm').elements.id.value = ''; $('prodTitle').textContent = 'Novo item do catálogo'; $('prodCancel').hidden = true; };
+    $('prodCancel').onclick = resetProd;
+    submit($('prodForm'), async () => {
+      const f = $('prodForm'), id = f.elements.id.value, file = f.elements.photo.files[0];
+      const data = {name:f.elements.name.value, price:brlToCents(f.elements.price.value), description:f.elements.description.value};
+      if (file) { const img = await shrinkImage(file); if (img.size > MAX_FILE) throw new Error('Foto grande demais.'); data.photo = await readB64(img); data.photo_mime = img.type || 'image/jpeg'; }
+      if (id) await api(path('catalogo',id),'PUT',data); else await api('/api/catalogo','POST',data);
+      notice('Item salvo.'); resetProd(); refresh();
     });
     // Contato: escolhe um contato do CRM ou digita nome e número; vai como cartão de contato do WhatsApp
     function vcard(name, phone) {

@@ -18,7 +18,7 @@ function due(month,day){const [y,m]=month.split('-').map(Number);return `${month
 function emv(id,value){const n=enc.encode(value).length;if(n>99)throw Error('Campo Pix muito longo.');return id+String(n).padStart(2,'0')+value;}
 function crc16(value){let crc=0xffff;for(const b of enc.encode(value)){crc^=b<<8;for(let i=0;i<8;i++)crc=crc&0x8000?((crc<<1)^0x1021)&0xffff:(crc<<1)&0xffff;}return crc.toString(16).toUpperCase().padStart(4,'0');}
 function ascii(s,n){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9 .-]/g,' ').replace(/\s+/g,' ').trim().toUpperCase().slice(0,n);}
-function pix(cfg,cents,txid){if(!cfg.pix_key||!cfg.receiver_name||!cfg.receiver_city)throw Error('Configure os dados Pix.');const account=emv('00','br.gov.bcb.pix')+emv('01',cfg.pix_key);const payload=emv('00','01')+emv('26',account)+emv('52','0000')+emv('53','986')+emv('54',(cents/100).toFixed(2))+emv('58','BR')+emv('59',ascii(cfg.receiver_name,25))+emv('60',ascii(cfg.receiver_city,15))+emv('62',emv('05',txid));const base=payload+'6304';return base+crc16(base);}
+function pix(cfg,cents,txid){if(!cfg.pix_key||!cfg.receiver_name||!cfg.receiver_city)throw Error('Configure os dados Pix.');const account=emv('00','br.gov.bcb.pix')+emv('01',cfg.pix_key);const payload=emv('00','01')+emv('26',account)+emv('52','0000')+emv('53','986')+(cents>0?emv('54',(cents/100).toFixed(2)):'')+emv('58','BR')+emv('59',ascii(cfg.receiver_name,25))+emv('60',ascii(cfg.receiver_city,15))+emv('62',emv('05',txid));const base=payload+'6304';return base+crc16(base);}
 async function sign(secret,msg){const k=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);return [...new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(msg)))].map(x=>x.toString(16).padStart(2,'0')).join('');}
 function equal(a,b){if(typeof a!=='string'||typeof b!=='string')return false;let d=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0;}
 /* Contas (22/11/2026): a conta 1 é a master (entra com a senha ADMIN_PASSWORD).
@@ -231,7 +231,9 @@ async function api(req, env, url) {
   if (p === '/api/reminders/run' && m === 'POST') return json(await remindersFor(env, acc, reminderHelpers, { manual: true }));
   const robo = await roboApi(req, env, url, acc);
   if (robo) return robo;
-  const crm = await crmApi(req, env, url, acc, { validClient });
+  const crm = await crmApi(req, env, url, acc, { validClient,
+    // Pix e Cobrar pelo clipe da conversa (04/12/2026)
+    pixFor: async (cents, txid) => { const cfg = await settings(env, acc); return { code: pix(cfg, cents, txid), key: cfg.pix_key, name: cfg.receiver_name, currency }; } });
   if (crm) return crm;
   return error('Rota não encontrada.', 404);
 }
