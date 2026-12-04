@@ -105,6 +105,14 @@
     #compose textarea { font-size: 16px }
     summary { cursor: pointer; font-weight: 700; padding: .3rem 0 }
     .details form { margin: .75rem 0 }
+    /* Aviso de vencimento do acesso (04/12/2026) */
+    .planbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; background: #fff4d6; border: 2px solid #f0c24b; border-radius: 10px; padding: .8rem 1rem; margin-bottom: .9rem; font-size: 18px; font-weight: 700; color: #4a3500 }
+    .planbar.late { background: #fde2e1; border-color: #e05a5a; color: #6b1010 }
+    .pixbox { display: grid; gap: .7rem; justify-items: center; text-align: center; font-size: 17px }
+    .pixbox img { width: 240px; height: 240px; background: white; padding: 8px; border: 1px solid var(--line); border-radius: 8px }
+    .pixbox code { display: block; width: 100%; max-height: 6.5rem; overflow: auto; background: #f5f6f8; padding: .6rem; border-radius: 6px; font-size: 13px; overflow-wrap: anywhere; text-align: left }
+    .pixbox .big { font-size: 30px; font-weight: 800; color: var(--dark) }
+    .pixbox .ok { font-size: 22px; font-weight: 800; color: #1f9d5c }
     /* Avisos e janelas */
     .notice { position: fixed; z-index: 10; top: .65rem; right: .75rem; max-width: min(92vw, 30rem); background: #1d2433; color: white; border-radius: 8px; padding: .55rem .7rem; box-shadow: 0 6px 20px #0004 }
     .notice button { background: transparent; color: white; border: 0; min-height: 30px }
@@ -282,6 +290,7 @@
       <button id="logout" title="Sair"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="lbl">Sair</span></button>
     </nav>
     <main>
+      <div id="planBar" class="planbar" role="status" hidden><span id="planText"></span><button id="planPay" class="primary" type="button">Renovar com Pix</button></div>
       <header class="between"><h1 id="title">Leads</h1><div id="toolbar" class="toolbar"><input id="boardSearch" type="search" placeholder="Pesquisar e filtrar"><select id="tagFilter" aria-label="Filtrar por etiqueta"><option value="">Todas as etiquetas</option></select><span id="boardSum" class="sum"></span><button id="newLead" class="primary">+ Novo lead</button></div><button id="back" hidden>Voltar à lista</button></header>
       <section id="funil"><div id="board" class="board"></div></section>
 
@@ -531,6 +540,7 @@
       }
       if (!res.ok) {
         if (res.status === 401 && url !== '/api/login') showLogin();
+        if (res.status === 402) openRenew();
         throw new Error(result.error || 'Falha na solicitação (' + res.status + ').');
       }
       return result;
@@ -1276,7 +1286,83 @@
     async function loadMe() {
       const me = await api('/api/me');
       $('navContas').hidden = !me.is_master;
+      showPlan(me.plan);
+      if (me.plan?.expired) setTimeout(openRenew, 0);
       return me;
+    }
+    // Plano da conta: aviso de dias para vencer e renovação pelo Pix (Mercado Pago)
+    const brl = c => (Number(c || 0) / 100).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+    const dataBR = d => d ? d.split('-').reverse().join('/') : '';
+    function planMessage(pl) {
+      if (pl.expired) return 'Seu acesso venceu em ' + dataBR(pl.until) + '. Renove para continuar usando.';
+      if (pl.days_left === 0) return 'Seu acesso vence HOJE.';
+      if (pl.days_left === 1) return 'Seu acesso vence AMANHÃ (' + dataBR(pl.until) + ').';
+      return 'Seu acesso vence em ' + pl.days_left + ' dias (' + dataBR(pl.until) + ').';
+    }
+    function showPlan(pl) {
+      const show = !!(pl && pl.has_plan && pl.warn);
+      $('planBar').hidden = !show;
+      if (!show) return;
+      $('planText').textContent = '⏰ ' + planMessage(pl);
+      $('planBar').classList.toggle('late', pl.expired || pl.days_left <= 1);
+    }
+    let renewing = false;
+    async function openRenew() {
+      if (renewing) return;
+      renewing = true;
+      try {
+        const box = modal('Renovar meu acesso'), version = dialogVersion;
+        const wrap = el('div', null, 'pixbox');
+        box.append(wrap);
+        wrap.append(el('p', 'Gerando o QR Code do Pix…'));
+        let pix;
+        try { pix = await api('/api/plan/pix', 'POST'); }
+        catch (err) { wrap.replaceChildren(el('p', err.message)); return; }
+        if (version !== dialogVersion) return;
+        wrap.replaceChildren();
+        wrap.append(el('p', 'Valor para renovar 30 dias:'), el('p', brl(pix.amount), 'big'));
+        if (pix.qr_base64) { const img = el('img'); img.src = 'data:image/png;base64,' + pix.qr_base64; img.alt = 'QR Code do Pix'; wrap.append(img); }
+        wrap.append(el('p', 'Abra o app do banco, escolha Pix e leia o QR Code. Ou copie o código:'));
+        wrap.append(el('code', pix.qr_code));
+        wrap.append(button('Copiar código Pix', async () => { await navigator.clipboard.writeText(pix.qr_code); notice('Código Pix copiado.'); }, 'primary'));
+        const status = el('p', '⏳ Esperando o pagamento… Esta tela atualiza sozinha.', 'muted');
+        wrap.append(status);
+        const check = async () => {
+          if (version !== dialogVersion || !$('modal').open) return;
+          try {
+            const r = await api('/api/plan/pix/' + pix.id);
+            if (r.status === 'approved') {
+              status.className = 'ok';
+              status.textContent = '✅ Pagamento confirmado! Acesso liberado até ' + dataBR(r.plan.until) + '.';
+              showPlan(r.plan);
+              return;
+            }
+            if (['rejected','cancelled','expired'].includes(r.status)) { status.textContent = 'Este Pix expirou. Feche e clique em "Renovar com Pix" de novo.'; return; }
+          } catch {}
+          setTimeout(check, 5000);
+        };
+        setTimeout(check, 5000);
+      } finally { renewing = false; }
+    }
+    $('planPay').onclick = () => run($('planPay'), openRenew);
+    // Master: definir vencimento e valor da mensalidade de cada conta
+    function planForm(a) {
+      const box = modal('Plano de ' + a.username), form = el('form', null, 'stack');
+      const until = el('input'); until.type = 'date'; until.name = 'plan_until'; until.value = a.plan_until || '';
+      const price = el('input'); price.name = 'plan_price'; price.inputMode = 'decimal'; price.placeholder = 'ex.: 37,00';
+      price.value = a.plan_price ? (a.plan_price / 100).toFixed(2).replace('.', ',') : '';
+      const l1 = el('label', 'Vence em (vazio = não vence)'); l1.append(until);
+      const l2 = el('label', 'Valor da mensalidade (R$)'); l2.append(price);
+      const save = el('button', 'Salvar', 'primary'); save.type = 'submit';
+      form.append(l1, l2, el('p', 'Faltando 7 dias, o cliente vê o aviso com o QR Code do Pix. Pagou, o acesso anda 30 dias sozinho. Venceu, ele só consegue renovar.', 'muted'), save);
+      box.append(form);
+      submit(form, async () => {
+        const t = String(price.value || '0').trim();
+        const cents = Math.round(Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t) * 100);
+        if (!Number.isFinite(cents) || cents < 0) throw new Error('Valor inválido.');
+        await api('/api/accounts/' + a.id, 'PUT', {plan_until: until.value, plan_price: cents});
+        $('modal').close(); notice('Plano salvo.'); refresh();
+      });
     }
     function renderAccounts(list) {
       const box = $('accountList');
@@ -1288,7 +1374,12 @@
         if (a.company_name) card.append(el('p', a.company_name));
         card.append(el('p', (a.active ? '✅ Ativa' : '⛔ Desativada') + ' · ' + (waLabel[a.wa_state] || waLabel.offline) + ' · ' + a.leads + ' leads', 'muted'));
         if (!a.is_master) {
+          const pl = a.plan || {};
+          card.append(el('p', pl.has_plan
+            ? (pl.expired ? '🔴 Venceu em ' : pl.warn ? '🟡 Vence em ' : '📅 Vence em ') + dataBR(pl.until) + ' (' + (pl.expired ? 'há ' + (-pl.days_left) + ' dias' : pl.days_left + ' dias') + ') · ' + brl(pl.price) + '/mês'
+            : '📅 Sem vencimento'));
           const row = el('div', null, 'row');
+          row.append(button('Plano', async () => planForm(a), 'primary'));
           row.append(button(a.active ? 'Desativar' : 'Ativar', async () => {
             await api('/api/accounts/' + a.id, 'PUT', {active: !a.active}); refresh();
           }));

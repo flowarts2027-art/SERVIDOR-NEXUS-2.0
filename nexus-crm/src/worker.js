@@ -2,6 +2,7 @@
 import { roboApi } from './robo.js';
 import { bridgeApi, crmApi, waState, queueMessage, runFollowup, seedTemplates } from './crm.js';
 import { reminderCfg, remindersFor, runReminders, REMINDER_DEFAULTS } from './lembretes.js';
+import { planApi, planInfo, mpWebhook, runPlanChecks, validDate } from './plano.js';
 const enc = new TextEncoder();
 const json = (data, status=200) => new Response(JSON.stringify(data), {status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 const error = (message,status=400) => json({error:message},status);
@@ -33,7 +34,7 @@ async function auth(req, env) {
   const [exp, acc, sig] = match[1].split('.');
   if (!exp || !acc || !sig || !/^\d+$/.test(exp) || !/^\d+$/.test(acc) || Number(exp) <= Date.now()) return null;
   if (!equal(sig, await sign(env.ADMIN_PASSWORD, `nexus:${exp}:${acc}`))) return null;
-  const a = await env.DB.prepare('SELECT id,username,is_master,active,company_name FROM accounts WHERE id=?').bind(Number(acc)).first();
+  const a = await env.DB.prepare('SELECT id,username,is_master,active,company_name,plan_until,plan_price FROM accounts WHERE id=?').bind(Number(acc)).first();
   return a && a.active ? a : null;
 }
 function pixKey(v){let k=clean(v,100);if(k.includes('@'))return k.toLowerCase();const d=digits(k);if(k.startsWith('+'))return '+'+d;if(/^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/.test(k)||/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/.test(k))return d;if(/^\(?\d{2}\)?\s?9\d{4}-?\d{4}$/.test(k)&&!/^\d{11}$/.test(k))return '+55'+d;return k;}
@@ -59,10 +60,10 @@ async function accountsApi(req, env, url) {
   const p = url.pathname, m = req.method;
   if (p === '/api/accounts/server-key' && m === 'GET') return json({ key: await serverKey(env) });
   if (p === '/api/accounts' && m === 'GET') {
-    const r = await env.DB.prepare(`SELECT a.id,a.username,a.company_name,a.active,a.is_master,a.created_at,a.wa_state,a.wa_seen_at,
+    const r = await env.DB.prepare(`SELECT a.id,a.username,a.company_name,a.active,a.is_master,a.created_at,a.wa_state,a.wa_seen_at,a.plan_until,a.plan_price,
       (SELECT COUNT(*) FROM leads l WHERE l.account_id=a.id) AS leads FROM accounts a ORDER BY a.is_master DESC, a.created_at DESC`).all();
     const fresh = s => s && Date.now() - Date.parse(s) < 90_000;
-    return json({ accounts: r.results.map(a => ({ ...a, wa_state: fresh(a.wa_seen_at) ? a.wa_state : 'offline' })) });
+    return json({ accounts: r.results.map(a => ({ ...a, wa_state: fresh(a.wa_seen_at) ? a.wa_state : 'offline', plan: planInfo(a) })) });
   }
   if (p === '/api/accounts' && m === 'POST') {
     const x = await input(req);
@@ -91,6 +92,17 @@ async function accountsApi(req, env, url) {
       await env.DB.prepare('UPDATE accounts SET salt=?,hash=? WHERE id=?').bind(salt, await hashPassword(password, salt), a.id).run();
     }
     if (x.company_name !== undefined) await env.DB.prepare('UPDATE accounts SET company_name=? WHERE id=?').bind(clean(x.company_name, 100), a.id).run();
+    // Plano: data de vencimento (vazia = não vence) e valor da mensalidade em centavos
+    if (x.plan_until !== undefined) {
+      const d = clean(x.plan_until, 10);
+      if (d && !validDate(d)) return error('Data de vencimento inválida.');
+      await env.DB.prepare('UPDATE accounts SET plan_until=? WHERE id=?').bind(d, a.id).run();
+    }
+    if (x.plan_price !== undefined) {
+      const c = Number(x.plan_price);
+      if (!Number.isSafeInteger(c) || c < 0 || c > 10000000) return error('Valor da mensalidade inválido.');
+      await env.DB.prepare('UPDATE accounts SET plan_price=? WHERE id=?').bind(c, a.id).run();
+    }
     return json({ ok: true });
   }
   if (m === 'DELETE') {
@@ -101,6 +113,7 @@ async function accountsApi(req, env, url) {
       env.DB.prepare('DELETE FROM charges WHERE client_id IN (SELECT id FROM clients WHERE account_id=?)').bind(a.id),
       env.DB.prepare('DELETE FROM clients WHERE account_id=?').bind(a.id),
       env.DB.prepare('DELETE FROM templates WHERE account_id=?').bind(a.id),
+      env.DB.prepare('DELETE FROM plan_payments WHERE account_id=?').bind(a.id),
       env.DB.prepare('DELETE FROM accounts WHERE id=?').bind(a.id),
     ]);
     return json({ ok: true });
@@ -137,7 +150,11 @@ async function api(req, env, url) {
   const me = await auth(req, env);
   if (!me) return error('Faça login.', 401);
   const acc = me.id;
-  if (p === '/api/me' && m === 'GET') return json({ authenticated: true, username: me.is_master ? 'master' : me.username, is_master: !!me.is_master, company_name: me.company_name });
+  if (p === '/api/me' && m === 'GET') return json({ authenticated: true, username: me.is_master ? 'master' : me.username, is_master: !!me.is_master, company_name: me.company_name, plan: planInfo(me) });
+  const plan = await planApi(req, env, url, me);
+  if (plan) return plan;
+  // Conta vencida: só entra para renovar (a master nunca vence)
+  if (planInfo(me).expired) return error('Seu acesso venceu. Renove pelo Pix para continuar.', 402);
   if (p.startsWith('/api/accounts')) return me.is_master ? accountsApi(req, env, url) : error('Só a conta master pode fazer isso.', 403);
   if (p === '/api/settings') {
     if (m === 'GET') return json(await settings(env, acc));
@@ -219,11 +236,14 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runFollowup(env).catch(e => console.error('followup', e)));
     ctx.waitUntil(runReminders(env, reminderHelpers).catch(e => console.error('lembretes', e)));
+    ctx.waitUntil(runPlanChecks(env).catch(e => console.error('plano', e)));
   },
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname;
     try {
       if (p.startsWith('/api/bridge/')) return await bridgeApi(req, env, url);
+      // Aviso de pagamento do Mercado Pago (sem login; o status é conferido na API dele)
+      if (p === '/api/mp/webhook' && req.method === 'POST') return await mpWebhook(req, env, url);
       // Servidor da ponte 24h: pega a lista de contas ativas para ligar o WhatsApp de cada uma
       if (p === '/api/ponte-servidor/contas' && req.method === 'GET') {
         if (!env.ADMIN_PASSWORD || !equal(req.headers.get('x-server-key') || '', await serverKey(env))) return error('Chave do servidor inválida.', 401);

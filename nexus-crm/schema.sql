@@ -35,6 +35,9 @@ CREATE TABLE IF NOT EXISTS accounts (
   rem_msg_day TEXT NOT NULL DEFAULT '',
   rem_msg_after TEXT NOT NULL DEFAULT '',
   wa_phone TEXT NOT NULL DEFAULT '',
+  plan_until TEXT NOT NULL DEFAULT '',
+  plan_price INTEGER NOT NULL DEFAULT 0,
+  plan_days INTEGER NOT NULL DEFAULT 30,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS clients (
@@ -185,3 +188,20 @@ CREATE TABLE IF NOT EXISTS auto_reply_hits (
   at TEXT NOT NULL,
   PRIMARY KEY (rule_id, phone)
 );
+
+-- Renovação da conta pelo Pix do Mercado Pago (04/12/2026). Valores em centavos.
+CREATE TABLE IF NOT EXISTS plan_payments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  account_id INTEGER NOT NULL,
+  mp_id TEXT NOT NULL DEFAULT '',
+  amount INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  qr_code TEXT NOT NULL DEFAULT '',
+  qr_base64 TEXT NOT NULL DEFAULT '',
+  applied INTEGER NOT NULL DEFAULT 0,
+  expires_at TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  paid_at TEXT
+);
+CREATE INDEX IF NOT EXISTS plan_payments_account ON plan_payments(account_id, id);
+CREATE INDEX IF NOT EXISTS plan_payments_mp ON plan_payments(mp_id);
