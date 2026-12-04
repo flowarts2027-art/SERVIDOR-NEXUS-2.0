@@ -112,6 +112,9 @@ CREATE TABLE IF NOT EXISTS leads (
   address TEXT NOT NULL DEFAULT '',
   birthday TEXT NOT NULL DEFAULT '',
   source TEXT NOT NULL DEFAULT '',
+  pinned INTEGER NOT NULL DEFAULT 0,
+  favorite INTEGER NOT NULL DEFAULT 0,
+  archived INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE(account_id, phone)
 );
@@ -266,3 +269,19 @@ CREATE TABLE IF NOT EXISTS products (
   active INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS statuses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  account_id INTEGER NOT NULL,
+  mine INTEGER NOT NULL DEFAULT 0,
+  wa_id TEXT NOT NULL,
+  phone TEXT NOT NULL DEFAULT '',
+  name TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '',
+  kind TEXT NOT NULL DEFAULT 'text',
+  bg TEXT NOT NULL DEFAULT '',
+  media_id INTEGER,
+  state TEXT NOT NULL DEFAULT 'received',
+  created_at TEXT NOT NULL,
+  UNIQUE(account_id, wa_id)
+);
+CREATE INDEX IF NOT EXISTS idx_status_account ON statuses(account_id, created_at);

@@ -192,3 +192,35 @@ test('catálogo, Pix, Cobrar e enquete pelo clipe', async () => {
   await cleanOldMedia(t.env);
   assert.ok(t.db.prepare('SELECT 1 FROM media WHERE id=?').get(prod.media_id));
 });
+
+test('barra lateral: fixar/favoritar/arquivar, status dos contatos, meu status e galeria', async () => {
+  const t = app(); await master(t);
+  const lead = (await t.call('m', '/api/leads', 'POST', { name: 'Ana', phone: '21999990011' })).data.id;
+  assert.equal((await t.call('m', `/api/leads/${lead}`, 'PUT', { pinned: 1, favorite: 1, archived: 1 })).status, 200);
+  const l = (await t.call('m', '/api/leads')).data.leads.find(x => x.id === lead);
+  assert.deepEqual([l.pinned, l.favorite, l.archived, l.name], [1, 1, 1, 'Ana']);
+  // status que chega da ponte
+  const now = Math.floor(Date.now() / 1000);
+  await t.bridge(t.key(1), '/api/bridge/status-posts', 'POST', { items: [{ wa_id: 'S1', phone: '5521999990011', name: 'Ana', body: 'Promoção hoje', kind: 'text', ts: now }, { wa_id: 'S2', phone: '5521999990011', body: '', kind: 'image', ts: now }, { wa_id: 'OLD', phone: '5521999990011', body: 'velho', ts: now - 90000 }] });
+  assert.equal((await t.bridge(t.key(1), '/api/bridge/status-media', 'POST', { wa_id: 'S2', mime: 'image/png', data: PNG.toString('base64') })).status, 200);
+  let st = (await t.call('m', '/api/status')).data;
+  assert.equal(st.others.length, 2); assert.equal(st.others[0].lead_id, lead); assert.equal(st.others[1].media_kind, 'image');
+  // meu status
+  assert.equal((await t.call('m', '/api/status', 'POST', {})).status, 400);
+  assert.equal((await t.call('m', '/api/status', 'POST', { text: 'Bom dia!', bg: '#1663e0' })).status, 201);
+  const out = (await t.bridge(t.key(1), '/api/bridge/status-out')).data;
+  assert.equal(out.posts.length, 1); assert.equal(out.posts[0].bg, '#1663e0'); assert.ok(out.recipients.includes('5521999990011@s.whatsapp.net'));
+  await t.bridge(t.key(1), '/api/bridge/status-out/' + out.posts[0].id, 'POST', { ok: true, wa_id: 'MY1' });
+  st = (await t.call('m', '/api/status')).data;
+  assert.equal(st.mine[0].state, 'sent');
+  // galeria
+  await t.call('m', `/api/leads/${lead}/media`, 'POST', { name: 'f.png', mime: 'image/png', data: PNG.toString('base64') });
+  await t.call('m', `/api/leads/${lead}/media`, 'POST', { name: 'contrato.pdf', mime: 'application/pdf', data: PNG.toString('base64') });
+  assert.equal((await t.call('m', '/api/media-list?kind=image')).data.items.length, 1);
+  assert.equal((await t.call('m', '/api/media-list?kind=document')).data.items[0].name, 'contrato.pdf');
+  // limpeza de 24 horas
+  t.db.prepare("UPDATE statuses SET created_at='2020-01-01T00:00:00Z'").run();
+  const { cleanStatuses } = await import('../src/status.js');
+  await cleanStatuses(t.env);
+  assert.equal(t.db.prepare('SELECT COUNT(*) n FROM statuses').get().n, 0);
+});

@@ -184,13 +184,70 @@ async function onHistory({ messages, contacts }) {
 async function onMessages({ messages, type }) {
   if (type === 'append') return onHistory({ messages });
   if (type !== 'notify') return;
-  const out = [], withMedia = [];
+  const out = [], withMedia = [], stories = [];
   for (const m of messages) {
+    if (m.key?.remoteJid === 'status@broadcast') { if (!m.key.fromMe) stories.push(m); continue; }
     const x = pack(m, false);
     if (x) { out.push(x); if (mediaInfo(m)) withMedia.push(m); }
   }
   await sendBatches(out, 'mensagem(ns) nova(s) levada(s) ao CRM');
   for (const m of withMedia) await uploadMedia(m);
+  if (stories.length) await saveStories(stories);
+}
+
+/* Status dos contatos (04/12/2026) */
+async function saveStories(list) {
+  const items = [];
+  for (const m of list) {
+    let who = m.key.participantPn || m.key.participantAlt || m.key.participant || '';
+    if (who.endsWith('@lid')) who = book.lid[who] || who;
+    const phone = who.split('@')[0].split(':')[0];
+    if (!/^\d{10,15}$/.test(phone)) continue;
+    const info = mediaInfo(m);
+    const body = textOf(m).replace(/^(📷 Foto|🎬 Vídeo)(: )?/, '');
+    items.push({ wa_id: m.key.id, phone, name: m.pushName || '', body, kind: info ? (info.mime.startsWith('video') ? 'video' : 'image') : 'text',
+      ts: Number(m.messageTimestamp?.low ?? m.messageTimestamp) || Math.floor(Date.now() / 1000), _m: info ? m : null });
+  }
+  if (!items.length) return;
+  try { await crm('/api/bridge/status-posts', 'POST', { items: items.map(({ _m, ...x }) => x) }); } catch (e) { return log('Status:', e.message); }
+  for (const it of items) {
+    if (!it._m) continue;
+    const info = mediaInfo(it._m);
+    if (info.size && info.size > MAX_MEDIA) continue;
+    try {
+      const buf = await downloadMediaMessage(it._m, 'buffer', {}, { logger: pino({ level: 'silent' }), reuploadRequest: sock.updateMediaMessage });
+      if (buf?.length && buf.length <= MAX_MEDIA) await crm('/api/bridge/status-media', 'POST', { wa_id: it.wa_id, mime: info.mime, data: buf.toString('base64') });
+    } catch (e) { log('Status (arquivo):', e.message); }
+  }
+  log(items.length, 'status de contato(s) levado(s) ao CRM');
+}
+
+/* Meu status: publica o que foi criado no CRM para os contatos */
+let postingStory = false;
+async function postStories() {
+  if (postingStory || state !== 'online' || !sock) return;
+  postingStory = true;
+  try {
+    const { posts, recipients } = await crm('/api/bridge/status-out');
+    for (const p of posts || []) {
+      try {
+        let content = { text: p.body || ' ' }, opts = { statusJidList: recipients, backgroundColor: p.bg || '#25d366', font: 1 };
+        if (p.media_id) {
+          const f = await crm('/api/bridge/media/' + p.media_id);
+          const buf = Buffer.from(f.data, 'base64');
+          content = f.kind === 'video' ? { video: buf, caption: p.body || undefined } : { image: buf, caption: p.body || undefined };
+          opts = { statusJidList: recipients };
+        }
+        const res = await sock.sendMessage('status@broadcast', content, opts);
+        await crm('/api/bridge/status-out/' + p.id, 'POST', { ok: true, wa_id: res?.key?.id });
+        log('Status publicado para', recipients.length, 'contato(s)');
+      } catch (e) {
+        log('Falhou ao publicar status:', e.message);
+        await crm('/api/bridge/status-out/' + p.id, 'POST', { ok: false }).catch(() => {});
+      }
+    }
+  } catch (e) { log('Erro no status:', e.message); }
+  finally { postingStory = false; }
 }
 
 /* Foto, áudio, vídeo, figurinha ou documento que chegou (04/12/2026): leva o arquivo ao CRM */
@@ -410,5 +467,6 @@ async function connect() {
   setInterval(report, 10000);     // sinal de vida para o CRM (e pedido de desconectar)
   setInterval(sendQueue, 3000);   // envia o que sair do CRM
   setInterval(flushAcks, 3000);   // tracinhos de entregue e lido
+  setInterval(postStories, 10000); // meu status
   setInterval(fillInfo, 120000);  // fotos e nomes dos contatos novos
 })().catch(e => { console.error('Erro:', e); process.exit(1); });

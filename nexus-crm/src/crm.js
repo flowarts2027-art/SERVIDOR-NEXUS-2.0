@@ -6,6 +6,7 @@ import { agendaApi, confirmByReply } from './agenda.js';
 import { bridgeMedia, panelMedia, saveMedia, kindOf, labelOf } from './midia.js';
 import { catalogApi, productText, brl } from './catalogo.js';
 import { cloudApi, sendTemplate, cloudFlush } from './meta.js';
+import { bridgeStatus, panelStatus } from './status.js';
 const STAGES = ['novo', 'conversa', 'agendado', 'pagamento', 'pago', 'perdido'];
 export const TAGS = ['novo', 'quente', 'qualificado', 'urgente', 'frio'];
 const cleanTags = v => [...new Set((Array.isArray(v) ? v : String(v || '').split(',')).map(t => String(t).trim()).filter(t => TAGS.includes(t)))].join(',');
@@ -119,6 +120,8 @@ export async function bridgeApi(req, env, url) {
 
   const media = await bridgeMedia(req, env, url, acc, input);
   if (media) return media;
+  const st = await bridgeStatus(req, env, url, acc, input);
+  if (st) return st;
 
   // Tracinhos (04/12/2026): enviado (1), entregue (2) e lido (2 azuis). Só sobe, nunca volta.
   if (p === '/api/bridge/acks' && m === 'POST') {
@@ -258,6 +261,8 @@ export async function crmApi(req, env, url, acc, helpers) {
 
   const cloud = await cloudApi(req, env, url, acc, input);
   if (cloud) return cloud;
+  const sts = await panelStatus(req, env, url, acc, input);
+  if (sts) return sts;
   if (p === '/api/whatsapp' && m === 'GET') return json(await waState(env, acc));
   // Botão "Desconectar este WhatsApp": a ponte sai da conta e mostra um QR Code novo para ligar outro número
   if (p === '/api/whatsapp/logout' && m === 'POST') {
@@ -327,7 +332,7 @@ export async function crmApi(req, env, url, acc, helpers) {
 
   if (p === '/api/leads' && m === 'GET') {
     const r = await env.DB.prepare(`SELECT id,phone,jid,name,stage,notes,value,avatar,tags,last_in_at,followup_count,followup_last,last_message,last_at,unread,created_at,
-      email,document,address,birthday,source,
+      email,document,address,birthday,source,pinned,favorite,archived,
       (SELECT MIN(starts_at) FROM appointments a WHERE a.lead_id=leads.id AND a.status IN ('marcado','confirmado') AND a.starts_at>=strftime('%Y-%m-%dT%H:%M:%fZ','now')) AS next_appt,
       (SELECT MIN(due_at) FROM tasks t WHERE t.lead_id=leads.id AND t.done=0) AS next_task FROM leads WHERE account_id=? ORDER BY COALESCE(last_at,created_at) DESC LIMIT 500`).bind(acc).all();
     return json({ leads: r.results });
@@ -369,6 +374,8 @@ export async function crmApi(req, env, url, acc, helpers) {
     if (birthday && !/^\d{4}-\d{2}-\d{2}$/.test(birthday)) return fail('Data de aniversário inválida.');
     await env.DB.prepare('UPDATE leads SET name=?,notes=?,stage=?,value=?,tags=?,email=?,document=?,address=?,birthday=?,source=? WHERE id=?')
       .bind(name, notes, stage, value, tags, email, f('document'), f('address'), birthday, f('source'), lead.id).run();
+    // Fixar, favoritar e arquivar (04/12/2026)
+    for (const k of ['pinned', 'favorite', 'archived']) if (x[k] !== undefined) await env.DB.prepare(`UPDATE leads SET ${k}=? WHERE id=?`).bind(x[k] ? 1 : 0, lead.id).run();
     return json({ ok: true });
   }
 
