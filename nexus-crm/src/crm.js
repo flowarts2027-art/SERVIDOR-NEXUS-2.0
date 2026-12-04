@@ -184,6 +184,7 @@ export async function bridgeApi(req, env, url) {
     const x = await input(req);
     let updated = 0;
     for (const it of (Array.isArray(x.items) ? x.items : []).slice(0, 60)) {
+     try {   // 04/12/2026: um contato com problema não trava os outros
       const lead = await leadById(env, acc, Number(it.id));
       if (!lead) continue;
       let target = lead;
@@ -192,7 +193,11 @@ export async function bridgeApi(req, env, url) {
         const other = await env.DB.prepare('SELECT * FROM leads WHERE account_id=? AND phone=?').bind(acc, pn).first();
         if (other) {
           // Junta as conversas no lead do telefone real
-          await env.DB.prepare('UPDATE messages SET lead_id=? WHERE lead_id=?').bind(other.id, lead.id).run();
+          // OR IGNORE: a mesma mensagem pode já estar nos dois (04/12/2026: isso dava erro 500 e travava tudo)
+          await env.DB.prepare('UPDATE OR IGNORE messages SET lead_id=? WHERE lead_id=?').bind(other.id, lead.id).run();
+          await env.DB.prepare('DELETE FROM messages WHERE lead_id=?').bind(lead.id).run();
+          await env.DB.prepare('UPDATE OR IGNORE appointments SET lead_id=? WHERE lead_id=?').bind(other.id, lead.id).run();
+          await env.DB.prepare('UPDATE tasks SET lead_id=? WHERE lead_id=?').bind(other.id, lead.id).run();
           await env.DB.prepare(`UPDATE leads SET unread=unread+?, last_message=CASE WHEN ?>COALESCE(last_at,'') THEN ? ELSE last_message END,
             last_at=MAX(COALESCE(last_at,''),?), notes=CASE WHEN notes='' THEN ? ELSE notes END WHERE id=?`)
             .bind(lead.unread || 0, lead.last_at || '', lead.last_message, lead.last_at || '', lead.notes || '', other.id).run();
@@ -209,6 +214,10 @@ export async function bridgeApi(req, env, url) {
       const avatar = /^https:\/\//.test(String(it.avatar || '')) ? String(it.avatar).slice(0, 1000) : '';
       await env.DB.prepare('UPDATE leads SET avatar=?, info_at=? WHERE id=?').bind(avatar, nowIso(), target.id).run();
       updated++;
+     } catch (e) {
+      console.error('info', it?.id, e?.message);
+      try { await env.DB.prepare('UPDATE leads SET info_at=? WHERE id=? AND account_id=?').bind(nowIso(), Number(it.id), acc).run(); } catch {}
+     }
     }
     return json({ ok: true, updated });
   }

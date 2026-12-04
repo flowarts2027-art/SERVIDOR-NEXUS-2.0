@@ -2,6 +2,10 @@ name = "nexus-crm"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 
+# Velocidade (04/12/2026): o Worker roda perto do banco D1 (vários pedidos ao banco por tela)
+[placement]
+mode = "smart"
+
 [assets]
 directory = "./public"
 binding = "ASSETS"

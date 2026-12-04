@@ -307,10 +307,12 @@ async function fillInfo() {
   finally { infoRunning = false; }
 }
 
+let waVersion = null;
 async function connect() {
   const { state: auth, saveCreds } = await useMultiFileAuthState(AUTH);
-  let version;
-  try { ({ version } = await fetchLatestBaileysVersion()); } catch {}
+  // Velocidade (04/12/2026): pega a versão do WhatsApp Web uma vez só (antes ia no GitHub a cada reconexão)
+  if (!waVersion) { try { ({ version: waVersion } = await fetchLatestBaileysVersion()); } catch {} }
+  const version = waVersion;
   sock = makeWASocket({
     version, auth,
     logger: pino({ level: 'silent' }),

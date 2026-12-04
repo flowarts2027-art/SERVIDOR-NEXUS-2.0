@@ -239,7 +239,7 @@ async function api(req, env, url) {
 const reminderHelpers = { chargeFor: charge, currency };
 export const __reminderHelpers = reminderHelpers; // usado nos testes
 const PAY_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'";
-export default {
+const exported = {
   async scheduled(event, env, ctx) {
     await ensureSchema(env);
     ctx.waitUntil(runAgendaReminders(env).catch(e => console.error('agenda', e)));
@@ -248,10 +248,19 @@ export default {
     ctx.waitUntil(runReminders(env, reminderHelpers).catch(e => console.error('lembretes', e)));
     ctx.waitUntil(runPlanChecks(env).catch(e => console.error('plano', e)));
   },
+  /* Velocidade (04/12/2026): o banco só é conferido quando falta coluna/tabela (antes era em todo pedido) */
   async fetch(req, env) {
+    const copy = req.method === 'GET' || req.method === 'HEAD' ? null : req.clone();
+    try { return await exported.handle(req, env); }
+    catch (e) {
+      if (!/no such (column|table)/i.test(String(e?.message))) throw e;
+      await ensureSchema(env);
+      return exported.handle(copy || req, env);
+    }
+  },
+  async handle(req, env) {
     const url = new URL(req.url), p = url.pathname;
     try {
-      if (p.startsWith('/api/')) await ensureSchema(env);
       if (p.startsWith('/api/bridge/')) return await bridgeApi(req, env, url);
       // Aviso de pagamento do Mercado Pago (sem login; o status é conferido na API dele)
       if (p === '/api/mp/webhook' && req.method === 'POST') return await mpWebhook(req, env, url);
@@ -277,9 +286,11 @@ export default {
       if (!['GET', 'HEAD'].includes(req.method)) return error('Método não permitido.', 405);
       return env.ASSETS.fetch(req);
     } catch (e) {
+      if (/no such (column|table)/i.test(String(e?.message))) throw e;   // fetch confere o banco e tenta de novo
       console.error(e);
       if (/inválid|Configure os dados Pix|Preencha|muito longo|Digite|Link inválido/.test(e.message)) return error(e.message);
       return error('Não foi possível concluir a operação.', 500);
     }
   }
 };
+export default exported;
