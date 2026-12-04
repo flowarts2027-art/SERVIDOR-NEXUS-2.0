@@ -437,6 +437,7 @@
         <h2 id="waState">Consultando conexão…</h2>
         <p id="waHelp"></p><div id="qr" hidden></div>
         <p id="seen" class="muted"></p>
+        <button id="waLogout" class="danger" type="button" hidden>Desconectar este WhatsApp</button>
       </section>
 
       <section id="contas" class="stack narrow" hidden style="max-width:52rem">
@@ -1165,6 +1166,11 @@
       }));
       if (!items.length) $('clients').append(el('p','Nenhum cliente neste filtro.','panel'));
     }
+    $('waLogout').onclick = async () => {
+      if (!confirm('Desconectar este WhatsApp do CRM?\n\nDepois aparece um QR Code novo para você ligar outro número.')) return;
+      try { await api('/api/whatsapp/logout','POST',{}); notice('Desconectando… o QR Code novo aparece em até 1 minuto.'); refresh(); }
+      catch (err) { report(err); }
+    };
     function renderWhatsApp(data) {
       const state = data.state, qr = $('qr');
       const labels = {offline:'Desconectado',qr:'Conectar pelo QR Code',connecting:'Conectando…',online:'Conectado'};
@@ -1173,6 +1179,9 @@
       $('waHelp').textContent = state === 'offline' ? 'O QR Code aparece aqui em até 1 minuto. Se não aparecer, fale com o suporte.' :
         state === 'qr' ? 'Abra o WhatsApp > Aparelhos conectados > Conectar aparelho' : '';
       $('seen').textContent = data.seen_at ? 'Último contato: ' + dateText(data.seen_at) : '';
+      if (data.logout_pending) { $('waState').textContent = 'Desconectando…'; $('waHelp').textContent = 'O QR Code novo aparece aqui em até 1 minuto. Aí é só ler com o outro WhatsApp.'; }
+      else if (state === 'online' && data.phone) $('waHelp').textContent = 'Número conectado: ' + data.phone;
+      $('waLogout').hidden = data.logout_pending || !['online','connecting'].includes(state);
       qr.hidden = state !== 'qr' || !data.qr;
       if (qr.hidden) { lastQR = ''; qr.replaceChildren(); return; }
       if (lastQR === data.qr) return;

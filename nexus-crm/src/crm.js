@@ -23,9 +23,12 @@ export function fullPhone(v) {
 /* Estado real: se a ponte não dá sinal há 90 s, está desligada */
 export async function waState(env, acc) {
   const s = await env.DB.prepare('SELECT wa_state,wa_qr,wa_seen_at,bridge_key FROM accounts WHERE id=?').bind(acc).first();
-  if (!s) return { state: 'offline', qr: '', seen_at: null, bridge_key: '' };
+  if (!s) return { state: 'offline', qr: '', seen_at: null, bridge_key: '', phone: '', logout_pending: false };
+  // Colunas novas: se o banco ainda não tiver, o resto continua funcionando
+  try { Object.assign(s, await env.DB.prepare('SELECT wa_phone,wa_logout FROM accounts WHERE id=?').bind(acc).first()); } catch {}
   const fresh = s.wa_seen_at && Date.now() - Date.parse(s.wa_seen_at) < ONLINE_MS;
-  return { state: fresh ? s.wa_state : 'offline', qr: fresh && s.wa_state === 'qr' ? s.wa_qr : '', seen_at: s.wa_seen_at, bridge_key: s.bridge_key };
+  return { state: fresh ? s.wa_state : 'offline', qr: fresh && s.wa_state === 'qr' ? s.wa_qr : '', seen_at: s.wa_seen_at, bridge_key: s.bridge_key,
+    phone: s.wa_state === 'online' ? (s.wa_phone || '') : '', logout_pending: !!s.wa_logout };
 }
 
 async function leadById(env, acc, id) {
@@ -78,6 +81,13 @@ export async function bridgeApi(req, env, url) {
     // Número do próprio WhatsApp conectado (vai para o site do robô, como no BotBot)
     const own = digits(x.phone);
     if (/^\d{10,15}$/.test(own)) await env.DB.prepare('UPDATE accounts SET wa_phone=? WHERE id=?').bind(own, acc).run();
+    // Pedido de desconectar feito no CRM (04/12/2026): a ponte recebe uma vez só e gera um QR Code novo
+    let lo = null;
+    try { lo = await env.DB.prepare('SELECT wa_logout FROM accounts WHERE id=?').bind(acc).first(); } catch {}
+    if (lo?.wa_logout) {
+      await env.DB.prepare("UPDATE accounts SET wa_logout=0,wa_state='connecting',wa_qr='',wa_phone='' WHERE id=?").bind(acc).run();
+      return json({ ok: true, logout: true });
+    }
     return json({ ok: true });
   }
 
@@ -180,6 +190,11 @@ export async function crmApi(req, env, url, acc, helpers) {
   const p = url.pathname, m = req.method;
 
   if (p === '/api/whatsapp' && m === 'GET') return json(await waState(env, acc));
+  // Botão "Desconectar este WhatsApp": a ponte sai da conta e mostra um QR Code novo para ligar outro número
+  if (p === '/api/whatsapp/logout' && m === 'POST') {
+    await env.DB.prepare("UPDATE accounts SET wa_logout=1,wa_state='connecting',wa_qr='' WHERE id=?").bind(acc).run();
+    return json({ ok: true });
+  }
 
   if (p === '/api/followup' && m === 'GET') return json(await followupCfg(env, acc));
   if (p === '/api/followup' && m === 'PUT') {
