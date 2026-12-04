@@ -151,3 +151,44 @@ test('grupos: entram com o nome, dá para achar, robô não responde e o envio v
   const out = (await t.bridge(t.key(1), '/api/bridge/outbox')).data.messages;
   assert.equal(out.length, 1); assert.equal(out[0].jid, '120363111222333@g.us');
 });
+
+test('contato e áudio gravado: vão para a fila com o tipo certo', async () => {
+  const t = app(); await master(t);
+  const lead = (await t.call('m', '/api/leads', 'POST', { name: 'Ana', phone: '21999990009' })).data.id;
+  const vc = 'BEGIN:VCARD\nVERSION:3.0\nFN:João Silva\nTEL;type=CELL;waid=5521988887777:+5521988887777\nEND:VCARD';
+  assert.equal((await t.call('m', `/api/leads/${lead}/media`, 'POST', { name: 'João Silva', mime: 'text/vcard', data: Buffer.from(vc).toString('base64') })).status, 201);
+  assert.equal((await t.call('m', `/api/leads/${lead}/media`, 'POST', { name: 'audio.webm', mime: 'audio/webm;codecs=opus', data: Buffer.from('abc').toString('base64') })).status, 201);
+  const out = (await t.bridge(t.key(1), '/api/bridge/outbox')).data.messages;
+  assert.deepEqual(out.map(m => [m.media_kind, m.body, m.caption]), [['contact', '👤 Contato: João Silva', ''], ['audio', '🎤 Áudio', '']]);
+  const f = (await t.bridge(t.key(1), '/api/bridge/media/' + out[1].media_id)).data;
+  assert.equal(f.mime, 'audio/webm;codecs=opus');
+});
+
+test('catálogo, Pix, Cobrar e enquete pelo clipe', async () => {
+  const t = app(); await master(t);
+  const lead = (await t.call('m', '/api/leads', 'POST', { name: 'Ana', phone: '21999990010' })).data.id;
+  // Pix sem dados configurados avisa
+  assert.match((await t.call('m', `/api/leads/${lead}/pix`, 'POST', {})).data.error, /Configure seus dados Pix/);
+  assert.equal((await t.call('m', '/api/settings', 'PUT', { company_name: 'Loja', pix_key: 'loja@email.com', receiver_name: 'LOJA TESTE', receiver_city: 'MAGE' })).status, 200);
+  assert.equal((await t.call('m', `/api/leads/${lead}/pix`, 'POST', {})).status, 201);
+  assert.equal((await t.call('m', `/api/leads/${lead}/pix`, 'POST', { charge: true })).status, 400);
+  assert.equal((await t.call('m', `/api/leads/${lead}/pix`, 'POST', { charge: true, amount: 5000, description: 'Mensalidade' })).status, 201);
+  // catálogo com foto
+  assert.equal((await t.call('m', '/api/catalogo', 'POST', { name: 'Ração 15 kg', price: 18990, description: 'Cães adultos', photo: PNG.toString('base64'), photo_mime: 'image/png' })).status, 201);
+  const prod = (await t.call('m', '/api/catalogo')).data.products[0];
+  assert.ok(prod.media_id);
+  assert.equal((await t.call('m', `/api/leads/${lead}/catalogo/${prod.id}`, 'POST', {})).status, 201);
+  // enquete
+  const poll = { name: 'Qual horário?', options: ['Manhã', 'Tarde'], multiple: false };
+  assert.equal((await t.call('m', `/api/leads/${lead}/media`, 'POST', { name: poll.name, mime: 'application/x-wa-poll', data: Buffer.from(JSON.stringify(poll)).toString('base64') })).status, 201);
+  const out = (await t.bridge(t.key(1), '/api/bridge/outbox')).data.messages;
+  assert.match(out[0].body, /Pix para pagamento[\s\S]*loja@email\.com[\s\S]*000201/);
+  assert.match(out[1].body, /Cobrança: Mensalidade[\s\S]*R\$\s?50,00[\s\S]*540550\.00/);
+  assert.equal(out[2].media_kind, 'image'); assert.match(out[2].caption, /\*Ração 15 kg\*\nR\$\s?189,90\nCães adultos/);
+  assert.equal(out[3].media_kind, 'poll'); assert.equal(out[3].caption, '');
+  // foto do catálogo não some na limpeza
+  t.db.prepare("UPDATE media SET created_at='2020-01-01T00:00:00Z'").run();
+  const { cleanOldMedia } = await import('../src/midia.js');
+  await cleanOldMedia(t.env);
+  assert.ok(t.db.prepare('SELECT 1 FROM media WHERE id=?').get(prod.media_id));
+});

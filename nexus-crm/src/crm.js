@@ -4,6 +4,7 @@
 import { onIncoming } from './robo.js';
 import { agendaApi, confirmByReply } from './agenda.js';
 import { bridgeMedia, panelMedia, saveMedia, kindOf, labelOf } from './midia.js';
+import { catalogApi, productText, brl } from './catalogo.js';
 const STAGES = ['novo', 'conversa', 'agendado', 'pagamento', 'pago', 'perdido'];
 export const TAGS = ['novo', 'quente', 'qualificado', 'urgente', 'frio'];
 const cleanTags = v => [...new Set((Array.isArray(v) ? v : String(v || '').split(',')).map(t => String(t).trim()).filter(t => TAGS.includes(t)))].join(',');
@@ -150,7 +151,7 @@ export async function bridgeApi(req, env, url) {
     const rows = await env.DB.prepare(`SELECT m.id, m.body, m.media_id, md.mime AS media_mime, md.name AS media_name, l.phone, l.jid
       FROM messages m JOIN leads l ON l.id=m.lead_id LEFT JOIN media md ON md.id=m.media_id
       WHERE l.account_id=? AND m.direction='out' AND m.status='pending' ORDER BY m.id LIMIT 10`).bind(acc).all();
-    for (const r of rows.results) if (r.media_id) { r.media_kind = kindOf(r.media_mime); r.caption = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento)/.test(r.body) ? '' : r.body; }
+    for (const r of rows.results) if (r.media_id) { r.media_kind = kindOf(r.media_mime); r.caption = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento|👤 Contato|📊 Enquete)/.test(r.body) ? '' : r.body; }
     for (const r of rows.results) await env.DB.prepare("UPDATE messages SET status='sending' WHERE id=?").bind(r.id).run();
     return json({ messages: rows.results });
   }
@@ -240,6 +241,8 @@ export async function crmApi(req, env, url, acc, helpers) {
   if (ag) return ag;
   const pm = await panelMedia(req, env, url, acc);
   if (pm) return pm;
+  const cat = await catalogApi(req, env, url, acc, input);
+  if (cat) return cat;
 
   if (p === '/api/whatsapp' && m === 'GET') return json(await waState(env, acc));
   // Botão "Desconectar este WhatsApp": a ponte sai da conta e mostra um QR Code novo para ligar outro número
@@ -332,7 +335,7 @@ export async function crmApi(req, env, url, acc, helpers) {
     return json({ ok: true, id: r.meta.last_row_id }, 201);
   }
 
-  const lm = p.match(/^\/api\/leads\/(\d+)(\/messages|\/client|\/media)?$/);
+  const lm = p.match(/^\/api\/leads\/(\d+)(\/messages|\/client|\/media|\/pix|\/catalogo\/\d+)?$/);
   if (!lm) return null;
   const lead = await leadById(env, acc, Number(lm[1]));
   if (!lead) return fail('Contato não encontrado.', 404);
@@ -381,6 +384,34 @@ export async function crmApi(req, env, url, acc, helpers) {
     await env.DB.prepare("UPDATE leads SET last_message=?,last_at=?,stage=CASE WHEN stage='novo' THEN 'conversa' ELSE stage END WHERE id=?")
       .bind(text.slice(0, 300), nowIso(), lead.id).run();
     return json({ ok: true });
+  }
+
+  // Pix e Cobrar pelo clipe (04/12/2026): manda o copia e cola do Pix da conta, com ou sem valor
+  async function queueOut(text, mediaId = null) {
+    const wa = await waState(env, acc);
+    if (wa.state !== 'online') throw Object.assign(Error('O WhatsApp não está conectado. Abra a aba WhatsApp e leia o QR Code.'), { status: 409 });
+    await env.DB.prepare("INSERT INTO messages(lead_id,direction,body,status,media_id,created_at) VALUES(?,'out',?,'pending',?,?)").bind(lead.id, text, mediaId, nowIso()).run();
+    await env.DB.prepare("UPDATE leads SET last_message=?,last_at=?,stage=CASE WHEN stage='novo' THEN 'conversa' ELSE stage END WHERE id=?").bind(text.slice(0, 300), nowIso(), lead.id).run();
+  }
+  if (lm[2] === '/pix' && m === 'POST') {
+    const x = await input(req), cents = Math.max(0, Math.round(Number(x.amount) || 0)), desc = clean(x.description, 200);
+    if (x.charge && !cents) return fail('Escreva o valor da cobrança.');
+    let p;
+    try { p = await helpers.pixFor(cents, crypto.randomUUID().replace(/-/g, '').slice(0, 25).toUpperCase()); }
+    catch (e) { return fail(/Configure/.test(e.message) ? 'Configure seus dados Pix em Configurações antes.' : e.message); }
+    const text = cents
+      ? `💰 *Cobrança${desc ? ': ' + desc : ''}*\nValor: ${brl(cents)}\n\nPague pelo Pix copia e cola:\n${p.code}\n\nChave Pix: ${p.key}\nNome: ${p.name}`
+      : `💠 *Pix para pagamento*\nChave: ${p.key}\nNome: ${p.name}\n\nPix copia e cola:\n${p.code}`;
+    try { await queueOut(text); } catch (e) { return fail(e.message, e.status || 400); }
+    return json({ ok: true }, 201);
+  }
+  const pc = lm[2]?.match(/^\/catalogo\/(\d+)$/);
+  if (pc && m === 'POST') {
+    const prod = await env.DB.prepare('SELECT * FROM products WHERE id=? AND account_id=?').bind(Number(pc[1]), acc).first();
+    if (!prod) return fail('Item do catálogo não encontrado.', 404);
+    const ok = prod.media_id && await env.DB.prepare('SELECT 1 FROM media WHERE id=?').bind(prod.media_id).first();
+    try { await queueOut(productText(prod), ok ? prod.media_id : null); } catch (e) { return fail(e.message, e.status || 400); }
+    return json({ ok: true }, 201);
   }
 
   // Enviar foto, áudio, vídeo ou arquivo (04/12/2026)
