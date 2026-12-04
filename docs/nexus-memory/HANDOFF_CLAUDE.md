@@ -1525,3 +1525,13 @@ frequencia: "1 post por dia bem feito vale mais que 3 fracos; os 3 de hoje segue
 - Testes do CRM: 30/30 (novo `test/desconectar.test.mjs`). PR para `crm-deploy` (o merge publica o CRM).
 - Próximo passo: depois do merge, enviar só o `ponte/index.js` novo para o app "Nexus CRM Ponte" na Square Cloud (sem apagar o app, senão todos leem o QR de novo).
 - 04/12 12h: na conversa, Enter envia a mensagem e Shift+Enter pula linha (`#draft` em `public/index.html`). PR para `crm-deploy`.
+
+## 04/12/2026 (12h30) — Claude: CRM — pacote "igual ou melhor que o Kommo" (mídia, tracinhos, agenda, ficha)
+- Pedido do Rodrigo: comparar com o Kommo e fazer em um pacote só (um PR). Itens: fotos/áudios/arquivos, agenda, ficha do cliente; no meio pediu os tracinhos do WhatsApp Web (✓ enviado, ✓✓ entregue, ✓✓ azul lido) e que a mensagem apareça na hora.
+- Mídia: tabela `media` (BLOB, até 1,9 MB, apagada depois de 60 dias no cron). Ponte baixa foto/vídeo/áudio/figurinha/documento que chega (`/api/bridge/media`) e envia o que sai do CRM (busca em `/api/bridge/media/:id`). Painel: botão 📎 na conversa (foto grande é reduzida no navegador), `POST /api/leads/:id/media`, `GET /api/media/:id` (só a própria conta).
+- Tracinhos: ponte ouve `messages.update` e manda `/api/bridge/acks` a cada 3 s (status só sobe: sent → delivered → read). Tela mostra 🕓/✓/✓✓/✓✓ azul/⚠.
+- Agenda: `src/agenda.js`, tabelas `appointments` e `appt_cfg`, aba **Agenda** (14 dias, Confirmar/Feito/Faltou/Cancelar/Editar), aviso de horário em conflito, "Agendar horário" na conversa (lead vai para "agendado"), lembrete no WhatsApp X horas antes (7h–22h, desligado por padrão) e resposta "SIM" confirma.
+- Ficha: colunas `leads.email/document/address/birthday/source` no painel do contato. `src/esquema.js` cria tabelas/colunas que faltarem (sem depender do workflow).
+- Menu: "Contas" virou **Meus clientes** e foi para o topo; menu rola em tela pequena.
+- Testes do CRM: 36/36 (novo `test/midia-agenda.test.mjs`). Depois do merge: enviar o `ponte/index.js` novo para a Square Cloud (Arquivos > Enviar arquivos, raiz, reiniciar).
+- 04/12 12h40 (mesmo PR): **grupos do WhatsApp** entram no CRM. A ponte manda a lista de grupos ao conectar (`/api/bridge/groups`) e as mensagens de grupo ("Fulano: texto"); a conversa do grupo tem o nome do grupo (atualiza se mudar), dá para achar na pesquisa e responder; fica fora do funil de Leads; robô, agenda e follow-up nunca mandam em grupo. Testes 37/37.

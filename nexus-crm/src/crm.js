@@ -2,6 +2,8 @@
    Desde 22/11/2026 tudo é separado por conta (account_id). A conta vem do login
    (painel) ou da chave da ponte (PC de cada cliente). */
 import { onIncoming } from './robo.js';
+import { agendaApi, confirmByReply } from './agenda.js';
+import { bridgeMedia, panelMedia, saveMedia, kindOf, labelOf } from './midia.js';
 const STAGES = ['novo', 'conversa', 'agendado', 'pagamento', 'pago', 'perdido'];
 export const TAGS = ['novo', 'quente', 'qualificado', 'urgente', 'frio'];
 const cleanTags = v => [...new Set((Array.isArray(v) ? v : String(v || '').split(',')).map(t => String(t).trim()).filter(t => TAGS.includes(t)))].join(',');
@@ -36,7 +38,7 @@ async function leadById(env, acc, id) {
 }
 
 /* Acha ou cria o lead pelo telefone */
-async function leadByPhone(env, acc, phone, jid = '', name = '') {
+export async function leadByPhone(env, acc, phone, jid = '', name = '') {
   await env.DB.prepare('INSERT OR IGNORE INTO leads(account_id,phone,jid,name) VALUES(?,?,?,?)').bind(acc, phone, jid, clean(name, 150)).run();
   if (jid) await env.DB.prepare("UPDATE leads SET jid=? WHERE account_id=? AND phone=? AND (jid='' OR jid LIKE '%@lid')").bind(jid, acc, phone).run();
   if (name) await env.DB.prepare("UPDATE leads SET name=? WHERE account_id=? AND phone=? AND name=''").bind(clean(name, 150), acc, phone).run();
@@ -73,6 +75,23 @@ export async function bridgeApi(req, env, url) {
   if (!a) return fail('Chave da ponte inválida.', 401);
   const acc = a.id;
   const p = url.pathname, m = req.method;
+
+  const media = await bridgeMedia(req, env, url, acc, input);
+  if (media) return media;
+
+  // Tracinhos (04/12/2026): enviado (1), entregue (2) e lido (2 azuis). Só sobe, nunca volta.
+  if (p === '/api/bridge/acks' && m === 'POST') {
+    const x = await input(req), lower = { sent: ['pending', 'sending'], delivered: ['pending', 'sending', 'sent'], read: ['pending', 'sending', 'sent', 'delivered'] };
+    let updated = 0;
+    for (const it of (Array.isArray(x.items) ? x.items : []).slice(0, 200)) {
+      const st = String(it.status || ''), id = clean(it.wa_id, 120);
+      if (!lower[st] || !id) continue;
+      const r = await env.DB.prepare(`UPDATE messages SET status=? WHERE wa_id=? AND direction='out' AND status IN (${lower[st].map(() => '?').join(',')})
+        AND lead_id IN (SELECT id FROM leads WHERE account_id=?)`).bind(st, id, ...lower[st], acc).run();
+      updated += r.meta.changes || 0;
+    }
+    return json({ ok: true, updated });
+  }
 
   if (p === '/api/bridge/status' && m === 'POST') {
     const x = await input(req);
@@ -115,7 +134,8 @@ export async function bridgeApi(req, env, url) {
       if (!fromMe) await env.DB.prepare(`UPDATE leads SET last_in_at=CASE WHEN last_in_at IS NULL OR ?>last_in_at THEN ? ELSE last_in_at END,
         followup_count=CASE WHEN ? THEN followup_count ELSE 0 END WHERE id=?`).bind(when, when, old ? 1 : 0, lead.id).run();
       // Robô de respostas automáticas: só mensagem nova de contato (nunca histórico nem nossa)
-      if (!fromMe && !old) {
+      if (!fromMe && !old && !lead.jid.endsWith('@g.us')) {   // robô e agenda nunca respondem em grupo
+        try { await confirmByReply(env, acc, lead.id, body); } catch (e) { console.error('agenda', e); }
         try { await onIncoming(env, acc, { phone: lead.phone, name: lead.name || clean(msg.name, 150), body }, (to, text) => queueMessage(env, acc, to, text)); }
         catch (e) { console.error('robo', e); }
       }
@@ -127,13 +147,30 @@ export async function bridgeApi(req, env, url) {
     // Mensagem presa em "sending" por mais de 2 min volta para a fila
     await env.DB.prepare(`UPDATE messages SET status='pending' WHERE status='sending' AND direction='out' AND created_at < ?
       AND lead_id IN (SELECT id FROM leads WHERE account_id=?)`).bind(new Date(Date.now() - 120_000).toISOString(), acc).run();
-    const rows = await env.DB.prepare(`SELECT m.id, m.body, l.phone, l.jid FROM messages m JOIN leads l ON l.id=m.lead_id
+    const rows = await env.DB.prepare(`SELECT m.id, m.body, m.media_id, md.mime AS media_mime, md.name AS media_name, l.phone, l.jid
+      FROM messages m JOIN leads l ON l.id=m.lead_id LEFT JOIN media md ON md.id=m.media_id
       WHERE l.account_id=? AND m.direction='out' AND m.status='pending' ORDER BY m.id LIMIT 10`).bind(acc).all();
+    for (const r of rows.results) if (r.media_id) { r.media_kind = kindOf(r.media_mime); r.caption = /^(📷 Foto|🎬 Vídeo|🎤 Áudio|📄 Documento)/.test(r.body) ? '' : r.body; }
     for (const r of rows.results) await env.DB.prepare("UPDATE messages SET status='sending' WHERE id=?").bind(r.id).run();
     return json({ messages: rows.results });
   }
 
   // Contatos que ainda não têm foto/nome/número real
+  // Lista dos grupos do WhatsApp (04/12/2026): cria a conversa de cada grupo para dar para achar na pesquisa
+  if (p === '/api/bridge/groups' && m === 'POST') {
+    const x = await input(req);
+    let added = 0;
+    for (const g of (Array.isArray(x.groups) ? x.groups : []).slice(0, 500)) {
+      const jid = clean(g.jid, 120);
+      if (!/^[\d-]+@g\.us$/.test(jid)) continue;
+      const phone = jid.split('@')[0], name = clean(g.name, 150);
+      const r = await env.DB.prepare("INSERT OR IGNORE INTO leads(account_id,phone,jid,name,stage) VALUES(?,?,?,?,'conversa')").bind(acc, phone, jid, name).run();
+      added += r.meta.changes || 0;
+      if (name) await env.DB.prepare('UPDATE leads SET name=? WHERE account_id=? AND phone=? AND jid=?').bind(name, acc, phone, jid).run();
+    }
+    return json({ ok: true, added });
+  }
+
   if (p === '/api/bridge/pending-info' && m === 'GET') {
     const old = new Date(Date.now() - 3 * 86400_000).toISOString();
     const r = await env.DB.prepare(`SELECT id, phone, jid, name FROM leads WHERE account_id=? AND phone NOT LIKE 'manual-%'
@@ -167,7 +204,8 @@ export async function bridgeApi(req, env, url) {
         await env.DB.prepare('UPDATE leads SET jid=? WHERE id=?').bind(pn + '@s.whatsapp.net', target.id).run();
       }
       const name = clean(it.name, 150);
-      if (name) await env.DB.prepare("UPDATE leads SET name=? WHERE id=? AND name=''").bind(name, target.id).run();
+      // Grupo (04/12/2026): o nome do grupo pode mudar, então sempre atualiza
+      if (name) await env.DB.prepare("UPDATE leads SET name=? WHERE id=? AND (name='' OR jid LIKE '%@g.us')").bind(name, target.id).run();
       const avatar = /^https:\/\//.test(String(it.avatar || '')) ? String(it.avatar).slice(0, 1000) : '';
       await env.DB.prepare('UPDATE leads SET avatar=?, info_at=? WHERE id=?').bind(avatar, nowIso(), target.id).run();
       updated++;
@@ -188,6 +226,11 @@ export async function bridgeApi(req, env, url) {
 /* Rotas do painel (já com login conferido). Retorna null se não for daqui. */
 export async function crmApi(req, env, url, acc, helpers) {
   const p = url.pathname, m = req.method;
+
+  const ag = await agendaApi(req, env, url, acc, input);
+  if (ag) return ag;
+  const pm = await panelMedia(req, env, url, acc);
+  if (pm) return pm;
 
   if (p === '/api/whatsapp' && m === 'GET') return json(await waState(env, acc));
   // Botão "Desconectar este WhatsApp": a ponte sai da conta e mostra um QR Code novo para ligar outro número
@@ -258,6 +301,8 @@ export async function crmApi(req, env, url, acc, helpers) {
 
   if (p === '/api/leads' && m === 'GET') {
     const r = await env.DB.prepare(`SELECT id,phone,jid,name,stage,notes,value,avatar,tags,last_in_at,followup_count,followup_last,last_message,last_at,unread,created_at,
+      email,document,address,birthday,source,
+      (SELECT MIN(starts_at) FROM appointments a WHERE a.lead_id=leads.id AND a.status IN ('marcado','confirmado') AND a.starts_at>=strftime('%Y-%m-%dT%H:%M:%fZ','now')) AS next_appt,
       (SELECT MIN(due_at) FROM tasks t WHERE t.lead_id=leads.id AND t.done=0) AS next_task FROM leads WHERE account_id=? ORDER BY COALESCE(last_at,created_at) DESC LIMIT 500`).bind(acc).all();
     return json({ leads: r.results });
   }
@@ -278,7 +323,7 @@ export async function crmApi(req, env, url, acc, helpers) {
     return json({ ok: true, id: r.meta.last_row_id }, 201);
   }
 
-  const lm = p.match(/^\/api\/leads\/(\d+)(\/messages|\/client)?$/);
+  const lm = p.match(/^\/api\/leads\/(\d+)(\/messages|\/client|\/media)?$/);
   if (!lm) return null;
   const lead = await leadById(env, acc, Number(lm[1]));
   if (!lead) return fail('Contato não encontrado.', 404);
@@ -291,7 +336,13 @@ export async function crmApi(req, env, url, acc, helpers) {
     const value = x.value !== undefined ? Math.max(0, Math.round(Number(x.value) || 0)) : lead.value;
     const tags = x.tags !== undefined ? cleanTags(x.tags) : lead.tags;
     if (!STAGES.includes(stage)) return fail('Etapa inválida.');
-    await env.DB.prepare('UPDATE leads SET name=?,notes=?,stage=?,value=?,tags=? WHERE id=?').bind(name, notes, stage, value, tags, lead.id).run();
+    // Ficha do cliente (04/12/2026)
+    const f = k => x[k] !== undefined ? clean(x[k], k === 'address' ? 300 : 150) : (lead[k] || '');
+    const email = f('email').toLowerCase(), birthday = f('birthday');
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('E-mail inválido.');
+    if (birthday && !/^\d{4}-\d{2}-\d{2}$/.test(birthday)) return fail('Data de aniversário inválida.');
+    await env.DB.prepare('UPDATE leads SET name=?,notes=?,stage=?,value=?,tags=?,email=?,document=?,address=?,birthday=?,source=? WHERE id=?')
+      .bind(name, notes, stage, value, tags, email, f('document'), f('address'), birthday, f('source'), lead.id).run();
     return json({ ok: true });
   }
 
@@ -303,7 +354,10 @@ export async function crmApi(req, env, url, acc, helpers) {
   }
 
   if (lm[2] === '/messages' && m === 'GET') {
-    const r = await env.DB.prepare('SELECT id,direction,body,status,created_at FROM messages WHERE lead_id=? ORDER BY created_at, id LIMIT 300').bind(lead.id).all();
+    const r = await env.DB.prepare(`SELECT * FROM (SELECT m.id,m.direction,m.body,m.status,m.created_at,m.media_id,md.mime AS media_mime,md.name AS media_name,
+      CASE WHEN m.media_id IS NOT NULL AND md.id IS NULL THEN 1 ELSE 0 END AS media_gone
+      FROM messages m LEFT JOIN media md ON md.id=m.media_id WHERE m.lead_id=? ORDER BY m.created_at DESC, m.id DESC LIMIT 300) ORDER BY created_at, id`).bind(lead.id).all();
+    for (const x of r.results) if (x.media_id && !x.media_gone) x.media_kind = kindOf(x.media_mime);
     if (lead.unread) await env.DB.prepare('UPDATE leads SET unread=0 WHERE id=?').bind(lead.id).run();
     return json({ messages: r.results });
   }
@@ -318,6 +372,19 @@ export async function crmApi(req, env, url, acc, helpers) {
     await env.DB.prepare("UPDATE leads SET last_message=?,last_at=?,stage=CASE WHEN stage='novo' THEN 'conversa' ELSE stage END WHERE id=?")
       .bind(text.slice(0, 300), nowIso(), lead.id).run();
     return json({ ok: true });
+  }
+
+  // Enviar foto, áudio, vídeo ou arquivo (04/12/2026)
+  if (lm[2] === '/media' && m === 'POST') {
+    const x = await input(req);
+    const wa = await waState(env, acc);
+    if (wa.state !== 'online') return fail('O WhatsApp não está conectado. Abra a aba WhatsApp e leia o QR Code.', 409);
+    let id;
+    try { id = await saveMedia(env, acc, x); } catch (e) { return fail(e.message, 413); }
+    const caption = clean(x.caption, 1000), body = caption || labelOf(kindOf(x.mime), clean(x.name, 150));
+    await env.DB.prepare("INSERT INTO messages(lead_id,direction,body,status,media_id,created_at) VALUES(?,'out',?,'pending',?,?)").bind(lead.id, body, id, nowIso()).run();
+    await env.DB.prepare("UPDATE leads SET last_message=?,last_at=?,stage=CASE WHEN stage='novo' THEN 'conversa' ELSE stage END WHERE id=?").bind(body.slice(0, 300), nowIso(), lead.id).run();
+    return json({ ok: true, media_id: id }, 201);
   }
 
   if (lm[2] === '/client' && m === 'POST') {
@@ -342,7 +409,7 @@ async function followupFor(env, acc, manual = false) {
   if ((await waState(env, acc)).state !== 'online') return { sent: 0, reason: 'WhatsApp desconectado' };
   const cut = new Date(Date.now() - cfg.days * 86400_000).toISOString();
   const r = await env.DB.prepare(`SELECT * FROM leads WHERE account_id=? AND (','||tags||',') LIKE ? AND followup_count < ?
-    AND stage NOT IN ('pago','perdido') AND phone NOT LIKE 'manual-%' AND COALESCE(last_at, created_at) < ?
+    AND stage NOT IN ('pago','perdido') AND phone NOT LIKE 'manual-%' AND jid NOT LIKE '%@g.us' AND COALESCE(last_at, created_at) < ?
     AND (followup_last IS NULL OR followup_last < ?) ORDER BY last_at LIMIT 25`)
     .bind(acc, '%,' + cfg.tag + ',%', cfg.max_attempts, cut, cut).all();
   let sent = 0;

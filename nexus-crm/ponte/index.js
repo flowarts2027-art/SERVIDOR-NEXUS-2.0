@@ -7,8 +7,9 @@ const readline = require('readline');
 const pino = require('pino');
 const {
   default: makeWASocket, useMultiFileAuthState, DisconnectReason,
-  fetchLatestBaileysVersion, Browsers
+  fetchLatestBaileysVersion, Browsers, downloadMediaMessage
 } = require('@whiskeysockets/baileys');
+const MAX_MEDIA = 1_900_000; // mesmo limite do CRM
 
 // No servidor (servidor.js) cada conta roda com a própria pasta e a própria chave.
 const DIR = process.env.PONTE_DIR || __dirname;
@@ -128,12 +129,31 @@ function textOf(m) {
   return '';
 }
 
+/* Nomes dos grupos (04/12/2026) */
+const groups = new Map();
+async function loadGroups() {
+  try {
+    const all = await sock.groupFetchAllParticipating();
+    for (const g of Object.values(all || {})) if (g?.id) groups.set(g.id, g.subject || '');
+    log('Grupos encontrados:', groups.size);
+    const list = [...groups].map(([jid, name]) => ({ jid, name }));
+    for (let i = 0; i < list.length; i += 200) await crm('/api/bridge/groups', 'POST', { groups: list.slice(i, i + 200) });
+  } catch (e) { log('Não consegui ler os grupos:', e.message); }
+}
+function onGroupsUpdate(list) { for (const g of list || []) if (g?.id && g.subject) groups.set(g.id, g.subject); }
+
 function pack(m, history) {
   const jid = m.key?.remoteJid || '';
-  if (!jid || jid.endsWith('@g.us') || jid === 'status@broadcast' || jid.endsWith('@newsletter') || jid.endsWith('@broadcast')) return null;
+  if (!jid || jid === 'status@broadcast' || jid.endsWith('@newsletter') || jid.endsWith('@broadcast')) return null;
   if (m.key.fromMe && sentByMe.has(m.key.id)) return null;
-  const body = textOf(m);
+  let body = textOf(m);
   if (!body) return null;
+  // Grupo (04/12/2026): vira uma conversa com o nome do grupo; cada mensagem mostra quem escreveu
+  if (jid.endsWith('@g.us')) {
+    if (!m.key.fromMe) body = (m.pushName || 'Participante') + ': ' + body;
+    return { wa_id: m.key.id, phone: jid.split('@')[0], jid, name: groups.get(jid) || '', body, from_me: !!m.key.fromMe, history: !!history,
+      ts: Number(m.messageTimestamp?.low ?? m.messageTimestamp) || Math.floor(Date.now() / 1000) };
+  }
   const c = contact(m.key);
   return {
     wa_id: m.key.id, phone: c.phone, jid: c.jid, name: m.key.fromMe ? '' : (m.pushName || ''),
@@ -161,12 +181,49 @@ async function onHistory({ messages, contacts }) {
 async function onMessages({ messages, type }) {
   if (type === 'append') return onHistory({ messages });
   if (type !== 'notify') return;
-  const out = [];
+  const out = [], withMedia = [];
   for (const m of messages) {
     const x = pack(m, false);
-    if (x) out.push(x);
+    if (x) { out.push(x); if (mediaInfo(m)) withMedia.push(m); }
   }
   await sendBatches(out, 'mensagem(ns) nova(s) levada(s) ao CRM');
+  for (const m of withMedia) await uploadMedia(m);
+}
+
+/* Foto, áudio, vídeo, figurinha ou documento que chegou (04/12/2026): leva o arquivo ao CRM */
+function mediaInfo(m) {
+  const x = m.message || {};
+  const inner = x.ephemeralMessage?.message || x.viewOnceMessage?.message || x.viewOnceMessageV2?.message || x.documentWithCaptionMessage?.message || x;
+  for (const k of ['imageMessage', 'videoMessage', 'audioMessage', 'documentMessage', 'stickerMessage']) {
+    const v = inner[k];
+    if (v) return { mime: String(v.mimetype || (k === 'stickerMessage' ? 'image/webp' : 'application/octet-stream')).split(';')[0], name: v.fileName || '', size: Number(v.fileLength?.low ?? v.fileLength) || 0 };
+  }
+  return null;
+}
+async function uploadMedia(m) {
+  const info = mediaInfo(m);
+  if (!info || (info.size && info.size > MAX_MEDIA)) return;
+  try {
+    const buf = await downloadMediaMessage(m, 'buffer', {}, { logger: pino({ level: 'silent' }), reuploadRequest: sock.updateMediaMessage });
+    if (!buf?.length || buf.length > MAX_MEDIA) return;
+    await crm('/api/bridge/media', 'POST', { wa_id: m.key.id, mime: info.mime, name: info.name, data: buf.toString('base64') });
+  } catch (e) { log('Não consegui baixar o arquivo:', e.message); }
+}
+
+/* Tracinhos (04/12/2026): 2 = enviado, 3 = entregue, 4/5 = lido. Junta e manda ao CRM a cada 3 s. */
+const ACK = { 2: 'sent', 3: 'delivered', 4: 'read', 5: 'read' };
+let acks = new Map();
+function onUpdates(list) {
+  for (const u of list || []) {
+    const st = ACK[u.update?.status];
+    if (st && u.key?.fromMe && u.key.id) acks.set(u.key.id, st);
+  }
+}
+async function flushAcks() {
+  if (!acks.size) return;
+  const items = [...acks].map(([wa_id, status]) => ({ wa_id, status }));
+  acks = new Map();
+  try { await crm('/api/bridge/acks', 'POST', { items }); } catch (e) { log('Erro ao levar os tracinhos ao CRM:', e.message); }
 }
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -179,7 +236,7 @@ async function sendQueue() {
     const { messages } = await crm('/api/bridge/outbox');
     for (const m of messages) {
       try {
-        let to = m.jid && (m.jid.endsWith('@s.whatsapp.net') || m.jid.endsWith('@lid')) ? m.jid : '';
+        let to = m.jid && (m.jid.endsWith('@s.whatsapp.net') || m.jid.endsWith('@lid') || m.jid.endsWith('@g.us')) ? m.jid : '';
         // Número escondido (@lid): troca pelo telefone real antes de enviar, senão a mensagem pode não chegar.
         if (to.endsWith('@lid')) {
           let pn = book.lid[to];
@@ -197,7 +254,17 @@ async function sendQueue() {
           if (!r?.exists) throw new Error('número sem WhatsApp');
           to = r.jid;
         }
-        const res = await sock.sendMessage(to, { text: m.body });
+        let content = { text: m.body };
+        if (m.media_id) {
+          const f = await crm('/api/bridge/media/' + m.media_id);
+          const buf = Buffer.from(f.data, 'base64');
+          const caption = m.caption || undefined;
+          if (f.kind === 'image') content = { image: buf, caption, mimetype: f.mime };
+          else if (f.kind === 'video') content = { video: buf, caption, mimetype: f.mime };
+          else if (f.kind === 'audio') content = { audio: buf, mimetype: f.mime, ptt: /ogg|opus/.test(f.mime) };
+          else content = { document: buf, mimetype: f.mime, fileName: f.name || 'arquivo', caption };
+        }
+        const res = await sock.sendMessage(to, content);
         if (res?.key?.id) sentByMe.add(res.key.id);
         await crm('/api/bridge/outbox/' + m.id, 'POST', { ok: true, wa_id: res?.key?.id });
         log('Mensagem enviada para', m.phone);
@@ -228,7 +295,8 @@ async function fillInfo() {
         try { pn = pn || await sock.signalRepository?.lidMapping?.getPNForLID?.(jid); } catch {}
         if (pn) { phone = String(pn).split('@')[0].split(':')[0]; jid = phone + '@s.whatsapp.net'; }
       }
-      const name = book.names[jid] || book.names[l.jid] || '';
+      if (jid.endsWith('@g.us') && !groups.has(jid)) { try { groups.set(jid, (await sock.groupMetadata(jid)).subject || ''); } catch {} }
+      const name = (jid.endsWith('@g.us') ? groups.get(jid) : '') || book.names[jid] || book.names[l.jid] || '';
       let avatar = '';
       try { avatar = await sock.profilePictureUrl(jid, 'image'); } catch {}
       items.push({ id: l.id, phone, name, avatar: avatar || '' });
@@ -253,6 +321,9 @@ async function connect() {
   });
   sock.ev.on('creds.update', saveCreds);
   sock.ev.on('messages.upsert', onMessages);
+  sock.ev.on('messages.update', onUpdates);
+  sock.ev.on('groups.update', onGroupsUpdate);
+  sock.ev.on('groups.upsert', onGroupsUpdate);
   sock.ev.on('messaging-history.set', onHistory);
   sock.ev.on('contacts.upsert', learn);
   sock.ev.on('contacts.update', learn);
@@ -266,6 +337,7 @@ async function connect() {
       state = 'online'; qr = '';
       log('WhatsApp CONECTADO ✔  Pode minimizar esta janela, mas não feche.');
       await report();
+      loadGroups();
       setTimeout(fillInfo, 15000);
     }
     if (u.connection === 'close') {
@@ -293,5 +365,6 @@ async function connect() {
   await connect();
   setInterval(report, 10000);     // sinal de vida para o CRM (e pedido de desconectar)
   setInterval(sendQueue, 3000);   // envia o que sair do CRM
+  setInterval(flushAcks, 3000);   // tracinhos de entregue e lido
   setInterval(fillInfo, 120000);  // fotos e nomes dos contatos novos
 })().catch(e => { console.error('Erro:', e); process.exit(1); });

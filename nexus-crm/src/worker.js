@@ -3,6 +3,9 @@ import { roboApi } from './robo.js';
 import { bridgeApi, crmApi, waState, queueMessage, runFollowup, seedTemplates } from './crm.js';
 import { reminderCfg, remindersFor, runReminders, REMINDER_DEFAULTS } from './lembretes.js';
 import { planApi, planInfo, mpWebhook, runPlanChecks, validDate } from './plano.js';
+import { ensureSchema } from './esquema.js';
+import { runAgendaReminders } from './agenda.js';
+import { cleanOldMedia } from './midia.js';
 const enc = new TextEncoder();
 const json = (data, status=200) => new Response(JSON.stringify(data), {status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 const error = (message,status=400) => json({error:message},status);
@@ -238,6 +241,9 @@ export const __reminderHelpers = reminderHelpers; // usado nos testes
 const PAY_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'";
 export default {
   async scheduled(event, env, ctx) {
+    await ensureSchema(env);
+    ctx.waitUntil(runAgendaReminders(env).catch(e => console.error('agenda', e)));
+    ctx.waitUntil(cleanOldMedia(env).catch(e => console.error('midia', e)));
     ctx.waitUntil(runFollowup(env).catch(e => console.error('followup', e)));
     ctx.waitUntil(runReminders(env, reminderHelpers).catch(e => console.error('lembretes', e)));
     ctx.waitUntil(runPlanChecks(env).catch(e => console.error('plano', e)));
@@ -245,6 +251,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname;
     try {
+      if (p.startsWith('/api/')) await ensureSchema(env);
       if (p.startsWith('/api/bridge/')) return await bridgeApi(req, env, url);
       // Aviso de pagamento do Mercado Pago (sem login; o status é conferido na API dele)
       if (p === '/api/mp/webhook' && req.method === 'POST') return await mpWebhook(req, env, url);
