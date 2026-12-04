@@ -427,21 +427,7 @@
       <section id="whatsapp" class="panel narrow stack" hidden>
         <h2 id="waState">Consultando conexão…</h2>
         <p id="waHelp"></p><div id="qr" hidden></div>
-        <div id="bridge" class="stack" hidden>
-          <label>Chave da ponte<input id="bridgeKey" readonly></label><button id="copyKey">Copiar chave</button>
-        </div>
         <p id="seen" class="muted"></p>
-        <details class="panel">
-          <summary><b>Primeira vez neste computador? Instale a ponte</b></summary>
-          <ol class="stack" style="padding-left:1.2rem">
-            <li>Instale o <b>Node.js</b> (versão LTS) em <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>.</li>
-            <li><a href="/nexus-crm-ponte.zip" download><b>⬇️ Baixe a ponte</b></a>, clique com o botão direito no arquivo e escolha <b>Extrair tudo</b>.</li>
-            <li>Abra a pasta <b>ponte</b> e dê dois cliques em <b>LIGAR-WHATSAPP.bat</b>.</li>
-            <li>Quando pedir, cole a <b>chave da ponte</b> desta tela (botão <b>Copiar chave</b>) e aperte Enter.</li>
-            <li>O QR Code aparece aqui. No celular: WhatsApp → <b>Aparelhos conectados</b> → <b>Conectar aparelho</b>.</li>
-          </ol>
-          <p class="muted">Deixe a janela preta aberta enquanto usar o CRM. Cada conta tem a própria chave: use sempre a chave da sua conta.</p>
-        </details>
       </section>
 
       <section id="contas" class="stack narrow" hidden style="max-width:52rem">
@@ -565,8 +551,7 @@
       leads = []; clients = []; drafts.clear();
       $('app').hidden = true; $('login').hidden = false; $('navContas').hidden = true;
       $('password').value = ''; $('password').focus();
-      $('search').value = ''; $('bridgeKey').value = '';
-      $('bridge').hidden = true;
+      $('search').value = '';
       for (const id of ['contacts','messages','clients','board','qr','modalBody']) $(id).replaceChildren();
       $('leadForm').reset(); $('settings').reset(); $('draft').value = '';
     }
@@ -586,7 +571,7 @@
       $('toolbar').hidden = next !== 'funil';
       if (next === 'conversas') selectLead(selected, false);
       if (next === 'whatsapp') {
-        lastQR = ''; $('qr').replaceChildren(); $('qr').hidden = $('bridge').hidden = true;
+        lastQR = ''; $('qr').replaceChildren(); $('qr').hidden = true;
         $('waState').textContent = 'Consultando conexão…'; $('waHelp').textContent = $('seen').textContent = '';
       }
       if (next === 'config') {
@@ -1175,11 +1160,8 @@
       const labels = {offline:'Desconectado',qr:'Conectar pelo QR Code',connecting:'Conectando…',online:'Conectado'};
       $('waState').textContent = labels[state] || 'Estado desconhecido';
       $('waState').classList.toggle('online',state === 'online');
-      $('waHelp').textContent = state === 'offline' ? 'Ligue a ponte no computador' :
+      $('waHelp').textContent = state === 'offline' ? 'O QR Code aparece aqui em até 1 minuto. Se não aparecer, fale com o suporte.' :
         state === 'qr' ? 'Abra o WhatsApp > Aparelhos conectados > Conectar aparelho' : '';
-      $('bridge').hidden = state !== 'offline';
-      $('bridgeKey').value = state === 'offline' ? data.bridge_key || '' : '';
-      $('copyKey').disabled = !$('bridgeKey').value;
       $('seen').textContent = data.seen_at ? 'Último contato: ' + dateText(data.seen_at) : '';
       qr.hidden = state !== 'qr' || !data.qr;
       if (qr.hidden) { lastQR = ''; qr.replaceChildren(); return; }
@@ -1262,7 +1244,6 @@
       await api(path('leads',lead.id),'DELETE'); notice('Lead excluído.'); selectLead(''); refresh();
     });
     $('convert').onclick = () => clientForm(null,selected);
-    $('copyKey').onclick = () => copy($('bridgeKey').value);
     $('leadForm').oninput = () => { detailDirty = true; };
     $('draft').oninput = () => drafts.set(selected,$('draft').value);
     submit($('leadForm'),async () => {

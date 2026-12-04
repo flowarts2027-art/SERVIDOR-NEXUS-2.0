@@ -65,12 +65,6 @@ jobs:
             echo "::notice::Migração para várias contas feita"
           fi
 
-      - name: Pacote da ponte do WhatsApp para baixar no CRM
-        run: |
-          rm -f public/nexus-crm-ponte.zip
-          zip -qr public/nexus-crm-ponte.zip ponte -x 'ponte/node_modules/*' 'ponte/sessao-whatsapp/*' 'ponte/config.json' 'ponte/contatos.json'
-          unzip -l public/nexus-crm-ponte.zip
-
       - name: Criar as tabelas (pode repetir sem apagar nada)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
