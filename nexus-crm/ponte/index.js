@@ -129,12 +129,31 @@ function textOf(m) {
   return '';
 }
 
+/* Nomes dos grupos (04/12/2026) */
+const groups = new Map();
+async function loadGroups() {
+  try {
+    const all = await sock.groupFetchAllParticipating();
+    for (const g of Object.values(all || {})) if (g?.id) groups.set(g.id, g.subject || '');
+    log('Grupos encontrados:', groups.size);
+    const list = [...groups].map(([jid, name]) => ({ jid, name }));
+    for (let i = 0; i < list.length; i += 200) await crm('/api/bridge/groups', 'POST', { groups: list.slice(i, i + 200) });
+  } catch (e) { log('Não consegui ler os grupos:', e.message); }
+}
+function onGroupsUpdate(list) { for (const g of list || []) if (g?.id && g.subject) groups.set(g.id, g.subject); }
+
 function pack(m, history) {
   const jid = m.key?.remoteJid || '';
-  if (!jid || jid.endsWith('@g.us') || jid === 'status@broadcast' || jid.endsWith('@newsletter') || jid.endsWith('@broadcast')) return null;
+  if (!jid || jid === 'status@broadcast' || jid.endsWith('@newsletter') || jid.endsWith('@broadcast')) return null;
   if (m.key.fromMe && sentByMe.has(m.key.id)) return null;
-  const body = textOf(m);
+  let body = textOf(m);
   if (!body) return null;
+  // Grupo (04/12/2026): vira uma conversa com o nome do grupo; cada mensagem mostra quem escreveu
+  if (jid.endsWith('@g.us')) {
+    if (!m.key.fromMe) body = (m.pushName || 'Participante') + ': ' + body;
+    return { wa_id: m.key.id, phone: jid.split('@')[0], jid, name: groups.get(jid) || '', body, from_me: !!m.key.fromMe, history: !!history,
+      ts: Number(m.messageTimestamp?.low ?? m.messageTimestamp) || Math.floor(Date.now() / 1000) };
+  }
   const c = contact(m.key);
   return {
     wa_id: m.key.id, phone: c.phone, jid: c.jid, name: m.key.fromMe ? '' : (m.pushName || ''),
@@ -217,7 +236,7 @@ async function sendQueue() {
     const { messages } = await crm('/api/bridge/outbox');
     for (const m of messages) {
       try {
-        let to = m.jid && (m.jid.endsWith('@s.whatsapp.net') || m.jid.endsWith('@lid')) ? m.jid : '';
+        let to = m.jid && (m.jid.endsWith('@s.whatsapp.net') || m.jid.endsWith('@lid') || m.jid.endsWith('@g.us')) ? m.jid : '';
         // Número escondido (@lid): troca pelo telefone real antes de enviar, senão a mensagem pode não chegar.
         if (to.endsWith('@lid')) {
           let pn = book.lid[to];
@@ -276,7 +295,8 @@ async function fillInfo() {
         try { pn = pn || await sock.signalRepository?.lidMapping?.getPNForLID?.(jid); } catch {}
         if (pn) { phone = String(pn).split('@')[0].split(':')[0]; jid = phone + '@s.whatsapp.net'; }
       }
-      const name = book.names[jid] || book.names[l.jid] || '';
+      if (jid.endsWith('@g.us') && !groups.has(jid)) { try { groups.set(jid, (await sock.groupMetadata(jid)).subject || ''); } catch {} }
+      const name = (jid.endsWith('@g.us') ? groups.get(jid) : '') || book.names[jid] || book.names[l.jid] || '';
       let avatar = '';
       try { avatar = await sock.profilePictureUrl(jid, 'image'); } catch {}
       items.push({ id: l.id, phone, name, avatar: avatar || '' });
@@ -302,6 +322,8 @@ async function connect() {
   sock.ev.on('creds.update', saveCreds);
   sock.ev.on('messages.upsert', onMessages);
   sock.ev.on('messages.update', onUpdates);
+  sock.ev.on('groups.update', onGroupsUpdate);
+  sock.ev.on('groups.upsert', onGroupsUpdate);
   sock.ev.on('messaging-history.set', onHistory);
   sock.ev.on('contacts.upsert', learn);
   sock.ev.on('contacts.update', learn);
@@ -315,6 +337,7 @@ async function connect() {
       state = 'online'; qr = '';
       log('WhatsApp CONECTADO ✔  Pode minimizar esta janela, mas não feche.');
       await report();
+      loadGroups();
       setTimeout(fillInfo, 15000);
     }
     if (u.connection === 'close') {

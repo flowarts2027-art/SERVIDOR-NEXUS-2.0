@@ -137,3 +137,17 @@ test('banco antigo ganha as colunas novas sozinho', async () => {
   const r = await t.call('m', '/api/leads');
   assert.equal(r.status, 200);
 });
+
+test('grupos: entram com o nome, dá para achar, robô não responde e o envio vai para o grupo', async () => {
+  const t = app(); await master(t);
+  await t.bridge(t.key(1), '/api/bridge/groups', 'POST', { groups: [{ jid: '120363111222333@g.us', name: 'Clientes VIP' }, { jid: 'invalido', name: 'x' }] });
+  await t.bridge(t.key(1), '/api/bridge/inbound', 'POST', { messages: [{ phone: '120363111222333', jid: '120363111222333@g.us', name: 'Clientes VIP', body: 'Ana: bom dia', wa_id: 'G1', ts: Math.floor(Date.now() / 1000) }] });
+  const leads = (await t.call('m', '/api/leads')).data.leads.filter(l => l.jid.endsWith('@g.us'));
+  assert.equal(leads.length, 1); assert.equal(leads[0].name, 'Clientes VIP');
+  // nome do grupo mudou
+  await t.bridge(t.key(1), '/api/bridge/info', 'POST', { items: [{ id: leads[0].id, name: 'Clientes VIP 2026' }] });
+  assert.equal((await t.call('m', '/api/leads')).data.leads.find(l => l.id === leads[0].id).name, 'Clientes VIP 2026');
+  await t.call('m', `/api/leads/${leads[0].id}/messages`, 'POST', { text: 'Bom dia, grupo!' });
+  const out = (await t.bridge(t.key(1), '/api/bridge/outbox')).data.messages;
+  assert.equal(out.length, 1); assert.equal(out[0].jid, '120363111222333@g.us');
+});

@@ -134,7 +134,7 @@ export async function bridgeApi(req, env, url) {
       if (!fromMe) await env.DB.prepare(`UPDATE leads SET last_in_at=CASE WHEN last_in_at IS NULL OR ?>last_in_at THEN ? ELSE last_in_at END,
         followup_count=CASE WHEN ? THEN followup_count ELSE 0 END WHERE id=?`).bind(when, when, old ? 1 : 0, lead.id).run();
       // Robô de respostas automáticas: só mensagem nova de contato (nunca histórico nem nossa)
-      if (!fromMe && !old) {
+      if (!fromMe && !old && !lead.jid.endsWith('@g.us')) {   // robô e agenda nunca respondem em grupo
         try { await confirmByReply(env, acc, lead.id, body); } catch (e) { console.error('agenda', e); }
         try { await onIncoming(env, acc, { phone: lead.phone, name: lead.name || clean(msg.name, 150), body }, (to, text) => queueMessage(env, acc, to, text)); }
         catch (e) { console.error('robo', e); }
@@ -156,6 +156,21 @@ export async function bridgeApi(req, env, url) {
   }
 
   // Contatos que ainda não têm foto/nome/número real
+  // Lista dos grupos do WhatsApp (04/12/2026): cria a conversa de cada grupo para dar para achar na pesquisa
+  if (p === '/api/bridge/groups' && m === 'POST') {
+    const x = await input(req);
+    let added = 0;
+    for (const g of (Array.isArray(x.groups) ? x.groups : []).slice(0, 500)) {
+      const jid = clean(g.jid, 120);
+      if (!/^[\d-]+@g\.us$/.test(jid)) continue;
+      const phone = jid.split('@')[0], name = clean(g.name, 150);
+      const r = await env.DB.prepare("INSERT OR IGNORE INTO leads(account_id,phone,jid,name,stage) VALUES(?,?,?,?,'conversa')").bind(acc, phone, jid, name).run();
+      added += r.meta.changes || 0;
+      if (name) await env.DB.prepare('UPDATE leads SET name=? WHERE account_id=? AND phone=? AND jid=?').bind(name, acc, phone, jid).run();
+    }
+    return json({ ok: true, added });
+  }
+
   if (p === '/api/bridge/pending-info' && m === 'GET') {
     const old = new Date(Date.now() - 3 * 86400_000).toISOString();
     const r = await env.DB.prepare(`SELECT id, phone, jid, name FROM leads WHERE account_id=? AND phone NOT LIKE 'manual-%'
@@ -189,7 +204,8 @@ export async function bridgeApi(req, env, url) {
         await env.DB.prepare('UPDATE leads SET jid=? WHERE id=?').bind(pn + '@s.whatsapp.net', target.id).run();
       }
       const name = clean(it.name, 150);
-      if (name) await env.DB.prepare("UPDATE leads SET name=? WHERE id=? AND name=''").bind(name, target.id).run();
+      // Grupo (04/12/2026): o nome do grupo pode mudar, então sempre atualiza
+      if (name) await env.DB.prepare("UPDATE leads SET name=? WHERE id=? AND (name='' OR jid LIKE '%@g.us')").bind(name, target.id).run();
       const avatar = /^https:\/\//.test(String(it.avatar || '')) ? String(it.avatar).slice(0, 1000) : '';
       await env.DB.prepare('UPDATE leads SET avatar=?, info_at=? WHERE id=?').bind(avatar, nowIso(), target.id).run();
       updated++;
@@ -393,7 +409,7 @@ async function followupFor(env, acc, manual = false) {
   if ((await waState(env, acc)).state !== 'online') return { sent: 0, reason: 'WhatsApp desconectado' };
   const cut = new Date(Date.now() - cfg.days * 86400_000).toISOString();
   const r = await env.DB.prepare(`SELECT * FROM leads WHERE account_id=? AND (','||tags||',') LIKE ? AND followup_count < ?
-    AND stage NOT IN ('pago','perdido') AND phone NOT LIKE 'manual-%' AND COALESCE(last_at, created_at) < ?
+    AND stage NOT IN ('pago','perdido') AND phone NOT LIKE 'manual-%' AND jid NOT LIKE '%@g.us' AND COALESCE(last_at, created_at) < ?
     AND (followup_last IS NULL OR followup_last < ?) ORDER BY last_at LIMIT 25`)
     .bind(acc, '%,' + cfg.tag + ',%', cfg.max_attempts, cut, cut).all();
   let sent = 0;

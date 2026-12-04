@@ -749,7 +749,8 @@
       }
       return box;
     }
-    const nameOf = lead => lead.name || (phoneOf(lead) ? fmtPhone(phoneOf(lead)) : 'Contato do WhatsApp');
+    const isGroup = lead => String(lead.jid || '').endsWith('@g.us');
+    const nameOf = lead => lead.name || (isGroup(lead) ? 'Grupo do WhatsApp' : phoneOf(lead) ? fmtPhone(phoneOf(lead)) : 'Contato do WhatsApp');
     function brlToCents(raw) {
       const t = String(raw || '').trim().replace(/R\$\s*/,'');
       if (!t) return 0;
@@ -948,7 +949,7 @@
       opener.replaceWith(form); name.focus();
     }
     function renderBoard() {
-      const items0 = leads.filter(boardMatches);
+      const items0 = leads.filter(l => !isGroup(l) && boardMatches(l)); // grupos ficam só em Conversas
       const snap = JSON.stringify([items0, $('boardSearch').value, $('tagFilter').value, fuCfg]);
       if (dragging || snap === boardSnapshot) return;
       if (document.querySelector('.quick-form')) return; // não apaga o que está sendo digitado
@@ -1049,7 +1050,7 @@
       if (reload) refresh();
     }
     function updateDetails(lead) {
-      const tt = el('span',nameOf(lead)); tt.append(el('span',phoneOf(lead) ? fmtPhone(phoneOf(lead)) : 'clique para ver os dados do contato','sub')); $('threadTitle').replaceChildren(avatar(lead,true), tt); $('leadPhone').textContent = phoneOf(lead) ? '📱 ' + fmtPhone(phoneOf(lead)) : 'Número escondido pelo WhatsApp';
+      const tt = el('span',nameOf(lead)); tt.append(el('span',phoneOf(lead) ? fmtPhone(phoneOf(lead)) : 'clique para ver os dados do contato','sub')); $('threadTitle').replaceChildren(avatar(lead,true), tt); $('leadPhone').textContent = isGroup(lead) ? '👥 Grupo do WhatsApp' : phoneOf(lead) ? '📱 ' + fmtPhone(phoneOf(lead)) : 'Número escondido pelo WhatsApp';
       renderTagPick(lead);
       if (!detailDirty) fill($('leadForm'), {...lead,stage:lead.stage || 'novo',value_brl:+lead.value ? (lead.value/100).toFixed(2).replace('.',',') : ''});
     }

@@ -1534,3 +1534,4 @@ frequencia: "1 post por dia bem feito vale mais que 3 fracos; os 3 de hoje segue
 - Ficha: colunas `leads.email/document/address/birthday/source` no painel do contato. `src/esquema.js` cria tabelas/colunas que faltarem (sem depender do workflow).
 - Menu: "Contas" virou **Meus clientes** e foi para o topo; menu rola em tela pequena.
 - Testes do CRM: 36/36 (novo `test/midia-agenda.test.mjs`). Depois do merge: enviar o `ponte/index.js` novo para a Square Cloud (Arquivos > Enviar arquivos, raiz, reiniciar).
+- 04/12 12h40 (mesmo PR): **grupos do WhatsApp** entram no CRM. A ponte manda a lista de grupos ao conectar (`/api/bridge/groups`) e as mensagens de grupo ("Fulano: texto"); a conversa do grupo tem o nome do grupo (atualiza se mudar), dá para achar na pesquisa e responder; fica fora do funil de Leads; robô, agenda e follow-up nunca mandam em grupo. Testes 37/37.
