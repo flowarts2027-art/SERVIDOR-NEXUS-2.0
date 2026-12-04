@@ -11,6 +11,9 @@ const COLUMNS = [
   "ALTER TABLE accounts ADD COLUMN wa_logout INTEGER NOT NULL DEFAULT 0",
   "ALTER TABLE accounts ADD COLUMN wa_phone TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE messages ADD COLUMN error TEXT",
+  "ALTER TABLE leads ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0",
+  "ALTER TABLE leads ADD COLUMN favorite INTEGER NOT NULL DEFAULT 0",
+  "ALTER TABLE leads ADD COLUMN archived INTEGER NOT NULL DEFAULT 0",
   "ALTER TABLE accounts ADD COLUMN wa_mode TEXT NOT NULL DEFAULT 'qr'",
   "ALTER TABLE accounts ADD COLUMN cloud_phone_id TEXT NOT NULL DEFAULT ''",
   "ALTER TABLE accounts ADD COLUMN cloud_waba_id TEXT NOT NULL DEFAULT ''",
@@ -48,6 +51,22 @@ const TABLES = [
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   )`,
   'CREATE INDEX IF NOT EXISTS idx_appt_account ON appointments(account_id, starts_at)',
+  `CREATE TABLE IF NOT EXISTS statuses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id INTEGER NOT NULL,
+    mine INTEGER NOT NULL DEFAULT 0,
+    wa_id TEXT NOT NULL,
+    phone TEXT NOT NULL DEFAULT '',
+    name TEXT NOT NULL DEFAULT '',
+    body TEXT NOT NULL DEFAULT '',
+    kind TEXT NOT NULL DEFAULT 'text',
+    bg TEXT NOT NULL DEFAULT '',
+    media_id INTEGER,
+    state TEXT NOT NULL DEFAULT 'received',
+    created_at TEXT NOT NULL,
+    UNIQUE(account_id, wa_id)
+  )`,
+  'CREATE INDEX IF NOT EXISTS idx_status_account ON statuses(account_id, created_at)',
   `CREATE TABLE IF NOT EXISTS products (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     account_id INTEGER NOT NULL,

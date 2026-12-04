@@ -263,6 +263,47 @@
     #attachMenu button { display: flex; align-items: center; gap: .8rem; width: 100%; border: 0; background: transparent; border-radius: 8px; padding: .65rem .8rem; font-size: 16px; min-height: 0; text-align: left }
     #attachMenu button:hover { background: #f0f2f5 }
     #attachMenu { max-height: 70vh; overflow-y: auto }
+    /* 04/12/2026: barra lateral (filtros, arquivadas, fixar, emoji, status, mídia) */
+    #compose #tplBtn { display: none }
+    #compose #emojiBtn { background: transparent; border: 0; color: #54656f; font-size: 22px; width: 46px; height: 46px; padding: 0; border-radius: 50% }
+    #compose #emojiBtn:hover { background: #e1e4e7 }
+    #emojiPanel { position: absolute; bottom: 70px; left: 3.6rem; z-index: 6; width: min(380px, 92vw); max-height: 320px; overflow-y: auto; background: white; border-radius: 14px; box-shadow: 0 10px 30px #0003; padding: .5rem }
+    #emojiPanel h4 { margin: .4rem .3rem .2rem; font-size: 13px; color: #667781; font-weight: 600 }
+    #emojiPanel .grid { display: grid; grid-template-columns: repeat(8, 1fr) }
+    #emojiPanel button { border: 0; background: transparent; font-size: 24px; min-height: 40px; padding: 0; border-radius: 8px }
+    #emojiPanel button:hover { background: #f0f2f5 }
+    .chips { display: flex; gap: .4rem; flex-wrap: wrap }
+    .chips button { min-height: 32px; padding: .15rem .8rem; border-radius: 16px; border: 0; background: #f0f2f5; color: #54656f; font-size: 14.5px }
+    .chips button[aria-pressed="true"] { background: #d9fdd3; color: #008069; font-weight: 600 }
+    .arch-row { display: flex; align-items: center; gap: 1.1rem; width: 100%; border: 0; border-radius: 0; background: white; padding: .7rem 1.4rem; min-height: 50px; color: #111b21; font-size: 16px; text-align: left }
+    .arch-row:hover { background: #f5f6f6 }
+    .arch-row .n { margin-left: auto; color: #1fa855; font-size: 13px; font-weight: 600 }
+    .wa-flags { color: #8696a0; font-size: 13px; white-space: nowrap }
+    #rowMenu { position: fixed; z-index: 20; background: white; border-radius: 10px; box-shadow: 0 8px 24px #0003; padding: .3rem; display: grid; min-width: 200px }
+    #rowMenu button { border: 0; background: transparent; text-align: left; padding: .55rem .8rem; border-radius: 6px; font-size: 15px; min-height: 0 }
+    #rowMenu button:hover { background: #f0f2f5 }
+    .lead-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .8rem }
+    .lead-actions button { min-height: 36px; font-size: 14.5px }
+    .st-me { display: grid; gap: .6rem }
+    .st-colors { display: flex; gap: .4rem; flex-wrap: wrap }
+    .st-colors button { width: 34px; height: 34px; min-height: 0; border-radius: 50%; border: 3px solid transparent; padding: 0 }
+    .st-colors button[aria-pressed="true"] { border-color: #111b21 }
+    .st-preview { border-radius: 12px; min-height: 120px; display: grid; place-items: center; padding: 1rem; color: white; font-size: 20px; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere }
+    .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem }
+    .st-card { display: grid; justify-items: center; gap: .3rem; border: 0; background: #f7f8fa; border-radius: 12px; padding: .8rem .5rem; min-height: 0 }
+    .st-card:hover { background: #eef1f3 }
+    .st-ring { width: 64px; height: 64px; border-radius: 50%; padding: 3px; background: conic-gradient(#25d366 0 100%); display: grid; place-items: center }
+    .st-ring > * { width: 100%; height: 100%; border-radius: 50%; background: #dfe5e7; display: grid; place-items: center; overflow: hidden; border: 2px solid white; font-size: 24px }
+    .st-ring img { width: 100%; height: 100%; object-fit: cover }
+    .st-view { display: grid; gap: .6rem; justify-items: center }
+    .st-view img, .st-view video { max-width: 100%; max-height: 60vh; border-radius: 10px }
+    .st-view .st-preview { width: 100%; min-height: 260px; font-size: 24px }
+    .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem }
+    .gal-item { display: grid; gap: .25rem; font-size: 13px; color: #667781; min-width: 0 }
+    .gal-item img, .gal-item video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #eef1f3; cursor: pointer }
+    .gal-item a.file, .gal-item audio { width: 100% }
+    .gal-item a.file { display: block; padding: .8rem; background: #f7f8fa; border-radius: 8px; color: #111b21; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    .gal-item .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; color: #1663e0 }
     #attachMenu hr { border: 0; border-top: 1px solid var(--line); margin: .3rem 0 }
     #camVideo { width: 100%; max-height: 55vh; background: #000; border-radius: 8px }
     .prod { display: grid; grid-template-columns: 64px 1fr auto; gap: .8rem; align-items: center; padding: .6rem .3rem; border-bottom: 1px solid var(--line) }
@@ -323,6 +364,8 @@
       <button data-page="contas" id="navContas" title="Meus clientes do CRM" hidden><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/></svg></span><span class="lbl">Meus clientes</span></button>
       <button data-page="funil" title="Leads"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg></span><span class="lbl">Leads</span></button>
       <button data-page="conversas" title="Conversas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="lbl">Conversas</span></button>
+      <button data-page="status" title="Status"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="4 2.2"/><circle cx="12" cy="12" r="4.5"/></svg></span><span class="lbl">Status</span><span id="statusBadge" class="navbadge" hidden></span></button>
+      <button data-page="midia" title="Mídia"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><span class="lbl">Mídia</span></button>
       <button data-page="followup" title="Follow-up"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5M12 7v5l3 2"/></svg></span><span class="lbl">Follow-up</span></button>
       <button data-page="tarefas" title="Tarefas"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></span><span class="lbl">Tarefas</span><span id="taskBadge" class="navbadge" hidden></span></button>
       <button data-page="agenda" title="Agenda"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><circle cx="12" cy="15.5" r="2.5"/></svg></span><span class="lbl">Agenda</span><span id="apptBadge" class="navbadge" hidden></span></button>
@@ -342,7 +385,14 @@
       <section id="conversas" hidden>
         <div id="chat" class="chat">
           <aside class="chat-list">
-            <div class="chat-top"><h2>Conversas</h2></div>
+            <div class="chat-top"><h2>Conversas</h2>
+              <div class="chips" id="chatFilters">
+                <button type="button" data-f="all" aria-pressed="true">Tudo</button>
+                <button type="button" data-f="unread" aria-pressed="false">Não lidas</button>
+                <button type="button" data-f="fav" aria-pressed="false">Favoritas</button>
+                <button type="button" data-f="groups" aria-pressed="false">Grupos</button>
+              </div>
+            </div>
             <label>Buscar contato<input id="search" type="search" placeholder="Nome ou telefone"></label>
             <div id="contacts" class="stack"></div>
           </aside>
@@ -351,6 +401,7 @@
             <div id="emptyChat" class="empty-chat"><div><img src="/assets/logo.png" alt=""><h2>Nexus CRM</h2><p>Escolha uma conversa na lista para começar.</p></div></div>
             <div id="messages" aria-label="Mensagens"></div>
             <div id="tplMenu" hidden></div>
+            <div id="emojiPanel" hidden></div>
             <div id="attachMenu" hidden>
               <button type="button" data-kind="doc"><span class="ic" style="background:#7f66ff">📄</span>Documento</button>
               <button type="button" data-kind="photo"><span class="ic" style="background:#007bfc">🖼️</span>Fotos e vídeos</button>
@@ -369,6 +420,7 @@
             </div>
             <form id="compose" hidden>
               <button type="button" id="tplBtn" title="Mensagens prontas" aria-label="Mensagens prontas">⚡</button>
+              <button type="button" id="emojiBtn" title="Emojis" aria-label="Emojis">😊</button>
               <button type="button" id="attachBtn" title="Enviar foto, vídeo, áudio ou arquivo" aria-label="Enviar foto, vídeo, áudio ou arquivo">📎</button>
               <input type="file" id="stickerInput" hidden accept="image/*">
               <input type="file" id="attachInput" hidden accept="image/*,video/*,audio/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip">
@@ -383,6 +435,7 @@
             <details id="leadDetails" hidden>
               <summary>Dados do contato</summary>
               <p id="leadPhone" class="muted wrap"></p>
+              <div class="lead-actions" id="leadActions"></div>
               <p class="muted" style="margin-top:.6rem">Etiquetas</p><div id="tagPick" class="tagpick"></div>
               <form id="leadForm">
                 <label>Nome<input name="name"></label>
@@ -452,6 +505,34 @@
             <button class="primary">Salvar lembrete</button>
           </form>
         </details>
+      </section>
+
+      <section id="status" class="stack" hidden style="max-width:60rem">
+        <p id="stCloud" class="panel" hidden>⚠ Status só funciona com o WhatsApp conectado pelo QR Code. A API oficial da Meta não publica nem mostra status.</p>
+        <div class="panel st-me">
+          <h2>Meu status</h2>
+          <div id="stPreview" class="st-preview">Escreva o seu status</div>
+          <label>Texto (ou legenda da foto/vídeo)<textarea id="stText" rows="3" maxlength="700" placeholder="Digite o status"></textarea></label>
+          <div class="st-colors" id="stColors"></div>
+          <label>Foto ou vídeo (opcional)<input type="file" id="stFile" accept="image/*,video/*"></label>
+          <div class="row"><button type="button" id="stPost" class="primary">Publicar status</button></div>
+          <div id="stMine"></div>
+        </div>
+        <div class="panel">
+          <h2>Atualizações recentes</h2>
+          <p class="muted">Status que os seus contatos postaram nas últimas 24 horas.</p>
+          <div id="stOthers" class="st-grid"></div>
+        </div>
+      </section>
+
+      <section id="midia" class="stack" hidden style="max-width:64rem">
+        <div class="panel"><div class="chips" id="galTabs">
+          <button type="button" data-k="image" aria-pressed="true">Fotos</button>
+          <button type="button" data-k="video" aria-pressed="false">Vídeos</button>
+          <button type="button" data-k="document" aria-pressed="false">Documentos</button>
+          <button type="button" data-k="audio" aria-pressed="false">Áudios</button>
+        </div></div>
+        <div class="panel"><div id="galList" class="gal"></div><div class="row" style="margin-top:.8rem"><button type="button" id="galMore" hidden>Carregar mais</button></div></div>
       </section>
 
       <section id="catalogo" class="stack" hidden style="max-width:52rem">
@@ -614,14 +695,14 @@
       agendado: ['Agendado', '#7359a2'], pagamento: ['Pagamento pendente', '#a26c19'],
       pago: ['Pago', '#1f9d5c'], perdido: ['Perdido', '#98524c']
     };
-    const pages = {funil:'Leads', followup:'Follow-up', tarefas:'Tarefas', agenda:'Agenda', catalogo:'Catálogo', respostas:'Mensagens prontas', robo:'Robô de respostas', conversas:'Conversas', cobranca:'Cobrança', whatsapp:'WhatsApp', contas:'Meus clientes do CRM', config:'Configurações'};
+    const pages = {funil:'Leads', followup:'Follow-up', status:'Status', midia:'Mídia', tarefas:'Tarefas', agenda:'Agenda', catalogo:'Catálogo', respostas:'Mensagens prontas', robo:'Robô de respostas', conversas:'Conversas', cobranca:'Cobrança', whatsapp:'WhatsApp', contas:'Meus clientes do CRM', config:'Configurações'};
     const statuses = {pending:'Pendente', awaiting:'Aguardando pagamento', paid:'Pago'};
     const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
     const reais = cents => money.format(Number(cents) / 100);
     const path = (group, id) => '/api/' + group + '/' + encodeURIComponent(String(id));
     let page = '', epoch = 0, timer, controller, session = 0;
     let leads = [], clients = [], today = '', selected = '', dragging = '';
-    let products = [], cloudLoaded = false, cloudInfo = null;
+    let products = [], cloudLoaded = false, cloudInfo = null, chatFilter = 'all', galLoaded = false, galKind = 'image', galBefore = 0, stColor = '#25d366';
     let messageSnapshot = '', boardSnapshot = '', listSnapshot = '', lastQR = '', agCfgLoaded = false;
     let detailDirty = false, refreshAgain = false, refreshing = 0;
     let dialogVersion = 0;
@@ -718,6 +799,7 @@
         lastQR = ''; $('qr').replaceChildren(); $('qr').hidden = true;
         $('waState').textContent = 'Consultando conexão…'; $('waHelp').textContent = $('seen').textContent = '';
       }
+      if (next === 'midia') galLoaded = false;
       if (next === 'config') {
         $('settings').reset();
         $('settings').inert = true;
@@ -752,6 +834,11 @@
               if (Number(lead.unread)) { lead.unread = 0; renderContacts(); }
             }
           }
+        } else if (view === 'status') {
+          const r = await api('/api/status','GET',undefined,signal);
+          if (epoch === token) renderStatus(r);
+        } else if (view === 'midia') {
+          if (!galLoaded) { galLoaded = true; await loadGallery(true); }
         } else if (view === 'catalogo') {
           const r = await api('/api/catalogo','GET',undefined,signal);
           if (epoch === token) { products = r.products; renderCatalog(); }
@@ -794,8 +881,8 @@
         if (epoch === token) {
           refreshing = 0;
           if (refreshAgain) { refreshAgain = false; timer = setTimeout(refresh, 0); }
-          else if (['funil','conversas','whatsapp','tarefas','agenda'].includes(view))
-            timer = setTimeout(refresh, view === 'whatsapp' ? 3000 : view === 'tarefas' || view === 'agenda' ? 30000 : 4000);
+          else if (['funil','conversas','whatsapp','tarefas','agenda','status'].includes(view))
+            timer = setTimeout(refresh, view === 'whatsapp' ? 3000 : view === 'tarefas' || view === 'agenda' || view === 'status' ? 30000 : 4000);
         }
       }
     }
@@ -1109,19 +1196,69 @@
       const body = el('div',null,'wa-body');
       const l1 = el('div',null,'wa-line'); l1.append(el('span',nameOf(lead),'wa-name'),el('span',timeShort(lead.last_at || lead.created_at),'wa-time'));
       const l2 = el('div',null,'wa-line'); l2.append(el('span',lead.last_message || '','wa-msg'));
+      const flags = (+lead.favorite ? '⭐' : '') + (+lead.pinned ? '📌' : '');
+      if (flags) l2.append(el('span',flags,'wa-flags'));
       if (+lead.unread > 0) l2.append(el('span',lead.unread,'badge'));
       body.append(l1,l2); row.append(avatar(lead),body);
+      row.oncontextmenu = ev => rowMenu(ev, lead);
       return row;
     }
     function renderContacts() {
       const q = normalize($('search').value), digits = q.replace(/\D/g,'');
-      const items = leads.filter(l => normalize(l.name).includes(q) || normalize(l.phone).includes(q) ||
+      let items = leads.filter(l => normalize(l.name).includes(q) || normalize(l.phone).includes(q) ||
         (digits && /^[\d\s()+.-]+$/.test(q) && String(l.phone).replace(/\D/g,'').includes(digits)));
-      const snap = JSON.stringify([selected,items]);
+      // Filtros como no WhatsApp: Tudo, Não lidas, Favoritas, Grupos e Arquivadas (pesquisa acha tudo)
+      const archived = leads.filter(l => +l.archived);
+      if (!q) {
+        if (chatFilter === 'archived') items = items.filter(l => +l.archived);
+        else {
+          items = items.filter(l => !+l.archived);
+          if (chatFilter === 'unread') items = items.filter(l => +l.unread > 0);
+          if (chatFilter === 'fav') items = items.filter(l => +l.favorite);
+          if (chatFilter === 'groups') items = items.filter(isGroup);
+        }
+      }
+      items = items.slice().sort((a,b) => (+b.pinned || 0) - (+a.pinned || 0));
+      const snap = JSON.stringify([selected,items,chatFilter,archived.length]);
       if (snap === listSnapshot) return;
       listSnapshot = snap;
-      $('contacts').replaceChildren(...items.map(chatRow));
-      if (!items.length) $('contacts').append(el('p','Nenhum contato encontrado.','muted'));
+      const head = [];
+      if (!q && chatFilter === 'archived') head.push(button('← Voltar para as conversas', async () => setChatFilter('all'),'arch-row'));
+      else if (!q && archived.length) {
+        const b = button('🗃️  Arquivadas', async () => setChatFilter('archived'),'arch-row');
+        const unread = archived.reduce((t,l) => t + (+l.unread || 0), 0); b.append(el('span', unread ? unread + ' não lidas' : String(archived.length),'n')); head.push(b);
+      }
+      $('contacts').replaceChildren(...head, ...items.map(chatRow));
+      if (!items.length) $('contacts').append(el('p', chatFilter === 'unread' ? 'Nenhuma conversa não lida.' : chatFilter === 'fav' ? 'Nenhuma favorita. Clique com o botão direito numa conversa para favoritar.' : 'Nenhum contato encontrado.','muted'));
+    }
+    function setChatFilter(f) {
+      chatFilter = f; listSnapshot = '';
+      $('chatFilters').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      renderContacts();
+    }
+    $('chatFilters').querySelectorAll('button').forEach(b => b.onclick = () => setChatFilter(b.dataset.f));
+    async function leadFlag(lead, key) {
+      const v = +lead[key] ? 0 : 1;
+      await api(path('leads',lead.id),'PUT',{[key]:v});
+      lead[key] = v; listSnapshot = ''; renderContacts(); if (String(lead.id) === selected) renderLeadActions(lead);
+      notice({pinned: v ? 'Conversa fixada.' : 'Conversa desafixada.', favorite: v ? 'Adicionada às favoritas.' : 'Removida das favoritas.', archived: v ? 'Conversa arquivada.' : 'Conversa desarquivada.'}[key]);
+    }
+    function renderLeadActions(lead) {
+      $('leadActions').replaceChildren(
+        button(+lead.pinned ? '📌 Desafixar' : '📌 Fixar', () => leadFlag(lead,'pinned')),
+        button(+lead.favorite ? '⭐ Tirar das favoritas' : '☆ Favoritar', () => leadFlag(lead,'favorite')),
+        button(+lead.archived ? '🗃️ Desarquivar' : '🗃️ Arquivar', () => leadFlag(lead,'archived')));
+    }
+    // Botão direito na conversa: menu rápido
+    function rowMenu(ev, lead) {
+      ev.preventDefault(); $('rowMenu')?.remove();
+      const m = el('div'); m.id = 'rowMenu';
+      const item = (t, key) => { const b = el('button',t); b.type = 'button'; b.onclick = () => { m.remove(); run(b, () => leadFlag(lead,key)); }; return b; };
+      m.append(item(+lead.pinned ? '📌 Desafixar conversa' : '📌 Fixar conversa','pinned'), item(+lead.favorite ? '⭐ Tirar das favoritas' : '☆ Adicionar às favoritas','favorite'),
+        item(+lead.archived ? '🗃️ Desarquivar' : '🗃️ Arquivar conversa','archived'));
+      m.style.left = Math.min(ev.clientX, innerWidth - 220) + 'px'; m.style.top = Math.min(ev.clientY, innerHeight - 160) + 'px';
+      document.body.append(m);
+      setTimeout(() => document.addEventListener('click', () => m.remove(), {once:true}), 0);
     }
     let selectionRevision = 0;
     function selectLead(id, reload = true) {
@@ -1139,7 +1276,7 @@
     }
     function updateDetails(lead) {
       const tt = el('span',nameOf(lead)); tt.append(el('span',phoneOf(lead) ? fmtPhone(phoneOf(lead)) : 'clique para ver os dados do contato','sub')); $('threadTitle').replaceChildren(avatar(lead,true), tt); $('leadPhone').textContent = isGroup(lead) ? '👥 Grupo do WhatsApp' : phoneOf(lead) ? '📱 ' + fmtPhone(phoneOf(lead)) : 'Número escondido pelo WhatsApp';
-      renderTagPick(lead);
+      renderTagPick(lead); renderLeadActions(lead);
       if (!detailDirty) fill($('leadForm'), {...lead,stage:lead.stage || 'novo',value_brl:+lead.value ? (lead.value/100).toFixed(2).replace('.',',') : ''});
     }
     // Tracinhos como no WhatsApp Web: 🕓 saindo, ✓ enviado, ✓✓ entregue, ✓✓ azul lido
@@ -1750,6 +1887,110 @@
       if (caption && selected === id) { $('draft').value = ''; drafts.delete(id); }
       notice('Arquivo na fila de envio.'); messageSnapshot = ''; if (page === 'conversas') refresh();
     });
+
+    /* ===== Emoji (04/12/2026) ===== */
+    const EMOJIS = {
+      'Carinhas': '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 😉 😍 🥰 😘 😋 😛 😜 🤪 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 😣 😫 😩 🥺 😢 😭 😤 😠 😡 🤯 😳 🥵 🥶 😱 😨 🤗 🤔 🤭 🤫 😐 😑 😶 🙄 😬 😴 🤤 😷 🤒 🤑 🤠',
+      'Gestos': '👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👋 👏 🙌 🙏 💪 👊 ✊ 🤝 👉 👈 👆 👇 ☝️ ✋',
+      'Corações': '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💔 💕 💞 💓 💗 💖 💘 💝',
+      'Objetos e símbolos': '🔥 ✨ ⭐ 🌟 🎉 🎊 🎁 🎂 💰 💵 💳 🧾 📅 ⏰ 📞 📱 💻 📷 🎥 📦 🚚 🏠 🛒 ✅ ❌ ⚠️ ❗ ❓ 💯 🆗 🆕 🔝 📍 🕐 🍕 🍔 🍺 ☕ 🐶 🐱 ⚽ 🎮 🎬 📺',
+    };
+    function buildEmoji() {
+      const p = $('emojiPanel'); if (p.childElementCount) return;
+      for (const [title, list] of Object.entries(EMOJIS)) {
+        const g = el('div',null,'grid');
+        for (const e of list.split(' ')) { const b = el('button',e); b.type = 'button'; b.onclick = () => insertEmoji(e); g.append(b); }
+        p.append(el('h4',title), g);
+      }
+    }
+    function insertEmoji(e) {
+      const t = $('draft'), a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? a;
+      t.value = t.value.slice(0,a) + e + t.value.slice(b); t.selectionStart = t.selectionEnd = a + e.length; t.focus();
+      drafts.set(selected, t.value);
+    }
+    $('emojiBtn').onclick = ev => { ev.stopPropagation(); buildEmoji(); $('attachMenu').hidden = true; $('emojiPanel').hidden = !$('emojiPanel').hidden; };
+    document.addEventListener('click', ev => { if (!$('emojiPanel').hidden && !$('emojiPanel').contains(ev.target) && ev.target !== $('emojiBtn')) $('emojiPanel').hidden = true; });
+
+    /* ===== Status (04/12/2026) ===== */
+    let stColorsList = ['#25d366','#1663e0','#7f66ff','#ff2e74','#fa6533','#111b21','#009de2','#c0392b'];
+    function stPreview() {
+      const p = $('stPreview'), f = $('stFile').files[0];
+      p.style.background = stColor; p.textContent = $('stText').value || (f ? '📎 ' + f.name : 'Escreva o seu status');
+    }
+    function renderStatus(r) {
+      $('stCloud').hidden = !r.cloud; $('stPost').disabled = !!r.cloud;
+      stColorsList = r.colors || stColorsList;
+      if (!$('stColors').childElementCount) {
+        for (const c of stColorsList) { const b = el('button'); b.type = 'button'; b.style.background = c; b.title = 'Cor de fundo'; b.setAttribute('aria-pressed', String(c === stColor));
+          b.onclick = () => { stColor = c; $('stColors').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); stPreview(); }; $('stColors').append(b); }
+        stPreview();
+      }
+      const stateTxt = {pending:'🕓 publicando…', sending:'🕓 publicando…', sent:'✓ publicado', failed:'⚠ não publicou'};
+      $('stMine').replaceChildren(...(r.mine.length ? [el('h3','Publicados nas últimas 24 horas')] : []), ...r.mine.slice().reverse().map(x => {
+        const row = el('div',null,'row'); row.style.alignItems = 'center';
+        row.append(el('span', x.kind === 'text' ? '📝' : x.kind === 'video' ? '🎬' : '📷'), el('span',(x.body || (x.kind === 'video' ? 'Vídeo' : 'Foto')).slice(0,60)), el('span',timeShort(x.created_at) + ' · ' + (stateTxt[x.state] || ''),'muted'));
+        return row;
+      }));
+      const by = new Map();
+      for (const x of r.others) { if (!by.has(x.phone)) by.set(x.phone, []); by.get(x.phone).push(x); }
+      const groups = [...by.values()].sort((a,b) => stamp(b.at(-1).created_at) - stamp(a.at(-1).created_at));
+      $('stOthers').replaceChildren(...groups.map(list => {
+        const f = list[0], name = f.lead_name || f.name || fmtPhone(f.phone);
+        const card = el('button',null,'st-card'); card.type = 'button';
+        const ring = el('span',null,'st-ring'), inner = el('span'); 
+        if (f.avatar) { const i = el('img'); i.src = f.avatar; i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onerror = () => { i.remove(); inner.textContent = '👤'; }; inner.append(i); } else inner.textContent = '👤';
+        ring.append(inner); card.append(ring, el('strong',name), el('span',list.length + ' · ' + timeShort(list.at(-1).created_at),'muted'));
+        card.onclick = () => viewStatus(list, 0, name);
+        return card;
+      }));
+      if (!groups.length) $('stOthers').append(el('p','Nenhum status dos contatos nas últimas 24 horas.','muted'));
+      $('statusBadge').textContent = groups.length; $('statusBadge').hidden = !groups.length;
+    }
+    function viewStatus(list, i, name) {
+      const x = list[i], box = modal(name + ' · ' + (i + 1) + ' de ' + list.length), v = el('div',null,'st-view');
+      if (x.media_id && x.media_kind === 'image') { const im = el('img'); im.src = '/api/media/' + x.media_id; v.append(im); }
+      else if (x.media_id && x.media_kind === 'video') { const vd = el('video'); vd.src = '/api/media/' + x.media_id; vd.controls = true; vd.autoplay = true; v.append(vd); }
+      else if (x.kind !== 'text') v.append(el('p','(arquivo ainda carregando ou grande demais)','muted'));
+      if (x.kind === 'text') { const t = el('div',x.body,'st-preview'); t.style.background = '#128c7e'; v.append(t); }
+      else if (x.body) v.append(el('p',x.body,'wrap'));
+      v.append(el('p',dateText(x.created_at),'muted'));
+      const nav = el('div',null,'row');
+      if (i > 0) nav.append(button('← Anterior', async () => viewStatus(list, i - 1, name)));
+      if (i < list.length - 1) nav.append(button('Próximo →', async () => viewStatus(list, i + 1, name),'primary'));
+      if (x.lead_id) nav.append(button('💬 Responder na conversa', async () => { $('modal').close(); selected = String(x.lead_id); go('conversas'); }));
+      v.append(nav); box.append(v);
+    }
+    $('stText').oninput = stPreview; $('stFile').onchange = stPreview;
+    $('stPost').onclick = () => run($('stPost'), async () => {
+      let file = $('stFile').files[0], media;
+      if (file) { file = await shrinkImage(file); if (file.size > MAX_FILE) throw new Error('Arquivo grande demais (máximo 1,9 MB).'); media = {name:file.name, mime:file.type, data:await readB64(file)}; }
+      await api('/api/status','POST',{text:$('stText').value.trim(), bg:stColor, media});
+      $('stText').value = ''; $('stFile').value = ''; stPreview(); notice('Status na fila. Sai em poucos segundos.'); refresh();
+    });
+
+    /* ===== Mídia: galeria de todas as conversas (04/12/2026) ===== */
+    async function loadGallery(reset) {
+      if (reset) { galBefore = 0; $('galList').replaceChildren(); }
+      const r = await api('/api/media-list?kind=' + galKind + (galBefore ? '&before=' + galBefore : ''));
+      $('galList').append(...r.items.map(x => {
+        const url = '/api/media/' + x.media_id, box = el('div',null,'gal-item');
+        if (galKind === 'image') { const i = el('img'); i.src = url; i.loading = 'lazy'; i.alt = ''; i.onclick = () => window.open(url,'_blank','noopener'); box.append(i); }
+        else if (galKind === 'video') { const v = el('video'); v.src = url; v.preload = 'metadata'; v.controls = true; box.append(v); }
+        else if (galKind === 'audio') { const a = el('audio'); a.src = url; a.controls = true; a.preload = 'none'; box.append(a); }
+        else { const a = el('a','📄 ' + (x.name || 'arquivo'),'file'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; box.append(a); }
+        const who = el('span',(x.direction === 'out' ? 'Você → ' : '') + (x.lead_name || fmtPhone(x.phone) || 'Contato'),'who'); who.title = 'Abrir conversa';
+        who.onclick = () => { selected = String(x.lead_id); go('conversas'); };
+        box.append(who, el('span',dateText(x.created_at)));
+        return box;
+      }));
+      if (r.items.length) galBefore = r.items.at(-1).media_id;
+      if (!$('galList').childElementCount) $('galList').append(el('p','Nada aqui ainda.','muted'));
+      $('galMore').hidden = r.items.length < 60;
+    }
+    $('galTabs').querySelectorAll('button').forEach(b => b.onclick = () => run(b, async () => {
+      galKind = b.dataset.k; $('galTabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); await loadGallery(true);
+    }));
+    $('galMore').onclick = () => run($('galMore'), () => loadGallery(false));
 
     /* ===== Agenda (04/12/2026) ===== */
     const AG_STATUS = {marcado:['Marcado','#1663e0'], confirmado:['Confirmado','#1fa855'], feito:['Feito','#7a8aa6'], faltou:['Faltou','#e5483f'], cancelado:['Cancelado','#9aa3ad']};

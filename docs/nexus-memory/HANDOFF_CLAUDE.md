@@ -1550,3 +1550,10 @@ frequencia: "1 post por dia bem feito vale mais que 3 fracos; os 3 de hoje segue
 - A ponte do QR Code não liga contas em modo API oficial. Áudio gravado no navegador (WebM) não é aceito pela Meta: aviso para mandar MP3/OGG.
 - Também: lista "Enviar contato" arrumada (foto, nome e número em linhas separadas).
 - Testes do CRM: 40/40 (novo `test/meta.test.mjs`, Meta simulada). Colunas novas em accounts (wa_mode, cloud_*) e messages.error: ALTER no workflow e no `ensureSchema`.
+
+## 04/12/2026 (13h20) — Claude: CRM — pacote da barra lateral (como o WhatsApp Business)
+- Conversas: filtros Tudo / Não lidas / Favoritas / Grupos, pasta **Arquivadas** (com contagem de não lidas), **fixar** no topo, **favoritar**; botão direito na conversa e botões no painel do contato. Colunas `leads.pinned/favorite/archived`.
+- Caixa de mensagem: botão **😊 emoji** (o ⚡ saiu de fora, a pedido do Rodrigo; continua no clipe como "Resposta rápida").
+- **Status** (aba nova, só no QR Code): status dos contatos das últimas 24 h (ponte manda `status@broadcast` para `/api/bridge/status-posts` e o arquivo para `/api/bridge/status-media`), visualizador com "Responder na conversa"; **Meu status** com texto e cor de fundo ou foto/vídeo, publicado pela ponte para até 1.500 contatos do CRM (`/api/bridge/status-out`). Tabela `statuses`, limpeza de 24 h no cron. `src/status.js`.
+- **Mídia** (aba nova): galeria de fotos, vídeos, documentos e áudios de todas as conversas (`/api/media-list`), com "carregar mais" e link para a conversa.
+- Testes do CRM: 41/41. Ponte nova enviada à Square Cloud (status).

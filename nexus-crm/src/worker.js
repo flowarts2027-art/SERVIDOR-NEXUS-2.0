@@ -7,6 +7,7 @@ import { ensureSchema } from './esquema.js';
 import { runAgendaReminders } from './agenda.js';
 import { cleanOldMedia } from './midia.js';
 import { metaWebhook, cloudFlush, runCloud } from './meta.js';
+import { cleanStatuses } from './status.js';
 const enc = new TextEncoder();
 const json = (data, status=200) => new Response(JSON.stringify(data), {status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 const error = (message,status=400) => json({error:message},status);
@@ -251,6 +252,7 @@ const exported = {
     await ensureSchema(env);
     ctx.waitUntil(runAgendaReminders(env).catch(e => console.error('agenda', e)));
     ctx.waitUntil(cleanOldMedia(env).catch(e => console.error('midia', e)));
+    ctx.waitUntil(cleanStatuses(env).catch(e => console.error('status', e)));
     ctx.waitUntil(runFollowup(env).catch(e => console.error('followup', e)));
     ctx.waitUntil(runReminders(env, reminderHelpers).catch(e => console.error('lembretes', e)));
     ctx.waitUntil(runPlanChecks(env).catch(e => console.error('plano', e)));
