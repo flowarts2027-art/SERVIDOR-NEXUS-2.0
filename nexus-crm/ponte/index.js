@@ -77,8 +77,27 @@ async function crm(p, method = 'GET', body) {
 
 async function report() {
   const phone = String(sock?.user?.id || '').split(':')[0].split('@')[0];
-  try { await crm('/api/bridge/status', 'POST', { state, qr, phone }); }
-  catch (e) { log('Sem conexão com o CRM:', e.message); }
+  try {
+    const r = await crm('/api/bridge/status', 'POST', { state, qr, phone });
+    if (r?.logout) await logoutNow();
+  } catch (e) { log('Sem conexão com o CRM:', e.message); }
+}
+
+/* Botão "Desconectar" do CRM (04/12/2026): sai do WhatsApp, apaga a sessão e gera um QR Code novo */
+let loggingOut = false;
+async function logoutNow() {
+  if (loggingOut) return;
+  loggingOut = true;
+  log('Pedido de desconectar recebido do CRM.');
+  const old = sock; sock = null;
+  state = 'connecting'; qr = '';
+  try { if (old) { old.ev.removeAllListeners('connection.update'); await old.logout(); } } catch {}
+  try { old?.end?.(undefined); } catch {}
+  fs.rmSync(AUTH, { recursive: true, force: true });
+  book = { names: {}, lid: {} }; bookDirty = false;
+  try { fs.rmSync(CONTACTS, { force: true }); } catch {}
+  loggingOut = false;
+  setTimeout(connect, 2000);
 }
 
 /* Telefone do contato. Contas novas do WhatsApp usam "@lid"; aí usamos o número real quando vier. */
@@ -272,7 +291,7 @@ async function connect() {
   await loadKey();
   await report();
   await connect();
-  setInterval(report, 20000);     // sinal de vida para o CRM
+  setInterval(report, 10000);     // sinal de vida para o CRM (e pedido de desconectar)
   setInterval(sendQueue, 3000);   // envia o que sair do CRM
   setInterval(fillInfo, 120000);  // fotos e nomes dos contatos novos
 })().catch(e => { console.error('Erro:', e); process.exit(1); });

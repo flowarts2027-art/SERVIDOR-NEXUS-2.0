@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS accounts (
   rem_msg_day TEXT NOT NULL DEFAULT '',
   rem_msg_after TEXT NOT NULL DEFAULT '',
   wa_phone TEXT NOT NULL DEFAULT '',
+  wa_logout INTEGER NOT NULL DEFAULT 0,
   plan_until TEXT NOT NULL DEFAULT '',
   plan_price INTEGER NOT NULL DEFAULT 0,
   plan_days INTEGER NOT NULL DEFAULT 30,
