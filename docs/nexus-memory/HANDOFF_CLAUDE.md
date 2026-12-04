@@ -1524,3 +1524,4 @@ frequencia: "1 post por dia bem feito vale mais que 3 fracos; os 3 de hoje segue
 - Aba Contas mostra de cada conta o último WhatsApp conectado e o nome do Pix (para saber quem é o cliente).
 - Testes do CRM: 30/30 (novo `test/desconectar.test.mjs`). PR para `crm-deploy` (o merge publica o CRM).
 - Próximo passo: depois do merge, enviar só o `ponte/index.js` novo para o app "Nexus CRM Ponte" na Square Cloud (sem apagar o app, senão todos leem o QR de novo).
+- 04/12 12h: na conversa, Enter envia a mensagem e Shift+Enter pula linha (`#draft` em `public/index.html`). PR para `crm-deploy`.
