@@ -1382,6 +1382,8 @@
         card.append(el('h3', (a.is_master ? '⭐ ' : '') + (a.is_master ? 'master (você)' : a.username)));
         if (a.company_name) card.append(el('p', a.company_name));
         card.append(el('p', (a.active ? '✅ Ativa' : '⛔ Desativada') + ' · ' + (waLabel[a.wa_state] || waLabel.offline) + ' · ' + a.leads + ' leads', 'muted'));
+        const fone = a.wa_phone ? a.wa_phone.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3') : '';
+        card.append(el('p', '📱 WhatsApp: ' + (fone || 'ainda não conectou') + ' · 💰 Pix em nome de: ' + (a.receiver_name || 'não preencheu')));
         if (!a.is_master) {
           const pl = a.plan || {};
           card.append(el('p', pl.has_plan

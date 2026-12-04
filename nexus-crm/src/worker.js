@@ -63,7 +63,11 @@ async function accountsApi(req, env, url) {
     const r = await env.DB.prepare(`SELECT a.id,a.username,a.company_name,a.active,a.is_master,a.created_at,a.wa_state,a.wa_seen_at,a.plan_until,a.plan_price,
       (SELECT COUNT(*) FROM leads l WHERE l.account_id=a.id) AS leads FROM accounts a ORDER BY a.is_master DESC, a.created_at DESC`).all();
     const fresh = s => s && Date.now() - Date.parse(s) < 90_000;
-    return json({ accounts: r.results.map(a => ({ ...a, wa_state: fresh(a.wa_seen_at) ? a.wa_state : 'offline', plan: planInfo(a) })) });
+    // Quem é o dono de cada conta (04/12/2026): último número do WhatsApp conectado e nome do Pix
+    const who = {};
+    try { for (const x of (await env.DB.prepare('SELECT id,wa_phone,receiver_name,pix_key FROM accounts').all()).results) who[x.id] = x; } catch {}
+    return json({ accounts: r.results.map(a => ({ ...a, wa_state: fresh(a.wa_seen_at) ? a.wa_state : 'offline', plan: planInfo(a),
+      wa_phone: who[a.id]?.wa_phone || '', receiver_name: who[a.id]?.receiver_name || '', has_pix: !!who[a.id]?.pix_key })) });
   }
   if (p === '/api/accounts' && m === 'POST') {
     const x = await input(req);

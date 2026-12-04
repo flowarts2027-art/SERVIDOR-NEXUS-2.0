@@ -46,6 +46,10 @@ test('desconectar: a ponte recebe o pedido uma vez só e a outra conta não é a
   let wa = (await call('/api/whatsapp')).data;
   assert.equal(wa.state, 'online'); assert.equal(wa.phone, '5521964816185'); assert.equal(wa.logout_pending, false);
 
+  // aba Contas mostra de quem é cada conta (número do WhatsApp conectado)
+  const contas = (await call('/api/accounts')).data.accounts;
+  assert.equal(contas.find(a => a.username === 'amigo').wa_phone, '5521911112222');
+
   // aperta "Desconectar"
   assert.equal((await call('/api/whatsapp/logout', 'POST', {})).status, 200);
   wa = (await call('/api/whatsapp')).data;

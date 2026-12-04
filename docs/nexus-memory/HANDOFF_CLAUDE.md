@@ -1521,5 +1521,6 @@ frequencia: "1 post por dia bem feito vale mais que 3 fracos; os 3 de hoje segue
 ## 04/12/2026 (12h) — Claude: CRM — botão "Desconectar este WhatsApp"
 - Pedido do Rodrigo: o cliente não pode ficar preso num número; precisa desconectar e ligar outro WhatsApp.
 - Aba WhatsApp: botão "Desconectar este WhatsApp" (com confirmação) e "Número conectado". Rota `POST /api/whatsapp/logout` marca `accounts.wa_logout=1` (só a própria conta). A ponte recebe `logout: true` na resposta do `/api/bridge/status` uma vez só, sai do WhatsApp, apaga a sessão e a agenda da conta e gera QR Code novo. A ponte agora manda o status a cada 10 s. Coluna nova `wa_logout` (schema + ALTER no workflow); o CRM funciona mesmo sem a coluna.
+- Aba Contas mostra de cada conta o último WhatsApp conectado e o nome do Pix (para saber quem é o cliente).
 - Testes do CRM: 30/30 (novo `test/desconectar.test.mjs`). PR para `crm-deploy` (o merge publica o CRM).
 - Próximo passo: depois do merge, enviar só o `ponte/index.js` novo para o app "Nexus CRM Ponte" na Square Cloud (sem apagar o app, senão todos leem o QR de novo).
