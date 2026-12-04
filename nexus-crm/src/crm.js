@@ -298,7 +298,7 @@ export async function crmApi(req, env, url, acc, helpers) {
     const text = clean(x.text, 4000);
     if (!text) return fail('Digite uma mensagem.');
     const wa = await waState(env, acc);
-    if (wa.state !== 'online') return fail('O WhatsApp não está conectado. Ligue a ponte no computador.', 409);
+    if (wa.state !== 'online') return fail('O WhatsApp não está conectado. Abra a aba WhatsApp e leia o QR Code.', 409);
     await env.DB.prepare("INSERT INTO messages(lead_id,direction,body,status,created_at) VALUES(?,'out',?,'pending',?)").bind(lead.id, text, nowIso()).run();
     await env.DB.prepare("UPDATE leads SET last_message=?,last_at=?,stage=CASE WHEN stage='novo' THEN 'conversa' ELSE stage END WHERE id=?")
       .bind(text.slice(0, 300), nowIso(), lead.id).run();

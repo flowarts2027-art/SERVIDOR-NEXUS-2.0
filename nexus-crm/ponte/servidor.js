@@ -1,5 +1,5 @@
 /* Servidor da ponte do WhatsApp (22/11/2026).
-   Roda 24h num servidor (Oracle grátis) e liga a ponte de TODAS as contas ativas do CRM.
+   Roda 24h na Square Cloud (app "Nexus CRM Ponte", plano Hobby) e liga a ponte de TODAS as contas ativas do CRM.
    O cliente só lê o QR Code na aba WhatsApp do CRM: não instala nada.
    Cada conta roda num processo separado (index.js) com a própria pasta de sessão. */
 const fs = require('fs');

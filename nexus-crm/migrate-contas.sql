@@ -22,6 +22,9 @@ CREATE TABLE IF NOT EXISTS accounts (
   fu_days INTEGER NOT NULL DEFAULT 2,
   fu_max INTEGER NOT NULL DEFAULT 3,
   fu_message TEXT NOT NULL DEFAULT 'Olá {nome}, tudo bem? Passando para saber se ficou alguma dúvida. Posso te ajudar?',
+  plan_until TEXT NOT NULL DEFAULT '',
+  plan_price INTEGER NOT NULL DEFAULT 0,
+  plan_days INTEGER NOT NULL DEFAULT 30,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 INSERT OR IGNORE INTO accounts (id, username, is_master, active, bridge_key, wa_state, wa_qr, wa_seen_at,
