@@ -15,31 +15,33 @@ const BASELINE = JSON.parse(
   fs.readFileSync(new URL("./baseline-2026-12-07.json", import.meta.url), "utf8")
 );
 
-test("baseline: busca pública com 0 resultados, sitemap com 6 URLs", () => {
+test("baseline: 9 indexadas, 13 não indexadas, 3 cliques em 28 dias", () => {
   const coverage = parseCoverage(BASELINE.coverage);
-  assert.equal(coverage.indexed, 0);
-  assert.equal(coverage.notIndexedTotal, 0);
+  assert.equal(coverage.indexed, 9);
+  assert.equal(coverage.notIndexedTotal, 13);
+  assert.equal(coverage.byReason.alternateWithProperCanonical, 13);
+  assert.equal(coverage.problemPages, 0);
   const perf = parsePerformance(BASELINE.performance);
-  assert.equal(perf.clicks, 0);
-  assert.equal(perf.impressions, 0);
+  assert.equal(perf.clicks, 3);
+  assert.equal(perf.impressions, 128);
+  assert.equal(perf.averagePosition, 11.4);
   const sitemaps = parseSitemaps(BASELINE.sitemaps);
   const main = sitemaps.find((s) => s.isMain);
-  assert.equal(main.status, "processed");
   assert.equal(main.errors, 0);
-  assert.equal(main.contents[0].submitted, 6);
+  assert.equal(main.lastDownloaded, null); // Google não conseguiu buscar o sitemap
 });
 
 test("primeira rodada: só resume, sem alarme", () => {
   const result = diffSnapshots(BASELINE, null);
   assert.equal(result.firstRun, true);
   assert.deepEqual(result.alerts, []);
-  assert.equal(result.summary.indexed, 0);
+  assert.equal(result.summary.indexed, 9);
   assert.equal(result.summary.sitemapOk, true);
 });
 
-test("primeira página indexada é melhora, não alarme", () => {
+test("página indexada a mais é melhora, não alarme", () => {
   const better = structuredClone(BASELINE);
-  better.coverage.indexed = 1;
+  better.coverage.indexed = 10;
   const result = diffSnapshots(better, BASELINE);
   assert.ok(!result.alerts.some((a) => a.code === "indexed_down"));
 });
@@ -61,14 +63,15 @@ test("ação manual nova gera erro", () => {
 
 test("sem mudança: resumo certo e nenhum alarme de cobertura", () => {
   const result = diffSnapshots(BASELINE, BASELINE);
-  assert.equal(result.summary.indexed, 0);
-  assert.equal(result.summary.clicks28d, 0);
+  assert.equal(result.summary.indexed, 9);
+  assert.equal(result.summary.clicks28d, 3);
   assert.ok(!result.alerts.some((a) => a.code === "indexed_down"));
 });
 
 test("formatReport traz os números da linha de base", () => {
   const result = diffSnapshots(BASELINE, null);
   const text = formatReport(result);
-  assert.match(text, /Indexadas: 0/);
-  assert.match(text, /0 cliques, 0 impressões/);
+  assert.match(text, /Indexadas: 9/);
+  assert.match(text, /Não indexadas: 13/);
+  assert.match(text, /3 cliques, 128 impressões, posição média 11\.4/);
 });

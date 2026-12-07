@@ -40,13 +40,12 @@ sendo clicado. O robô só mostra se isso está funcionando.
 
 ## Linha de base — 07/12/2026
 
-Verificação pública feita em 7 dez 2026 (números do Search Console
-ainda não verificados):
+Search Console, conta playprimetrafego@gmail.com, lido em 7 dez 2026:
 
-- Site no ar, robots.txt correto (Allow: /), sitemap com **6 URLs**
-  (home + 5 guias, de 2 a 7 dez 2026)
-- Busca `site:globalplay.fun`: **0 resultados**
-- Guia da LG não aparece no Google — só concorrentes
+- Indexadas: **9** · Não indexadas: **13** (todas "página alternativa com tag canônica adequada")
+- Últimos 28 dias: **3 cliques, 128 impressões, CTR 2,3%, posição média 11,4**
+- Busca "global play": 58 impressões, 0 cliques · Home: 67 impressões, 0 cliques
+- Sitemap enviado em 12 nov 2026, **não processado**: "Não foi possível buscar o sitemap", 0 páginas encontradas
 
 Esses números estão em `baseline-2026-12-07.json` e são a referência
 da primeira comparação. Arquivo `state.json` (estado da última rodada)
