@@ -36,7 +36,14 @@ test("site novo: botões de contratar vão para o cadastro; nada de Attio, víde
   }
   assert.ok(home.includes("https://wa.me/5521964816185?text="), "botões de WhatsApp continuam");
   assert.doesNotMatch(home, /attio/i);
-  assert.doesNotMatch(home, /<video|\.mp4|\.webm/i);
+  // Vídeos da home (07/12/2026, PR #719): só os 3 vídeos da seção
+  // "Veja como funciona", em public/video/. Nada de outro vídeo.
+  assert.match(home, /Veja como funciona/);
+  for (const video of ["postador.mp4", "crm.mp4", "nexus-movies.mp4"]) {
+    assert.ok(home.includes('/video/' + video), "falta /video/" + video);
+  }
+  assert.doesNotMatch(home, /<video[^>]*src="(?!\/video\/(postador|crm|nexus-movies)\.mp4)/);
+  assert.doesNotMatch(home, /\.webm/i);
   assert.doesNotMatch(home, /De onde vêm os contatos/);
   assert.match(home, /<meta name="facebook-domain-verification" content="4y5qf57yga91suujq5cx6xody4zinn">/);
 });
