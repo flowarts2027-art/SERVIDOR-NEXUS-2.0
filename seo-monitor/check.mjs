@@ -32,8 +32,10 @@ function daysAgo(n) {
   return d.toISOString().slice(0, 10);
 }
 
-async function api(path, { token, method = "GET", body } = {}) {
-  const res = await fetch(`${SEARCH_CONSOLE_API}${path}`, {
+const URL_INSPECTION_API = "https://searchconsole.googleapis.com/v1";
+
+async function api(path, { token, method = "GET", body, base = SEARCH_CONSOLE_API } = {}) {
+  const res = await fetch(`${base}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -66,6 +68,7 @@ export async function collectSnapshot({ token, fetchImpl = fetch, sitemapUrls = 
   const byVerdict = {};
   for (const url of sitemapUrls.slice(0, 20)) {
     const inspection = await api("/urlInspection/index:inspect", {
+      base: URL_INSPECTION_API,
       token,
       method: "POST",
       body: { inspectionUrl: url, siteUrl: SITE_URL, languageCode: "pt-BR" },
