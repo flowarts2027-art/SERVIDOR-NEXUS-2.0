@@ -250,3 +250,5 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Conector: envio de Reels (`nexus_enviar_arte`, formato reels com video_url) falhou 2x com erro genérico; investigar. O Reels do CRM subiu pelo painel (Muse), 09/12 18:30.
 
 - 09/12: molde de Reels salvo em `scripts/video/reel-nexus-crm/` (Muse entrega voz, música e clipes; Claude troca textos e renderiza).
+
+- 09/12: fábrica de Reels em modo econômico (`fabrica.py` + `engine.html` lendo `cenas.json`); pedido padrão do Muse no `MUSE_PROTOCOLO.md`. Muse sobe só pelo Master. Código do Nexus CRM (`nexus-crm/`) não está na main, só em branches `claude/crm-*`: organizar.
