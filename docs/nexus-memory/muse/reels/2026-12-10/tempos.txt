@@ -1,0 +1,11 @@
+Reels 10/12/2026 — "Seu aluno vai sumir nas férias… e a mensalidade junto?"
+Voz: voz.mp3 — voz masculina pt-BR, velocidade 120, pausa de 0,4s entre os blocos.
+Bloco 1 — 0.0s — "Dezembro chegou, e com ele as férias."
+Bloco 2 — 3.1s — "E o seu aluno some… e a mensalidade some junto."
+Bloco 3 — 7.6s — "Aí em janeiro você passa o mês correndo atrás de quem não pagou."
+Bloco 4 — 11.5s — "Com o Nexus CRM, a cobrança sai sozinha no WhatsApp, com Pix, antes de vencer."
+Bloco 5 — 17.4s — "E você vê na hora quem pagou e quem está atrasado."
+Bloco 6 — 20.4s — "Comenta COBRA que eu te mando o teste grátis de três dias."
+Duração total da voz: 24.2s
+Música: musica.wav — 30.0s, 120 BPM, sintetizada, livre de direitos.
+Clipes: clip1.mp4, clip2.mp4, clip3.mp4 — 5.0s cada, 1080x1920, sem rosto, sem texto, sem logo.
