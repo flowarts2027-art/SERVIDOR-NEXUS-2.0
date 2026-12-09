@@ -1,17 +1,17 @@
-# Graph Report - SERVIDOR-NEXUS-2.0  (2026-11-27)
+# Graph Report - SERVIDOR-NEXUS-2.0  (2026-12-09)
 
 ## Corpus Check
-- 595 files · ~618,698 words
+- 620 files · ~661,365 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 53 file(s) not represented in the graph (top: .woff2 16, .css 10, .xml 6)
+- Unclassified: 58 file(s) not represented in the graph (top: .woff2 16, .css 10, .xml 6)
 
 ## Summary
-- 6191 nodes · 14025 edges · 301 communities (260 shown, 41 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 544 edges (avg confidence: 0.88)
+- 6413 nodes · 14518 edges · 314 communities (275 shown, 39 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 567 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3f79ba65`
+- Built from commit: `90b453dc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,7 +45,7 @@
 - src/ads.js
 - ref_node_sqlite
 - public/ads.js
-- caption-templates.js
+- repeat-arts.js
 - gift-dm.js
 - 3kmozkq6tgqnz.js
 - subprocess
@@ -69,7 +69,7 @@
 - client-autoreply.js
 - nexus-autofix.mjs
 - Instalar o Nexus no HD novo (Windows)
-- Fontes originais integrais
+- Passagem de trabalho — Claude Code → ChatGPT
 - agent-runtime.js
 - scripts
 - src/facebook-page.js
@@ -84,16 +84,16 @@
 - scene-grammar.js
 - nexus-audit.mjs
 - src/commercial-radar.js
-- 2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h)
+- seo-monitor-globalplay/index.js
 - Testes e evidências
 - public/master-upload.js
 - whatsapp-inbox.js
 - 0001_init.sql
-- sn
+- uw
 - mcp-server.js
 - upgrades.js
 - Problemas conhecidos
-- agent-core.js
+- Auditoria de custo e automações — Nexus 2.0 — 10/11/2026
 - Campanha de 30 dias — Quatree Dog (@ericsson_quatree)
 - with
 - Decisões e limites
@@ -105,7 +105,7 @@
 - auto-approve.js
 - steps
 - package.json
-- 2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje
+- Passagem de trabalho — ChatGPT → Claude Code
 - steps
 - POSICIONAMENTO — Flow Arts x apps de agendamento (21/10/2026)
 - master-workspace.js
@@ -129,16 +129,16 @@
 - site-stats.js
 - 0008_video_render_pipeline.sql
 - render_reel.sh
-- gerar_paginas_nicho.py
+- packshot.js
 - agendar-pasta.sh
-- Passagem de trabalho — ChatGPT → Claude Code
+- HANDOFF_CHATGPT
 - Standup Flow Arts — 2026-10-11
 - Quadro compartilhado de tarefas — Flow Arts / Nexus
 - nemotron-audit-budget.test.mjs
 - Servidor Nexus — Cloudflare
 - Implantação do Agente WhatsApp
 - steps
-- Passagem de trabalho — Claude Code → ChatGPT
+- master.js
 - Ponte de trabalho — ChatGPT ↔ Claude (Nexus / Flow Arts)
 - Nexus 2.0 — instruções para o Claude Code
 - NVIDIA Nemotron 3 Ultra — isolated, budgeted internal adapter
@@ -167,11 +167,11 @@
 - steps
 - content-policy.js
 - steps
-- render_video_template.py
+- json
 - flowarts-campaign.js
 - video-demand-catalog.js
 - REGRA FIXA — ChatGPT cria 3 posts por dia da Flow Arts e envia ao painel
-- brandClientId
+- gemini-campaign.test.mjs
 - uu
 - art-frame.js
 - steps
@@ -181,7 +181,7 @@
 - steps
 - steps
 - steps
-- 2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel
+- src/animated-reel.js
 - daily-prospects.js
 - sy
 - client-approval-notify.js
@@ -208,7 +208,7 @@
 - instagram-inbox.js
 - test-client-workspace.mjs
 - handleWhatsAppProtected
-- HANDOFF_CHATGPT.md
+- cloudflareImage
 - achar-slots.sh
 - MANUS_REGRA.md
 - Auditoria do Instagram da Flow Arts (@flowarts2026) — 29/10/2026
@@ -222,7 +222,7 @@
 - Gemini — Criador de artes do Nexus
 - Ficha — Flow Arts (@flowarts2026)
 - Memória compartilhada — Radar Comercial Flow Arts
-- HANDOFF_CLAUDE.md
+- no-ai-image-sem-master.test.mjs
 - Regra fixa: cliente nunca fica sem post
 - reschedule-today.test.mjs
 - make_handler
@@ -240,20 +240,20 @@
 - Auditoria Nexus — 03/11/2026 (Claude, pedido do Rodrigo via repasse do ChatGPT)
 - auto-reel.js
 - client-slots.js
-- 2026-11-06 06h56 BRT — auditoria diária de artes (sem imagens novas válidas)
+- HANDOFF_CLAUDE.md — entradas antigas (até 2026-11-17)
 - NEXT_ACTIONS.md
 - moldura_daniela.py
-- brand-editor.test.mjs
+- auto-publish-notice.test.mjs
 - emergency-publisher-diagnostic.js
 - format-builder.js
 - helper.py
 - openai.js
-- DOTs de marketing — transferência para outra conta
+- ai-budget.js
 - posts.js
-- 06/11/2026 — Deploy pelo PC, sem GitHub (Claude)
+- src/manual-reel.js
 - RelatedTitleArtworkTests
 - brand-editor.js
-- whatsapp-alice.test.mjs
+- whatsapp-knowledge.js
 - generate_nexus_green.py
 - verify_portuguese_trailer.py
 - steps
@@ -269,13 +269,13 @@
 - steps
 - visual-review.test.mjs
 - 0ea0vh24_vb3c.js
-- sr
-- post-learning.js
+- client-photo-plans.js
+- free-llm.js
 - whatsapp-known.js
 - 2026-11-10 — Revisão de permissões da Meta: correção de demonstração e retomada do Claude/Work
 - PADRÃO FIXO DAS ARTES — vale para todos os clientes (Rodrigo, 28/10/2026)
 - 0007_d1_read_optimization.sql
-- fill-missing.test.mjs
+- os
 - Campanha de marketing (Nexus)
 - leads
 - cf-carry-secrets.mjs
@@ -286,39 +286,52 @@
 - Segurança de agente de IA (Nexus e CRM)
 - Voz da marca (Nexus)
 - post_ledger
-- FakeReply
+- test_helper.py
 - Legendas por rede (Nexus)
 - Motor de conteúdo (Nexus)
 - 0006_post_learning.sql
 - Retorno ao GitHub — Nexus 2.0 (10/11/2026)
 - ie
 - Auditoria de produção (Nexus e CRM)
-- 2026-11-03 — REPASSE URGENTE PARA CLAUDE: auditoria Nexus + campanhas + publicação automática
-- YouTubeDownloader
+- clientScreenName
+- src/index.js
+- client-uploads.test.mjs
+- Regras de envio de artes
+- 2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h)
+- Monitor de SEO — globalplay.fun
+- Monitor de SEO — flowarts.com.br
+- auditoria-seguranca-20261127.test.mjs
+- instagram-watchlist.test.mjs
+- client-logos.js
+- i
+- expireStalePosts
+- 2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje
+- 2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel
+- 06/11/2026 — Deploy pelo PC, sem GitHub (Claude)
 
 ## God Nodes (most connected - your core abstractions)
 1. `Histórico de alterações feitas pelo Work` - 166 edges
-2. `Passagem de trabalho — Claude Code → ChatGPT` - 155 edges
+2. `Passagem de trabalho — Claude Code → ChatGPT` - 139 edges
 3. `handlePortalApi()` - 101 edges
-4. `routeRequest()` - 90 edges
+4. `routeRequest()` - 92 edges
 5. `Próximas ações` - 86 edges
-6. `handleMaster()` - 71 edges
+6. `handleMaster()` - 72 edges
 7. `Estado do Nexus 2.0` - 69 edges
-8. `getClient()` - 59 edges
+8. `getClient()` - 61 edges
 9. `clientBrand()` - 52 edges
 10. `Testes e evidências` - 50 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `2026-11-06 — Enviar artes preenche o que falta (Rodrigo)` --references--> `agentSlot()`  [INFERRED]
-  docs/nexus-memory/DECISIONS.md → cloudflare/src/agent-art.js
-- `2026-09-27 — Pool de mídia Ragnar` --references--> `postingProfile()`  [INFERRED]
-  docs/nexus-memory/CHANGELOG.md → cloudflare/src/agent-runtime.js
-- `2026-09-28 — priorizar recuperação de postagem Ragnar vencida (preparado)` --references--> `postingProfile()`  [INFERRED]
-  docs/nexus-memory/CHANGELOG.md → cloudflare/src/agent-runtime.js
-- `2026-10-19 ~11h BRT — Auditoria (chat) + correção do Creator (branch, sem deploy)` --references--> `runCreator()`  [INFERRED]
-  docs/nexus-memory/CHANGELOG.md → cloudflare/src/agent-runtime.js
-- `26/11/2026 (18h15) — Claude: regra "foto do post não fica embaixo do painel"` --references--> `composePanel()`  [INFERRED]
-  docs/nexus-memory/HANDOFF_CLAUDE.md → cloudflare/src/art-frame.js
+- `2026-10-29 21h30 — Regra fixa: texto do Nexus em toda imagem enviada sem texto (PR aberto)` --references--> `createClientUpload()`  [INFERRED]
+  docs/nexus-memory/arquivo/HANDOFF_CLAUDE_ate-2026-11-17.md → cloudflare/src/client-uploads.js
+- `27/11/2026 (20h40) — Claude: geração automática para 4 clientes (cenas seguras)` --references--> `runGeminiDaily()`  [INFERRED]
+  docs/nexus-memory/HANDOFF_CLAUDE.md → cloudflare/src/gemini-campaign.js
+- `"Enviar artes" em linha de falta (Rodrigo, 06/11/2026)` --references--> `fillMissing()`  [INFERRED]
+  docs/nexus-memory/REGRA_MASTER_NOME_E_POSTAGENS.md → cloudflare/src/master-upload.js
+- `2026-10-28 (07h30) — Campanha diária com o Gemini (PR aberto, aguardando OK do Rodrigo)` --references--> `masterUpload()`  [INFERRED]
+  docs/nexus-memory/arquivo/HANDOFF_CLAUDE_ate-2026-11-17.md → cloudflare/src/master-upload.js
+- `2026-10-29 (18h30) — MCP passo 2: enviar arte ao painel` --references--> `masterUpload()`  [INFERRED]
+  docs/nexus-memory/arquivo/HANDOFF_CLAUDE_ate-2026-11-17.md → cloudflare/src/master-upload.js
 
 ## Import Cycles
 - 2-file cycle: `cloudflare/src/captador-daily.js -> cloudflare/src/captador.js -> cloudflare/src/captador-daily.js`
@@ -329,7 +342,7 @@
 - 4-file cycle: `cloudflare/src/agent-art.js -> cloudflare/src/post-watcher.js -> cloudflare/src/art-library.js -> cloudflare/src/master-upload.js -> cloudflare/src/agent-art.js`
 - 5-file cycle: `cloudflare/src/agent-art.js -> cloudflare/src/missing-posts.js -> cloudflare/src/post-watcher.js -> cloudflare/src/art-library.js -> cloudflare/src/master-upload.js -> cloudflare/src/agent-art.js`
 
-## Communities (301 total, 41 thin omitted)
+## Communities (314 total, 39 thin omitted)
 
 ### Community 0 - "client-lite.js"
 Cohesion: 0.07
@@ -337,7 +350,7 @@ Nodes (84): 2026-11-06 (18h55) — Botão "Baixar" nos posts publicados do Quatr
 
 ### Community 1 - "src/viral-radar.js"
 Cohesion: 0.15
-Nodes (25): nicheHashtags(), getState(), activeRadarNiches(), BLOCKED, FB_SCOPES, graph(), graphGet(), handleViralRadarRoute() (+17 more)
+Nodes (27): finishAdsConnect(), nicheHashtags(), getState(), activeRadarNiches(), BLOCKED, FB_SCOPES, graph(), graphGet() (+19 more)
 
 ### Community 2 - "app.js"
 Cohesion: 0.06
@@ -345,67 +358,67 @@ Nodes (68): 16/11/2026 — Lista de clientes do Master com logo, nome e cores (P
 
 ### Community 3 - "ref_node_assert"
 Cohesion: 0.03
-Nodes (63): app, master, runtime, index, master, base, box, css (+55 more)
+Nodes (53): runCronIteration(), MOVED_PAGES, SITE_ORIGIN, app, master, runtime, row, css (+45 more)
 
 ### Community 4 - "steps"
 Cohesion: 0.05
 Nodes (42): env, runs-on, steps, timeout-minutes, default, description, required, concurrency (+34 more)
 
 ### Community 5 - "src/crm.js"
-Cohesion: 0.10
-Nodes (56): readWeek(), addFromProspect(), addFromWhatsApp(), addHistory(), addProspectLater(), archiveContact(), archiveDormantHunterLeads(), brasiliaClock() (+48 more)
+Cohesion: 0.11
+Nodes (54): readWeek(), addFromProspect(), addFromWhatsApp(), addHistory(), addProspectLater(), archiveContact(), archiveDormantHunterLeads(), brasiliaClock() (+46 more)
 
 ### Community 6 - "dm-keyword-reply.js"
-Cohesion: 0.27
-Nodes (11): fold(), matchesKeyword(), parseJson(), processWebhookDmKeywords(), readState(), sendDm(), writeState(), giftButtonMessage() (+3 more)
+Cohesion: 0.21
+Nodes (10): parseJson(), processWebhookDmKeywords(), readState(), sendDm(), writeState(), giftButtonMessage(), messagePaths(), post() (+2 more)
 
 ### Community 7 - "clientBrand"
-Cohesion: 0.06
-Nodes (40): cleanTitle(), writeArtTitle(), brandProfileVersion(), CLIENT_BRAND_DEFAULTS, clientBrand(), DEMO_CLIENT_ID, GENERATION_PAUSED_CLIENTS, IMAGE_GENERATION_CLIENTS (+32 more)
+Cohesion: 0.10
+Nodes (23): FLOWARTS_STYLES, pickFlowArtsStyle(), GLOBAL_PLAY_BRAND_PNG, GLOBAL_PLAY_REEL_BAND_PNG, brandHeadline(), buildVisualPrompt(), bytesFromBase64(), composeBrandOverlay() (+15 more)
 
 ### Community 8 - "prospects.js"
 Cohesion: 0.14
-Nodes (40): withHours(), alreadyKnown(), CITY_POINTS, cleanCity(), DAILY_SEARCH_LIMIT, ensureProspectSchema(), FIELD_MASK, firstMessage() (+32 more)
+Nodes (37): withHours(), alreadyKnown(), CITY_POINTS, cleanCity(), DAILY_SEARCH_LIMIT, ensureProspectSchema(), FIELD_MASK, firstMessage() (+29 more)
 
 ### Community 9 - "executor.js"
-Cohesion: 0.17
-Nodes (21): automationEnabled(), canPublishInSweep(), compareDueJobs(), duePosts(), isPublisherOnlyMinute(), isPublishNowPost(), isStoryPost(), JOB_KIND_PRIORITY (+13 more)
+Cohesion: 0.10
+Nodes (38): publisherSkippedForTrigger(), runPublisher(), isD1Emergency(), automationEnabled(), canPublishInSweep(), compareDueJobs(), duePosts(), isPublisherOnlyMinute() (+30 more)
 
 ### Community 10 - "Quatree Dog — campanha de carrosséis por linha de ração (7 dias)"
 Cohesion: 0.25
 Nodes (7): Checklist por carrossel, Estado em 01/11/2026, Modelo (igual à imagem de referência que o Rodrigo envia no chat), O que é, PADRÃO VISUAL CANÔNICO — OBRIGATÓRIO (auditoria de 01/11), Quatree Dog — campanha de carrosséis por linha de ração (7 dias), Regras
 
 ### Community 11 - "github-video-render.js"
-Cohesion: 0.11
-Nodes (25): clipKeyPrefix(), failAutoRender(), handleGitHubVideoRenderCallback(), loadJob(), LOCAL_FALLBACK_NOTICE, LOCAL_HELPER_NO_RESPONSE_MS, LOCAL_HELPER_STALLED_MS, localHelperStaleReason() (+17 more)
+Cohesion: 0.12
+Nodes (24): clipKeyPrefix(), failAutoRender(), handleGitHubVideoRenderCallback(), loadJob(), LOCAL_FALLBACK_NOTICE, LOCAL_HELPER_NO_RESPONSE_MS, LOCAL_HELPER_STALLED_MS, localHelperStaleReason() (+16 more)
 
 ### Community 12 - "portal.js"
-Cohesion: 0.11
-Nodes (36): clearPortalSessionCookie(), CLIENT_UPLOAD_MESSAGES, portalClientView(), ingestTimeoutDetail(), schedulePost(), catalogCandidateScore(), catalogTitleCandidateFromYoutube(), connectionSummary() (+28 more)
+Cohesion: 0.10
+Nodes (39): agentExecutions(), clearPortalSessionCookie(), createPortalSession(), DEMO_CLIENT_ID, portalClientView(), ingestTimeoutDetail(), catalogCandidateScore(), catalogTitleCandidateFromYoutube() (+31 more)
 
 ### Community 13 - "src/master-upload.js"
-Cohesion: 0.08
-Nodes (40): AGENT_MESSAGES, agentSlot(), createAgentArt(), insertRow(), localTime(), nextFormat(), PLAN_HOURS, isClientPaused() (+32 more)
+Cohesion: 0.06
+Nodes (45): AGENT_MESSAGES, agentSlot(), createAgentArt(), insertRow(), localTime(), nextFormat(), PLAN_HOURS, cleanPanelName() (+37 more)
 
 ### Community 14 - "gift.js"
-Cohesion: 0.09
-Nodes (41): wantsReply(), b64url(), escapeHtml(), fromB64url(), GIFT_BUTTON, GIFT_CHECK, GIFT_DM_TEXT, GIFT_GUIDE (+33 more)
+Cohesion: 0.10
+Nodes (40): b64url(), checkFollows(), escapeHtml(), fromB64url(), GIFT_BUTTON, GIFT_CHECK, GIFT_DM_TEXT, GIFT_GUIDE (+32 more)
 
 ### Community 15 - "campaign-copy.js"
-Cohesion: 0.14
-Nodes (23): brandRules(), consultGrowthAI(), extractText(), localDay(), shouldRefreshGrowthAI(), reviewCopy(), RULES, campaignCopyPrompt() (+15 more)
+Cohesion: 0.08
+Nodes (39): brandRules(), consultGrowthAI(), extractText(), localDay(), shouldRefreshGrowthAI(), reviewCopy(), RULES, campaignCopyPrompt() (+31 more)
 
 ### Community 16 - "index.js"
-Cohesion: 0.07
-Nodes (72): AUTH_LOGIN_MAX_ATTEMPTS, AUTH_LOGIN_WINDOW_SECONDS, authenticatePortalUser(), authPepper(), authRateKey(), bytesToBase64Url(), bytesToHex(), cleanConfiguredValue() (+64 more)
+Cohesion: 0.12
+Nodes (40): AUTH_LOGIN_MAX_ATTEMPTS, AUTH_LOGIN_WINDOW_SECONDS, authenticatePortalUser(), authPepper(), authRateKey(), bytesToBase64Url(), bytesToHex(), cleanConfiguredValue() (+32 more)
 
 ### Community 17 - "src/captador.js"
 Cohesion: 0.05
-Nodes (90): alreadyKnown(), AUDIENCES, CAP_STATUSES, CAPTADOR_ALL_NICHES, CAPTADOR_EXTRA_NICHES, CAPTADOR_MAX_LIMIT, CAPTADOR_MONTHLY_LIMIT, CAPTADOR_NICHES (+82 more)
+Nodes (92): alreadyKnown(), AUDIENCES, CAP_STATUSES, CAPTADOR_ALL_NICHES, CAPTADOR_EXTRA_NICHES, CAPTADOR_MAX_LIMIT, CAPTADOR_MONTHLY_LIMIT, CAPTADOR_NICHES (+84 more)
 
 ### Community 18 - "comment-autoreply.js"
 Cohesion: 0.13
-Nodes (30): clientForInstagramUser(), commentAutoReplyStatus(), commentsFromWebhook(), dmText(), ensureWebhookSubscription(), graph(), handleInstagramWebhook(), hexOf() (+22 more)
+Nodes (32): clientForInstagramUser(), commentAutoReplyStatus(), commentsFromWebhook(), dmText(), ensureWebhookSubscription(), graph(), handleInstagramWebhook(), hexOf() (+24 more)
 
 ### Community 19 - "client-campaign.js"
 Cohesion: 0.14
@@ -417,11 +430,11 @@ Nodes (30): add_logo(), circle_image(), clean(), contain(), draw_cast_scene(), l
 
 ### Community 21 - "3rx7jmld6eggj.js"
 Cohesion: 0.06
-Nodes (86): a(), C(), d(), f(), H(), L(), n(), o() (+78 more)
+Nodes (87): a(), C(), d(), f(), H(), L(), n(), o() (+79 more)
 
 ### Community 22 - "art-library.js"
-Cohesion: 0.13
-Nodes (31): addDays(), addToLibrary(), brasiliaDay(), bytesToBase64(), captionPrompt(), FILL_PER_DAY, fillSlots(), formatFor() (+23 more)
+Cohesion: 0.10
+Nodes (42): keepArt(), addDays(), addToLibrary(), brasiliaDay(), bytesToBase64(), captionPrompt(), FILL_PER_DAY, fillSlots() (+34 more)
 
 ### Community 23 - "maestro-continuity.js"
 Cohesion: 0.26
@@ -429,70 +442,70 @@ Nodes (14): claimMaestroBatch(), completeMaestroImage(), createMaestroCampaign()
 
 ### Community 24 - "Histórico de alterações feitas pelo Work"
 Cohesion: 0.01
-Nodes (152): 2026-09-27 — Auditoria inicial, 2026-09-27 — Autorrecuperação de post sem mídia, 2026-09-27 — captação observável (local, aguardando deploy), 2026-09-27 — Destravamento do agendador/publicador, 2026-09-27 — Diagnóstico de acesso ao D1, 2026-09-27 — Fechamento uniforme do Publisher, 2026-09-27 — Pool de mídia Ragnar, 2026-09-28 — diagnóstico limitado de revisão antiga (preparado) (+144 more)
+Nodes (154): 2026-09-27 — Auditoria inicial, 2026-09-27 — Autorrecuperação de post sem mídia, 2026-09-27 — captação observável (local, aguardando deploy), 2026-09-27 — Destravamento do agendador/publicador, 2026-09-27 — Diagnóstico de acesso ao D1, 2026-09-27 — Fechamento uniforme do Publisher, 2026-09-27 — Pool de mídia Ragnar, 2026-09-28 — diagnóstico limitado de revisão antiga (preparado) (+146 more)
 
 ### Community 25 - "emergency-publisher.js"
-Cohesion: 0.20
-Nodes (17): CLIENTS, dayKey(), emergencyCaption(), emergencyCarousel(), emergencyImage(), emergencyPublisherStatus(), isD1Emergency(), loadState() (+9 more)
+Cohesion: 0.29
+Nodes (13): CLIENTS, dayKey(), emergencyCaption(), emergencyCarousel(), emergencyImage(), emergencyPublisherStatus(), loadState(), localHour() (+5 more)
 
 ### Community 26 - "src/ads.js"
 Cohesion: 0.13
-Nodes (34): ADS_MAX_DAILY, ADS_MAX_DAYS, ADS_MIN_DAILY, ADS_NS, ADS_PLAN_ID, ADS_RADIUS, ADS_SCOPES, adsLive() (+26 more)
+Nodes (33): ADS_MAX_DAILY, ADS_MAX_DAYS, ADS_MIN_DAILY, ADS_NS, ADS_PLAN_ID, ADS_RADIUS, ADS_SCOPES, adsLive() (+25 more)
 
 ### Community 27 - "ref_node_sqlite"
-Cohesion: 0.11
-Nodes (30): BUNDLED_NICHES, BUNDLED_ORIGIN, BUNDLED_VERSION, bundledExample(), BUNDLED_EXAMPLES, seedBundledExamples(), esc(), EXAMPLE_MESSAGES (+22 more)
+Cohesion: 0.10
+Nodes (35): BUNDLED_NICHES, BUNDLED_ORIGIN, BUNDLED_VERSION, bundledExample(), BUNDLED_EXAMPLES, seedBundledExamples(), captadorMessage(), esc() (+27 more)
 
 ### Community 28 - "public/ads.js"
 Cohesion: 0.39
 Nodes (5): addButtons(), box(), call(), load(), renderAccount()
 
-### Community 29 - "caption-templates.js"
-Cohesion: 0.13
-Nodes (22): captionNiche(), captionVariants(), CTA, EXTRA, GENERIC, N, OPEN, orderCodeLine() (+14 more)
+### Community 29 - "repeat-arts.js"
+Cohesion: 0.11
+Nodes (29): CTA, EXTRA, GENERIC, N, nicheFallbackCaption(), OPEN, orderCodeLine(), phoneLabel() (+21 more)
 
 ### Community 30 - "gift-dm.js"
-Cohesion: 0.14
-Nodes (25): messageBuilder(), checkFollows(), ASK_TEXT, askMessage(), DOWNLOAD_TITLE, downloadMessage(), FOLLOWED_PATTERN, FOLLOWED_TITLE (+17 more)
+Cohesion: 0.15
+Nodes (24): ASK_TEXT, askMessage(), DOWNLOAD_TITLE, downloadMessage(), FOLLOWED_PATTERN, FOLLOWED_TITLE, followedFromWebhook(), followedReply() (+16 more)
 
 ### Community 31 - "3kmozkq6tgqnz.js"
 Cohesion: 0.04
-Nodes (68): 2026-10-28 (08h) — Imagens grátis no Cloudflare (sem plano pago), a0(), a1(), a3(), a4(), a5(), a7(), a8() (+60 more)
+Nodes (68): a0(), a1(), a3(), a4(), a5(), a7(), a8(), a9() (+60 more)
 
 ### Community 32 - "subprocess"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (10): assemble(), candidates_for_scenes(), probe(), process(), run(), scene_ranges(), select_segments(), visual_score() (+2 more)
 
 ### Community 33 - "r"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (52): Robôs desligados (11/11/2026), a(), c(), c2(), cc(), ci(), co(), cu() (+44 more)
 
 ### Community 34 - "id"
 Cohesion: 0.09
-Nodes (48): ae(), ak(), an(), aP(), aS(), at(), ax(), cY() (+40 more)
+Nodes (50): ae(), ak(), an(), aP(), aS(), at(), ax(), cY() (+42 more)
 
 ### Community 35 - "Arquitetura observada"
-Cohesion: 0.11
-Nodes (17): 2026-10-02 — entrega do portal e vídeo do cliente, 2026-10-03 — ampliação autorizada do modelo, 2026-10-03 — confirmação do original e validação do painel, 2026-10-03 — evidência atual e pendências reais, 2026-10-03 — modelo completo Michael, preparado localmente, 2026-10-03 — trailers oficiais em português e WhatsApp, 2026-10-04 — YouTube primeiro no PC, 2026-10-09 — deploy de referências e falha real do teste controlado (+9 more)
+Cohesion: 0.12
+Nodes (15): 2026-10-02 — entrega do portal e vídeo do cliente, 2026-10-03 — ampliação autorizada do modelo, 2026-10-03 — confirmação do original e validação do painel, 2026-10-03 — evidência atual e pendências reais, 2026-10-03 — modelo completo Michael, preparado localmente, 2026-10-03 — trailers oficiais em português e WhatsApp, 2026-10-04 — YouTube primeiro no PC, 2026-10-09 — deploy de referências e falha real do teste controlado (+7 more)
 
 ### Community 36 - "video-catalog.js"
-Cohesion: 0.22
-Nodes (24): inferCatalogMetadataFromUpload(), uploadCatalogQuery(), catalogItemById(), catalogMetadata(), catalogPreviewUrl(), catalogSearchAliases(), claimEntityIds(), claimFilename() (+16 more)
+Cohesion: 0.24
+Nodes (22): catalogItemById(), catalogMetadata(), catalogPreviewUrl(), catalogSearchAliases(), claimEntityIds(), claimFilename(), commonsFileUrl(), distinctRelatedTitles() (+14 more)
 
 ### Community 37 - "video-metadata-enrichment.js"
 Cohesion: 0.18
 Nodes (16): norm(), officialMovieFromTrailer(), SPIDER_BRAND_NEW_DAY, verifyOfficialMoviePoster(), bareName(), clean(), enrichVerifiedFilmPresentation(), fetchRelatedFranchiseFilms() (+8 more)
 
 ### Community 38 - "json"
-Cohesion: 0.09
-Nodes (15): main(), post_progress(), seconds(), error(), bounded(), build_manifest(), format_number(), main() (+7 more)
+Cohesion: 0.15
+Nodes (8): main(), post_progress(), seconds(), error(), ArtworkParser, main(), get(), verify()
 
 ### Community 39 - "gemini-campaign.js"
-Cohesion: 0.07
-Nodes (52): CLIENT_LOGOS, FLOW_MARK_PNG, FLOW_MARK_WIDTH, callCloudflare(), callOpenAICompatible(), configured(), DEFAULT_ORDER, FREE_PROVIDERS (+44 more)
+Cohesion: 0.13
+Nodes (22): ANGLES, b64ToBytes(), callGemini(), campaignStatus(), captionRequest(), CF_SIZES, cloudflareCaptions(), COMMON_RULES (+14 more)
 
 ### Community 40 - "business-hours.js"
-Cohesion: 0.24
+Cohesion: 0.17
 Nodes (13): clock(), COMMERCIAL_WEEK, DAY_NAMES, dayList(), empty(), googleHours(), hm(), hoursStatus() (+5 more)
 
 ### Community 41 - "Próximas ações"
@@ -500,8 +513,8 @@ Cohesion: 0.02
 Nodes (85): 2026-09-28, incidente de publicação, 2026-10-02 — correção implantada e abertura confirmada, 2026-10-02 — próximo passo do painel de cliente, 2026-10-02 — retomada desktop, 2026-10-03 — ampliação autorizada do modelo, 2026-10-03 — confirmação do original e validação do painel, 2026-10-03 — evidência atual e pendências reais, 2026-10-03 — implantação e teste autenticado (+77 more)
 
 ### Community 42 - "pathlib"
-Cohesion: 0.07
-Nodes (13): main(), preparar(), CleanTrailerBackgroundTests, diff_mean(), run_ffmpeg(), workflow_fullscreen_graph(), ffmpeg(), TrailerPosterFallbackTests (+5 more)
+Cohesion: 0.10
+Nodes (12): check(), flat(), main(), preparar(), main(), command(), ffmpeg(), TrailerPosterFallbackTests (+4 more)
 
 ### Community 43 - "public/crm.js"
 Cohesion: 0.19
@@ -517,19 +530,19 @@ Nodes (18): agent_executions, clients, idx_agent_exec_client_created, idx_agent_
 
 ### Community 47 - "lead-hunter.js"
 Cohesion: 0.16
-Nodes (23): collectMetaComments(), defaultConfig(), discardLead(), leadHunterConfig(), leadHunterView(), localQualification(), parseJson(), persistQualified() (+15 more)
+Nodes (24): collectMetaComments(), defaultConfig(), discardLead(), leadHunterConfig(), leadHunterView(), localQualification(), parseJson(), persistQualified() (+16 more)
 
 ### Community 48 - "campanha_diaria.py"
 Cohesion: 0.09
-Nodes (26): check(), flat(), cabe(), cobrir(), colar_logo(), desenhar(), dia_numero(), faixa_foto() (+18 more)
+Nodes (24): e(), outros_links(), pagina(), cabe(), cobrir(), colar_logo(), desenhar(), dia_numero() (+16 more)
 
 ### Community 49 - "insights.js"
 Cohesion: 0.33
 Nodes (7): clientInsights(), num(), parseJson(), readCache(), summarizeSnapshot(), writeCache(), snapshot
 
 ### Community 50 - "client-autoreply.js"
-Cohesion: 0.14
-Nodes (24): buildDm(), buildDmMessage(), clean(), clientAutoReplyConfig(), defaultDm(), defaultKeywords(), defaultWaText(), DOCS_WORDS (+16 more)
+Cohesion: 0.16
+Nodes (26): buildDm(), buildDmMessage(), clean(), clientAutoReplyConfig(), defaultDm(), defaultKeywords(), defaultWaText(), DOCS_WORDS (+18 more)
 
 ### Community 51 - "nexus-autofix.mjs"
 Cohesion: 0.18
@@ -539,21 +552,21 @@ Nodes (18): action(), gh(), issueOnce(), now, BAD_CONCLUSIONS, CYCLE_CLIENTS, el
 Cohesion: 0.22
 Nodes (8): Bloco 1: instalar os programas, Bloco 2: trazer o projeto, Bloco 3: Graphify (mapa do código), Bloco 4: entrar no Claude Code, Bom saber, Instalar o Nexus no HD novo (Windows), O que está no backup, O que NÃO está no backup (e não se perde com o HD)
 
-### Community 53 - "Fontes originais integrais"
-Cohesion: 0.20
-Nodes (10): Bento, Caio, Clara, Dante, DOT_ATELIER, Fontes originais integrais, Lia, Maya (+2 more)
+### Community 53 - "Passagem de trabalho — Claude Code → ChatGPT"
+Cohesion: 0.02
+Nodes (109): 05/11/2026 — Ajustes do vigia pedidos pelo Rodrigo (Claude), 05/11/2026 — Grupo de clientes GILTEC (Claude), 05/11/2026 — Janelas por formato e regras de envio (Claude), 05/11/2026 — Logo inteira no painel (Claude), 05/11/2026 — Marca do cliente (Claude), 05/11/2026 — Master: nome do painel e quadro de postagens faltando (Claude), 11/11/2026 (07h15) — Meta App Review: matriz por permissão e passagem ao ChatGPT (Claude), 11/11/2026 (07h40) — Painel: Direct manual e Comentários (Claude) (+101 more)
 
 ### Community 54 - "agent-runtime.js"
 Cohesion: 0.09
-Nodes (43): clientCreativeReferenceNotes(), instagramMediaInsights(), instagramSnapshot(), isBudgetError(), ledgerRows(), localDay(), mediaKey(), median() (+35 more)
+Nodes (42): normalizeAgentCoreConfig(), clientCreativeReferenceNotes(), finalizeOdinCoordination(), instagramMediaInsights(), instagramSnapshot(), isBudgetError(), ledgerRows(), localDay() (+34 more)
 
 ### Community 55 - "scripts"
 Cohesion: 0.13
 Nodes (15): devDependencies, wrangler@4.141.0, name, private, scripts, check, d1:migrations:apply, d1:migrations:apply:local (+7 more)
 
 ### Community 56 - "src/facebook-page.js"
-Cohesion: 0.14
-Nodes (27): finishAdsConnect(), BLOCKED, cleanId(), facebookCrosspostOn(), facebookPageStatus(), FB_MAX_TRIES, FB_PAGE_NS, FB_PAGE_SCOPES (+19 more)
+Cohesion: 0.15
+Nodes (25): sha256Hex(), BLOCKED, cleanId(), facebookCrosspostOn(), facebookPageStatus(), FB_MAX_TRIES, FB_PAGE_NS, FB_PAGE_SCOPES (+17 more)
 
 ### Community 57 - "main.py"
 Cohesion: 0.23
@@ -573,7 +586,7 @@ Nodes (6): 1. Flow Arts (@flowarts2026) — 6 conteúdos por dia, 2. Quatree Dog
 
 ### Community 61 - "clients.js"
 Cohesion: 0.06
-Nodes (60): generatePortalPassword(), CLOSINGS, createGroup(), findGroup(), groupChoice(), groupFromTarget(), groupMembers(), groupNiche() (+52 more)
+Nodes (72): cleanTitle(), writeArtTitle(), captionNiche(), captionVariants(), readyCaption(), CLOSINGS, createGroup(), ensureGroupClients() (+64 more)
 
 ### Community 62 - "public/captador.js"
 Cohesion: 0.21
@@ -585,7 +598,7 @@ Nodes (12): add(), buildPremiumLayout(), change(), controls(), field(), notify()
 
 ### Community 64 - "whatsapp-agent.js"
 Cohesion: 0.15
-Nodes (25): autoReply(), autoReplyEnabled(), buildDraft(), bytesToHex(), cleanPhone(), configStatus(), DELIVERY_RANK, deliveryFromStatus() (+17 more)
+Nodes (26): autoReply(), autoReplyEnabled(), buildDraft(), bytesToHex(), cleanPhone(), configStatus(), DELIVERY_RANK, deliveryFromStatus() (+18 more)
 
 ### Community 65 - "scene-grammar.js"
 Cohesion: 0.28
@@ -596,12 +609,12 @@ Cohesion: 0.15
 Nodes (8): c, clients, e, j, n, o, p, u
 
 ### Community 67 - "src/commercial-radar.js"
-Cohesion: 0.10
-Nodes (26): categories, clean(), ensure(), handle(), handleCommercialRadar(), json(), number(), fetch() (+18 more)
+Cohesion: 0.11
+Nodes (23): categories, clean(), ensure(), handle(), handleCommercialRadar(), json(), number(), fetch() (+15 more)
 
-### Community 68 - "2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h)"
-Cohesion: 0.29
-Nodes (7): 2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h), Entrega esperada do ChatGPT, ⚠️ Leia antes de tudo: o que é a Flow Arts, Post 1 — 09:00, Post 2 — 12:00 (dia 21 da campanha), Post 3 — 19:00 (dia 21 da campanha), Regras (valem para os 3 posts)
+### Community 68 - "seo-monitor-globalplay/index.js"
+Cohesion: 0.06
+Nodes (42): api(), collectSnapshot(), daysAgo(), HERE, STATE_FILE, api(), collectSnapshot(), daysAgo() (+34 more)
 
 ### Community 69 - "Testes e evidências"
 Cohesion: 0.04
@@ -619,25 +632,25 @@ Nodes (17): api(), clearMemory(), customerTag(), loadDraft(), loadInbox(), loadS
 Cohesion: 0.24
 Nodes (10): agent_executions, clients, idx_agent_exec_client_created, idx_support_client_status, idx_video_jobs_client_created, nexus_state, portal_sessions, support_tickets (+2 more)
 
-### Community 73 - "sn"
-Cohesion: 0.08
-Nodes (43): ab(), aH(), aU(), aV(), c7(), e4(), e5(), e8() (+35 more)
+### Community 73 - "uw"
+Cohesion: 0.14
+Nodes (18): c7(), e5(), e8(), eV(), fc(), fn(), fo(), fr() (+10 more)
 
 ### Community 74 - "mcp-server.js"
 Cohesion: 0.07
-Nodes (49): clientScreenName(), panelName(), PORTAL_GREETINGS, portalGreetingName(), SCREEN_NAMES, baixarImagem(), baixarVideo(), brasiliaParts() (+41 more)
+Nodes (44): baixarImagem(), baixarVideo(), brasiliaParts(), CAPA_LISA, CORS, defaultDeps(), enviarArte(), enviarVideo() (+36 more)
 
 ### Community 75 - "upgrades.js"
-Cohesion: 0.12
-Nodes (35): captadorAudience(), ascii(), brl(), crc16(), field(), findPlan(), FOUNDER, PIX_CITY (+27 more)
+Cohesion: 0.11
+Nodes (39): setAdsAccess(), captadorAudience(), ascii(), brl(), crc16(), field(), findPlan(), firstPayment() (+31 more)
 
 ### Community 76 - "Problemas conhecidos"
 Cohesion: 0.04
-Nodes (48): 2026-09-28 13h10 — revisão Ragnar esgotada, 2026-09-28 — dois bloqueios de publicação, 2026-09-28 — limite de chamadas externas do Worker gratuito, 2026-09-28 — resposta 400 na revisão Ragnar, 2026-09-28 — três mídias padrão Ragnar inválidas, 2026-10-02 — correção implantada e abertura confirmada, 2026-10-02 — painel de vídeos, 2026-10-02 — redirecionamento circular do portal confirmado (+40 more)
+Nodes (47): 2026-09-28 13h10 — revisão Ragnar esgotada, 2026-09-28 — dois bloqueios de publicação, 2026-09-28 — limite de chamadas externas do Worker gratuito, 2026-09-28 — resposta 400 na revisão Ragnar, 2026-09-28 — três mídias padrão Ragnar inválidas, 2026-10-02 — correção implantada e abertura confirmada, 2026-10-02 — painel de vídeos, 2026-10-02 — redirecionamento circular do portal confirmado (+39 more)
 
-### Community 77 - "agent-core.js"
-Cohesion: 0.14
-Nodes (16): AGENT_CORE_MODULES, agentCoreClientView(), agentCoreDashboard(), agentExecutions(), dayKey(), NEXUS_COORDINATOR_ID, NEXUS_WORKER_MODULES, normalizeAgentCoreConfig() (+8 more)
+### Community 77 - "Auditoria de custo e automações — Nexus 2.0 — 10/11/2026"
+Cohesion: 0.25
+Nodes (7): Agentes e Cloudflare, Auditoria de custo e automações — Nexus 2.0 — 10/11/2026, Contexto e escopo, Evidência de execução do GitHub, Limites oficiais da Cloudflare — plano Free (consultados 10/11/2026), Próximos passos antes de alterar Cloudflare, Redução preparada neste PR
 
 ### Community 78 - "Campanha de 30 dias — Quatree Dog (@ericsson_quatree)"
 Cohesion: 0.14
@@ -649,7 +662,7 @@ Nodes (41): runs-on, steps, concurrency, cancel-in-progress, group, env, APP_BUI
 
 ### Community 80 - "Decisões e limites"
 Cohesion: 0.04
-Nodes (45): 2026-10-02 — decisão atual sobre vídeo no painel, 2026-10-03 — ampliação autorizada do modelo, 2026-10-03 — confirmação do original e validação do painel, 2026-10-03 — evidência atual e pendências reais, 2026-10-03 — modelo completo Michael, preparado localmente, 2026-10-03 — trailers oficiais em português e WhatsApp, 2026-10-04 — YouTube primeiro no PC, 2026-10-09 — deploy de referências e falha real do teste controlado (+37 more)
+Nodes (44): 2026-10-02 — decisão atual sobre vídeo no painel, 2026-10-03 — ampliação autorizada do modelo, 2026-10-03 — confirmação do original e validação do painel, 2026-10-03 — evidência atual e pendências reais, 2026-10-03 — modelo completo Michael, preparado localmente, 2026-10-03 — trailers oficiais em português e WhatsApp, 2026-10-04 — YouTube primeiro no PC, 2026-10-09 — deploy de referências e falha real do teste controlado (+36 more)
 
 ### Community 81 - "Auditoria @flowarts2026 — 2026-10-22 22h (Claude + departamentos Marketing, Vendas, Revisor e CEO; perfil público, só leitura)"
 Cohesion: 0.07
@@ -664,12 +677,12 @@ Cohesion: 0.13
 Nodes (14): Brand Voice, Changelog, Competitive Landscape, Customer Language, Differentiation, Goals, Objections, Personas (+6 more)
 
 ### Community 84 - "signup.js"
-Cohesion: 0.14
-Nodes (28): insertPortalUserRecord(), portalUsernameTaken(), newManagedClientConfig(), slugify(), THEME_COLORS, firstPayment(), founderOpen(), approveSignupRequest() (+20 more)
+Cohesion: 0.16
+Nodes (25): insertPortalUserRecord(), portalUsernameTaken(), newManagedClientConfig(), slugify(), THEME_COLORS, founderOpen(), approveSignupRequest(), clean() (+17 more)
 
 ### Community 85 - "post-watcher.js"
-Cohesion: 0.07
-Nodes (43): mediaFitsFormat(), mediaKey(), mediaSize(), readImageSize(), windowError(), imageZonesBlocked(), aiImagesOn(), GENERATION_BLOCKED (+35 more)
+Cohesion: 0.13
+Nodes (25): mediaFitsFormat(), mediaSize(), windowError(), receivesGeneratedImage(), usesGeneratedImage(), approvedArt(), COMPOSE_WAIT_MS, finishComposedArt() (+17 more)
 
 ### Community 86 - "auto-approve.js"
 Cohesion: 0.22
@@ -683,9 +696,9 @@ Nodes (37): env, runs-on, steps, timeout-minutes, concurrency, cancel-in-progres
 Cohesion: 0.22
 Nodes (8): description, name, private, scripts, check, deploy, dev, version
 
-### Community 89 - "2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje"
-Cohesion: 0.67
-Nodes (3): 2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje, O que NÃO depende do ChatGPT (fica para o Rodrigo decidir), Regras (siga ao criar cada post)
+### Community 89 - "Passagem de trabalho — ChatGPT → Claude Code"
+Cohesion: 0.04
+Nodes (44): 1) Auditoria de mudanças recentes do Nexus, 2026-10-19 — Integração Marketing ↔ Claude ↔ Nexus para posts, 2026-10-19 — Limite diário da NVIDIA para auditoria, 2026-10-19 — Ponte compartilhada e prospecção Flow Arts, 2026-10-19 — PRIORIDADE ZERO do Claude: Getify e MySQL, 2026-10-19 — Regras finais de busca e follow-up (Flow Arts), 2026-10-20 — CRM: abrir Direct e copiar mensagem por nicho, 2026-10-20 — CRM: contato manual no Instagram (validado localmente, sem deploy) (+36 more)
 
 ### Community 90 - "steps"
 Cohesion: 0.06
@@ -696,8 +709,8 @@ Cohesion: 0.29
 Nodes (6): 1. O que eles são (sites lidos em 21/10), 2. Nossa mensagem, 3. Série de posts (encaixe no PLANO; ChatGPT usa nos próximos dias), 4. Respostas prontas (Direct e WhatsApp), 5. Onde eles são mais fortes (cuidado), POSICIONAMENTO — Flow Arts x apps de agendamento (21/10/2026)
 
 ### Community 92 - "master-workspace.js"
-Cohesion: 0.26
-Nodes (15): activeMasterGuidance(), addDirective(), campaignKey(), campaignPrefix(), createCampaign(), directivesKey(), filterMasterGuidance(), listCampaigns() (+7 more)
+Cohesion: 0.31
+Nodes (14): activeMasterGuidance(), addDirective(), campaignKey(), campaignPrefix(), createCampaign(), directivesKey(), listCampaigns(), listDirectives() (+6 more)
 
 ### Community 93 - "steps"
 Cohesion: 0.10
@@ -732,8 +745,8 @@ Cohesion: 0.29
 Nodes (6): Campanha comercial de 30 dias — Maskara Assessoria (@maskara.silva), Checklist de entrega, Diretriz visual e comercial, Grade diária (30 dias), Histórico da versão cancelada, Status operacional verificado
 
 ### Community 101 - "publisher.js"
-Cohesion: 0.09
-Nodes (24): resolveInstagramCredentials(), assertClientMayPublish(), findRecentMediaByCaption(), graphRequest(), instagramPublishTarget(), publishInstagramCarousel(), publishInstagramImage(), publishInstagramPost() (+16 more)
+Cohesion: 0.18
+Nodes (19): resolveInstagramCredentials(), assertClientMayPublish(), BLOCKED_PUBLISH_CLIENTS, findRecentMediaByCaption(), graphRequest(), instagramPublishTarget(), publishInstagramCarousel(), publishInstagramImage() (+11 more)
 
 ### Community 102 - "agent-blueprint-v3.js"
 Cohesion: 0.33
@@ -756,8 +769,8 @@ Cohesion: 0.70
 Nodes (4): call(), field(), load(), render()
 
 ### Community 108 - "master.js"
-Cohesion: 0.09
-Nodes (51): queueManualAgentRun(), saveAgentCoreConfig(), clearMasterSessionCookie(), accessMessage(), ensureGroupClients(), cleanPanelName(), handleClientName(), getClient() (+43 more)
+Cohesion: 0.14
+Nodes (26): upsertClient(), DEMO_MAX_POSTS, demoClientRecord(), ensureDemoClient(), allowedReturnOrigin(), assertInstagramAllowed(), base64UrlToBytes(), base64UrlToText() (+18 more)
 
 ### Community 109 - "caption-polish.js"
 Cohesion: 0.19
@@ -771,25 +784,25 @@ Nodes (3): drive(), poll(), render()
 Cohesion: 0.60
 Nodes (5): bars(), compare(), diagnosis(), fillDays(), load()
 
-### Community 122 - "gerar_paginas_nicho.py"
-Cohesion: 0.33
-Nodes (3): e(), outros_links(), pagina()
+### Community 122 - "packshot.js"
+Cohesion: 0.09
+Nodes (33): ADIMAX_LINES, adimaxCaption(), composeProduct(), displayName(), LINHAS, matchCatalogProduct(), nextPackshotCounter(), packshotCaption() (+25 more)
 
 ### Community 126 - "agendar-pasta.sh"
 Cohesion: 0.33
 Nodes (12): cleanup(), client_exists(), CLIENT_OK, fail(), image_named(), mime(), note(), process_slot() (+4 more)
 
-### Community 127 - "Passagem de trabalho — ChatGPT → Claude Code"
-Cohesion: 0.06
-Nodes (33): 2026-10-19 — Integração Marketing ↔ Claude ↔ Nexus para posts, 2026-10-19 — Limite diário da NVIDIA para auditoria, 2026-10-19 — Ponte compartilhada e prospecção Flow Arts, 2026-10-19 — PRIORIDADE ZERO do Claude: Getify e MySQL, 2026-10-19 — Regras finais de busca e follow-up (Flow Arts), 2026-10-20 — CRM: abrir Direct e copiar mensagem por nicho, 2026-10-20 — CRM: contato manual no Instagram (validado localmente, sem deploy), 2026-10-20 — CRM: escolha manual Instagram ou WhatsApp na mesma entrega (+25 more)
+### Community 127 - "HANDOFF_CHATGPT"
+Cohesion: 0.22
+Nodes (8): 2026-11-05 07:45 BRT — auditoria da produção diária (sem novas imagens válidas), 2026-11-05 — AVISO: leia REGRAS_ENVIO_ARTES.md antes de enviar arte, 2026-11-05 — Escalonamento entre painéis, 2026-11-05 — Revisão diária de campanhas e Reels locais, 2026-11-05 — Stories aprovados sem legenda, 2026-11-06 06h56 BRT — auditoria diária de artes (sem imagens novas válidas), Complemento da auditoria de 06/11 — Biblioteca, HANDOFF_CHATGPT
 
 ### Community 128 - "Standup Flow Arts — 2026-10-11"
 Cohesion: 0.20
 Nodes (9): Dados que faltam, Marketing, O que precisa da aprovação do Rodrigo, Prioridade número um, Rodrigo, Standup Flow Arts — 2026-10-11, Tarefas por departamento, Trabalho que ocupa tempo, mas não traz cliente agora (+1 more)
 
 ### Community 129 - "Quadro compartilhado de tarefas — Flow Arts / Nexus"
-Cohesion: 0.07
-Nodes (28): 2026-10-20 — Canal manual do CRM, 2026-10-20 — CRM Direct, 2026-10-21 — Correção de estado (Claude), 2026-10-22 23h24 BRT — Campanhas de 23/10 concluídas no envio, 2026-10-23 07h05 BRT — Quatree de hoje refeito e reenviado, 2026-10-23 08h43 BRT — MASKARA-7D-001: 42 conteúdos no painel, 2026-10-23 12h30 BRT — MASKARA-24-10: seis conteúdos corrigidos no painel, 2026-10-23 — DOTs de marketing: transferência para outra conta (+20 more)
+Cohesion: 0.04
+Nodes (43): Bento, Caio, Clara, Como recuperar, Dante, DOT_ATELIER, DOTs de marketing — transferência para outra conta, Fontes originais integrais (+35 more)
 
 ### Community 130 - "nemotron-audit-budget.test.mjs"
 Cohesion: 0.50
@@ -800,16 +813,16 @@ Cohesion: 0.22
 Nodes (8): Banco, Componentes, Deploy, Deploy automático, Regra de arquitetura, Secrets, Servidor Nexus — Cloudflare, Validação
 
 ### Community 132 - "Implantação do Agente WhatsApp"
-Cohesion: 0.25
-Nodes (7): Arquitetura, Comportamento, Endpoint do webhook, Implantação do Agente WhatsApp, Rotas internas, Segurança herdada e reforçada, Variáveis obrigatórias no Cloudflare
+Cohesion: 0.18
+Nodes (10): messages(), 2026-10-12 — WhatsApp: próximos passos, Arquitetura, Comportamento, Endpoint do webhook, Implantação do Agente WhatsApp, Passo a passo do Rodrigo (2026-10-12), Rotas internas (+2 more)
 
 ### Community 133 - "steps"
 Cohesion: 0.06
 Nodes (31): concurrency, cancel-in-progress, group, NEXUS_E2E_RESULT, NEXUS_E2E_SOURCE, jobs, regression, name (+23 more)
 
-### Community 134 - "Passagem de trabalho — Claude Code → ChatGPT"
-Cohesion: 0.02
-Nodes (117): 04/11/2026 — postagens falhando com "Too many subrequests" (Claude), 05/11/2026 — Adimax sem imagem gerada (Claude), 05/11/2026 — Ajustes do vigia pedidos pelo Rodrigo (Claude), 05/11/2026 — Grupo de clientes GILTEC (Claude), 05/11/2026 — Janelas por formato e regras de envio (Claude), 05/11/2026 — Logo inteira no painel (Claude), 05/11/2026 — Marca do cliente (Claude), 05/11/2026 — Master: nome do painel e quadro de postagens faltando (Claude) (+109 more)
+### Community 134 - "master.js"
+Cohesion: 0.14
+Nodes (28): agentCoreClientView(), agentCoreDashboard(), dayKey(), queueManualAgentRun(), saveAgentCoreConfig(), clearMasterSessionCookie(), generatePortalPassword(), portalUsernameOf() (+20 more)
 
 ### Community 135 - "Ponte de trabalho — ChatGPT ↔ Claude (Nexus / Flow Arts)"
 Cohesion: 0.12
@@ -899,9 +912,9 @@ Nodes (6): COMMERCIAL_CLIENTS, commercialContentPolicy(), commercialCopyAllowed(
 Cohesion: 0.07
 Nodes (27): concurrency, cancel-in-progress, group, runs-on, steps, timeout-minutes, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (+19 more)
 
-### Community 166 - "render_video_template.py"
-Cohesion: 0.23
-Nodes (10): draw_fit(), extract_reference_frame(), font(), load_metadata(), make_background(), materialize_metadata(), prepare_template(), render_fixed() (+2 more)
+### Community 166 - "json"
+Cohesion: 0.10
+Nodes (18): bounded(), build_manifest(), format_number(), main(), prepare_image(), draw_fit(), extract_reference_frame(), font() (+10 more)
 
 ### Community 167 - "flowarts-campaign.js"
 Cohesion: 0.21
@@ -915,17 +928,17 @@ Nodes (17): catalogIdentityConfidence(), editDistance(), allowedPoster(), dailyY
 Cohesion: 0.13
 Nodes (14): Arquivos de cada pasta, Conferir antes de salvar (os 3 posts), DOIS JEITOS DE ENVIAR AS IMAGENS — Rodrigo, 27/10/2026 (vale para TODOS os clientes), GRADE NOVA (Rodrigo, 22/10/2026, 22h59): 5 por dia com Reel e stories, Jeito 1 — ChatGPT no modo Work/agente sobe tudo sozinho (preferido), Jeito 2 — sem Work: página Enviar artes, NUNCA REPETIR IMAGEM (Rodrigo, 22/10/2026), Oferta nova (Rodrigo, 22/10/2026) — vale a partir de agora (+6 more)
 
-### Community 170 - "brandClientId"
-Cohesion: 0.33
-Nodes (10): artText(), GILTEC, handleArtText(), LOGOS, parseTheme(), pickTheme(), TABLES, textTable() (+2 more)
+### Community 170 - "gemini-campaign.test.mjs"
+Cohesion: 0.15
+Nodes (18): addSpend(), brasiliaParts(), dailyPlan(), dayIndex(), geminiDailyClients(), monthlyLimitUsd(), monthSpend(), queueCampaign() (+10 more)
 
 ### Community 171 - "uu"
 Cohesion: 0.10
-Nodes (26): c4(), c6(), cx(), e2(), f0(), f1(), f2(), f6() (+18 more)
+Nodes (27): c4(), c6(), cx(), e2(), f0(), f1(), f2(), f4() (+19 more)
 
 ### Community 172 - "art-frame.js"
-Cohesion: 0.07
-Nodes (49): areaBusy(), assetBytes(), composeFramed(), composePanel(), CORNER_ORDER, EYEBROW_PROMPT, FEED, FEED_PHOTO_SCALE (+41 more)
+Cohesion: 0.04
+Nodes (94): artShape(), assertVideoFits(), readImageSize(), areaBusy(), assetBytes(), composeFramed(), composePanel(), CORNER_ORDER (+86 more)
 
 ### Community 173 - "steps"
 Cohesion: 0.08
@@ -940,8 +953,8 @@ Cohesion: 0.83
 Nodes (3): call(), load(), render()
 
 ### Community 176 - "whatsapp-alice.js"
-Cohesion: 0.16
-Nodes (22): buildAliceDraft(), aliceReply(), bytesToBase64(), CLASSIFICATIONS, davidReply(), declaredByPerson(), downloadMedia(), freeAliceMessages() (+14 more)
+Cohesion: 0.11
+Nodes (31): buildAliceDraft(), aliceEnabled(), aliceReply(), buildAliceRequest(), bytesToBase64(), CLASSIFICATIONS, davidReply(), declaredByPerson() (+23 more)
 
 ### Community 177 - "steps"
 Cohesion: 0.08
@@ -955,33 +968,33 @@ Nodes (19): concurrency, cancel-in-progress, group, jobs, testes, name, on, pull
 Cohesion: 0.09
 Nodes (22): concurrency, cancel-in-progress, group, jobs, mapa, runs-on, steps, timeout-minutes (+14 more)
 
-### Community 180 - "2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel"
-Cohesion: 0.67
-Nodes (3): 2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel, O que fazer todo dia (até umas 08h de Brasília), Se não conseguir salvar imagens no GitHub
+### Community 180 - "src/animated-reel.js"
+Cohesion: 0.16
+Nodes (17): ANIMATED_REEL_FAIL_PATH, ANIMATED_REEL_SCENES, ANIMATED_REEL_TEMPLATE, ANIMATED_REEL_UPLOAD_PATH, animatedReelStatus(), clean(), createAnimatedReel(), handleAnimatedReelCallback() (+9 more)
 
 ### Community 181 - "daily-prospects.js"
 Cohesion: 0.13
 Nodes (28): archiveStaleCrm(), clearNoReply(), DAILY_TARGET, dailySettings(), FOCUS_NICHES, handleDailyRoute(), nicheOrder(), readState() (+20 more)
 
 ### Community 182 - "sy"
-Cohesion: 0.15
-Nodes (23): ao(), ar(), c1(), c3(), cg(), cp(), eo(), eu() (+15 more)
+Cohesion: 0.10
+Nodes (39): ao(), ar(), c3(), ca(), cF(), cl(), cp(), eM() (+31 more)
 
 ### Community 183 - "client-approval-notify.js"
-Cohesion: 0.15
-Nodes (19): approvableInPanel(), approvalNoticeConfig(), BATCH_SETTLE_MINUTES, brasiliaHour(), clientWhatsapp(), createdMs(), DEFAULT_PANEL_URL, ensureSchema() (+11 more)
+Cohesion: 0.16
+Nodes (18): approvableInPanel(), approvalNoticeConfig(), BATCH_SETTLE_MINUTES, brasiliaHour(), clientWhatsapp(), createdMs(), DEFAULT_PANEL_URL, ensureSchema() (+10 more)
 
 ### Community 184 - "business-profile.js"
 Cohesion: 0.31
 Nodes (10): BUSINESS_FIELDS, businessProfileView(), clean(), handleBusinessProfilePortal(), MESSAGES, normalizeBusinessProfile(), normalizeOrderCode(), saveBusinessProfile() (+2 more)
 
 ### Community 185 - "extended-agents.js"
-Cohesion: 0.12
-Nodes (39): agentCoreState(), patchAgentCoreState(), recordAgentExecution(), finalizeOdinCoordination(), prepareOdinCoordination(), runAgentCoreCycle(), runAuditor(), BUSINESS_HOOKS (+31 more)
+Cohesion: 0.13
+Nodes (36): AGENT_CORE_MODULES, agentCoreState(), NEXUS_COORDINATOR_ID, NEXUS_WORKER_MODULES, parseJson(), patchAgentCoreState(), recordAgentExecution(), BUSINESS_HOOKS (+28 more)
 
 ### Community 186 - "client-uploads.js"
-Cohesion: 0.06
-Nodes (49): ART_MESSAGES, artShape(), assertArtFits(), assertVideoFits(), boxesOf(), fileSize(), keepArt(), readVideoSize() (+41 more)
+Cohesion: 0.07
+Nodes (31): ART_MESSAGES, assertArtFits(), boxesOf(), fileSize(), mediaKey(), readVideoSize(), SHAPES, WINDOW_MOVES (+23 more)
 
 ### Community 187 - "flow-radar.js"
 Cohesion: 0.30
@@ -996,8 +1009,8 @@ Cohesion: 0.15
 Nodes (12): generateValue, key, value, services, dockerContext, dockerfilePath, envVars, healthCheckPath (+4 more)
 
 ### Community 190 - "Campanha GILTEC Locações — regras das artes (Rodrigo, 27/10/2026)"
-Cohesion: 0.22
-Nodes (8): 2026-10-28 — Regra permanente da logo oficial GILTEC, Campanha GILTEC Locações — regras das artes (Rodrigo, 27/10/2026), Conferência automática (GitHub), Equipamentos confirmados (nas legendas da GILTEC), Problemas da campanha de 28/10 (não repetir), Regra 1 — um equipamento diferente em cada peça do dia, Regra 2 — variar a cena, não só o equipamento, Regra 3 — formato
+Cohesion: 0.20
+Nodes (9): 2026-10-28 — Regra permanente da logo oficial GILTEC, Campanha GILTEC Locações — regras das artes (Rodrigo, 27/10/2026), Catálogo oficial GILTEC (novembro/2026, enviado pelo Rodrigo em 02/12/2026) — 25 equipamentos confirmados, Conferência automática (GitHub), Equipamentos confirmados (nas legendas da GILTEC, lista antiga), Problemas da campanha de 28/10 (não repetir), Regra 1 — um equipamento diferente em cada peça do dia, Regra 2 — variar a cena, não só o equipamento (+1 more)
 
 ### Community 191 - "lB"
 Cohesion: 0.23
@@ -1012,8 +1025,8 @@ Cohesion: 0.39
 Nodes (7): askLink(), box(), call(), card(), compareHtml(), load(), render()
 
 ### Community 194 - "radar-competitor-watch.js"
-Cohesion: 0.22
-Nodes (17): categoryFromText(), clean(), competitorWatchResult(), fetchProfileMedia(), FLOW_ARTS_CLIENT, goodHandle(), graphVersion(), hotPosts() (+9 more)
+Cohesion: 0.26
+Nodes (15): categoryFromText(), clean(), fetchProfileMedia(), FLOW_ARTS_CLIENT, goodHandle(), graphVersion(), hotPosts(), insertLead() (+7 more)
 
 ### Community 195 - "DOTs Flow Arts — protocolo de qualidade e desempenho (proposta 27/10/2026)"
 Cohesion: 0.20
@@ -1044,8 +1057,8 @@ Cohesion: 0.20
 Nodes (9): Daniela Martins, Flow Arts, Fluxo obrigatório, Implementação pendente no código do Nexus, Nexus Maestro — contrato de coordenação dos DOTs, Portas de qualidade obrigatórias, Princípio, Quatree Dog (`quatree-dog`) (+1 more)
 
 ### Community 204 - "biblioteca.js"
-Cohesion: 0.25
-Nodes (11): caber(), call(), carregarFonte(), cobrir(), comTexto(), desenharArte(), enviarEmLotes(), faixasVazias() (+3 more)
+Cohesion: 0.22
+Nodes (17): abrirFila(), caber(), call(), carregarFonte(), cobrir(), comTexto(), desenharArte(), desenharFila() (+9 more)
 
 ### Community 205 - "instagram-inbox.js"
 Cohesion: 0.23
@@ -1056,12 +1069,12 @@ Cohesion: 0.20
 Nodes (7): backgroundTasks, db, env, evidence, MEDIA, objects, server
 
 ### Community 207 - "handleWhatsAppProtected"
-Cohesion: 0.17
-Nodes (17): handleWhatsAppProtected(), handleWhatsAppWebhook(), json(), setAutoReply(), textResponse(), fixture(), call(), receive() (+9 more)
+Cohesion: 0.21
+Nodes (14): handleWhatsAppProtected(), handleWhatsAppWebhook(), json(), setAutoReply(), textResponse(), fixture(), call(), receive() (+6 more)
 
-### Community 208 - "HANDOFF_CHATGPT.md"
-Cohesion: 0.18
-Nodes (10): 2026-10-29 06h56 BRT — Rotina diária: Flow Arts e Maskara confirmadas; Quatree pendente de packshot, 2026-10-29 — Reel Flow Arts de 30/10 às 12h, 2026-11-03 — ADENDO DE RODRIGO: janela de revisão de 1 hora e aviso na aprovação, 2026-11-03 — CORREÇÃO VISUAL DO AVISO: no topo da arte, não no botão Aprovar, 2026-11-03 — NEXUS Master verde, app Android e login cliente (PR pendente), 2026-11-03 — Nova marca NEXUS azul e prata, painéis Master e cliente, 2026-11-03 — Planos do Portal: preço FINAL do combo R$ 119,99 e comparativo visual (pedido Rodrigo), 2026-11-04 — Nexus AI: 05/11/2026, 9 imagens enviadas ao painel (aprovação pendente) (+2 more)
+### Community 208 - "cloudflareImage"
+Cohesion: 0.14
+Nodes (17): FEED_PHOTO_SCALE, cloudflareImage(), DEFECT_PROMPT, DEFECT_QUESTIONS, feedPanelStartInPhoto(), findDefects(), keepSubjectLeft(), PANEL_FEED_START (+9 more)
 
 ### Community 211 - "Auditoria do Instagram da Flow Arts (@flowarts2026) — 29/10/2026"
 Cohesion: 0.22
@@ -1107,9 +1120,9 @@ Nodes (7): Botão, Carrossel modelo (já aprovado), Cenas (troque sempre), Cores
 Cohesion: 0.20
 Nodes (9): Alinhamento dos DOTs, Atualização Claude — 01/11/2026 (07h), Fonte de descoberta e limites, Histórico do trabalho documentado nas PRs, Memória compartilhada — Radar Comercial Flow Arts, Métricas de campanhas futuras, Pendências e testes para Claude, Regras de produto e UX (+1 more)
 
-### Community 222 - "HANDOFF_CLAUDE.md"
+### Community 222 - "no-ai-image-sem-master.test.mjs"
 Cohesion: 0.11
-Nodes (18): 2026-11-02 23h BRT — Sistemática de imagens do ChatGPT + novo foco Flow Arts, 2026-11-03 10h BRT — Hashtag #FlowArts trocada por #FlowArtsMarketing, 2026-11-03 22h BRT — Publicação automática após 1 hora de silêncio (PR aberto), 2026-11-03 23h BRT — Pacote do painel: aviso, planos, campanha nova, David, testes e auditoria (PR aberto), 2026-11-04 03h BRT — Instagram @nexusai_system: auditoria + campanha de 7 dias (só documentação), 2026-11-04 17:37 BRT — Graphify: reinstalado no PC e teste de economia de tokens (Claude), 2026-11-04 18:10 BRT — Verificação do Instagram passa a olhar os clientes ativos (Claude), 2026-11-04 18:52 BRT — Painel da Quatree Dog com as cores da marca (Claude) (+10 more)
+Nodes (15): aiImagesOn(), GENERATION_BLOCKED, NO_GENERATION_CLIENTS, NO_GENERATION_GROUPS, NO_GENERATION_RE, WATCHER_DEPS, ADIMAX_ON, BLOCKED_CLIENTS (+7 more)
 
 ### Community 223 - "Regra fixa: cliente nunca fica sem post"
 Cohesion: 0.22
@@ -1132,12 +1145,12 @@ Cohesion: 0.10
 Nodes (19): ALIASES, CALLBACK_TOKEN, CLIENT_ID, JOB_ID, NEXUS_BASE_URL, QUERY, jobs, search (+11 more)
 
 ### Community 228 - "s8"
-Cohesion: 0.14
-Nodes (20): b(), ce(), ct(), fa(), nD(), nF(), ni(), nk() (+12 more)
+Cohesion: 0.10
+Nodes (28): b(), ce(), ct(), e4(), e6(), eR(), fa(), ff() (+20 more)
 
 ### Community 229 - "instagram-credentials.js"
-Cohesion: 0.16
-Nodes (14): coreSecretPair(), d1OAuthPair(), instagramPublishingHealth(), parseJson(), refreshInstagramTokenIfNeeded(), watchedInstagramClients(), base64UrlToBytes(), bytesToBase64Url() (+6 more)
+Cohesion: 0.17
+Nodes (17): classifyProfileWebsite(), goodHandle(), graphVersion(), inspectInstagramBusiness(), coreSecretPair(), d1OAuthPair(), parseJson(), refreshInstagramTokenIfNeeded() (+9 more)
 
 ### Community 230 - "gemini-fichas.yml"
 Cohesion: 0.11
@@ -1159,37 +1172,45 @@ Nodes (5): A regra, Falhas, Para quem mexe no código, Regra fixa: clientes nunc
 Cohesion: 0.11
 Nodes (17): jobs, radar-preview, name, on, pull_request, workflow_dispatch, permissions, contents (+9 more)
 
+### Community 236 - "video-overlay-core.js"
+Cohesion: 0.22
+Nodes (4): previewFontPixels(), renderLayer(), assert, { test }
+
 ### Community 237 - "Auditoria Nexus — 03/11/2026 (Claude, pedido do Rodrigo via repasse do ChatGPT)"
 Cohesion: 0.33
 Nodes (5): 1. Logo e identidade, 2. Radar (mudança de 03/11, commit 5f54fc3), 3. Números do Instagram (conector Nexus, 03/11 ~22h40, últimos 12 posts), 4. Pendente (não feito nesta sessão), Auditoria Nexus — 03/11/2026 (Claude, pedido do Rodrigo via repasse do ChatGPT)
 
 ### Community 238 - "auto-reel.js"
-Cohesion: 0.07
-Nodes (45): ANIMATED_REEL_FAIL_PATH, ANIMATED_REEL_SCENES, ANIMATED_REEL_TEMPLATE, ANIMATED_REEL_UPLOAD_PATH, animatedReelEnabled(), animatedReelStatus(), clean(), createAnimatedReel() (+37 more)
+Cohesion: 0.14
+Nodes (24): animatedReelEnabled(), startAnimatedReel(), validateReelScenes(), AUTO_REEL_SOURCE, autoReelCaption(), autoReelClientAllowed(), DEFAULTS, handleAutoReelMaster() (+16 more)
 
 ### Community 239 - "client-slots.js"
 Cohesion: 0.20
 Nodes (14): alignScheduledPosts(), assignClientOffsets(), clientSlot(), FIXED_OFFSETS, FREE_OFFSETS, hhmm(), loadClientOffsets(), localMinutes() (+6 more)
+
+### Community 240 - "HANDOFF_CLAUDE.md — entradas antigas (até 2026-11-17)"
+Cohesion: 0.10
+Nodes (19): 2026-11-02 23h BRT — Sistemática de imagens do ChatGPT + novo foco Flow Arts, 2026-11-03 10h BRT — Hashtag #FlowArts trocada por #FlowArtsMarketing, 2026-11-03 22h BRT — Publicação automática após 1 hora de silêncio (PR aberto), 2026-11-03 23h BRT — Pacote do painel: aviso, planos, campanha nova, David, testes e auditoria (PR aberto), 2026-11-04 03h BRT — Instagram @nexusai_system: auditoria + campanha de 7 dias (só documentação), 2026-11-04 17:37 BRT — Graphify: reinstalado no PC e teste de economia de tokens (Claude), 2026-11-04 18:10 BRT — Verificação do Instagram passa a olhar os clientes ativos (Claude), 2026-11-04 18:52 BRT — Painel da Quatree Dog com as cores da marca (Claude) (+11 more)
 
 ### Community 242 - "NEXT_ACTIONS.md"
 Cohesion: 0.14
 Nodes (13): 2026-11-03 — NEXUS Master verde, app Android e login cliente (PR pendente), 2026-11-03 — Verificação pós-merge da logo NEXUS, 2026-11-05 — Depois do merge da logo no painel, 2026-11-05 — Depois do merge da marca do cliente, 2026-11-05 — Depois do merge das janelas por formato, 2026-11-05 — Depois do merge do Criar com agente, 2026-11-05 — Depois do merge do espaçamento de postagens, 2026-11-05 — Depois do merge do nome do painel e do quadro (+5 more)
 
 ### Community 243 - "moldura_daniela.py"
-Cohesion: 0.08
-Nodes (35): 2026-10-16 ~22h BRT — Painel do cliente: enviar feed, carrossel, reels e stories prontos, 21/11/2026 — Claude: brinde "30 legendas prontas" (link da bio) + campanha da Flow Arts, Aviso nas telas, Carrossel, Exemplos certos, Exemplos errados, Por que existe, Regras (+27 more)
+Cohesion: 0.11
+Nodes (31): 2026-10-16 ~22h BRT — Painel do cliente: enviar feed, carrossel, reels e stories prontos, 27/11/2026 (19h30) — Claude: moldura nova sem painel (aprovada na prévia do Rodrigo), gerar(), hexa(), misturar(), paleta(), usar(), bloco_texto() (+23 more)
 
-### Community 244 - "brand-editor.test.mjs"
-Cohesion: 0.25
-Nodes (6): BLACK, editor(), fakeCanvas(), canvas, ORANGE, read()
+### Community 244 - "auto-publish-notice.test.mjs"
+Cohesion: 0.08
+Nodes (17): base, box, css, end, js, NOW, start, BLACK (+9 more)
 
 ### Community 245 - "emergency-publisher-diagnostic.js"
 Cohesion: 0.16
 Nodes (10): CLIENTS, emergencyPublisherDiagnostic(), isoTime(), reply(), 11/11/2026 (07h40) — Item 1 feito em código pelo Claude (aguardando merge e deploy), 11/11/2026 (07h45) — Textos revisados e botões em inglês, 2026-11-11 — Meta App Review: auditoria do código e passagem para o ChatGPT, Matriz por permissão (conferida no código em 11/11) (+2 more)
 
 ### Community 246 - "format-builder.js"
-Cohesion: 0.07
-Nodes (53): CAROUSEL_AGENT_VERSION, CAROUSEL_CARD_COUNT, CAROUSEL_ROLES, charCount(), clean(), extractText(), FOOTER_MAX, FORBIDDEN (+45 more)
+Cohesion: 0.06
+Nodes (55): CAROUSEL_AGENT_VERSION, CAROUSEL_CARD_COUNT, CAROUSEL_ROLES, charCount(), clean(), extractText(), FOOTER_MAX, FORBIDDEN (+47 more)
 
 ### Community 247 - "helper.py"
 Cohesion: 0.11
@@ -1199,29 +1220,33 @@ Nodes (19): Acceptance criteria, Claude handoff — Nexus 2.0 video correction, 
 Cohesion: 0.24
 Nodes (14): davidOpenAIKey(), callOpenAI(), DAVID_DEFAULT_MODEL, DAVID_PURPOSE, davidResponses(), ensureRuntimeStatusTable(), estimateLunaCost(), recordUsage() (+6 more)
 
-### Community 249 - "DOTs de marketing — transferência para outra conta"
-Cohesion: 0.29
-Nodes (5): Como recuperar, DOTs de marketing — transferência para outra conta, Inventário, Memória de trabalho disponível, Regra atual obrigatória — todos os DOTs (16/11/2026)
+### Community 249 - "ai-budget.js"
+Cohesion: 0.27
+Nodes (13): DEFAULT_IMAGE_NEURONS, FREE_DAILY_NEURONS, imageNeuronCap(), imageNeurons(), imageNeuronsLeft(), isQuotaError(), QUOTA_ERROR, readUsed() (+5 more)
 
 ### Community 250 - "posts.js"
-Cohesion: 0.23
+Cohesion: 0.26
 Nodes (14): cancelPost(), decidePost(), decodeBase64Image(), deletePostFromPanel(), parseJson(), postImageKeyBelongsToClient(), postRow(), publishPostNow() (+6 more)
+
+### Community 251 - "src/manual-reel.js"
+Cohesion: 0.19
+Nodes (13): COVER_TYPES, createManualReel(), handleManualReelMaster(), isMp4(), MANUAL_REEL_MAX_BYTES, MESSAGES, send(), VIDEO_TYPES (+5 more)
 
 ### Community 253 - "brand-editor.js"
 Cohesion: 0.29
 Nodes (11): 18/11/2026 — logo com fundo próprio sem cartão branco (Claude, sessão na nuvem), colorsOf(), hasWhiteBackground(), isDarkLogo(), loadImage(), looksLikeCover(), mount(), paint() (+3 more)
 
-### Community 254 - "whatsapp-alice.test.mjs"
-Cohesion: 0.15
-Nodes (13): aliceEnabled(), buildAliceRequest(), mediaLabel(), FLOW_ARTS, KNOWLEDGE, knowledgePrompt(), whatsappKnowledge(), ANSWER (+5 more)
+### Community 254 - "whatsapp-knowledge.js"
+Cohesion: 0.40
+Nodes (4): FLOW_ARTS, KNOWLEDGE, knowledgePrompt(), site
 
 ### Community 255 - "generate_nexus_green.py"
 Cohesion: 0.53
 Nodes (3): launcher(), main(), recolor()
 
 ### Community 256 - "verify_portuguese_trailer.py"
-Cohesion: 0.23
-Nodes (4): VerificationTests, clean(), reject(), verify()
+Cohesion: 0.15
+Nodes (8): CleanTrailerBackgroundTests, diff_mean(), run_ffmpeg(), workflow_fullscreen_graph(), VerificationTests, clean(), reject(), verify()
 
 ### Community 257 - "steps"
 Cohesion: 0.12
@@ -1236,8 +1261,8 @@ Cohesion: 0.20
 Nodes (12): connections, idx_connections_client, idx_portal_sessions_client, idx_portal_users_username, idx_video_clips_client, idx_video_clips_job, idx_video_folders_client, master_sessions (+4 more)
 
 ### Community 260 - "scheduler.js"
-Cohesion: 0.11
-Nodes (31): runCronIteration(), isPublishingWindow(), parts(), PUBLISHING_POLICY, publishingGate(), sameSaoPauloDay(), saoPauloDay(), shouldExpireDraft() (+23 more)
+Cohesion: 0.13
+Nodes (28): isClientPaused(), isPublishingWindow(), parts(), PUBLISHING_POLICY, publishingGate(), sameSaoPauloDay(), saoPauloDay(), shouldExpireDraft() (+20 more)
 
 ### Community 261 - "3fntmmi971322.js"
 Cohesion: 0.14
@@ -1248,40 +1273,40 @@ Cohesion: 0.29
 Nodes (6): Artes, Grupos, O que salva, Onde, Painel, Regra: marca do cliente pelo Master
 
 ### Community 264 - "U"
-Cohesion: 0.16
-Nodes (16): fg(), fh(), ih(), im(), lp(), sc(), U(), uE() (+8 more)
+Cohesion: 0.21
+Nodes (13): fh(), im(), lp(), sc(), U(), uE(), ug(), uh() (+5 more)
 
 ### Community 265 - "i_"
-Cohesion: 0.25
-Nodes (15): cN(), cR(), i5(), i_(), ij(), iQ(), iv(), iw() (+7 more)
+Cohesion: 0.23
+Nodes (16): cN(), cR(), i5(), i_(), ij(), iQ(), iv(), iw() (+8 more)
 
 ### Community 266 - "nexus-core-autonomy.mjs"
 Cohesion: 0.31
 Nodes (9): currentRunId, DOTS, dryRun, fetchHealth(), gh(), healthIncidents(), main(), routeWorkflow() (+1 more)
 
 ### Community 267 - "whatsappLink"
-Cohesion: 0.26
-Nodes (11): whatsappLink(), clean(), GIFT_DOWNLOAD, handleGiftLead(), handleLandingLead(), json(), LANDING_CLIENT_ID, LANDING_SEGMENTS (+3 more)
+Cohesion: 0.27
+Nodes (10): whatsappLink(), clean(), GIFT_DOWNLOAD, handleGiftLead(), handleLandingLead(), json(), LANDING_CLIENT_ID, LANDING_SEGMENTS (+2 more)
 
 ### Community 268 - "steps"
 Cohesion: 0.14
 Nodes (13): runs-on, steps, jobs, atlas-giltec, name, on, pull_request, workflow_dispatch (+5 more)
 
 ### Community 269 - "visual-review.test.mjs"
-Cohesion: 0.20
-Nodes (6): VISUAL_REVIEW_POLICY, call(), fakeEnv(), url(), client, verdict
+Cohesion: 0.33
+Nodes (4): call(), fakeEnv(), url(), 27/11/2026 (21h20) — Claude: Quatree Supreme Natural pelo site oficial
 
 ### Community 270 - "0ea0vh24_vb3c.js"
 Cohesion: 0.23
 Nodes (11): a(), b(), c(), f(), g(), h(), l(), n() (+3 more)
 
-### Community 271 - "sr"
-Cohesion: 0.26
-Nodes (14): ej(), eM(), rp(), sa(), sd(), sf(), sh(), si() (+6 more)
+### Community 271 - "client-photo-plans.js"
+Cohesion: 0.14
+Nodes (14): ADIMAX, DANIELA, FLOW, MASKARA, NEXUS_AI, PET_POSTS, PET_STORIES, PHOTO_CAMPAIGNS (+6 more)
 
-### Community 272 - "post-learning.js"
+### Community 272 - "free-llm.js"
 Cohesion: 0.31
-Nodes (9): CHECKPOINTS, dueMetricCheckpoints(), ensureLearningSchema(), featureSignature(), POST_METRIC_CHECKPOINTS, recentPostFeatures(), recentPublishedPostFeatures(), recordMetricCheckpoints() (+1 more)
+Nodes (11): callCloudflare(), callOpenAICompatible(), configured(), DEFAULT_ORDER, FREE_PROVIDERS, freeChat(), freeLlmStatus(), messagesFrom() (+3 more)
 
 ### Community 273 - "whatsapp-known.js"
 Cohesion: 0.38
@@ -1299,9 +1324,9 @@ Nodes (10): 1. Texto nunca em cima de pessoa, 2. Texto escrito por código, nunc
 Cohesion: 0.20
 Nodes (8): idx_scheduled_jobs_due, scheduled_jobs, idx_agent_exec_created, idx_leads_client, idx_post_ledger_published_updated, idx_post_ledger_scheduler, idx_scheduled_jobs_client_kind_status, idx_scheduled_jobs_client_kind_status
 
-### Community 277 - "fill-missing.test.mjs"
-Cohesion: 0.22
-Nodes (4): addPost(), carousels(), lines(), NOW
+### Community 277 - "os"
+Cohesion: 0.24
+Nodes (11): lK(), n$(), nQ(), os(), ou(), rB(), rh(), rm() (+3 more)
 
 ### Community 279 - "Campanha de marketing (Nexus)"
 Cohesion: 0.22
@@ -1343,6 +1368,10 @@ Nodes (6): De onde tirar (nesta ordem), O que observar, Onde salvar, Proibido em
 Cohesion: 0.33
 Nodes (6): idx_post_ledger_client_updated, post_ledger, idx_post_ledger_approval_scheduled, idx_post_ledger_scheduled_for, idx_post_ledger_published_updated, idx_post_ledger_scheduler
 
+### Community 289 - "test_helper.py"
+Cohesion: 0.10
+Nodes (3): FakeReply, TestPortraits, AtlasGiltecTests
+
 ### Community 290 - "Legendas por rede (Nexus)"
 Cohesion: 0.33
 Nodes (5): Conferência do arquivo antes de sair, Diferenças por rede, Entrega, Legendas por rede (Nexus), Regras
@@ -1367,29 +1396,73 @@ Nodes (6): ie(), it(), iz(), o9(), oj(), ov()
 Cohesion: 0.40
 Nodes (4): Auditoria de produção (Nexus e CRM), Entrega, Lentes, Ordem
 
-### Community 296 - "2026-11-03 — REPASSE URGENTE PARA CLAUDE: auditoria Nexus + campanhas + publicação automática"
+### Community 296 - "clientScreenName"
+Cohesion: 0.29
+Nodes (8): clientScreenName(), panelName(), PORTAL_GREETINGS, portalGreetingName(), SCREEN_NAMES, daniela, flow, quatree
+
+### Community 297 - "src/index.js"
+Cohesion: 0.15
+Nodes (26): masterSessionCookie(), portalSessionCookie(), resolvePortalSession(), handleErrorCenter(), htmlEscape(), json(), asset(), authorized() (+18 more)
+
+### Community 302 - "Regras de envio de artes"
+Cohesion: 0.20
+Nodes (9): Aviso nas telas, Carrossel, Exemplos certos, Exemplos errados, Por que existe, Regras, Regras de envio de artes, Tamanhos (+1 more)
+
+### Community 303 - "2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h)"
+Cohesion: 0.29
+Nodes (7): 2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h), Entrega esperada do ChatGPT, ⚠️ Leia antes de tudo: o que é a Flow Arts, Post 1 — 09:00, Post 2 — 12:00 (dia 21 da campanha), Post 3 — 19:00 (dia 21 da campanha), Regras (valem para os 3 posts)
+
+### Community 304 - "Monitor de SEO — globalplay.fun"
+Cohesion: 0.29
+Nodes (6): Como ligar, Linha de base — 07/12/2026, Monitor de SEO — globalplay.fun, O que ele faz, O que ele NÃO faz (importante), Próximo passo para trazer cliente
+
+### Community 305 - "Monitor de SEO — flowarts.com.br"
+Cohesion: 0.29
+Nodes (6): Como ligar, Linha de base — 07/12/2026, Monitor de SEO — flowarts.com.br, O que ele faz, O que ele NÃO faz (importante), Testes
+
+### Community 306 - "auditoria-seguranca-20261127.test.mjs"
 Cohesion: 0.40
-Nodes (5): 1) Auditoria de mudanças recentes do Nexus, 2026-11-03 — REPASSE URGENTE PARA CLAUDE: auditoria Nexus + campanhas + publicação automática, 2) REGRA PRIORITÁRIA: publicação automática após aprovação de Rodrigo, 3) Auditoria de distribuição e campanhas para todos os clientes, 4) Critérios de conclusão e handoff
+Nodes (4): frameGuard(), index, master, 27/11/2026 (10h40) — Claude: correções de segurança da auditoria (skill auditoria-producao)
+
+### Community 307 - "instagram-watchlist.test.mjs"
+Cohesion: 0.47
+Nodes (3): instagramPublishingHealth(), watchedInstagramClients(), 2026-11-04 20:05 BRT — Vigia do Instagram por regra, sem lista fixa (Claude)
+
+### Community 308 - "client-logos.js"
+Cohesion: 0.60
+Nodes (3): CLIENT_LOGOS, FLOW_MARK_PNG, FLOW_MARK_WIDTH
+
+### Community 310 - "expireStalePosts"
+Cohesion: 0.67
+Nodes (3): expireStalePosts(), 2026-10-13 — aviso de post aprovado que não saiu (item 1 da auditoria), 2026-10-16 manhã BRT — Auditoria do fluxo de publicação e duas correções (pedido do Rodrigo)
+
+### Community 311 - "2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje"
+Cohesion: 0.67
+Nodes (3): 2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje, O que NÃO depende do ChatGPT (fica para o Rodrigo decidir), Regras (siga ao criar cada post)
+
+### Community 312 - "2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel"
+Cohesion: 0.67
+Nodes (3): 2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel, O que fazer todo dia (até umas 08h de Brasília), Se não conseguir salvar imagens no GitHub
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `CLIENT_OK`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2626 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2708 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Passagem de trabalho — Claude Code → ChatGPT` connect `Passagem de trabalho — Claude Code → ChatGPT` to `client-lite.js`, `app.js`, `scheduler.js`, `clientBrand`, `prospects.js`, `executor.js`, `index.js`, `art-library.js`, `caption-templates.js`, `3kmozkq6tgqnz.js`, `art-frame.js`, `lead-hunter.js`, `whatsapp-alice.js`, `2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel`, `daily-prospects.js`, `client-approval-notify.js`, `client-uploads.js`, `clients.js`, `src/commercial-radar.js`, `2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h)`, `post-watcher.js`, `2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje`, `HANDOFF_CLAUDE.md`, `publisher.js`, `moldura_daniela.py`, `openai.js`, `06/11/2026 — Deploy pelo PC, sem GitHub (Claude)`, `brand-editor.js`?**
-  _High betweenness centrality (0.160) - this node is a cross-community bridge._
+- **Why does `Passagem de trabalho — Claude Code → ChatGPT` connect `Passagem de trabalho — Claude Code → ChatGPT` to `client-lite.js`, `app.js`, `scheduler.js`, `clientBrand`, `prospects.js`, `executor.js`, `src/master-upload.js`, `art-library.js`, `art-frame.js`, `2026-10-21 BRT — TAREFA PARA O CHATGPT: criar os 3 posts de hoje da Flow Arts (09h, 12h e 19h)`, `lead-hunter.js`, `whatsapp-alice.js`, `daily-prospects.js`, `2026-10-21 BRT — REGRAS NOVAS PARA OS POSTS DA FLOW ARTS (auditoria do Instagram) — vale para TODO post a partir de hoje`, `client-approval-notify.js`, `2026-10-21 BRT — ROTINA DIÁRIA DO CHATGPT: 3 posts por dia direto no painel`, `06/11/2026 — Deploy pelo PC, sem GitHub (Claude)`, `client-uploads.js`, `clients.js`, `src/commercial-radar.js`, `post-watcher.js`, `publisher.js`, `HANDOFF_CLAUDE.md — entradas antigas (até 2026-11-17)`, `openai.js`?**
+  _High betweenness centrality (0.179) - this node is a cross-community bridge._
 - **What connects `CLIENT_OK` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `client-lite.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06976744186046512 - nodes in this community are weakly interconnected._
-- **Why does `2026-10-28 (08h) — Imagens grátis no Cloudflare (sem plano pago)` connect `3kmozkq6tgqnz.js` to `Passagem de trabalho — Claude Code → ChatGPT`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+- **Why does `2026-10-28 (08h) — Imagens grátis no Cloudflare (sem plano pago)` connect `Passagem de trabalho — Claude Code → ChatGPT` to `3kmozkq6tgqnz.js`?**
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.060718252499074414 - nodes in this community are weakly interconnected._
-- **Why does `ai()` connect `3kmozkq6tgqnz.js` to `sy`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+- **Why does `ai()` connect `3kmozkq6tgqnz.js` to `Passagem de trabalho — Claude Code → ChatGPT`, `sy`?**
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
 - **Should `ref_node_assert` be split into smaller, more focused modules?**
-  _Cohesion score 0.02615873015873016 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.02908545727136432 - nodes in this community are weakly interconnected._
