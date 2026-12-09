@@ -248,3 +248,5 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - `nexus-ai` saiu de `GEMINI_DAILY_CLIENTS` (cloudflare/wrangler.jsonc): o Nexus parava de lado o foco no CRM gerando todo dia posts genéricos de automação. Vale depois do deploy do merge.
 - Resposta automática do @nexusai_system: palavras QUERO e COBRA; direct do Nexus CRM com teste grátis de 3 dias (mudado no painel, sem código).
 - Conector: envio de Reels (`nexus_enviar_arte`, formato reels com video_url) falhou 2x com erro genérico; investigar. O Reels do CRM subiu pelo painel (Muse), 09/12 18:30.
+
+- 09/12: molde de Reels salvo em `scripts/video/reel-nexus-crm/` (Muse entrega voz, música e clipes; Claude troca textos e renderiza).
