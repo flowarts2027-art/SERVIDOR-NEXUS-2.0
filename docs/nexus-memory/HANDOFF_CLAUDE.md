@@ -252,3 +252,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - 09/12: molde de Reels salvo em `scripts/video/reel-nexus-crm/` (Muse entrega voz, música e clipes; Claude troca textos e renderiza).
 
 - 09/12: fábrica de Reels em modo econômico (`fabrica.py` + `engine.html` lendo `cenas.json`); pedido padrão do Muse no `MUSE_PROTOCOLO.md`. Muse sobe só pelo Master. Código do Nexus CRM (`nexus-crm/`) não está na main, só em branches `claude/crm-*`: organizar.
+
+### 2026-12-09 (tarde) — Reels clínica + Reels sem marca
+- Reels clínica montado com as peças do Muse (voz_3), abertura trocada para sala de espera lotada; aprovado pelo Rodrigo; vídeo em `artes/nexus-crm-reel-20261209` (nexus-crm-reel-clinica.mp4), sugerido 12/12 19:20 via Master.
+- Rodrigo pediu: próximos Reels sem logo e sem propaganda do Nexus, para gerar curiosidade. Motor (`engine.html`) sem logo na cena `logo` (vira frase) e no CTA; celular sem "pelo Nexus". Regra em `MUSE_PROTOCOLO.md`. Teste de render ok.
+- Próximo: Muse subir o da clínica após "pode enviar"; próximos Reels já sem marca.

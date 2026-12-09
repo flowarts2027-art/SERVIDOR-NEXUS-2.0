@@ -5,7 +5,7 @@
     {"tipo": "clip", "clip": "clip1.mp4", "dur": 3.9, "linhas": ["O cliente pediu *orçamento…*", "e você esqueceu de _voltar a falar_"]},
     {"tipo": "clip", "clip": "clip2.mp4", "dur": 3.4, "etiqueta": "3 DIAS DEPOIS…", "cor_etiqueta": "#475569", "cartao": ["ele comprou do", "concorrente ❌"]},
     {"tipo": "texto", "dur": 3.4, "fundo": "vermelho", "linhas": ["Não é falta de cliente.", "É falta de *FOLLOW-UP*"], "tempos": [0.05, 1.5]},
-    {"tipo": "logo", "dur": 1.3, "texto": "No ~Nexus CRM~"},
+    {"tipo": "logo", "dur": 2.0, "texto": "Tem um jeito de isso|acontecer *sozinho*…"},
     {"tipo": "celular", "dur": 7.1, "titulo": "João · orçamento", "subtitulo": "3 dias sem conversa",
      "msgs": [{"de": "nexus", "texto": "Oi, João! 👋 Conseguiu ver o orçamento? Consigo fechar com você hoje 😉", "em": 2.1},
               {"de": "cliente", "texto": "Opa! Vamos fechar sim 🙌", "em": 4.4}],
