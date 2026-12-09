@@ -1,4 +1,8 @@
-# Ponte de trabalho — ChatGPT ↔ Claude (Nexus / Flow Arts)
+# Ponte de trabalho — Muse/ChatGPT ↔ Claude (Nexus / Flow Arts)
+
+## 2026-12-09 — AVISO: o ChatGPT saiu; o marketing agora é do Muse
+O ChatGPT foi cancelado em 20/11/2026. O marketing passa para o Muse e segue `docs/nexus-memory/MUSE_PROTOCOLO.md`. O código continua só com o Claude. As seções abaixo sobre o ChatGPT ficam como histórico.
+
 
 ## 2026-11-05 — AVISO: leia REGRAS_ENVIO_ARTES.md antes de enviar arte
 A partir de agora, `nexus_enviar_arte` exige o campo `formato` (story, post, carrossel ou reels) e recusa arte com tamanho errado. O Nexus não corta nem encolhe mais. Crie cada arte no tamanho do formato, ocupando a tela toda. Regras em `docs/nexus-memory/REGRAS_ENVIO_ARTES.md`.

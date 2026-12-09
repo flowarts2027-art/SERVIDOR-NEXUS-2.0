@@ -241,3 +241,10 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Pedido: artes da Adimax feitas no Gemini já chegam com texto; não podem ganhar moldura/embalagem, só a logo. Legenda tem que falar da ração escrita na arte (subtítulo). Escolher dia e hora de cada arte na Biblioteca. Pacote 2 posts + 1 story/dia; Natal até 25/12, Ano Novo 26–31/12.
 - Código: `TEXT_FIRST_CLIENTS` (adimax) ignora "foto limpa" e pergunta à IA se tem texto (IA fora = texto); `readArtProduct` lê o nome (IA grátis, 1024 px) e acha no catálogo (`matchCatalogProduct`); `adimaxCaption`/`productCaption` pela data do post. Rota `POST /api/master/posts/recaption {clientId, from, to, dryRun}`. Biblioteca: fila com tipo/dia/hora por arte, "Preencher os dias" e "já têm texto" (`agenda` + `jaTemTexto` → `fixed`/`withText` em `art-library.js`).
 - Testes 1104/1104. Próximo: depois do merge, rodar o recaption da Adimax de 03 a 10/12 (dryRun primeiro, conferir arte por arte) e seguir as 64 artes de 10 a 31/12 no Gemini.
+
+
+## 2026-12-09 — Muse no marketing; Nexus AI fora das fotos automáticas
+- Rodrigo: Claude fica com todo o código; o Muse (muse.ai) fica só com o marketing. Regras em `MUSE_PROTOCOLO.md`; aviso no `AGENTS.md` e no `BRIDGE_PROTOCOL.md`.
+- `nexus-ai` saiu de `GEMINI_DAILY_CLIENTS` (cloudflare/wrangler.jsonc): o Nexus parava de lado o foco no CRM gerando todo dia posts genéricos de automação. Vale depois do deploy do merge.
+- Resposta automática do @nexusai_system: palavras QUERO e COBRA; direct do Nexus CRM com teste grátis de 3 dias (mudado no painel, sem código).
+- Conector: envio de Reels (`nexus_enviar_arte`, formato reels com video_url) falhou 2x com erro genérico; investigar. O Reels do CRM subiu pelo painel (Muse), 09/12 18:30.
