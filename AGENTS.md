@@ -16,6 +16,10 @@ Diretriz expressa de Rodrigo em 2026-09-27: registrar na memória permanente tod
 
 No início de cada sessão com acesso ao projeto, consultar esta memória; antes de encerrar, atualizar os arquivos pertinentes em docs/nexus-memory. Quando a sessão não tiver acesso para ler ou gravar, informar a limitação e não afirmar que houve sincronização. Esta instrução não cria integração automática entre produtos nem acesso a conversas que não estejam disponíveis.
 
+## Muse no marketing, Claude no código (Rodrigo, 09/12/2026)
+
+**O Muse (muse.ai) substitui o ChatGPT (cancelado em 20/11/2026) e cuida só do marketing:** pesquisa, radar de virais, roteiros, imagens, vídeos e subir artes no painel depois do "pode enviar" do Rodrigo. **Todo o código do Nexus e do Nexus CRM, GitHub, deploy e Cloudflare é do Claude.** O Muse nunca mexe em código nem abre PR; a única escrita dele no GitHub é `docs/nexus-memory/muse/` na branch `muse-memoria` (nunca vira PR). Regras completas em `docs/nexus-memory/MUSE_PROTOCOLO.md`. As regras antigas do ChatGPT abaixo valem só como histórico.
+
 ## Ponte de memória entre ChatGPT e Claude Code (2026-10-19)
 
 Além do `RESUMO.md`, no início de **cada sessão com acesso ao repositório** leia só as **últimas entradas** de:
@@ -77,7 +81,7 @@ Antes de começar, leia a **última passagem do outro assistente** e confira bra
 
 **Post com erro é substituído sozinho e publicado sem esperar aprovação.** Exceção à regra geral de aprovação, só para substitutas. Daniela Martins, Quatree Dog, Adimax e GILTEC não recebem imagem gerada. Ver `docs/nexus-memory/REGRA_CLIENTE_NUNCA_SEM_POST.md`.
 
-**Fotos automáticas grátis (Rodrigo, 27/11/2026):** Flow Arts, Nexus AI, Daniela, Maskara, Sabor do Campo, Adimax e Quatree recebem todo dia 2 posts + 2 stories com foto da IA grátis do Cloudflare (`cloudflare/src/client-photo-plans.js`, lista `GEMINI_DAILY_CLIENTS`). Das 21h às 23h o Nexus faz as artes do dia seguinte; tudo sobe com `fotoLimpa=1` (moldura do painel) e `origem=agente-ia` (createdBy `agente-ia`): ESPERA APROVAÇÃO DE VERDADE, fora da aprovação por silêncio (que só vale para post mandado pelo Rodrigo). Cenas seguras (uma pessoa, sem pernas cruzadas, close ou meio corpo). A Daniela continua travada nos outros caminhos (Creator, Vigia, "Criar com agente"), que podem publicar sem aprovação. GILTEC fica de fora. **Adimax e Quatree (27/11/2026):** a IA faz só o cenário com o pet (cão ou gato conforme o produto) e o Nexus cola a embalagem REAL tirada dos catálogos 2026 (`public/catalogo/`, `cloudflare/src/packshot.js`); a linha Qualidy nunca entra; a Supreme Natural da Quatree (15 produtos) vem do site oficial quatreepet.com.br.
+**Fotos automáticas grátis (Rodrigo, 27/11/2026; Nexus AI saiu em 09/12/2026, foco no Nexus CRM com conteúdo do Muse):** Flow Arts, Daniela, Maskara, Sabor do Campo, Adimax e Quatree recebem todo dia 2 posts + 2 stories com foto da IA grátis do Cloudflare (`cloudflare/src/client-photo-plans.js`, lista `GEMINI_DAILY_CLIENTS`). Das 21h às 23h o Nexus faz as artes do dia seguinte; tudo sobe com `fotoLimpa=1` (moldura do painel) e `origem=agente-ia` (createdBy `agente-ia`): ESPERA APROVAÇÃO DE VERDADE, fora da aprovação por silêncio (que só vale para post mandado pelo Rodrigo). Cenas seguras (uma pessoa, sem pernas cruzadas, close ou meio corpo). A Daniela continua travada nos outros caminhos (Creator, Vigia, "Criar com agente"), que podem publicar sem aprovação. GILTEC fica de fora. **Adimax e Quatree (27/11/2026):** a IA faz só o cenário com o pet (cão ou gato conforme o produto) e o Nexus cola a embalagem REAL tirada dos catálogos 2026 (`public/catalogo/`, `cloudflare/src/packshot.js`); a linha Qualidy nunca entra; a Supreme Natural da Quatree (15 produtos) vem do site oficial quatreepet.com.br.
 
 ## Marca do cliente (Rodrigo, 05/11/2026)
 
