@@ -1,0 +1,19 @@
+{
+  "voz": "voz.mp3",
+  "musica": "musica.wav",
+  "cenas": [
+    {"tipo": "clip", "clip": "clip1.mp4", "dur": 3.9, "linhas": ["O cliente pediu *orçamento…*", "e você esqueceu de _voltar a falar_"]},
+    {"tipo": "clip", "clip": "clip2.mp4", "dur": 3.4, "etiqueta": "3 DIAS DEPOIS…", "cor_etiqueta": "#475569", "cartao": ["ele comprou do", "concorrente ❌"]},
+    {"tipo": "texto", "dur": 3.4, "fundo": "vermelho", "linhas": ["Não é falta de cliente.", "É falta de *FOLLOW-UP*"], "tempos": [0.05, 1.5]},
+    {"tipo": "logo", "dur": 1.3, "texto": "No ~Nexus CRM~"},
+    {"tipo": "celular", "dur": 7.1, "titulo": "João · orçamento", "subtitulo": "3 dias sem conversa",
+     "msgs": [{"de": "nexus", "texto": "Oi, João! 👋 Conseguiu ver o orçamento? Consigo fechar com você hoje 😉", "em": 2.1},
+              {"de": "cliente", "texto": "Opa! Vamos fechar sim 🙌", "em": 4.4}],
+     "notif": {"icone": "💬", "titulo": "Nova mensagem", "texto": "João respondeu!", "em": 4.6}},
+    {"tipo": "quadro", "dur": 3.0, "titulo": "A venda ~volta pro funil~",
+     "colunas": ["Novo", "Sem resposta", "Negociando", "Fechou"],
+     "cartoes": [[["Carla", "Sofá"], ["Marcos", "Reforma"]], [["João", "Orçamento"], ["Rita", "Pintura"]], [["Paulo", "Carro"]], [["Ana", "Cozinha"], ["Léo", "Celular"]]],
+     "move": {"cartao": [1, 0], "para": 3, "em": 0.9}},
+    {"tipo": "cta", "clip": "clip3.mp4", "usar_ate": 3.3, "dur": 4.2, "palavra": "QUERO", "quem": "vendedor.top", "selo": "Teste grátis de 3 dias"}
+  ]
+}

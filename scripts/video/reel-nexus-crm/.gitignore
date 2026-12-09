@@ -5,3 +5,6 @@ shot_*.jpg
 list.txt
 *.mp3
 *.wav
+frames/
+_cenas/
+resumo.jpg

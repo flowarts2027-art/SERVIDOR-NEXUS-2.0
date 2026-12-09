@@ -31,3 +31,9 @@ O Muse (muse.ai) substitui o ChatGPT na parte de marketing. O ChatGPT foi cancel
 ## Como o Claude lê
 
 O Claude lê `docs/nexus-memory/muse/RADAR.md` da branch `muse-memoria` só quando o Rodrigo pede, e registra decisões em `HANDOFF_CLAUDE.md` na `main`.
+
+## Reels do Nexus CRM — pedido padrão (09/12/2026)
+
+1 Reels por dia no @nexusai_system, sem imagens. O Muse entrega as **peças**; o Claude monta com `scripts/video/reel-nexus-crm/fabrica.py`; o Muse sobe **pelo Nexus Master** (nunca pelo painel do cliente), esperando aprovação, depois do "pode enviar".
+
+Peças de cada Reels: `voz.mp3` (masculina pt-BR, rápida e animada, 20 a 28 s), `musica.wav` (30 s, livre de direitos), clipes de IA de 5 s 9:16 sem rosto em destaque, sem texto e sem logo, e o `cenas.json` no formato de `scripts/video/reel-nexus-crm/exemplo/cenas.json`, com o `dur` de cada cena batendo com os blocos da voz. O `cenas.json` vai também no GitHub (`docs/nexus-memory/muse/reels/<tema>/`); áudio e vídeo vão por link, porque o conector do GitHub do Muse só aceita texto. Só prometer função que o CRM tem (cobrança com Pix e lembrete, funil, follow-up por etiqueta, agenda).
