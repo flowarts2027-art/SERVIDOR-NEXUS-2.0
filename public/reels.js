@@ -1,9 +1,15 @@
-// Editor de Reels (10/12/2026). Fala só com /api/master/reels-editor/* (precisa do login do Master).
+// Editor de Reels (10/12/2026; abas, galeria em vídeo e áudio no mesmo dia).
+// Fala só com /api/master/reels-editor/* (precisa do login do Master).
 (() => {
   const API = "/api/master/reels-editor";
   const $ = id => document.getElementById(id);
+  const abas = { modelos: $("aba-modelos"), editar: $("aba-editar"), videos: $("aba-videos") };
   let modelos = [];
   let atual = null;
+  let musicas = [];
+  let vozes = [];
+  let musica = "";         // "", "biblioteca:<id>" ou link de arquivo que subiu
+  let voz = { url: "", chave: "" }; // voz gerada e o texto/voz/jeito que a geraram
   let espera = null;
 
   const el = (tag, attrs = {}, ...filhos) => {
@@ -23,30 +29,54 @@
     return data;
   }
 
+  function abrir(nome) {
+    for (const [k, b] of Object.entries(abas)) b.setAttribute("aria-selected", String(k === nome));
+    $("tela-modelos").hidden = nome !== "modelos";
+    $("tela-editar").hidden = nome !== "editar";
+    $("tela-videos").hidden = nome !== "videos";
+    if (nome === "videos") carregarVideos();
+    window.scrollTo({ top: 0 });
+  }
+  abas.modelos.onclick = () => abrir("modelos");
+  abas.editar.onclick = () => atual && abrir("editar");
+  abas.videos.onclick = () => abrir("videos");
+
   function aviso(texto, tipo = "wait") {
     $("aviso").replaceChildren(texto ? el("p", { class: tipo, text: texto }) : "");
   }
 
-  function mostrarModelos() {
-    const lista = $("modelos");
-    lista.replaceChildren(...modelos.map(m => {
-      const b = el("button", { type: "button", class: "modelo", "aria-pressed": String(atual?.id === m.id) },
-        el("strong", { text: m.titulo }), el("small", { text: m.descricao + " (" + Math.round(m.duracao) + " s)" }));
-      b.onclick = () => { atual = m; mostrarModelos(); mostrarCampos(); };
+  const previa = id => "/reels-modelos/" + id + ".mp4";
+
+  function mostrarGaleria() {
+    $("galeria").replaceChildren(...modelos.map(m => {
+      const v = el("video", { src: previa(m.id), poster: "/reels-modelos/" + m.id + ".jpg", muted: "", loop: "", playsinline: "", preload: "metadata" });
+      v.muted = true;
+      const b = el("button", { type: "button", class: "modelo", title: m.descricao }, v,
+        el("span", {}, m.titulo, el("small", { text: Math.round(m.duracao) + " segundos" })));
+      const tocar = () => v.play().catch(() => {});
+      const parar = () => { v.pause(); v.currentTime = 0; };
+      b.onmouseenter = tocar; b.onfocus = tocar; b.onmouseleave = parar; b.onblur = parar;
+      b.ontouchstart = tocar; // no celular, tocar no vídeo também mostra
+      b.onclick = () => escolher(m);
       return b;
     }));
   }
 
-  function mostrarCampos() {
-    $("campos-card").hidden = !atual;
-    if (!atual) return;
-    const form = $("campos");
-    form.replaceChildren(...atual.campos.map(c => {
+  function escolher(m) {
+    atual = m;
+    musica = ""; voz = { url: "", chave: "" };
+    $("musica-arquivo").value = ""; $("voz-texto").value = ""; $("voz-player").replaceChildren();
+    mostrarMusicas();
+    abas.editar.disabled = false;
+    $("editar-titulo").textContent = m.titulo;
+    $("editar-dur").textContent = String(Math.round(m.duracao));
+    $("previa").src = previa(m.id);
+    $("campos").replaceChildren(...m.campos.map(c => {
       if (c.tipo === "texto") {
         return el("label", {}, c.rotulo,
           el("input", { type: "text", name: c.id, placeholder: c.padrao || "", maxlength: String(c.max || 120) }));
       }
-      const caixa = el("label", { class: "img-campo" }, c.rotulo + (c.padrao === "" ? "" : " (vazio: usa a foto do modelo)"));
+      const caixa = el("label", { class: "img-campo" }, c.rotulo + (c.padrao === null ? " (vazio: usa a foto do modelo)" : ""));
       const input = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp" });
       const oculto = el("input", { type: "hidden", name: c.id });
       input.onchange = async () => {
@@ -66,22 +96,73 @@
       return caixa;
     }));
     aviso("");
-    window.scrollTo({ top: $("campos-card").offsetTop - 10, behavior: "smooth" });
+    abrir("editar");
   }
+
+  function mostrarMusicas() {
+    const opcoes = [{ id: "", nome: "Sem música" }, ...musicas];
+    $("musicas").replaceChildren(...opcoes.map(m => {
+      const valor = m.id ? "biblioteca:" + m.id : "";
+      const b = el("button", { type: "button", class: "musica", "aria-pressed": String(musica === valor) }, m.nome);
+      if (m.id) b.append(el("small", { text: "▶ passe o mouse para ouvir" }));
+      const a = m.id ? new Audio("/reels-musicas/" + m.id + ".mp3") : null;
+      if (a) { b.onmouseenter = () => a.play().catch(() => {}); b.onmouseleave = () => { a.pause(); a.currentTime = 0; }; }
+      b.onclick = () => { musica = valor; $("musica-arquivo").value = ""; mostrarMusicas(); };
+      return b;
+    }));
+  }
+
+  $("musica-arquivo").onchange = async () => {
+    const f = $("musica-arquivo").files?.[0];
+    if (!f) return;
+    aviso("Subindo a música…");
+    try {
+      const fd = new FormData(); fd.append("audio", f);
+      const r = await api("/audio", { method: "POST", body: fd });
+      musica = r.url; mostrarMusicas();
+      aviso("Sua música está pronta para usar.", "ok");
+    } catch (e) { aviso(e.message, "bad"); $("musica-arquivo").value = ""; }
+  };
+
+  const chaveVoz = () => [$("voz-texto").value.trim(), $("voz-nome").value, $("voz-jeito").value].join("|");
+
+  async function prepararVoz() {
+    const texto = $("voz-texto").value.trim();
+    if (!texto) { voz = { url: "", chave: "" }; return ""; }
+    if (voz.url && voz.chave === chaveVoz()) return voz.url;
+    aviso("Gerando a voz…");
+    const r = await api("/voz", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ texto, voz: $("voz-nome").value, jeito: $("voz-jeito").value }) });
+    voz = { url: r.url, chave: chaveVoz() };
+    const dur = atual ? Math.round(atual.duracao) : 0;
+    $("voz-player").replaceChildren(el("audio", { src: r.url, controls: "" }),
+      el("p", { class: "hint", text: "A voz tem " + r.segundos + " s. O vídeo tem " + dur + " s." + (r.segundos > dur ? " Encurte o texto para caber." : "") }));
+    aviso("");
+    return r.url;
+  }
+
+  $("voz-gerar").onclick = async () => {
+    $("voz-gerar").disabled = true;
+    try { const u = await prepararVoz(); if (!u) aviso("Escreva o texto da narração primeiro.", "bad"); else $("voz-player").querySelector("audio")?.play(); }
+    catch (e) { aviso(e.message, "bad"); }
+    $("voz-gerar").disabled = false;
+  };
 
   async function gerar() {
     if (!atual) return;
     const campos = {};
     new FormData($("campos")).forEach((v, k) => { if (typeof v === "string" && v.trim()) campos[k] = v.trim(); });
     $("gerar").disabled = true;
-    aviso("Mandando para montar…");
     try {
-      await api("/gerar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ modelo: atual.id, campos }) });
-      aviso("Pedido enviado. O vídeo aparece no passo 3 em uns 3 a 5 minutos.", "ok");
-      carregarVideos();
+      const vozUrl = await prepararVoz();
+      aviso("Mandando para montar…");
+      await api("/gerar", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ modelo: atual.id, campos, musica, voz: vozUrl }) });
+      aviso("Pedido enviado. Ele fica pronto em uns 3 a 5 minutos na aba 3. Meus vídeos.", "ok");
     } catch (e) { aviso(e.message, "bad"); }
     $("gerar").disabled = false;
   }
+  $("gerar").onclick = gerar;
 
   function dataBR(iso) {
     try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); } catch { return ""; }
@@ -93,7 +174,7 @@
     try { videos = (await api("/videos")).videos || []; } catch (e) { $("videos").replaceChildren(el("p", { class: "alert", text: e.message })); return; }
     if (!videos.length) { $("videos").replaceChildren(el("p", { class: "hint", text: "Nenhum vídeo ainda." })); return; }
     $("videos").replaceChildren(...videos.map(v => {
-      const caixa = el("div", { class: "video" }, el("strong", { text: v.titulo + " · " + dataBR(v.criadoEm) }));
+      const caixa = el("div", { class: "video" }, el("strong", { text: v.titulo }), el("small", { class: "hint", text: " · " + dataBR(v.criadoEm) }));
       if (v.status === "pronto") {
         caixa.append(el("video", { src: v.videoUrl, controls: "", playsinline: "", preload: "metadata" }),
           el("a", { href: v.videoUrl, download: "reel-" + v.id + ".mp4", text: "Baixar vídeo" }));
@@ -104,11 +185,13 @@
       }
       return caixa;
     }));
-    if (videos.some(v => v.status === "gerando")) espera = setTimeout(carregarVideos, 20000);
+    if (videos.some(v => v.status === "gerando") && !$("tela-videos").hidden) espera = setTimeout(carregarVideos, 20000);
   }
 
-  $("gerar").onclick = gerar;
-  api("/modelos").then(d => { modelos = d.modelos || []; mostrarModelos(); })
-    .catch(e => $("modelos").replaceChildren(el("p", { class: "alert", text: e.message })));
-  carregarVideos();
+  api("/modelos").then(d => {
+    modelos = d.modelos || []; musicas = d.musicas || []; vozes = d.vozes || [];
+    $("voz-nome").replaceChildren(...vozes.map(v => el("option", { value: v.id, text: v.nome })));
+    mostrarGaleria();
+  })
+    .catch(e => $("galeria").replaceChildren(el("p", { class: "alert", text: e.message })));
 })();

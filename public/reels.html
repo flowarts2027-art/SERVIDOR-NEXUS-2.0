@@ -11,42 +11,95 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
   <link rel="stylesheet" href="/artes.css?v=1">
   <style>
-    .modelos { display: grid; gap: 10px; }
-    .modelo { text-align: left; font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line);
-      border-radius: 14px; padding: 14px; cursor: pointer; }
-    .modelo strong { display: block; font-size: 1.15rem; }
-    .modelo small { color: var(--muted); font-size: 1rem; }
-    .modelo[aria-pressed=true] { border-color: var(--blue); background: var(--blue-soft); }
+    body { padding-top: 0; }
+    .barra { position: sticky; top: 0; z-index: 10; background: var(--navy); display: flex; align-items: center;
+      gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; flex-wrap: wrap; }
+    .barra .back { margin-right: 10px; }
+    .barra h1 { color: #fff; font-size: 1.2rem; margin: 0 16px 0 0; }
+    .aba { font: inherit; font-weight: 700; color: #cfdcf2; background: transparent; border: 2px solid transparent;
+      border-radius: 12px; padding: 10px 16px; cursor: pointer; }
+    .aba[aria-selected=true] { background: #fff; color: var(--navy); }
+    .aba:disabled { opacity: .45; cursor: not-allowed; }
+    .wrap { max-width: 1100px; }
+    .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+    .modelo { font: inherit; color: var(--ink); background: #fff; border: 3px solid var(--line); border-radius: 16px;
+      padding: 0; overflow: hidden; cursor: pointer; text-align: left; }
+    .modelo:hover, .modelo:focus-visible { border-color: var(--blue); }
+    .modelo video { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; background: #0b1934; }
+    .modelo span { display: block; padding: 10px 12px; font-weight: 700; font-size: 1.05rem; }
+    .modelo small { display: block; color: var(--muted); font-weight: 400; }
+    .editar { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+    .editar video { width: 100%; border-radius: 14px; position: sticky; top: 80px; background: #0b1934; }
+    @media (max-width: 720px) { .editar { grid-template-columns: 1fr; } .editar video { position: static; max-width: 240px; } }
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 16px; }
     input[type=text] { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line);
       border-radius: 12px; padding: 12px; min-height: 52px; width: 100%; }
-    .img-campo img { max-width: 140px; border-radius: 10px; display: block; margin-top: 6px; }
-    .videos { display: grid; gap: 12px; }
-    .video { border: 2px solid var(--line); border-radius: 14px; padding: 12px; }
-    .video video { width: 100%; max-width: 280px; border-radius: 12px; display: block; margin: 8px 0; }
+    .img-campo img { max-width: 120px; border-radius: 10px; display: block; margin-top: 6px; }
+    .audio-campo audio { width: 100%; margin-top: 6px; }
+    .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .video { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px; }
+    .video video { width: 100%; border-radius: 12px; display: block; margin: 8px 0; }
     .video a { font-weight: 700; color: var(--blue); }
+    .som h3 { margin: 18px 0 8px; font-size: 1.15rem; }
+    .musicas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .musica { font: inherit; font-weight: 700; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; text-align: left; }
+    .musica[aria-pressed=true] { border-color: var(--blue); background: var(--blue-soft); }
+    .musica small { display: block; font-weight: 400; color: var(--muted); }
+    .send.secundario { background: #fff; color: var(--blue); border: 2px solid var(--blue); margin-bottom: 8px; }
+    #voz-player audio, .som audio { width: 100%; }
+    textarea { min-height: 90px; }
+    [hidden] { display: none !important; }
   </style>
-  <script src="/reels.js?v=1" defer></script>
+  <script src="/reels.js?v=3" defer></script>
 </head>
 <body>
-  <header class="top">
+  <nav class="barra" role="tablist" aria-label="Editor de Reels">
     <a class="back" href="/master">← Master</a>
     <h1>Editor de Reels</h1>
-    <p>Escolha um modelo, troque os textos e clique em Gerar. O vídeo fica pronto aqui em poucos minutos. Nada é publicado.</p>
-  </header>
+    <button class="aba" role="tab" id="aba-modelos" aria-selected="true">1. Modelos</button>
+    <button class="aba" role="tab" id="aba-editar" aria-selected="false" disabled>2. Editar</button>
+    <button class="aba" role="tab" id="aba-videos" aria-selected="false">3. Meus vídeos</button>
+  </nav>
   <main class="wrap">
-    <section class="card">
-      <h2><span class="num">1</span> Modelo</h2>
-      <div id="modelos" class="modelos"><p class="hint">Carregando…</p></div>
+    <section id="tela-modelos">
+      <p class="hint">Passe o mouse em cima do vídeo para ver o modelo. Clique no que quiser usar.</p>
+      <div id="galeria" class="galeria"><p class="hint">Carregando…</p></div>
     </section>
-    <section class="card" id="campos-card" hidden>
-      <h2><span class="num">2</span> Textos e imagens</h2>
-      <p class="hint" id="campos-dica">Campo vazio usa o texto que já está escrito em cinza.</p>
-      <form id="campos"></form>
-      <button class="send" id="gerar" type="button">Gerar vídeo</button>
-      <div class="result" id="aviso" aria-live="polite"></div>
+
+    <section id="tela-editar" hidden>
+      <div class="editar">
+        <video id="previa" muted loop playsinline autoplay></video>
+        <div class="card">
+          <h2 id="editar-titulo">Modelo</h2>
+          <p class="hint">Campo vazio usa o texto que está escrito em cinza. O vídeo dura <b id="editar-dur">—</b> segundos.</p>
+          <form id="campos" class="grade"></form>
+          <div class="som">
+            <h3>Música</h3>
+            <div id="musicas" class="musicas"></div>
+            <label>Ou suba a sua música (MP3, WAV, M4A)
+              <input type="file" id="musica-arquivo" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/ogg">
+            </label>
+            <h3>Narração (voz)</h3>
+            <label>Texto da narração (vazio: sem voz)
+              <textarea id="voz-texto" rows="3" maxlength="600" placeholder="Ex.: Ração nova chegou! Comenta QUERO que eu te mando o preço."></textarea>
+            </label>
+            <div class="grade">
+              <label>Voz <select id="voz-nome"></select></label>
+              <label>Jeito de falar
+                <select id="voz-jeito"><option value="normal">Natural</option><option value="animado">Animado</option><option value="calmo">Calmo</option><option value="rapido">Rápido</option></select>
+              </label>
+            </div>
+            <button type="button" class="send secundario" id="voz-gerar">Ouvir a voz</button>
+            <div id="voz-player"></div>
+            <p class="hint">A voz começa logo no início do vídeo. A música fica mais baixa quando tem voz. Se a voz passar do tempo do vídeo, ela é cortada.</p>
+          </div>
+          <button class="send" id="gerar" type="button">Gerar vídeo</button>
+          <div class="result" id="aviso" aria-live="polite"></div>
+        </div>
+      </div>
     </section>
-    <section class="card">
-      <h2><span class="num">3</span> Vídeos</h2>
+
+    <section id="tela-videos" hidden>
       <div id="videos" class="videos"><p class="hint">Carregando…</p></div>
     </section>
   </main>

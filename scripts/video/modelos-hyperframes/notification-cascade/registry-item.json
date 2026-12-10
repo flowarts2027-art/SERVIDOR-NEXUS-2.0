@@ -4,7 +4,13 @@
   "type": "hyperframes:block",
   "title": "Notification Cascade",
   "description": "Phone notifications land one after another and stack up the screen, each banner pushing the pile down as it arrives, before the whole stack lifts away into a closing card",
-  "tags": ["showcase", "mock-ui", "notification", "vertical", "ad-template"],
+  "tags": [
+    "showcase",
+    "mock-ui",
+    "notification",
+    "vertical",
+    "ad-template"
+  ],
   "author": "Miao Yang",
   "dimensions": {
     "width": 1080,
@@ -58,7 +64,9 @@
       "role": "content",
       "label": "App name",
       "description": "Name of the brand this video promotes, credited in the corner of every banner. Use the real name of that brand.",
-      "portrays": ["subject_name"],
+      "portrays": [
+        "subject_name"
+      ],
       "default": "HyperFrames"
     },
     {
@@ -83,7 +91,9 @@
       "role": "content",
       "label": "End-card footer",
       "description": "Domain of the brand this video promotes, under the end-card headline. Use the real domain, or a call to action when no domain fits.",
-      "portrays": ["subject_domain"],
+      "portrays": [
+        "subject_domain"
+      ],
       "default": "hyperframes.heygen.com"
     },
     {
@@ -92,8 +102,18 @@
       "role": "content",
       "label": "Brand logo",
       "description": "Transparent mark of the brand this video promotes, centered on the closing card.",
-      "portrays": ["subject_logo"],
+      "portrays": [
+        "subject_logo"
+      ],
       "default": "assets/hyperframes-logo-white.svg"
+    },
+    {
+      "id": "fotoFundo",
+      "type": "image",
+      "role": "content",
+      "label": "fotoFundo",
+      "description": "Foto de fundo (Nexus)",
+      "default": ""
     }
   ],
   "files": [

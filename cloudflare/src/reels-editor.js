@@ -7,6 +7,94 @@ const NS = "reels-editor";
 const MAX_JOBS = 60;
 const MAX_IMG = 8 * 1024 * 1024;
 const IMG_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+const AUDIO_TYPES = { "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/ogg": "ogg" };
+const MAX_AUDIO = 15 * 1024 * 1024;
+
+// Músicas próprias (compostas por scripts/video/modelos-hyperframes/musicas/compor.py, sem direito autoral).
+export const REELS_MUSICAS = Object.freeze([
+  { id: "animada", nome: "Animada" },
+  { id: "calma", nome: "Calma" },
+  { id: "corporativa", nome: "Corporativa" },
+  { id: "urgente", nome: "Urgente" }
+]);
+
+// Vozes do Gemini (mesma chave GEMINI_API_KEY da Alice). Algieba foi a aprovada pelo Rodrigo em 25/11/2026.
+export const REELS_VOZES = Object.freeze([
+  { id: "Algieba", nome: "Masculina suave (a que você aprovou)" },
+  { id: "Charon", nome: "Masculina séria" },
+  { id: "Puck", nome: "Masculina animada" },
+  { id: "Kore", nome: "Feminina firme" },
+  { id: "Aoede", nome: "Feminina leve" },
+  { id: "Sulafat", nome: "Feminina calorosa" }
+]);
+const JEITOS = Object.freeze({
+  normal: "Say in a natural, friendly Brazilian Portuguese voice:",
+  animado: "Say in an energetic, upbeat Brazilian Portuguese voice, like a short radio ad:",
+  calmo: "Say calmly and warmly, in Brazilian Portuguese:",
+  rapido: "Say quickly, like a fast radio ad, in Brazilian Portuguese, with no long pauses:"
+});
+const TTS_MODELOS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"];
+
+function wavDePcm(pcm, rate = 24000) {
+  const h = new DataView(new ArrayBuffer(44));
+  const txt = (o, t) => [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
+  txt(0, "RIFF"); h.setUint32(4, 36 + pcm.length, true); txt(8, "WAVE"); txt(12, "fmt ");
+  h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true);
+  h.setUint32(24, rate, true); h.setUint32(28, rate * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true);
+  txt(36, "data"); h.setUint32(40, pcm.length, true);
+  const out = new Uint8Array(44 + pcm.length);
+  out.set(new Uint8Array(h.buffer), 0); out.set(pcm, 44);
+  return out;
+}
+
+async function gerarVoz(request, env) {
+  const body = await request.json().catch(() => ({}));
+  const texto = String(body?.texto || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 600);
+  const voz = REELS_VOZES.find(v => v.id === body?.voz)?.id || "Algieba";
+  const jeito = JEITOS[body?.jeito] || JEITOS.normal;
+  if (!texto) return json({ error: "texto_obrigatorio", message: "Escreva o texto da narração." }, 400);
+  const key = String(env.GEMINI_API_KEY || "").trim();
+  if (!key) return json({ error: "gemini_key_missing", message: "O Nexus está sem a chave do Gemini." }, 500);
+  if (!env.MEDIA) return json({ error: "r2_unavailable" }, 503);
+  const modelos = env.REELS_TTS_MODEL ? [String(env.REELS_TTS_MODEL)] : TTS_MODELOS;
+  let ultimo = "";
+  for (const modelo of modelos) {
+    let r;
+    try {
+      r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + modelo + ":generateContent", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: jeito + " " + texto }] }],
+          generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voz } } } }
+        }),
+        signal: AbortSignal.timeout(60000)
+      });
+    } catch { ultimo = "rede"; continue; }
+    if (!r.ok) { ultimo = String(r.status); if (r.status === 404 || r.status === 400) continue; break; }
+    const data = await r.json().catch(() => null);
+    const part = data?.candidates?.[0]?.content?.parts?.find(p => p?.inlineData?.data);
+    if (!part) { ultimo = "sem_audio"; continue; }
+    const rate = Number(String(part.inlineData.mimeType || "").match(/rate=(\d+)/)?.[1] || 24000);
+    const pcm = Uint8Array.from(atob(part.inlineData.data), c => c.charCodeAt(0));
+    const wav = wavDePcm(pcm, rate);
+    const k = "posts/reels-editor/audio/voz-" + crypto.randomUUID() + ".wav";
+    await env.MEDIA.put(k, wav, { httpMetadata: { contentType: "audio/wav", cacheControl: "public, max-age=31536000, immutable" } });
+    return json({ ok: true, url: publicBase(env) + "/media/" + k, segundos: Math.round(pcm.length / 2 / rate * 10) / 10 }, 201);
+  }
+  console.error("reels_editor_tts_failed", { ultimo });
+  const msg = ultimo === "429" ? "O limite grátis da voz do Gemini acabou por hoje. Tente mais tarde." : "Não consegui gerar a voz agora (" + ultimo + "). Tente de novo.";
+  return json({ error: "tts_failed", message: msg }, 502);
+}
+
+// Música: "" (sem), id da lista (biblioteca:animada) ou arquivo que subiu pelo editor.
+export function musicaValida(valor, base) {
+  const v = typeof valor === "string" ? valor.trim() : "";
+  if (!v) return "";
+  const m = v.match(/^biblioteca:([a-z]+)$/);
+  if (m) { if (REELS_MUSICAS.some(x => x.id === m[1])) return v; throw new Error("musica_invalida"); }
+  return audioValido(v, base);
+}
 const CALLBACK_PATH = "/api/internal/reels-editor/upload";
 const STALE_MS = 30 * 60 * 1000;
 
@@ -82,6 +170,27 @@ async function salvarImagem(request, env) {
   return json({ ok: true, url: publicBase(env) + "/media/" + key }, 201);
 }
 
+async function salvarAudio(request, env) {
+  if (!env.MEDIA) return json({ error: "r2_unavailable" }, 503);
+  const form = await request.formData().catch(() => null);
+  const file = form?.get("audio");
+  if (!file || typeof file === "string") return json({ error: "audio_obrigatorio", message: "Escolha um áudio." }, 400);
+  const ext = AUDIO_TYPES[file.type];
+  if (!ext) return json({ error: "tipo_invalido", message: "Use MP3, WAV, M4A ou OGG." }, 400);
+  if (file.size > MAX_AUDIO) return json({ error: "audio_grande", message: "Áudio maior que 15 MB." }, 400);
+  const key = "posts/reels-editor/audio/" + crypto.randomUUID() + "." + ext;
+  await env.MEDIA.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" } });
+  return json({ ok: true, url: publicBase(env) + "/media/" + key }, 201);
+}
+
+// Áudio opcional: só aceita arquivo que subiu pelo editor.
+export function audioValido(valor, base) {
+  const v = typeof valor === "string" ? valor.trim() : "";
+  if (!v) return "";
+  if (!base || !v.startsWith(base + "/media/posts/reels-editor/audio/") || v.includes("..")) throw new Error("audio_invalido");
+  return v;
+}
+
 async function gerar(request, env) {
   const body = await request.json().catch(() => ({}));
   const modelo = modeloPorId(body?.modelo);
@@ -91,13 +200,16 @@ async function gerar(request, env) {
   let campos;
   try { campos = montarCampos(modelo, body?.campos || {}, base); }
   catch (e) { return json({ error: "imagem_invalida", message: "Suba a imagem pelo editor." }, 400); }
+  let musica, voz;
+  try { musica = musicaValida(body?.musica, base); voz = audioValido(body?.voz, base); }
+  catch { return json({ error: "audio_invalido", message: "Escolha a música e a voz pelo editor." }, 400); }
   const ghToken = String(env.GITHUB_ACTIONS_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!ghToken) return json({ error: "github_token_missing", message: "O Nexus está sem a chave do GitHub." }, 500);
 
   const id = new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + crypto.randomUUID().slice(0, 8);
   const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
   const jobs = await lerJobs(env);
-  jobs.push({ id, modelo: modelo.id, titulo: modelo.titulo, criadoEm: new Date().toISOString(), status: "gerando", token });
+  jobs.push({ id, modelo: modelo.id, titulo: modelo.titulo, criadoEm: new Date().toISOString(), status: "gerando", comMusica: Boolean(musica), comVoz: Boolean(voz), token });
   await gravarJobs(env, jobs);
 
   const [owner, name] = String(env.GITHUB_INGEST_REPOSITORY || "flowarts2027-art/SERVIDOR-NEXUS-2.0").trim().split("/");
@@ -107,7 +219,7 @@ async function gerar(request, env) {
       method: "POST",
       headers: { authorization: `Bearer ${ghToken}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "NEXUS-Reels-Editor" },
       body: JSON.stringify({ event_type: "reels-editor-render", client_payload: {
-        job_id: id, modelo: modelo.id, campos: JSON.stringify(campos),
+        job_id: id, modelo: modelo.id, campos: JSON.stringify(campos), musica, voz,
         callback_url: base + CALLBACK_PATH, callback_token: token } }),
       signal: AbortSignal.timeout(15000)
     });
@@ -134,8 +246,10 @@ async function marcar(env, id, patch) {
 export async function handleReelsEditorMaster(request, env, url) {
   if (!url.pathname.startsWith("/api/master/reels-editor")) return null;
   const rota = url.pathname.slice("/api/master/reels-editor".length);
-  if (rota === "/modelos" && request.method === "GET") return json({ ok: true, modelos: REELS_MODELOS });
+  if (rota === "/modelos" && request.method === "GET") return json({ ok: true, modelos: REELS_MODELOS, musicas: REELS_MUSICAS, vozes: REELS_VOZES });
+  if (rota === "/voz" && request.method === "POST") return gerarVoz(request, env);
   if (rota === "/imagem" && request.method === "POST") return salvarImagem(request, env);
+  if (rota === "/audio" && request.method === "POST") return salvarAudio(request, env);
   if (rota === "/gerar" && request.method === "POST") return gerar(request, env);
   if (rota === "/videos" && request.method === "GET") return json({ ok: true, videos: jobsView(await lerJobs(env)) });
   return json({ error: "not_found" }, 404);

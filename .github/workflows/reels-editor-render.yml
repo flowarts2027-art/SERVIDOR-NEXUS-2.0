@@ -20,6 +20,8 @@ jobs:
       JOB_ID: ${{ github.event.client_payload.job_id }}
       MODELO: ${{ github.event.client_payload.modelo }}
       CAMPOS: ${{ github.event.client_payload.campos }}
+      MUSICA: ${{ github.event.client_payload.musica }}
+      VOZ_URL: ${{ github.event.client_payload.voz }}
       CALLBACK_URL: ${{ github.event.client_payload.callback_url }}
       CALLBACK_TOKEN: ${{ github.event.client_payload.callback_token }}
     steps:
@@ -29,6 +31,9 @@ jobs:
           [[ "$JOB_ID" =~ ^[0-9]{8}-[0-9a-f]{8}$ ]]
           [[ "$MODELO" =~ ^[a-z0-9-]{3,60}$ ]]
           test -n "$CALLBACK_TOKEN"
+          A=https://servidor-nexus.diamantehinode2015.workers.dev/media/posts/reels-editor/audio/
+          case "$MUSICA" in ""|biblioteca:animada|biblioteca:calma|biblioteca:corporativa|biblioteca:urgente|$A*) ;; *) exit 1 ;; esac
+          case "$VOZ_URL" in ""|$A*) ;; *) exit 1 ;; esac
           case "$CALLBACK_URL" in https://servidor-nexus.diamantehinode2015.workers.dev/api/internal/reels-editor/upload|https://painel.flowarts.com.br/api/internal/reels-editor/upload) ;; *) exit 1 ;; esac
           echo "::add-mask::$CALLBACK_TOKEN"
       - uses: actions/checkout@v4
@@ -49,6 +54,27 @@ jobs:
           test -f "$M/$MODELO/pt.json"
           python -c 'import json,os; json.dump(json.loads(os.environ["CAMPOS"]), open("/tmp/campos.json","w"), ensure_ascii=False)'
           python $M/render_modelo.py "$M/$MODELO" /tmp/campos.json /tmp/reel.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
+      - name: Juntar voz e música
+        if: env.MUSICA != '' || env.VOZ_URL != ''
+        run: |
+          set -euo pipefail
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/reel.mp4)
+          F=$(python -c "print(max(0, $D - 1.5))")
+          IN=(-i /tmp/reel.mp4); FILTRO=""; N=1; MIX=""
+          if [ -n "$MUSICA" ]; then
+            case "$MUSICA" in biblioteca:*) M="public/reels-musicas/${MUSICA#biblioteca:}.mp3";; *) curl -fsS --max-filesize 16000000 -o /tmp/musica.bin "$MUSICA"; M=/tmp/musica.bin;; esac
+            VOL=0.9; [ -n "$VOZ_URL" ] && VOL=0.28
+            IN+=(-stream_loop -1 -i "$M"); FILTRO+="[$N:a]volume=$VOL[m];"; MIX+="[m]"; N=$((N+1))
+          fi
+          if [ -n "$VOZ_URL" ]; then
+            curl -fsS --max-filesize 16000000 -o /tmp/voz.bin "$VOZ_URL"
+            IN+=(-i /tmp/voz.bin); FILTRO+="[$N:a]adelay=300|300,volume=1.6[v];"; MIX+="[v]"; N=$((N+1))
+          fi
+          K=$((N-1))
+          FILTRO+="${MIX}amix=inputs=$K:duration=longest:normalize=0,apad,afade=t=out:st=$F:d=1.5[a]"
+          ffmpeg -v error -y "${IN[@]}" -filter_complex "$FILTRO" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k \
+            -t "$D" -movflags +faststart /tmp/reel-som.mp4
+          mv /tmp/reel-som.mp4 /tmp/reel.mp4
       - name: Devolver ao Nexus
         run: |
           curl -fsS -X PUT "$CALLBACK_URL" -H "content-type: video/mp4" \

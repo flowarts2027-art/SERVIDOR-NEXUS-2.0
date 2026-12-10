@@ -81,6 +81,10 @@
   "brandDomain": {
    "rotulo": "Frase do final",
    "padrao": "Comenta QUERO"
+  },
+  "fotoProduto": {
+   "rotulo": "Foto no cartão final (produto ou pet, opcional)",
+   "padrao": ""
   }
  }
 }
