@@ -6240,6 +6240,719 @@
    "arquivo": "/banco/ingredientes/quinoa.mp4",
    "origem": "Muse",
    "video": true
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Bifinhos",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Bifinhos Cães Carne",
+   "arquivo": "/banco/quatree/produtos/bifinhos-carne.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Bifinhos",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Bifinhos Cães Churrasco",
+   "arquivo": "/banco/quatree/produtos/bifinhos-churrasco.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Bifinhos",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Bifinhos Cães Frango",
+   "arquivo": "/banco/quatree/produtos/bifinhos-frango.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Biscoito Natural",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Biscoito Natural Cães Natural Frutas Vermelhas",
+   "arquivo": "/banco/quatree/produtos/biscoito-natural-frutas-vermelhas.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Biscoito Natural",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Biscoito Natural Cães Natural Vegan",
+   "arquivo": "/banco/quatree/produtos/biscoito-natural-vegan.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Crock",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Crock Cães Mini",
+   "arquivo": "/banco/quatree/produtos/crock-mini.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Crock",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Crock Cães Mix",
+   "arquivo": "/banco/quatree/produtos/crock-mix.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Crock",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Crock Cães Tradicional",
+   "arquivo": "/banco/quatree/produtos/crock-tradicional.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Gourmet Cães Adultos Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/gourmet-adulto-rmg.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Gourmet Cães Adultos Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/gourmet-adulto-rp.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "yorkshire"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Gourmet Gatos Adultos Carne",
+   "arquivo": "/banco/quatree/produtos/gourmet-adultos-carne.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Gourmet Gatos Adultos Mix",
+   "arquivo": "/banco/quatree/produtos/gourmet-adultos-mix.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Gourmet Gatos Adultos Peixe",
+   "arquivo": "/banco/quatree/produtos/gourmet-adultos-peixe.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Gourmet Gatos Castrados Delícias do Mar",
+   "arquivo": "/banco/quatree/produtos/gourmet-castrados-delicias-do-mar.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Gourmet Gatos Castrados Mix",
+   "arquivo": "/banco/quatree/produtos/gourmet-castrados-mix.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Gourmet Gatos Filhotes Carne Leite",
+   "arquivo": "/banco/quatree/produtos/gourmet-filhotes-carne-leite.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Gourmet",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Gourmet Cães Filhotes",
+   "arquivo": "/banco/quatree/produtos/gourmet-filhotes.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Life Cães Adultos Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/life-adulto-rmg.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Life Cães Adultos Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/life-adulto-rp.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Life Gatos Adultos Salmão",
+   "arquivo": "/banco/quatree/produtos/life-adultos-salmao.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Life Gatos Castrados Frango",
+   "arquivo": "/banco/quatree/produtos/life-castrados-frango.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Life Gatos Castrados Salmão",
+   "arquivo": "/banco/quatree/produtos/life-castrados-salmao.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Life Cães Filhotes Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/life-filhotes-rmg.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Life Cães Filhotes Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/life-filhotes-rp.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Life",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Life Gatos Filhotes Salmão",
+   "arquivo": "/banco/quatree/produtos/life-filhotes-salmao.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Nuggets",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Nuggets Gatos Bola de Pelo",
+   "arquivo": "/banco/quatree/produtos/nuggets-bola-de-pelo.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Nuggets",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Nuggets Gatos Pele e Pelos",
+   "arquivo": "/banco/quatree/produtos/nuggets-pele-e-pelos.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Nuggets",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Nuggets Gatos Salmão",
+   "arquivo": "/banco/quatree/produtos/nuggets-salmao.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Pallitus",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Pallitus Cães Carne",
+   "arquivo": "/banco/quatree/produtos/pallitus-carne.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Pallitus",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Pallitus Cães Cordeiro",
+   "arquivo": "/banco/quatree/produtos/pallitus-cordeiro.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Premium",
+   "sublinha": "Carne",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Carne Cães Carne Adultos",
+   "arquivo": "/banco/quatree/produtos/premium-carne-adultos.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "shiba"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "sublinha": "Select",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Adultos Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/select-adultos-rmg.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "sublinha": "Select",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Adultos Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/select-adultos-rp.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "sublinha": "Select",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Filhotes Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/select-filhotes-rmg.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "sublinha": "Select",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Filhotes Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/select-filhotes-rp.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Sticks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Sticks Cães Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/sticks-rmg.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Snacks",
+   "sublinha": "Sticks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Sticks Cães Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/sticks-rp.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Supreme Adultos Gatos Salmão",
+   "arquivo": "/banco/quatree/produtos/supreme-adultos-gatos-salmao.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Adultos Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/supreme-adultos-rmg.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "golden"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Adultos Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/supreme-adultos-rp.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "bulldog-frances"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Supreme Gatos Castrados Frango",
+   "arquivo": "/banco/quatree/produtos/supreme-castrados-frango.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Supreme Gatos Castrados Salmão",
+   "arquivo": "/banco/quatree/produtos/supreme-castrados-salmao.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Dermato Todas as Raças",
+   "arquivo": "/banco/quatree/produtos/supreme-dermato-todas-as-racas.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "bulldog-ingles"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Supreme Filhotes Gatos Salmão",
+   "arquivo": "/banco/quatree/produtos/supreme-filhotes-gatos-salmao.jpg",
+   "origem": "Muse",
+   "fase": "filhote"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Filhotes Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/supreme-filhotes-rmg.jpg",
+   "origem": "Muse",
+   "fase": "filhote",
+   "raca": [
+    "golden"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Filhotes Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/supreme-filhotes-rp.jpg",
+   "origem": "Muse",
+   "fase": "filhote",
+   "raca": [
+    "shih-tzu"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Light Todas as Raças",
+   "arquivo": "/banco/quatree/produtos/supreme-light-todas-as-racas.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "beagle"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Sachê Carne Cães",
+   "arquivo": "/banco/quatree/produtos/supreme-sache-carne-caes.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Supreme Sachê Carne Gatos",
+   "arquivo": "/banco/quatree/produtos/supreme-sache-carne-gatos.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Sachê Cordeiro Cães",
+   "arquivo": "/banco/quatree/produtos/supreme-sache-cordeiro-caes.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "bull-terrier"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Sachê Frango Cães",
+   "arquivo": "/banco/quatree/produtos/supreme-sache-frango-caes.jpg",
+   "origem": "Muse",
+   "fase": "adulto",
+   "raca": [
+    "shih-tzu"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Supreme Sachê Frango Gatos",
+   "arquivo": "/banco/quatree/produtos/supreme-sache-frango-gatos.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Quatree Supreme Sachê Peixe Gatos",
+   "arquivo": "/banco/quatree/produtos/supreme-sache-peixe-gatos.jpg",
+   "origem": "Muse",
+   "fase": "adulto"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Sênior +7 Raças Médias e Grandes",
+   "arquivo": "/banco/quatree/produtos/supreme-senior-rmg.jpg",
+   "origem": "Muse",
+   "fase": "senior",
+   "raca": [
+    "pastor-alemao"
+   ]
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Supreme",
+   "sublinha": "Supreme",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Quatree Supreme Cães Sênior +7 Raças Pequenas",
+   "arquivo": "/banco/quatree/produtos/supreme-senior-rp.jpg",
+   "origem": "Muse",
+   "fase": "senior",
+   "raca": [
+    "schnauzer"
+   ]
+  },
+  {
+   "marca": "Ingredientes",
+   "linha": "Ingredientes Quatree",
+   "tipo": "ingrediente",
+   "especie": "",
+   "nome": "Batata-doce (Quatree)",
+   "ingrediente": "batata-doce",
+   "dona": "Quatree",
+   "arquivo": "/banco/ingredientes/quatree/batata-doce.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Ingredientes",
+   "linha": "Ingredientes Quatree",
+   "tipo": "ingrediente",
+   "especie": "",
+   "nome": "Carne bovina (Quatree)",
+   "ingrediente": "carne-bovina",
+   "dona": "Quatree",
+   "arquivo": "/banco/ingredientes/quatree/carne-bovina.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Ingredientes",
+   "linha": "Ingredientes Quatree",
+   "tipo": "ingrediente",
+   "especie": "",
+   "nome": "Cordeiro (Quatree)",
+   "ingrediente": "cordeiro",
+   "dona": "Quatree",
+   "arquivo": "/banco/ingredientes/quatree/cordeiro.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Ingredientes",
+   "linha": "Ingredientes Quatree",
+   "tipo": "ingrediente",
+   "especie": "",
+   "nome": "Frango (Quatree)",
+   "ingrediente": "frango",
+   "dona": "Quatree",
+   "arquivo": "/banco/ingredientes/quatree/frango.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Ingredientes",
+   "linha": "Ingredientes Quatree",
+   "tipo": "ingrediente",
+   "especie": "",
+   "nome": "Peixe (Quatree)",
+   "ingrediente": "peixe",
+   "dona": "Quatree",
+   "arquivo": "/banco/ingredientes/quatree/peixe.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Ingredientes",
+   "linha": "Ingredientes Quatree",
+   "tipo": "ingrediente",
+   "especie": "",
+   "nome": "Salmão (Quatree)",
+   "ingrediente": "salmao",
+   "dona": "Quatree",
+   "arquivo": "/banco/ingredientes/quatree/salmao.mp4",
+   "origem": "Muse",
+   "video": true
   }
  ],
  "racas": {
@@ -6267,6 +6980,10 @@
   "cavalier": "Cavalier King Charles",
   "cocker": "Cocker Spaniel",
   "weimaraner": "Weimaraner",
-  "maine-coon": "Maine Coon"
+  "maine-coon": "Maine Coon",
+  "shiba": "Shiba Inu",
+  "bulldog-ingles": "Bulldog Inglês",
+  "bull-terrier": "Bull Terrier",
+  "schnauzer": "Schnauzer"
  }
 }

@@ -595,7 +595,7 @@
   const INGREDIENTES = [
     ["frango", /\bfrango\b/, "Frango"], ["frango", /\baves\b/, "Aves"], ["carne-bovina", /bovin/, "Carne bovina"],
     ["cordeiro", /cordeiro/, "Cordeiro"], ["cordeiro", /ovelha/, "Ovelha"], ["cordeiro", /\bovin/, "Carne ovina"],
-    ["salmao", /salm[aã]o/, "Salmão"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
+    ["salmao", /salm[aã]o/, "Salmão"], ["peixe", /\bpeixe/, "Peixe"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
     ["abobora", /ab[oó]bora/, "Abóbora"], ["aveia", /aveia/, "Aveia"], ["banana", /banana/, "Banana"],
     ["cenoura", /cenoura/, "Cenoura"], ["ervilha", /ervilha/, "Ervilha"], ["maca", /\bma[cç][aã]\b/, "Maçã"],
     ["linhaca", /linha[cç]a/, "Linhaça"], ["quinoa", /quinoa/, "Quinoa"]];
@@ -607,7 +607,9 @@
     for (const [id, re, nome] of INGREDIENTES) {
       const m = txt.match(re);
       if (!m || vistos.has(id)) continue;
-      const video = (banco || []).find(b => b.tipo === "ingrediente" && b.ingrediente === id);
+      // vídeo do próprio cliente primeiro (ex.: ingredientes da Quatree), senão o geral
+      const opcoes = (banco || []).filter(b => b.tipo === "ingrediente" && b.ingrediente === id);
+      const video = opcoes.find(b => b.dona && b.dona === emb.marca) || opcoes.find(b => !b.dona);
       if (!video) continue;
       vistos.add(id); achados.push({ pos: m.index, nome, arquivo: video.arquivo });
     }
