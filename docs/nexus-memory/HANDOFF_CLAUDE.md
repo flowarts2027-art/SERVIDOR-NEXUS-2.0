@@ -267,4 +267,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Próximo: depois do merge (publica o Nexus), gerar um vídeo pelo editor para provar o caminho de ponta a ponta; depois as 183 peças pequenas num editor por cenas.
 - (10/12, 9h) Pedidos do Rodrigo no editor: abas no topo, escolher modelo pelo vídeo (passar o mouse), campo de foto em todos (Adimax/Quatree com ração e cães), música e voz. Voz pelo Gemini no Worker (o MoneyPrinterTurbo do PC usa a mesma voz, mas o painel não alcança o PC). Duração fixa por modelo (7 a 26 s). Render conferido no GitHub com foto do catálogo e música. Testes do editor 11/11.
 - O apt do GitHub falhou 2x ao instalar o ffmpeg: o workflow agora usa static-ffmpeg como plano B.
-
+- (10/12, 9h40) Rodrigo pediu tela escura no Master e manter só os 5 modelos do editor. Feito `public/tema.js` (botão no topo do Master, nas abas do editor e flutuante na Biblioteca); conferido em tela. Testes ok.
