@@ -6,6 +6,8 @@
   const abas = { modelos: $("aba-modelos"), editar: $("aba-editar"), videos: $("aba-videos") };
   let modelos = [];
   let atual = null;
+  let clientes = [];
+  let cliente = { id: "geral", banco: "", todos: {}, modelos: {} };
   let musicas = [];
   let vozes = [];
   let musica = "";         // "", "biblioteca:<id>" ou link de arquivo que subiu
@@ -105,6 +107,12 @@
       caixa.append(input, doBanco, oculto);
       return caixa;
     }));
+    const preset = { ...(cliente.todos || {}), ...((cliente.modelos || {})[m.id] || {}) };
+    for (const [k, v] of Object.entries(preset)) {
+      const campo = $("campos").querySelector(`input[name="${k}"]:not([type=hidden])`);
+      if (campo) campo.value = v;
+    }
+    if (cliente.voz) $("voz-texto").value = cliente.voz;
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
     if (vagas >= 6 && m.campos.some(c => c.id === "nome1")) {
       const b = el("button", { type: "button", class: "send", text: "Encher com a linha inteira (até " + vagas + " embalagens)" });
@@ -199,6 +207,12 @@
       if (nome) nome.value = b ? nomeCurto(b.nome) : "";
       if (b && caixa) caixa.append(el("img", { src: b.arquivo, alt: "" }));
     }
+    const linhas = [...new Set(usar.map(b => b.linha))];
+    const t2 = form.querySelector('input[name="titulo2"]');
+    if (t2 && linhas.length === 1) {
+      const esp = [...new Set(usar.map(b => b.especie))];
+      t2.value = ("Linha " + linhas[0] + (esp.length === 1 && esp[0] !== "Cães e Gatos" ? " " + esp[0] : "")).slice(0, 40);
+    }
     aviso(usar.length + " embalagens na fila." + (lista.length > vagas ? " Ficaram de fora " + (lista.length - vagas) + ": use a busca para escolher uma parte da linha." : ""), "ok");
   }
 
@@ -215,6 +229,10 @@
     const linhas = [...new Set(banco.map(b => b.linha))];
     const tipos = [...new Set(banco.map(b => b.tipo))];
     const selMarca = el("select", {}, ...marcas.map(m => el("option", { value: m, text: m })));
+    if (cliente.banco) {
+      if (!marcas.includes(cliente.banco)) { aviso("Ainda não tem imagens deste cliente no banco. Mande as fotos para o Claude acrescentar.", "bad"); return; }
+      selMarca.value = cliente.banco; selMarca.disabled = true;
+    }
     const selLinha = el("select", {}, el("option", { value: "", text: "Todas as linhas" }), ...linhas.map(m => el("option", { value: m, text: m })));
     const selTipo = el("select", {}, el("option", { value: "", text: "Todos os tipos" }), ...tipos.map(m => el("option", { value: m, text: m })));
     const especies = [...new Set(banco.map(b => b.especie).filter(Boolean))];
@@ -281,6 +299,21 @@
     }));
     if (videos.some(v => v.status === "gerando") && !$("tela-videos").hidden) espera = setTimeout(carregarVideos, 20000);
   }
+
+  fetch("/reels-clientes.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    clientes = d.clientes || [];
+    let salvo = "";
+    try { salvo = localStorage.getItem("reels-cliente") || ""; } catch { salvo = ""; }
+    $("cliente").replaceChildren(...clientes.map(c => el("option", { value: c.id, text: c.nome })));
+    const trocar = id => {
+      cliente = clientes.find(c => c.id === id) || clientes[0] || cliente;
+      $("cliente").value = cliente.id;
+      try { localStorage.setItem("reels-cliente", cliente.id); } catch { /* sem memória do navegador */ }
+      if (atual) escolher(atual); // reabre o modelo com os textos do cliente
+    };
+    $("cliente").onchange = () => trocar($("cliente").value);
+    trocar(salvo || "geral");
+  }).catch(() => {});
 
   api("/modelos").then(d => {
     modelos = d.modelos || []; musicas = d.musicas || []; vozes = d.vozes || [];

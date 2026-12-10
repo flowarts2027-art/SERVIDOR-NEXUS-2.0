@@ -37,6 +37,16 @@ jobs:
           print(len(sel), "embalagens")
           PY
           python $M/render_modelo.py $M/vitrine-da-linha /tmp/v.json saida/vitrine-magnus.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
+          python - <<'PY'
+          import json
+          c = {"titulo1": "LINHA COMPLETA", "titulo2": "Sua marca de ração", "logo": ""}
+          nomes = ["Cães Filhotes", "Cães Adultos", "Cães Sênior", "Gatos Filhotes", "Gatos Castrados", "Light"]
+          for k in range(1, 21):
+              if k > 6: c[f"imagem{k}"] = ""
+              c[f"nome{k}"] = nomes[k - 1] if k <= 6 else ""
+          json.dump(c, open("/tmp/e.json", "w"), ensure_ascii=False)
+          PY
+          python $M/render_modelo.py $M/vitrine-da-linha /tmp/e.json saida/vitrine-exemplo.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
       - name: Guardar
         run: |
           cd saida && git init -q -b modelo-reels-saida && git config user.name nexus-bot && git config user.email nexus-bot@users.noreply.github.com

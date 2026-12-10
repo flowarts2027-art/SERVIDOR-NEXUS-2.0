@@ -1,0 +1,164 @@
+{
+  "nota": "Perfis de cliente do Editor de Reels (Rodrigo, 10/12/2026). 'banco' = marca no public/banco/indice.json. 'todos' vale para todo modelo que tiver o campo; o modelo pode trocar. Textos são só o ponto de partida: o Rodrigo edita na tela.",
+  "clientes": [
+    {
+      "id": "geral",
+      "nome": "Sem cliente (geral)",
+      "banco": "",
+      "todos": {},
+      "modelos": {}
+    },
+    {
+      "id": "adimax",
+      "nome": "Adimax · Eduardo (revenda)",
+      "banco": "Adimax",
+      "voz": "Chegou linha nova da Adimax para a sua loja. Fórmula Natural, Origens e Magnus com preço de revenda. Comenta QUERO que eu te mando a tabela.",
+      "todos": {
+        "corFundo": "#0a4a5c",
+        "corDestaque": "#f2b705",
+        "botao": "Comenta QUERO",
+        "rodape": "EDUARDO · REPRESENTANTE ADIMAX"
+      },
+      "modelos": {
+        "vitrine-da-linha": {
+          "titulo1": "ADIMAX",
+          "titulo2": "Linha completa",
+          "final1": "A linha inteira na sua loja",
+          "final2": "Peça a tabela de revenda"
+        },
+        "produto-destaque": {
+          "etiqueta": "PARA SUA LOJA",
+          "selo": "Super Premium",
+          "vantagem1": "Giro rápido na prateleira",
+          "vantagem2": "Margem boa para o lojista",
+          "vantagem3": "Marca que o cliente procura",
+          "rodape": "PEÇA A TABELA DE REVENDA"
+        },
+        "notification-cascade": {
+          "notifTitle": "Novo pedido",
+          "message1": "Chegou Fresh Meat? Quero 10 sacos.",
+          "message2": "Me manda a tabela de revenda.",
+          "message3": "Meus clientes pediram Origens.",
+          "message4": "Quando vem a próxima entrega?",
+          "appName": "Sua loja",
+          "headlineTop": "SUA LOJA",
+          "headlineAccent": "VENDENDO MAIS",
+          "footerText": "Comenta QUERO"
+        },
+        "share-sheet-carousel": {
+          "shareTitle": "Compartilhar",
+          "senderName": "Eduardo · Adimax",
+          "itemLabel": "a linha nova",
+          "stripText": "TABELA DE REVENDA NO DIRECT · COMENTA QUERO"
+        },
+        "message-thread-reveal": {
+          "contactName": "Lojista",
+          "questionMessage": "sua loja tá vendendo muito ração premium?",
+          "teaserMessage": "olha a linha que eu peguei 👀",
+          "cardTitle": "Adimax · Fórmula Natural",
+          "cardDomain": "tabela de revenda",
+          "reactionMessage": "QUERO PRA MINHA LOJA",
+          "reactionEmoji": "🐶🐱",
+          "benefitMessage": "sai rápido da prateleira",
+          "discoveryMessage": "com quem vc comprou",
+          "sourceMessage": "com o Eduardo, representante",
+          "workflowMessage": "ele entrega e passa a tabela",
+          "ownershipMessage": "e o cliente volta pra comprar",
+          "installMessage": "vou chamar agora",
+          "thanksMessage": "valeu 💛",
+          "ecProof": "Lojistas comprando todo mês",
+          "ecFeature1": "Giro|rápido",
+          "ecFeature2": "Margem|boa",
+          "ecFeature3": "Entrega|certa",
+          "ecCta": "Comenta QUERO"
+        },
+        "ai-chat-reveal": {
+          "botName": "Assistente",
+          "userMessage": "Qual ração premium vende mais em pet shop?",
+          "answer1": "As linhas Fórmula Natural, Origens e Magnus da Adimax têm saída rápida e cliente fiel.",
+          "answer2": "O cliente procura e volta para comprar.",
+          "answer3": "Para a sua loja:",
+          "bullet1": "Linha completa para cães e gatos",
+          "bullet2": "Preço de revenda com margem",
+          "bullet3": "Entrega com o representante",
+          "ecHeadline": "Prateleira cheia.|Venda certa.",
+          "ecSub": "Peça a tabela de revenda da Adimax.",
+          "ecCta": "Comenta QUERO",
+          "ecFooter": "EDUARDO · REPRESENTANTE ADIMAX"
+        },
+        "notes-reveal": {
+          "titleL1": "O que mudou",
+          "titleL2": "na minha loja.",
+          "noteLine1": "a ração parava na prateleira",
+          "noteLine2": "e o cliente ia embora",
+          "noteLine3": "procurando outra marca.",
+          "noteLine4": "aí peguei a linha da Adimax",
+          "noteLine5": "há um mês",
+          "noteLine6": "o estoque gira, e mais —",
+          "noteLine7": "o cliente volta pra comprar.",
+          "cardTop": "LOJA",
+          "cardMid": "QUE",
+          "cardBottom": "VENDE",
+          "check1Label": "GIRO",
+          "check1Value": "RÁPIDO",
+          "check2Label": "MARGEM",
+          "check2Value": "BOA",
+          "check3Label": "CLIENTE",
+          "check3Value": "FIEL",
+          "brandDomain": "Comenta QUERO"
+        }
+      }
+    },
+    {
+      "id": "quatree",
+      "nome": "Quatree Dog · Ericsson",
+      "banco": "Quatree",
+      "voz": "Ração Quatree com preço que cabe no bolso e qualidade que o seu pet merece. Comenta QUERO que eu te mando o preço.",
+      "todos": {
+        "corFundo": "#e8590c",
+        "corDestaque": "#ffd43b",
+        "botao": "Comenta QUERO",
+        "rodape": "PEÇA O PREÇO NO DIRECT"
+      },
+      "modelos": {
+        "vitrine-da-linha": {
+          "titulo1": "QUATREE",
+          "titulo2": "Linha completa",
+          "final1": "Tem Quatree pra todo pet",
+          "final2": "Peça o preço no direct"
+        },
+        "produto-destaque": {
+          "etiqueta": "OFERTA",
+          "selo": "Qualidade Quatree",
+          "vantagem1": "Pet forte e saudável",
+          "vantagem2": "Pelo bonito",
+          "vantagem3": "Preço que cabe no bolso"
+        },
+        "notification-cascade": {
+          "notifTitle": "Novo pedido",
+          "message1": "Tem Quatree Supreme?",
+          "message2": "Quanto tá o saco de 15 kg?",
+          "message3": "Quero pro meu filhote.",
+          "message4": "Faz entrega hoje?",
+          "appName": "Quatree Dog",
+          "headlineTop": "SEU PET",
+          "headlineAccent": "BEM ALIMENTADO",
+          "footerText": "Comenta QUERO"
+        }
+      }
+    },
+    {
+      "id": "flowarts",
+      "nome": "Flow Arts / Nexus",
+      "banco": "",
+      "voz": "Seu Instagram postando sozinho todo dia, e o cliente chamando no direct. Comenta QUERO.",
+      "todos": {
+        "corFundo": "#0b1934",
+        "corDestaque": "#4dabf7",
+        "botao": "Comenta QUERO",
+        "rodape": "CHAMA NO DIRECT"
+      },
+      "modelos": {}
+    }
+  ]
+}
