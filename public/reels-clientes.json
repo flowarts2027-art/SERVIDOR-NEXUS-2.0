@@ -1,0 +1,402 @@
+{
+  "nota": "Perfis de cliente do Editor de Reels (Rodrigo, 10/12/2026). 'banco' = marca no public/banco/indice.json. 'todos' vale para todo modelo que tiver o campo; o modelo pode trocar. Textos são só o ponto de partida: o Rodrigo edita na tela.",
+  "clientes": [
+    {
+      "id": "geral",
+      "nome": "Sem cliente (geral)",
+      "banco": "",
+      "todos": {},
+      "modelos": {},
+      "nexus": ""
+    },
+    {
+      "id": "adimax",
+      "nome": "Adimax · Eduardo (revenda)",
+      "banco": "Adimax",
+      "voz": "Chegou linha nova da Adimax para a sua loja. Fórmula Natural, Origens e Magnus com preço de revenda. Comenta QUERO que eu te mando a tabela.",
+      "todos": {
+        "corFundo": "#0a4a5c",
+        "corDestaque": "#f2b705",
+        "botao": "Comenta QUERO",
+        "rodape": "EDUARDO · REPRESENTANTE ADIMAX"
+      },
+      "modelos": {
+        "vitrine-da-linha": {
+          "titulo1": "ADIMAX",
+          "titulo2": "Linha completa",
+          "final1": "A linha inteira na sua loja",
+          "final2": "Peça a tabela de revenda"
+        },
+        "produto-destaque": {
+          "etiqueta": "PARA SUA LOJA",
+          "selo": "Super Premium",
+          "vantagem1": "Giro rápido na prateleira",
+          "vantagem2": "Margem boa para o lojista",
+          "vantagem3": "Marca que o cliente procura",
+          "rodape": "PEÇA A TABELA DE REVENDA"
+        },
+        "notification-cascade": {
+          "notifTitle": "Novo pedido",
+          "message1": "Chegou Fresh Meat? Quero 10 sacos.",
+          "message2": "Me manda a tabela de revenda.",
+          "message3": "Meus clientes pediram Origens.",
+          "message4": "Quando vem a próxima entrega?",
+          "appName": "Sua loja",
+          "headlineTop": "SUA LOJA",
+          "headlineAccent": "VENDENDO MAIS",
+          "footerText": "Comenta QUERO"
+        },
+        "share-sheet-carousel": {
+          "shareTitle": "Compartilhar",
+          "senderName": "Eduardo · Adimax",
+          "itemLabel": "a linha nova",
+          "stripText": "TABELA DE REVENDA NO DIRECT · COMENTA QUERO"
+        },
+        "message-thread-reveal": {
+          "contactName": "Lojista",
+          "questionMessage": "sua loja tá vendendo muito ração premium?",
+          "teaserMessage": "olha a linha que eu peguei 👀",
+          "cardTitle": "Adimax · Fórmula Natural",
+          "cardDomain": "tabela de revenda",
+          "reactionMessage": "QUERO PRA MINHA LOJA",
+          "reactionEmoji": "🐶🐱",
+          "benefitMessage": "sai rápido da prateleira",
+          "discoveryMessage": "com quem vc comprou",
+          "sourceMessage": "com o Eduardo, representante",
+          "workflowMessage": "ele entrega e passa a tabela",
+          "ownershipMessage": "e o cliente volta pra comprar",
+          "installMessage": "vou chamar agora",
+          "thanksMessage": "valeu 💛",
+          "ecProof": "Lojistas comprando todo mês",
+          "ecFeature1": "Giro|rápido",
+          "ecFeature2": "Margem|boa",
+          "ecFeature3": "Entrega|certa",
+          "ecCta": "Comenta QUERO"
+        },
+        "ai-chat-reveal": {
+          "botName": "Assistente",
+          "userMessage": "Qual ração premium vende mais em pet shop?",
+          "answer1": "As linhas Fórmula Natural, Origens e Magnus da Adimax têm saída rápida e cliente fiel.",
+          "answer2": "O cliente procura e volta para comprar.",
+          "answer3": "Para a sua loja:",
+          "bullet1": "Linha completa para cães e gatos",
+          "bullet2": "Preço de revenda com margem",
+          "bullet3": "Entrega com o representante",
+          "ecHeadline": "Prateleira cheia.|Venda certa.",
+          "ecSub": "Peça a tabela de revenda da Adimax.",
+          "ecCta": "Comenta QUERO",
+          "ecFooter": "EDUARDO · REPRESENTANTE ADIMAX"
+        },
+        "notes-reveal": {
+          "titleL1": "O que mudou",
+          "titleL2": "na minha loja.",
+          "noteLine1": "a ração parava na prateleira",
+          "noteLine2": "e o cliente ia embora",
+          "noteLine3": "procurando outra marca.",
+          "noteLine4": "aí peguei a linha da Adimax",
+          "noteLine5": "há um mês",
+          "noteLine6": "o estoque gira, e mais —",
+          "noteLine7": "o cliente volta pra comprar.",
+          "cardTop": "LOJA",
+          "cardMid": "QUE",
+          "cardBottom": "VENDE",
+          "check1Label": "GIRO",
+          "check1Value": "RÁPIDO",
+          "check2Label": "MARGEM",
+          "check2Value": "BOA",
+          "check3Label": "CLIENTE",
+          "check3Value": "FIEL",
+          "brandDomain": "Comenta QUERO"
+        }
+      },
+      "paleta": [
+        [
+          "#0a4a5c",
+          "#f2b705"
+        ],
+        [
+          "#5b2a86",
+          "#ffb703"
+        ],
+        [
+          "#0b2545",
+          "#e0a800"
+        ],
+        [
+          "#1b4332",
+          "#ffd166"
+        ],
+        [
+          "#7a1f2b",
+          "#ffd166"
+        ],
+        [
+          "#102a43",
+          "#4dd4ac"
+        ]
+      ],
+      "vozes": [
+        "Chegou {linha} para a sua loja. Linha completa para {especie}, com preço de revenda. Comenta QUERO que eu te mando a tabela.",
+        "Lojista, o seu cliente procura {linha}. Tenha a linha completa na prateleira. Comenta QUERO e receba a tabela de revenda.",
+        "{linha} da Adimax: qualidade que o tutor conhece e margem boa para a sua loja. Comenta QUERO.",
+        "Sua loja com {linha} vende mais. Peça a tabela de revenda com o Eduardo. Comenta QUERO."
+      ],
+      "variacoes": {
+        "vitrine-da-linha": {
+          "titulo1": [
+            "ADIMAX",
+            "PARA SUA LOJA",
+            "LINHA COMPLETA",
+            "REVENDA ADIMAX"
+          ],
+          "titulo2": [
+            "Linha {linha}",
+            "{linha} para {especie}",
+            "Toda a linha {linha}",
+            "{linha} na sua loja"
+          ],
+          "final1": [
+            "A linha inteira na sua loja",
+            "Prateleira cheia de {linha}",
+            "Tem {linha} pra todo pet",
+            "Seu cliente procura {linha}"
+          ],
+          "final2": [
+            "Peça a tabela de revenda",
+            "Fale com o representante",
+            "Entrega na sua loja",
+            "Preço especial para lojistas"
+          ]
+        },
+        "produto-destaque": {
+          "etiqueta": [
+            "PARA SUA LOJA",
+            "MAIS VENDIDO",
+            "NOVIDADE",
+            "DESTAQUE DA SEMANA",
+            "LINHA {LINHA}"
+          ],
+          "selo": [
+            "Super Premium",
+            "Premium Especial",
+            "Campeão de vendas",
+            "Giro rápido"
+          ],
+          "vantagem1": [
+            "Giro rápido na prateleira",
+            "Cliente que volta para comprar",
+            "Marca que o tutor procura"
+          ],
+          "vantagem2": [
+            "Margem boa para o lojista",
+            "Preço de revenda competitivo",
+            "Reposição rápida"
+          ],
+          "vantagem3": [
+            "Entrega com o representante",
+            "Linha completa para {especie}",
+            "Material de divulgação"
+          ],
+          "rodape": [
+            "PEÇA A TABELA DE REVENDA",
+            "FALE COM O EDUARDO",
+            "ENTREGA NA SUA LOJA"
+          ]
+        },
+        "notification-cascade": {
+          "message1": [
+            "Chegou {linha}? Quero 10 sacos.",
+            "Tem {linha} pra pronta entrega?",
+            "Me manda a tabela da {linha}."
+          ],
+          "message2": [
+            "Me manda a tabela de revenda.",
+            "Qual o prazo de entrega?",
+            "Quero repor o estoque."
+          ],
+          "message3": [
+            "Meus clientes pediram {linha}.",
+            "Acabou o estoque de novo!",
+            "Vendeu tudo essa semana."
+          ],
+          "message4": [
+            "Quando vem a próxima entrega?",
+            "Pode mandar o pedido.",
+            "Fecha mais 20 sacos?"
+          ],
+          "headlineTop": [
+            "SUA LOJA",
+            "PRATELEIRA",
+            "SEU ESTOQUE"
+          ],
+          "headlineAccent": [
+            "VENDENDO MAIS",
+            "GIRANDO",
+            "SEMPRE CHEIO"
+          ]
+        },
+        "share-sheet-carousel": {
+          "itemLabel": [
+            "a linha {linha}",
+            "as novidades da {linha}",
+            "a tabela da {linha}"
+          ],
+          "stripText": [
+            "TABELA DE REVENDA NO DIRECT · COMENTA QUERO",
+            "LINHA {LINHA} PARA SUA LOJA · CHAMA NO DIRECT",
+            "PEÇA JÁ · COMENTA QUERO"
+          ]
+        },
+        "message-thread-reveal": {
+          "questionMessage": [
+            "sua loja tá vendendo muito ração premium?",
+            "como vc tá vendendo tanta {linha}??",
+            "onde vc compra a {linha}?"
+          ],
+          "cardTitle": [
+            "Adimax · {linha}",
+            "Linha {linha}",
+            "{linha} para revenda"
+          ],
+          "reactionMessage": [
+            "QUERO PRA MINHA LOJA",
+            "PRECISO DISSO",
+            "ME PASSA O CONTATO"
+          ]
+        },
+        "ai-chat-reveal": {
+          "userMessage": [
+            "Qual ração premium vende mais em pet shop?",
+            "Como aumentar a venda de ração na minha loja?",
+            "Vale a pena ter {linha} na loja?"
+          ],
+          "ecHeadline": [
+            "Prateleira cheia.|Venda certa.",
+            "{linha} na loja.|Cliente de volta.",
+            "Marca forte.|Giro rápido."
+          ]
+        },
+        "notes-reveal": {
+          "titleL1": [
+            "O que mudou",
+            "O segredo",
+            "O que aprendi"
+          ],
+          "titleL2": [
+            "na minha loja.",
+            "do meu pet shop.",
+            "vendendo ração."
+          ],
+          "noteLine4": [
+            "aí peguei a linha {linha}",
+            "aí coloquei {linha} na prateleira",
+            "aí falei com o representante"
+          ]
+        }
+      },
+      "nexus": "adimax-eduardo-soares"
+    },
+    {
+      "id": "quatree",
+      "nome": "Quatree Dog · Ericsson",
+      "banco": "Quatree",
+      "voz": "Ração Quatree com preço que cabe no bolso e qualidade que o seu pet merece. Comenta QUERO que eu te mando o preço.",
+      "todos": {
+        "corFundo": "#e8590c",
+        "corDestaque": "#ffd43b",
+        "botao": "Comenta QUERO",
+        "rodape": "PEÇA O PREÇO NO DIRECT"
+      },
+      "modelos": {
+        "vitrine-da-linha": {
+          "titulo1": "QUATREE",
+          "titulo2": "Linha completa",
+          "final1": "Tem Quatree pra todo pet",
+          "final2": "Peça o preço no direct"
+        },
+        "produto-destaque": {
+          "etiqueta": "OFERTA",
+          "selo": "Qualidade Quatree",
+          "vantagem1": "Pet forte e saudável",
+          "vantagem2": "Pelo bonito",
+          "vantagem3": "Preço que cabe no bolso"
+        },
+        "notification-cascade": {
+          "notifTitle": "Novo pedido",
+          "message1": "Tem Quatree Supreme?",
+          "message2": "Quanto tá o saco de 15 kg?",
+          "message3": "Quero pro meu filhote.",
+          "message4": "Faz entrega hoje?",
+          "appName": "Quatree Dog",
+          "headlineTop": "SEU PET",
+          "headlineAccent": "BEM ALIMENTADO",
+          "footerText": "Comenta QUERO"
+        }
+      },
+      "paleta": [
+        [
+          "#e8590c",
+          "#ffd43b"
+        ],
+        [
+          "#d9480f",
+          "#fff3bf"
+        ],
+        [
+          "#0b7285",
+          "#ffa94d"
+        ],
+        [
+          "#5f3dc4",
+          "#ffd43b"
+        ]
+      ],
+      "vozes": [
+        "Ração {linha} com qualidade que o seu pet merece. Comenta QUERO que eu te mando o preço.",
+        "Seu pet bem alimentado com {linha}. Comenta QUERO e peça o seu."
+      ],
+      "variacoes": {
+        "vitrine-da-linha": {
+          "titulo2": [
+            "Linha {linha}",
+            "{linha} para {especie}"
+          ],
+          "final1": [
+            "Tem {linha} pra todo pet",
+            "Seu pet merece {linha}"
+          ]
+        },
+        "produto-destaque": {
+          "etiqueta": [
+            "OFERTA",
+            "MAIS VENDIDO",
+            "NOVIDADE"
+          ],
+          "vantagem1": [
+            "Pet forte e saudável",
+            "Mais energia no dia a dia"
+          ],
+          "vantagem3": [
+            "Preço que cabe no bolso",
+            "Entrega rápida"
+          ]
+        }
+      },
+      "nexus": "grupo:quatree-dog"
+    },
+    {
+      "id": "flowarts",
+      "nome": "Flow Arts / Nexus",
+      "banco": "",
+      "voz": "Seu Instagram postando sozinho todo dia, e o cliente chamando no direct. Comenta QUERO.",
+      "todos": {
+        "corFundo": "#0b1934",
+        "corDestaque": "#4dabf7",
+        "botao": "Comenta QUERO",
+        "rodape": "CHAMA NO DIRECT"
+      },
+      "modelos": {},
+      "nexus": "primeiro-teste"
+    }
+  ]
+}

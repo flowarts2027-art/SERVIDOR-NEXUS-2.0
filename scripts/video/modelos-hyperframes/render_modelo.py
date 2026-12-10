@@ -64,6 +64,10 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
                                new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 15000); })))""")
         if not await page.evaluate(SEEK_JS, 0):
             sys.exit("timeline do modelo não carregou (GSAP faltando?)")
+        # modelo com duração que muda (ex.: Vitrine com mais ou menos embalagens) avisa o tempo certo
+        real = await page.evaluate("window.__duracaoReal || 0")
+        if real and 3 <= float(real) <= 90:
+            dur = float(real)
         total = int(round(dur * fps))
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps),
                                "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",

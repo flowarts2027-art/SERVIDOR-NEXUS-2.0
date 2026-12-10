@@ -2,6 +2,8 @@
 // vídeo montado de graça no GitHub (workflow reels-editor-render.yml) e devolvido ao Nexus.
 // Não publica nada: o vídeo fica para baixar no Master.
 import { REELS_MODELOS } from "./reels-catalog.js";
+import { masterUpload, nextCaption } from "./master-upload.js";
+import { getClient } from "./clients.js";
 
 const NS = "reels-editor";
 const MAX_JOBS = 60;
@@ -161,7 +163,8 @@ export function jobsView(jobs, now = Date.now()) {
       id: j.id, modelo: j.modelo, titulo: j.titulo, criadoEm: j.criadoEm,
       status: parado ? "erro" : j.status,
       erro: parado ? "O GitHub não devolveu o vídeo em 30 minutos." : (j.erro || ""),
-      videoUrl: j.videoUrl || ""
+      videoUrl: j.videoUrl || "", capaUrl: j.capaUrl || "", cliente: j.cliente || "", chamada: j.chamada || "",
+      enviadoPara: j.enviadoPara || "", enviadoEm: j.enviadoEm || ""
     };
   });
 }
@@ -218,7 +221,10 @@ async function gerar(request, env) {
   const id = new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + crypto.randomUUID().slice(0, 8);
   const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
   const jobs = await lerJobs(env);
-  jobs.push({ id, modelo: modelo.id, titulo: modelo.titulo, criadoEm: new Date().toISOString(), status: "gerando", comMusica: Boolean(musica), comVoz: Boolean(voz), token });
+  const cliente = /^[a-z0-9:-]{2,60}$/.test(String(body?.cliente || "")) ? String(body.cliente) : "";
+  const chamada = String(campos.titulo2 || campos.titulo || campos.headlineTop || campos.titleL1 || "").slice(0, 80);
+  jobs.push({ id, modelo: modelo.id, titulo: modelo.titulo, criadoEm: new Date().toISOString(), status: "gerando",
+    comMusica: Boolean(musica), comVoz: Boolean(voz), cliente, chamada, token });
   await gravarJobs(env, jobs);
 
   const [owner, name] = String(env.GITHUB_INGEST_REPOSITORY || "flowarts2027-art/SERVIDOR-NEXUS-2.0").trim().split("/");
@@ -251,12 +257,51 @@ async function marcar(env, id, patch) {
   return j;
 }
 
+// Manda o Reels pronto para o painel do cliente: mesmo caminho do envio do Master (espera a aprovação do
+// cliente, que escolhe o dia) e legenda pronta do nicho, com a chamada do vídeo na primeira linha.
+async function enviarAoCliente(request, env) {
+  const body = await request.json().catch(() => ({}));
+  const jobs = await lerJobs(env);
+  const job = jobs.find(j => j.id === String(body?.id || ""));
+  if (!job || job.status !== "pronto") return json({ error: "video_nao_pronto", message: "Esse vídeo ainda não está pronto." }, 400);
+  const clientId = String(body?.clientId || job.cliente || "").trim();
+  if (!/^[a-z0-9:-]{2,60}$/.test(clientId)) return json({ error: "cliente_invalido", message: "Escolha o cliente." }, 400);
+  if (!env.MEDIA) return json({ error: "r2_unavailable" }, 503);
+  const video = await env.MEDIA.get("posts/reels-editor/videos/" + job.id + ".mp4");
+  const capa = await env.MEDIA.get("posts/reels-editor/videos/" + job.id + ".jpg");
+  if (!video || !capa) return json({ error: "sem_capa", message: "Este vídeo é de antes da capa automática. Gere de novo para enviar." }, 400);
+  const form = new FormData();
+  form.set("clientId", clientId);
+  form.set("type", "reel");
+  form.set("when", "client");
+  form.set("approval", "cliente");
+  form.set("video", new File([await video.arrayBuffer()], "reel.mp4", { type: "video/mp4" }));
+  form.set("cover", new File([await capa.arrayBuffer()], "capa.jpg", { type: "image/jpeg" }));
+  const legenda = String(body?.legenda || "").trim().slice(0, 2000);
+  if (legenda) form.set("caption", legenda);
+  try {
+    // sem legenda escrita: o Nexus usa a legenda pronta do nicho do cliente (nextCaption) e põe o código de pedido
+    if (!legenda && job.chamada) {
+      const client = clientId.startsWith("grupo:") ? null : await getClient(env, clientId).catch(() => null);
+      if (client) form.set("caption", job.chamada + "\n\n" + await nextCaption(env, client, "reel"));
+    }
+    const r = await masterUpload(env, form);
+    job.enviadoPara = clientId; job.enviadoEm = new Date().toISOString();
+    await gravarJobs(env, jobs);
+    return json({ ok: true, enviado: r?.id || r?.post?.id || true });
+  } catch (e) {
+    const msg = { client_invalid: "Esse cliente não existe no Nexus.", client_inactive: "Esse cliente está pausado." }[e?.message] || "Não deu para enviar (" + (e?.message || "erro") + ").";
+    return json({ error: "envio_falhou", message: msg }, 400);
+  }
+}
+
 // Rotas do Master (a sessão já foi conferida em index.js).
 export async function handleReelsEditorMaster(request, env, url) {
   if (!url.pathname.startsWith("/api/master/reels-editor")) return null;
   const rota = url.pathname.slice("/api/master/reels-editor".length);
   if (rota === "/modelos" && request.method === "GET") return json({ ok: true, modelos: REELS_MODELOS, musicas: REELS_MUSICAS, vozes: REELS_VOZES });
   if (rota === "/voz" && request.method === "POST") return gerarVoz(request, env);
+  if (rota === "/enviar" && request.method === "POST") return enviarAoCliente(request, env);
   if (rota === "/imagem" && request.method === "POST") return salvarImagem(request, env);
   if (rota === "/audio" && request.method === "POST") return salvarAudio(request, env);
   if (rota === "/gerar" && request.method === "POST") return gerar(request, env);
@@ -279,6 +324,15 @@ export async function handleReelsEditorCallback(request, env, url) {
     return json({ ok: true });
   }
   if (!env.MEDIA || !request.body) return json({ error: "r2_unavailable" }, 503);
+  if (request.headers.get("x-nexus-capa")) {  // capa (foto do vídeo) chega antes do vídeo; o token continua valendo
+    const t = Number(request.headers.get("content-length") || 0);
+    if (!t || t > 5 * 1024 * 1024) return json({ error: "invalid_cover_size" }, 400);
+    const kc = "posts/reels-editor/videos/" + id + ".jpg";
+    await env.MEDIA.put(kc, request.body, { httpMetadata: { contentType: "image/jpeg", cacheControl: "public, max-age=31536000, immutable" } });
+    job.capaUrl = publicBase(env) + "/media/" + kc;
+    await gravarJobs(env, jobs);
+    return json({ ok: true }, 201);
+  }
   const tamanho = Number(request.headers.get("content-length") || 0);
   if (!tamanho || tamanho > 60 * 1024 * 1024) return json({ error: "invalid_video_size" }, 400);
   const key = "posts/reels-editor/videos/" + id + ".mp4";

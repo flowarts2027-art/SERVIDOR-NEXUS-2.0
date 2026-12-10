@@ -15,6 +15,9 @@
       radial-gradient(ellipse 70% 38% at 50% 52%, rgba(255,255,255,.30), transparent 70%),
       radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0,0,0,.55), transparent 70%),
       linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.35)); }
+    .vl-pet { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    #vl-pet-sombra { position: absolute; inset: 0; display: none;
+      background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.2) 28%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.8) 100%); }
     #vl-chao { position: absolute; left: 90px; right: 90px; top: 1250px; height: 120px; border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(0,0,0,.45), transparent 70%); filter: blur(6px); }
     #vl-topo { position: absolute; top: 150px; left: 60px; right: 60px; text-align: center; }
@@ -38,7 +41,28 @@
   </style>
 </head>
 <body>
-  <div id="vl-root" data-composition-id="vitrine-da-linha" data-width="1080" data-height="1920" data-duration="13">
+  <div id="vl-root" data-composition-id="vitrine-da-linha" data-width="1080" data-height="1920" data-duration="30">
+    <img class="vl-pet" data-var-src="pet1" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet2" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet3" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet4" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet5" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet6" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet7" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet8" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet9" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet10" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet11" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet12" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet13" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet14" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet15" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet16" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet17" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet18" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet19" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet20" src="" alt="" />
+    <div id="vl-pet-sombra"></div>
     <div id="vl-luz"></div>
     <div id="vl-chao"></div>
     <div id="vl-topo"><div id="vl-t1">LINHA COMPLETA</div><div id="vl-t2">Sua marca de ração</div></div>
@@ -49,6 +73,20 @@
       <div class="vl-item"><img data-var-src="imagem4" src="assets/exemplo-4.png" alt="" /></div>
       <div class="vl-item"><img data-var-src="imagem5" src="assets/exemplo-5.png" alt="" /></div>
       <div class="vl-item"><img data-var-src="imagem6" src="assets/exemplo-6.png" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem7" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem8" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem9" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem10" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem11" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem12" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem13" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem14" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem15" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem16" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem17" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem18" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem19" src="" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem20" src="" alt="" /></div>
     </div>
     <div id="vl-nome"></div>
     <div id="vl-fim">
@@ -74,49 +112,73 @@
       document.getElementById("vl-f2").textContent = txt("final2", "Peça a tabela completa");
       document.getElementById("vl-botao").textContent = txt("botao", "Comenta QUERO");
       document.getElementById("vl-rodape").textContent = txt("rodape", "CHAMA NO DIRECT");
-      const NOMES = [1, 2, 3, 4, 5, 6].map(n => txt("nome" + n, ""));
-      const itens = [...document.querySelectorAll(".vl-item")].map((el, i) => ({ el, img: el.querySelector("img"), nome: NOMES[i] }));
-      const ativos = () => itens.filter(it => it.img.style.display !== "none");
+      const NOMES = Array.from({ length: 20 }, (_, i) => txt("nome" + (i + 1), ""));
+      const pets = [...document.querySelectorAll(".vl-pet")];
+      const itens = [...document.querySelectorAll(".vl-item")].map((el, i) => ({ el, img: el.querySelector("img"), nome: NOMES[i], pet: pets[i] }));
+      const temFoto = im => im && im.style.display !== "none" && im.getAttribute("src");
+      const ativos = () => itens.filter(it => it.img.style.display !== "none" && it.img.getAttribute("src"));
       const nomeEl = document.getElementById("vl-nome");
       const estado = { giro: 0 };  // giro em "posições": 1 = um produto para o lado
 
       function desenhar() {
         const lista = ativos();
         const n = Math.max(1, lista.length);
-        let frente = null, melhor = -2;
-        itens.forEach(it => { if (it.img.style.display === "none") it.el.style.opacity = 0; });
+        let frente = null, melhor = -99;
+        itens.forEach(it => { it.el.style.opacity = 0; });
         lista.forEach((it, i) => {
-          const a = ((i - estado.giro) / n) * Math.PI * 2;
-          const x = Math.sin(a) * 360, z = Math.cos(a);          // z: 1 na frente, -1 atrás
-          const escala = 0.46 + 0.54 * ((z + 1) / 2);
-          const y = -40 * (1 - (z + 1) / 2);
-          it.el.style.transform = `translate(${x}px, ${y}px) scale(${escala}) rotateY(${-Math.sin(a) * 18}deg)`;
-          it.el.style.zIndex = String(Math.round((z + 1) * 50));
-          it.el.style.opacity = String(Math.max(0.25, 0.35 + 0.65 * ((z + 1) / 2)) * estado.alfa);
-          it.el.style.filter = `brightness(${0.6 + 0.4 * ((z + 1) / 2)})`;
-          if (z > melhor) { melhor = z; frente = it; }
+          // fila: d = distância até a frente (com volta), 0 = na frente
+          let d = ((i - estado.giro) % n + n) % n; if (d > n / 2) d -= n;
+          const ad = Math.abs(d);
+          if (ad > 2.2) { it.el.style.opacity = 0; return; }
+          const x = Math.sign(d) * (ad < 1 ? ad * 330 : 330 + (ad - 1) * 190);
+          const escala = ad < 1 ? 1 - 0.42 * ad : 0.58 - 0.16 * (ad - 1);
+          it.el.style.transform = `translate(${x}px, ${-30 * Math.min(ad, 1)}px) scale(${escala}) rotateY(${-d * 14}deg)`;
+          it.el.style.zIndex = String(100 - Math.round(ad * 20));
+          it.el.style.opacity = String(Math.max(0, Math.min(1, 1.1 - 0.38 * ad)) * estado.alfa);
+          it.el.style.filter = `brightness(${1 - 0.22 * Math.min(ad, 1.5)})`;
+          if (-ad > melhor) { melhor = -ad; frente = it; }
         });
+        let algumPet = false;
+        lista.forEach((it, i) => {
+          let d = ((i - estado.giro) % n + n) % n; if (d > n / 2) d -= n;
+          const vis = temFoto(it.pet) ? Math.max(0, 1 - Math.abs(d)) * estado.alfa : 0;
+          if (it.pet) { it.pet.style.opacity = String(vis); it.pet.style.transform = `scale(${1.08 - 0.08 * (1 - Math.min(1, Math.abs(d)))})`; }
+          if (temFoto(it.pet)) algumPet = true;
+        });
+        document.getElementById("vl-pet-sombra").style.display = algumPet ? "block" : "none";
         nomeEl.textContent = frente ? frente.nome : "";
-        nomeEl.style.opacity = String(Math.max(0, (melhor - 0.92) / 0.08) * estado.alfa);
+        nomeEl.style.opacity = String(Math.max(0, 1 + melhor / 0.12) * estado.alfa);
       }
       estado.alfa = 0;
 
+      const PASSO = 1.3;
       const tl = gsap.timeline({ paused: true, onUpdate: desenhar });
-      tl.from("#vl-t1", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.1)
-        .from("#vl-t2", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3)
-        .to(estado, { alfa: 1, duration: 0.8, ease: "power2.out", onUpdate: desenhar }, 0.5);
-      // um produto por vez: gira, para, mostra o nome (6 paradas em ~8 s; com menos fotos, dá a volta e repete)
-      let t = 1.6;
-      for (let k = 1; k <= 6; k++) { tl.to(estado, { giro: k, duration: 0.75, ease: "power2.inOut", onUpdate: desenhar }, t); t += 1.3; }
-      tl.to(["#vl-topo", "#vl-palco", "#vl-nome", "#vl-chao"], { opacity: 0, duration: 0.5 }, 9.6)
-        .to("#vl-fim", { opacity: 1, duration: 0.6 }, 9.8)
-        .from("#vl-logo", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 10.0)
-        .from("#vl-f1", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 10.1)
-        .from("#vl-f2", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 10.3)
-        .from("#vl-botao", { scale: 0.6, opacity: 0, duration: 0.55, ease: "back.out(2.2)" }, 10.6)
-        .to("#vl-botao", { scale: 1.07, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 11.2)
-        .from("#vl-rodape", { opacity: 0, duration: 0.5 }, 11.0)
-        .set({}, {}, 13);
+      function montar() {
+        tl.clear();
+        const n = Math.max(1, ativos().length);
+        const fimFila = 1.6 + (n - 1) * PASSO + 1.4;      // a última fica um pouco mais na frente
+        const total = fimFila + 3.4;
+        window.__duracaoReal = Math.round(total * 100) / 100;
+        tl.from("#vl-t1", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.1)
+          .from("#vl-t2", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3)
+          .fromTo(estado, { alfa: 0 }, { alfa: 1, duration: 0.8, ease: "power2.out", onUpdate: desenhar }, 0.5);
+        for (let k = 1; k < n; k++) tl.fromTo(estado, { giro: k - 1 }, { giro: k, duration: 0.75, ease: "power2.inOut", onUpdate: desenhar, immediateRender: false }, 1.6 + (k - 1) * PASSO);
+        tl.to(estado, { alfa: 0, duration: 0.5, onUpdate: desenhar }, fimFila)
+          .to(["#vl-topo", "#vl-chao", "#vl-pet-sombra"], { opacity: 0, duration: 0.5 }, fimFila)
+          .to("#vl-fim", { opacity: 1, duration: 0.6 }, fimFila + 0.2)
+          .from("#vl-logo", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, fimFila + 0.4)
+          .from("#vl-f1", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, fimFila + 0.5)
+          .from("#vl-f2", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, fimFila + 0.7)
+          .from("#vl-botao", { scale: 0.6, opacity: 0, duration: 0.55, ease: "back.out(2.2)" }, fimFila + 1.0)
+          .to("#vl-botao", { scale: 1.07, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, fimFila + 1.6)
+          .from("#vl-rodape", { opacity: 0, duration: 0.5 }, fimFila + 1.4)
+          .set({}, {}, total);
+        estado.giro = 0;
+      }
+      // monta só no primeiro seek: o renderizador esconde as fotos vazias depois de abrir a página
+      const seekOriginal = tl.seek.bind(tl);
+      let montado = false;
+      tl.seek = (t, s) => { if (!montado) { montado = true; montar(); } return seekOriginal(t, s); };
       window.__timelines = window.__timelines || {};
       window.__timelines["vitrine-da-linha"] = tl;
       desenhar();

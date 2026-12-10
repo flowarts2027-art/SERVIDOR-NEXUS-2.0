@@ -270,3 +270,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - (10/12, 9h40) Rodrigo pediu tela escura no Master e manter só os 5 modelos do editor. Feito `public/tema.js` (botão no topo do Master, nas abas do editor e flutuante na Biblioteca); conferido em tela. Testes ok.
 - (10/12, 14h45) Rodrigo aprovou os testes ("muito bom") dos modelos Vitrine da linha e Produto em destaque, feitos com embalagens oficiais Fresh Meat. Modelos próprios no padrão HyperFrames, tipo de campo `cor` no catálogo, Worker e editor. Testes 1117/1117. Muse gerando embalagens 1152x2048 da Fórmula Natural (letras pequenas podem sair erradas; as oficiais do site são fiéis).
 - (10/12, 15h) Rodrigo mandou 2 zips do Muse (o 2º repetia o 1º) e pediu para subir. Criado o Banco de imagens no Editor de Reels com Adimax (Muse + oficiais). Próximo: Quatree Dog e mais imagens do Muse quando ele mandar.
+
+## 2026-12-10 — Editor de Reels: linha inteira, cliente, raça, gerador automático e envio ao cliente (Claude)
+- Vitrine da linha com até 20 embalagens e cão/gato atrás de cada uma; botão "Encher com a linha inteira"; seletor de cliente (Adimax, Quatree, Flow Arts) com textos do nicho; pet só entra se for da mesma raça da embalagem.
+- Aba "⚡ Gerar automático": escolhe linha + cães/gatos + quantidade e o Nexus monta vários Reels diferentes (modelo, embalagens, texto, cor, música).
+- Botão "Enviar para o painel do cliente" em cada vídeo pronto: usa o envio do Master (legenda pronta do nicho + chamada do vídeo; espera aprovação do cliente, que escolhe o dia). O GitHub agora devolve uma capa (.jpg) junto do vídeo; vídeos antigos sem capa pedem para gerar de novo.
+- Banco: +90 imagens Muse da Fórmula Natural, bordas cortadas, raças marcadas. Testes 1123/1123. Falta: fotos HD dos pets do Muse e imagens da Quatree.

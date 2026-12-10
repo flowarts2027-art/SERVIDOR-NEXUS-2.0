@@ -201,3 +201,60 @@ test("banco de imagens: índice aponta só para arquivos que existem, sem Qualid
     assert.match(b.arquivo, /^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp)$/);
   }
 });
+
+test("vitrine: até 20 embalagens com pet de cada uma; produto em destaque com foto do pet", () => {
+  const v = modeloPorId("vitrine-da-linha");
+  assert.equal(v.campos.filter(c => /^imagem\d+$/.test(c.id)).length, 20);
+  assert.equal(v.campos.filter(c => /^pet\d+$/.test(c.id)).length, 20);
+  assert.equal(v.duracaoVariavel, true);
+  const campos = montarCampos(v, { pet3: "/banco/adimax/origens/muse/select.jpg" }, BASE);
+  assert.equal(campos.pet1, "", "pet vazio fica escondido");
+  assert.equal(campos.pet3, BASE + "/banco/adimax/origens/muse/select.jpg");
+  assert.ok(modeloPorId("produto-destaque").campos.some(c => c.id === "fotoPet"));
+});
+
+test("banco: raças marcadas existem na lista de raças e perfis de cliente apontam para campos que existem", () => {
+  const D = JSON.parse(fs.readFileSync(new URL("../../public/banco/indice.json", import.meta.url), "utf8"));
+  for (const b of D.imagens) for (const r of b.raca || []) assert.ok(D.racas[r], r);
+  const C = JSON.parse(fs.readFileSync(new URL("../../public/reels-clientes.json", import.meta.url), "utf8"));
+  assert.ok(C.clientes.some(c => c.id === "adimax" && c.banco === "Adimax"));
+  for (const c of C.clientes) for (const [mid, campos] of Object.entries(c.modelos || {})) {
+    const m = modeloPorId(mid); assert.ok(m, mid);
+    for (const k of Object.keys(campos)) assert.ok(m.campos.some(x => x.id === k), mid + "." + k);
+  }
+});
+
+test("capa chega antes do vídeo sem gastar o token; enviar sem capa pede para gerar de novo", async (t) => {
+  const env = fakeEnv();
+  let enviado = null;
+  t.mock.method(globalThis, "fetch", async (url, init) => { enviado = JSON.parse(init.body); return new Response(null, { status: 204 }); });
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", { method: "POST",
+    body: JSON.stringify({ modelo: "produto-destaque", cliente: "adimax-eduardo-soares", campos: { titulo: "Linha Magnus" } }) });
+  const { id } = await r.json();
+  const token = enviado.client_payload.callback_token;
+  const h = { "x-nexus-job-id": id, "x-nexus-callback-token": token, "content-length": "3" };
+  const capa = await call(handleReelsEditorCallback, env, "/api/internal/reels-editor/upload", { method: "PUT", headers: { ...h, "x-nexus-capa": "1" }, body: "jpg" });
+  assert.equal(capa.status, 201);
+  assert.ok(env._media.has("posts/reels-editor/videos/" + id + ".jpg"));
+  const lista = await (await call(handleReelsEditorMaster, env, "/api/master/reels-editor/videos")).json();
+  assert.equal(lista.videos[0].cliente, "adimax-eduardo-soares");
+  assert.equal(lista.videos[0].chamada, "Linha Magnus");
+  // vídeo pronto, mas a capa some (vídeo antigo): envio recusa com mensagem clara
+  const vid = await call(handleReelsEditorCallback, env, "/api/internal/reels-editor/upload", { method: "PUT", headers: h, body: "mp4" });
+  assert.equal(vid.status, 201);
+  env.MEDIA.get = async key => (key.endsWith(".mp4") ? { arrayBuffer: async () => new ArrayBuffer(3) } : null);
+  const sem = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/enviar", { method: "POST", body: JSON.stringify({ id }) });
+  assert.equal(sem.status, 400);
+  assert.match((await sem.json()).message, /Gere de novo/);
+  const nao = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/enviar", { method: "POST", body: JSON.stringify({ id: "nao-existe" }) });
+  assert.equal(nao.status, 400);
+});
+
+test("variações de texto dos clientes só usam campos que existem no modelo", () => {
+  const C = JSON.parse(fs.readFileSync(new URL("../../public/reels-clientes.json", import.meta.url), "utf8"));
+  for (const c of C.clientes) for (const [mid, campos] of Object.entries(c.variacoes || {})) {
+    const m = modeloPorId(mid); assert.ok(m, mid);
+    for (const [k, ops] of Object.entries(campos)) { assert.ok(m.campos.some(x => x.id === k), mid + "." + k); assert.ok(ops.length >= 2, mid + "." + k); }
+  }
+  assert.equal(C.clientes.find(c => c.id === "adimax").nexus, "adimax-eduardo-soares");
+});
