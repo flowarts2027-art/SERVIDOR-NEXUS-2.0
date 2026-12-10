@@ -1,0 +1,22 @@
+name: Composição Quatree (ler o site)
+# Lê composição/vitaminas/destaques no site oficial e guarda na branch composicao-quatree-saida. Não publica nada.
+on:
+  push:
+    branches: [claude/composicao-quatree]
+    paths: ["scripts/banco-imagens/composicao_quatree.py", ".github/workflows/composicao-quatree.yml"]
+permissions:
+  contents: write
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ler o site
+        run: python scripts/banco-imagens/composicao_quatree.py
+      - name: Guardar
+        run: |
+          cd composicao && git init -q -b composicao-quatree-saida && git config user.name nexus-bot && git config user.email nexus-bot@users.noreply.github.com
+          git add -A && git commit -qm "composicao quatree ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" composicao-quatree-saida
