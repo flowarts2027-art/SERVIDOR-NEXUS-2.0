@@ -13,7 +13,9 @@ CAMPOS_EMB = re.compile(r"^(imagem\d{0,2}|fotoProduto|cardImage)$")
 
 
 def baixar(url):
-    with urllib.request.urlopen(url, timeout=60) as r:
+    # o Cloudflare recusa (403) download sem nome de navegador (10/12/2026)
+    pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) NexusReels/1.0"})
+    with urllib.request.urlopen(pedido, timeout=60) as r:
         return r.read()
 
 

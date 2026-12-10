@@ -562,7 +562,10 @@
       partes.push("A " + nome + " é feita com " + (lista.length > 1 ? lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1] : lista[0]) + ".");
       ings.forEach(g => { const f = (BENEFICIOS[g.nome] || [])[1]; if (f) partes.push(f); });
     } else partes.push("A " + nome + " foi pensada para a nutrição completa do seu " + pet + ".");
-    const nut = [...new Set([...(c.nutrientes || []), ...nutrientesDe(emb)])];
+    // todos os nutrientes da composição (sem o corte de 4 da molécula), para a fala bater com a molécula do vídeo
+    const txtComp = String(c.composicao || "").toLowerCase();
+    const extrasComp = [["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]].filter(([, re]) => re.test(txtComp)).map(([n]) => n);
+    const nut = [...new Set([...(c.nutrientes || []), ...extrasComp])];
     const junta = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
     const falas = [];
     if (nut.some(n => /^[ÔO]mega/.test(n))) falas.push("ômega, que ajuda a deixar a pele e o pelo bonitos");
