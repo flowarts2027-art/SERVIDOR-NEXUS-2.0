@@ -19,7 +19,7 @@ jobs:
           if ! command -v ffmpeg >/dev/null; then pip install -q static-ffmpeg; FF=$(python -c "import static_ffmpeg.run as r; print(r.get_or_fetch_platform_executables_else_raise()[0])"); echo "$(dirname "$FF")" >> "$GITHUB_PATH"; export PATH="$(dirname "$FF"):$PATH"; fi
           pip install -q playwright==1.48.0 && (python -m playwright install --with-deps chromium || python -m playwright install chromium)
           mkdir -p /tmp/gsap && cd /tmp/gsap && npm pack -s gsap@3.14.2 && tar xzf gsap-3.14.2.tgz
-          git fetch -q --depth=1 origin banco-imagens-saida && git worktree add -q /tmp/banco FETCH_HEAD
+          cd "$GITHUB_WORKSPACE" && git fetch -q --depth=1 origin banco-imagens-saida && git worktree add -q /tmp/banco FETCH_HEAD
       - name: Renderizar
         run: |
           M=scripts/video/modelos-hyperframes; B=/tmp/banco/adimax/formula-natural/caes; mkdir -p saida
