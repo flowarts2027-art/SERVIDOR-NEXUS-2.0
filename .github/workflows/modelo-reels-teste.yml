@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Ferramentas
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && break; sleep 15; done; which ffmpeg
           pip install -q playwright==1.48.0
           python -m playwright install --with-deps chromium
           mkdir -p /tmp/gsap && cd /tmp/gsap && npm pack -s gsap@3.14.2 && tar xzf gsap-3.14.2.tgz
