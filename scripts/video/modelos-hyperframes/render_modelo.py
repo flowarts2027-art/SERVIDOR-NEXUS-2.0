@@ -1,0 +1,90 @@
+"""Renderiza um modelo do HyperFrames (pasta com <nome>.html + registry-item.json) em MP4 vertical.
+
+Uso:
+  python render_modelo.py PASTA_DO_MODELO textos.json saida.mp4 [--gsap caminho/gsap.min.js] [--fps 30] [--quadros pasta]
+
+- textos.json: {"idDoCampo": "valor", ...} com os campos de "variables" do registry-item.json.
+  Campo de imagem com "" esconde a imagem (ex.: sem logo).
+- O GSAP vem de um arquivo local (--gsap). No GitHub o workflow baixa pelo npm.
+- Faz o papel do runtime do HyperFrames: entrega os textos (window.__hyperframes.getVariables),
+  mostra/esconde cada cena pelo data-start/data-duration e avança a timeline quadro a quadro.
+Precisa: python com playwright (chromium) e ffmpeg.
+"""
+import argparse, asyncio, json, pathlib, subprocess, sys
+
+
+def ler_modelo(pasta):
+    item = json.loads((pasta / "registry-item.json").read_text(encoding="utf-8"))
+    html = next(f["path"] for f in item["files"] if f["path"].endswith(".html"))
+    return item, pasta / html
+
+
+SEEK_JS = """
+(t) => {
+  const root = document.querySelector('[data-composition-id]');
+  const id = root.getAttribute('data-composition-id');
+  const tl = (window.__timelines || {})[id];
+  if (tl) tl.seek(t, false);
+  document.querySelectorAll('[data-start][data-duration]').forEach(el => {
+    if (el === root) return;
+    const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+    el.style.visibility = (t >= s && t < s + d) ? 'visible' : 'hidden';
+  });
+  return !!tl;
+}
+"""
+
+
+async def renderizar(pasta, textos, saida, gsap, fps, quadros):
+    from playwright.async_api import async_playwright
+    item, html = ler_modelo(pasta)
+    w = (item.get("dimensions") or {}).get("width", 1080)
+    h = (item.get("dimensions") or {}).get("height", 1920)
+    dur = float(item.get("duration") or 10)
+    imagens = {v["id"] for v in item.get("variables", []) if v.get("type") == "image"}
+
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=["--no-sandbox"])
+        page = await b.new_page(viewport={"width": w, "height": h})
+        if gsap:
+            corpo = pathlib.Path(gsap).read_bytes()
+            await page.route("**/gsap*.js", lambda r: r.fulfill(body=corpo, content_type="application/javascript"))
+        await page.add_init_script(
+            "window.__hyperframes = {getVariables: () => (%s)};" % json.dumps(textos, ensure_ascii=False))
+        await page.goto(html.resolve().as_uri())
+        await page.evaluate("document.fonts.ready")
+        # imagens dos campos: valor "" esconde; caminho relativo vale a partir da pasta do modelo
+        for chave in imagens & set(textos):
+            val = textos[chave]
+            await page.evaluate(
+                """([k, v]) => document.querySelectorAll(`[data-var-src="${k}"]`).forEach(el => {
+                       if (!v) el.style.display = 'none'; else el.src = v; })""", [chave, val])
+        if not await page.evaluate(SEEK_JS, 0):
+            sys.exit("timeline do modelo não carregou (GSAP faltando?)")
+        total = int(round(dur * fps))
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps),
+                               "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                               "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", str(saida)],
+                              stdin=subprocess.PIPE)
+        if quadros:
+            pathlib.Path(quadros).mkdir(parents=True, exist_ok=True)
+        for i in range(total):
+            t = i / fps
+            await page.evaluate(SEEK_JS, t)
+            img = await page.screenshot(type="jpeg", quality=92)
+            ff.stdin.write(img)
+            if quadros and i % fps == 0:  # 1 quadro por segundo para conferir
+                (pathlib.Path(quadros) / f"q{i // fps:02d}.jpg").write_bytes(img)
+        ff.stdin.close()
+        ff.wait()
+        await b.close()
+    print(f"ok: {saida} ({total} quadros, {dur}s)")
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("pasta"); a.add_argument("textos"); a.add_argument("saida")
+    a.add_argument("--gsap"); a.add_argument("--fps", type=int, default=30); a.add_argument("--quadros")
+    x = a.parse_args()
+    textos = json.loads(pathlib.Path(x.textos).read_text(encoding="utf-8"))
+    asyncio.run(renderizar(pathlib.Path(x.pasta), textos, x.saida, x.gsap, x.fps, x.quadros))

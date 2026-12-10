@@ -1,0 +1,38 @@
+name: Modelo de Reels (teste HyperFrames)
+
+# Renderiza o modelo de teste e guarda o MP4 como artefato. Não publica nada e não mexe no Nexus.
+on:
+  push:
+    branches: [claude/modelo-reels-hyperframes]
+    paths: ["scripts/video/modelos-hyperframes/**", ".github/workflows/modelo-reels-teste.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ferramentas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q playwright==1.48.0
+          python -m playwright install --with-deps chromium
+          mkdir -p /tmp/gsap && cd /tmp/gsap && npm pack -s gsap@3.14.2 && tar xzf gsap-3.14.2.tgz
+      - name: Renderizar
+        run: |
+          M=scripts/video/modelos-hyperframes
+          mkdir -p saida
+          python $M/render_modelo.py $M/notification-cascade $M/notification-cascade/textos-teste.json \
+            saida/notification-cascade-teste.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js --quadros saida/quadros
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modelo-reels-teste
+          path: saida/
+          retention-days: 7
