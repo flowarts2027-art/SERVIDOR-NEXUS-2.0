@@ -116,6 +116,10 @@ export function montarCampos(modelo, entrada, base) {
   const prefixo = base + "/media/posts/reels-editor/img/";
   for (const c of modelo.campos) {
     const bruto = entrada && typeof entrada[c.id] === "string" ? entrada[c.id].trim() : "";
+    if (c.tipo === "cor") {
+      campos[c.id] = /^#[0-9a-f]{6}$/i.test(bruto) ? bruto.toLowerCase() : c.padrao;
+      continue;
+    }
     if (c.tipo === "texto") {
       const valor = (bruto || c.padrao || "").replace(/[\u0000-\u001f]/g, " ").slice(0, c.max || 120);
       campos[c.id] = valor;

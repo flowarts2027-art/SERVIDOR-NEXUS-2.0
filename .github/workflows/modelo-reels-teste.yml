@@ -1,0 +1,41 @@
+name: Modelo de Reels (teste temporário)
+on:
+  push:
+    branches: [claude/modelos-racao]
+    paths: ["scripts/video/modelos-hyperframes/**", ".github/workflows/modelo-reels-teste.yml"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ferramentas
+        run: |
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && break; sleep 15; done || true
+          if ! command -v ffmpeg >/dev/null; then pip install -q static-ffmpeg; FF=$(python -c "import static_ffmpeg.run as r; print(r.get_or_fetch_platform_executables_else_raise()[0])"); echo "$(dirname "$FF")" >> "$GITHUB_PATH"; export PATH="$(dirname "$FF"):$PATH"; fi
+          pip install -q playwright==1.48.0 && (python -m playwright install --with-deps chromium || python -m playwright install chromium)
+          mkdir -p /tmp/gsap && cd /tmp/gsap && npm pack -s gsap@3.14.2 && tar xzf gsap-3.14.2.tgz
+          git fetch -q --depth=1 origin banco-imagens-saida && git worktree add -q /tmp/banco FETCH_HEAD
+      - name: Renderizar
+        run: |
+          M=scripts/video/modelos-hyperframes; B=/tmp/banco/adimax/formula-natural/caes; mkdir -p saida
+          f() { echo "file://$B/$1"; }
+          cat > /tmp/v.json <<J
+          {"titulo1":"FÓRMULA NATURAL","titulo2":"Fresh Meat Cães","imagem1":"$(f formula-natural-fresh-meat-caes-filhotes-portes-mini-e-pequeno-2.png)","imagem2":"$(f formula-natural-fresh-meat-caes-adultos-portes-mini-e-pequeno-2.webp)","imagem3":"$(f formula-natural-fresh-meat-caes-adultos-porte-medio-2.webp)","imagem4":"$(f formula-natural-fresh-meat-caes-adultos-portes-grande-e-gigante-2.png)","imagem5":"$(f formula-natural-fresh-meat-caes-senior-portes-mini-e-pequeno.png)","imagem6":"","nome1":"Filhotes Mini e Pequeno","nome2":"Adultos Mini e Pequeno","nome3":"Adultos Porte Médio","nome4":"Adultos Grande e Gigante","nome5":"Sênior Mini e Pequeno","final1":"Tem Fresh Meat pra todo cão","final2":"Peça a tabela para sua loja","botao":"Comenta QUERO","rodape":"EDUARDO · REPRESENTANTE ADIMAX","logo":"","corFundo":"#0a4a5c","corDestaque":"#f2b705"}
+          J
+          cat > /tmp/p.json <<J
+          {"etiqueta":"LANÇAMENTO","titulo":"Fresh Meat Sênior Mini e Pequeno","imagem":"$(f formula-natural-fresh-meat-caes-senior-portes-mini-e-pequeno.png)","selo":"Super Premium","vantagem1":"Carne fresca de verdade","vantagem2":"Articulações protegidas","vantagem3":"Sem transgênicos","botao":"Comenta QUERO","rodape":"PEÇA PARA SUA LOJA","logo":"","corFundo":"#0a4a5c","corDestaque":"#f2b705"}
+          J
+          python $M/render_modelo.py $M/vitrine-da-linha /tmp/v.json saida/vitrine.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
+          python $M/render_modelo.py $M/produto-destaque /tmp/p.json saida/produto.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
+          echo '{"brandLogo":""}' > /tmp/e.json
+          python $M/render_modelo.py $M/vitrine-da-linha /tmp/e.json saida/vitrine-exemplo.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
+          python $M/render_modelo.py $M/produto-destaque /tmp/e.json saida/produto-exemplo.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
+      - name: Guardar
+        run: |
+          cd saida && git init -q -b modelo-reels-saida && git config user.name nexus-bot && git config user.email nexus-bot@users.noreply.github.com
+          git add -A && git commit -qm render && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" modelo-reels-saida

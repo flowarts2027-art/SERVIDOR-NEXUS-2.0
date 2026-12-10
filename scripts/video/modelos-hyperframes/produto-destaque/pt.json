@@ -1,0 +1,54 @@
+{
+ "titulo": "Produto em destaque",
+ "descricao": "A embalagem entra grande, um selo gira, aparecem 3 vantagens e fecha com o botão.",
+ "campos": {
+  "etiqueta": {
+   "rotulo": "Etiqueta de cima",
+   "padrao": "NOVIDADE"
+  },
+  "titulo": {
+   "rotulo": "Nome do produto",
+   "padrao": "Ração Premium Cães Adultos"
+  },
+  "imagem": {
+   "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
+   "padrao": null
+  },
+  "selo": {
+   "rotulo": "Selo redondo",
+   "padrao": "Super Premium"
+  },
+  "vantagem1": {
+   "rotulo": "Vantagem 1",
+   "padrao": "Carne de verdade"
+  },
+  "vantagem2": {
+   "rotulo": "Vantagem 2",
+   "padrao": "Sem corantes"
+  },
+  "vantagem3": {
+   "rotulo": "Vantagem 3",
+   "padrao": "Pelo bonito e brilhante"
+  },
+  "botao": {
+   "rotulo": "Botão",
+   "padrao": "Comenta QUERO"
+  },
+  "rodape": {
+   "rotulo": "Frase embaixo do botão",
+   "padrao": "PEÇA O SEU PELO DIRECT"
+  },
+  "logo": {
+   "rotulo": "Logo (opcional)",
+   "padrao": ""
+  },
+  "corFundo": {
+   "rotulo": "Cor do fundo",
+   "padrao": "#0d3b66"
+  },
+  "corDestaque": {
+   "rotulo": "Cor de destaque (botão e selo)",
+   "padrao": "#ffd166"
+  }
+ }
+}

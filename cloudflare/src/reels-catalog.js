@@ -502,6 +502,96 @@ export const REELS_MODELOS = Object.freeze([
   ]
  },
  {
+  "id": "produto-destaque",
+  "titulo": "Produto em destaque",
+  "descricao": "A embalagem entra grande, um selo gira, aparecem 3 vantagens e fecha com o botão.",
+  "duracao": 11.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "etiqueta",
+    "tipo": "texto",
+    "rotulo": "Etiqueta de cima",
+    "padrao": "NOVIDADE",
+    "max": 40
+   },
+   {
+    "id": "titulo",
+    "tipo": "texto",
+    "rotulo": "Nome do produto",
+    "padrao": "Ração Premium Cães Adultos",
+    "max": 52
+   },
+   {
+    "id": "imagem",
+    "tipo": "imagem",
+    "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
+    "padrao": null
+   },
+   {
+    "id": "selo",
+    "tipo": "texto",
+    "rotulo": "Selo redondo",
+    "padrao": "Super Premium",
+    "max": 40
+   },
+   {
+    "id": "vantagem1",
+    "tipo": "texto",
+    "rotulo": "Vantagem 1",
+    "padrao": "Carne de verdade",
+    "max": 40
+   },
+   {
+    "id": "vantagem2",
+    "tipo": "texto",
+    "rotulo": "Vantagem 2",
+    "padrao": "Sem corantes",
+    "max": 40
+   },
+   {
+    "id": "vantagem3",
+    "tipo": "texto",
+    "rotulo": "Vantagem 3",
+    "padrao": "Pelo bonito e brilhante",
+    "max": 46
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "rodape",
+    "tipo": "texto",
+    "rotulo": "Frase embaixo do botão",
+    "padrao": "PEÇA O SEU PELO DIRECT",
+    "max": 44
+   },
+   {
+    "id": "logo",
+    "tipo": "imagem",
+    "rotulo": "Logo (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "corFundo",
+    "tipo": "cor",
+    "rotulo": "Cor do fundo",
+    "padrao": "#0d3b66"
+   },
+   {
+    "id": "corDestaque",
+    "tipo": "cor",
+    "rotulo": "Cor de destaque (botão e selo)",
+    "padrao": "#ffd166"
+   }
+  ]
+ },
+ {
   "id": "share-sheet-carousel",
   "titulo": "Compartilhar com fotos",
   "descricao": "Uma janela de compartilhar sobe no celular e passa 4 fotos. Bom para mostrar produtos ou trabalhos.",
@@ -580,6 +670,154 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "imagem",
     "rotulo": "Logo na faixa (opcional)",
     "padrao": ""
+   }
+  ]
+ },
+ {
+  "id": "vitrine-da-linha",
+  "titulo": "Vitrine da linha",
+  "descricao": "Até 6 embalagens giram num anel em 3D, uma de cada vez na frente, com o nome. No fim, um cartão com botão.",
+  "duracao": 13.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "titulo1",
+    "tipo": "texto",
+    "rotulo": "Linha pequena de cima",
+    "padrao": "LINHA COMPLETA",
+    "max": 40
+   },
+   {
+    "id": "titulo2",
+    "tipo": "texto",
+    "rotulo": "Título grande",
+    "padrao": "Sua marca de ração",
+    "max": 40
+   },
+   {
+    "id": "imagem1",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 1",
+    "padrao": null
+   },
+   {
+    "id": "imagem2",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 2 (vazio: sai do giro)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem3",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 3 (vazio: sai do giro)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem4",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 4 (vazio: sai do giro)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem5",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 5 (vazio: sai do giro)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem6",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 6 (vazio: sai do giro)",
+    "padrao": ""
+   },
+   {
+    "id": "nome1",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 1",
+    "padrao": "Cães Filhotes",
+    "max": 40
+   },
+   {
+    "id": "nome2",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 2",
+    "padrao": "Cães Adultos",
+    "max": 40
+   },
+   {
+    "id": "nome3",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 3",
+    "padrao": "Cães Sênior",
+    "max": 40
+   },
+   {
+    "id": "nome4",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 4",
+    "padrao": "Gatos Filhotes",
+    "max": 40
+   },
+   {
+    "id": "nome5",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 5",
+    "padrao": "Gatos Castrados",
+    "max": 40
+   },
+   {
+    "id": "nome6",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 6",
+    "padrao": "Light",
+    "max": 40
+   },
+   {
+    "id": "final1",
+    "tipo": "texto",
+    "rotulo": "Final: título",
+    "padrao": "Tem pra todo pet",
+    "max": 40
+   },
+   {
+    "id": "final2",
+    "tipo": "texto",
+    "rotulo": "Final: frase",
+    "padrao": "Peça a tabela completa",
+    "max": 44
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "rodape",
+    "tipo": "texto",
+    "rotulo": "Rodapé",
+    "padrao": "CHAMA NO DIRECT",
+    "max": 40
+   },
+   {
+    "id": "logo",
+    "tipo": "imagem",
+    "rotulo": "Logo no final (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "corFundo",
+    "tipo": "cor",
+    "rotulo": "Cor do fundo",
+    "padrao": "#0b3d2e"
+   },
+   {
+    "id": "corDestaque",
+    "tipo": "cor",
+    "rotulo": "Cor de destaque (botão)",
+    "padrao": "#ffd166"
    }
   ]
  }

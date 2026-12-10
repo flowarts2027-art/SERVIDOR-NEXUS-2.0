@@ -1,0 +1,102 @@
+{
+  "name": "vitrine-da-linha",
+  "type": "hyperframes:block",
+  "description": "Até 6 embalagens girando num anel 3D; no fim, cartão com botão.",
+  "duration": 13,
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "files": [
+    {
+      "path": "vitrine-da-linha.html"
+    }
+  ],
+  "variables": [
+    {
+      "id": "titulo1",
+      "type": "string"
+    },
+    {
+      "id": "titulo2",
+      "type": "string"
+    },
+    {
+      "id": "imagem1",
+      "type": "image"
+    },
+    {
+      "id": "imagem2",
+      "type": "image"
+    },
+    {
+      "id": "imagem3",
+      "type": "image"
+    },
+    {
+      "id": "imagem4",
+      "type": "image"
+    },
+    {
+      "id": "imagem5",
+      "type": "image"
+    },
+    {
+      "id": "imagem6",
+      "type": "image"
+    },
+    {
+      "id": "nome1",
+      "type": "string"
+    },
+    {
+      "id": "nome2",
+      "type": "string"
+    },
+    {
+      "id": "nome3",
+      "type": "string"
+    },
+    {
+      "id": "nome4",
+      "type": "string"
+    },
+    {
+      "id": "nome5",
+      "type": "string"
+    },
+    {
+      "id": "nome6",
+      "type": "string"
+    },
+    {
+      "id": "final1",
+      "type": "string"
+    },
+    {
+      "id": "final2",
+      "type": "string"
+    },
+    {
+      "id": "botao",
+      "type": "string"
+    },
+    {
+      "id": "rodape",
+      "type": "string"
+    },
+    {
+      "id": "logo",
+      "type": "image"
+    },
+    {
+      "id": "corFundo",
+      "type": "color"
+    },
+    {
+      "id": "corDestaque",
+      "type": "color"
+    }
+  ],
+  "license": "Modelo próprio do Nexus (Flow Arts). Fonte Montserrat: OFL (assets/OFL-Montserrat.txt)."
+}
