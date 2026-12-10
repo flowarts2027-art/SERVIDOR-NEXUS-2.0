@@ -287,13 +287,14 @@
       const paraFinal = cliente.publico === "final" || (Boolean(cliente.final) && i % 8 === 7);
       const ordemLiberada = ordem.filter(id => liberado({ id }));
       const escolhaFinal = (cliente.publico === "final" || i % 16 === 7 || !liberado({ id: "produto-destaque" })) ? "ingredientes-da-racao" : "produto-destaque";
-      const m = modelos.find(x => x.id === (paraFinal && liberado({ id: escolhaFinal }) ? escolhaFinal
+      // só a Adimax (que tem o bloco "final") força o modelo do vídeo de cliente final; a Quatree alterna normal
+      const m = modelos.find(x => x.id === (paraFinal && cliente.final && liberado({ id: escolhaFinal }) ? escolhaFinal
         : (ordemLiberada.length ? ordemLiberada[i % ordemLiberada.length] : ordem[i % ordem.length])));
       if (!m) continue;
       const tem = id => m.campos.some(c => c.id === id);
       const campos = { ...(cliente.todos || {}), ...((cliente.modelos || {})[m.id] || {}) };
       for (const [k, op] of Object.entries((cliente.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
-      if (paraFinal) for (const [k, op] of Object.entries((cliente.final.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
+      if (paraFinal) for (const [k, op] of Object.entries((cliente.final?.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
       for (const k of Object.keys(campos)) { if (!tem(k)) delete campos[k]; else campos[k] = trocaTexto(campos[k], linha, especie); }
       const [fundo, destaque] = paleta[i % paleta.length];
       if (tem("corFundo")) campos.corFundo = fundo;
@@ -341,7 +342,7 @@
         }
       }
       const musica = musicas.length ? "biblioteca:" + musicas[i % musicas.length].id : "";
-      const listaVozes = paraFinal ? (cliente.final.vozes || []) : (cliente.vozes || []);
+      const listaVozes = paraFinal ? (cliente.final?.vozes || cliente.vozes || []) : (cliente.vozes || []);
       const voz = listaVozes.length ? trocaTexto(listaVozes[i % listaVozes.length], linha, especie) : "";
       plano.push({ modelo: m, campos, musica, vozTexto: voz, resumo: resumo + (paraFinal ? " · cliente final" : " · revenda") });
     }
@@ -382,9 +383,10 @@
 
   // nome curto para a vitrine: tira a marca e o "Super Premium"
   const nomeCurto = n => {
-    let t = String(n || "").replace(/^(F[óo]rmula Natural|Origens|Magnus)\s*/i, "")
+    let t = String(n || "").replace(/^(F[óo]rmula Natural|Origens|Magnus|Quatree)\s*/i, "")
       .replace(/\b(Super Premium|Premium Especial|Premium)\b\s*/gi, "").replace(/\bPortes?\s+/gi, "")
       .replace(/\bSabor\s+/gi, "").replace(/\s+/g, " ").trim();
+    if (t.length > 40 && /\bRaças\b/.test(t)) t = t.replace(/\bCães\s+/, "");  // "Raças ..." já diz que é cão
     if (t.length > 40) t = t.slice(0, 41).replace(/\s+\S*$/, "");  // corta na palavra, não no meio
     return t;
   };

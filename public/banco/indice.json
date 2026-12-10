@@ -6250,7 +6250,8 @@
    "nome": "Quatree Bifinhos Cães Carne",
    "arquivo": "/banco/quatree/produtos/bifinhos-carne.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree bifinhos-carne"
   },
   {
    "marca": "Quatree",
@@ -6261,7 +6262,8 @@
    "nome": "Quatree Bifinhos Cães Churrasco",
    "arquivo": "/banco/quatree/produtos/bifinhos-churrasco.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree bifinhos-churrasco"
   },
   {
    "marca": "Quatree",
@@ -6272,7 +6274,8 @@
    "nome": "Quatree Bifinhos Cães Frango",
    "arquivo": "/banco/quatree/produtos/bifinhos-frango.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree bifinhos-frango"
   },
   {
    "marca": "Quatree",
@@ -6283,7 +6286,8 @@
    "nome": "Quatree Biscoito Natural Cães Natural Frutas Vermelhas",
    "arquivo": "/banco/quatree/produtos/biscoito-natural-frutas-vermelhas.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree biscoito-natural-frutas-vermelhas"
   },
   {
    "marca": "Quatree",
@@ -6294,7 +6298,8 @@
    "nome": "Quatree Biscoito Natural Cães Natural Vegan",
    "arquivo": "/banco/quatree/produtos/biscoito-natural-vegan.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree biscoito-natural-vegan"
   },
   {
    "marca": "Quatree",
@@ -6305,7 +6310,8 @@
    "nome": "Quatree Crock Cães Mini",
    "arquivo": "/banco/quatree/produtos/crock-mini.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree crock-mini"
   },
   {
    "marca": "Quatree",
@@ -6316,7 +6322,8 @@
    "nome": "Quatree Crock Cães Mix",
    "arquivo": "/banco/quatree/produtos/crock-mix.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree crock-mix"
   },
   {
    "marca": "Quatree",
@@ -6327,7 +6334,8 @@
    "nome": "Quatree Crock Cães Tradicional",
    "arquivo": "/banco/quatree/produtos/crock-tradicional.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree crock-tradicional"
   },
   {
    "marca": "Quatree",
@@ -6338,7 +6346,8 @@
    "nome": "Quatree Gourmet Cães Adultos Raças Médias e Grandes",
    "arquivo": "/banco/quatree/produtos/gourmet-adulto-rmg.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree gourmet-adulto-rmg"
   },
   {
    "marca": "Quatree",
@@ -6352,7 +6361,8 @@
    "fase": "adulto",
    "raca": [
     "yorkshire"
-   ]
+   ],
+   "composicao": "Quatree gourmet-adulto-rp"
   },
   {
    "marca": "Quatree",
@@ -6363,7 +6373,8 @@
    "nome": "Quatree Gourmet Gatos Adultos Carne",
    "arquivo": "/banco/quatree/produtos/gourmet-adultos-carne.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree gourmet-adultos-carne"
   },
   {
    "marca": "Quatree",
@@ -6374,7 +6385,8 @@
    "nome": "Quatree Gourmet Gatos Adultos Mix",
    "arquivo": "/banco/quatree/produtos/gourmet-adultos-mix.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree gourmet-adultos-mix"
   },
   {
    "marca": "Quatree",
@@ -6385,7 +6397,8 @@
    "nome": "Quatree Gourmet Gatos Adultos Peixe",
    "arquivo": "/banco/quatree/produtos/gourmet-adultos-peixe.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree gourmet-adultos-peixe"
   },
   {
    "marca": "Quatree",
@@ -6396,7 +6409,8 @@
    "nome": "Quatree Gourmet Gatos Castrados Delícias do Mar",
    "arquivo": "/banco/quatree/produtos/gourmet-castrados-delicias-do-mar.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree gourmet-castrados-delicias-do-mar"
   },
   {
    "marca": "Quatree",
@@ -6407,7 +6421,8 @@
    "nome": "Quatree Gourmet Gatos Castrados Mix",
    "arquivo": "/banco/quatree/produtos/gourmet-castrados-mix.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree gourmet-castrados-mix"
   },
   {
    "marca": "Quatree",
@@ -6418,7 +6433,8 @@
    "nome": "Quatree Gourmet Gatos Filhotes Carne Leite",
    "arquivo": "/banco/quatree/produtos/gourmet-filhotes-carne-leite.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree gourmet-filhotes-carne-leite"
   },
   {
    "marca": "Quatree",
@@ -6429,7 +6445,8 @@
    "nome": "Quatree Gourmet Cães Filhotes",
    "arquivo": "/banco/quatree/produtos/gourmet-filhotes.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree gourmet-filhotes"
   },
   {
    "marca": "Quatree",
@@ -6440,7 +6457,8 @@
    "nome": "Quatree Life Cães Adultos Raças Médias e Grandes",
    "arquivo": "/banco/quatree/produtos/life-adulto-rmg.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree life-adulto-rmg"
   },
   {
    "marca": "Quatree",
@@ -6451,7 +6469,8 @@
    "nome": "Quatree Life Cães Adultos Raças Pequenas",
    "arquivo": "/banco/quatree/produtos/life-adulto-rp.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree life-adulto-rp"
   },
   {
    "marca": "Quatree",
@@ -6462,7 +6481,8 @@
    "nome": "Quatree Life Gatos Adultos Salmão",
    "arquivo": "/banco/quatree/produtos/life-adultos-salmao.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree life-adultos-salmao"
   },
   {
    "marca": "Quatree",
@@ -6473,7 +6493,8 @@
    "nome": "Quatree Life Gatos Castrados Frango",
    "arquivo": "/banco/quatree/produtos/life-castrados-frango.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree life-castrados-frango"
   },
   {
    "marca": "Quatree",
@@ -6484,7 +6505,8 @@
    "nome": "Quatree Life Gatos Castrados Salmão",
    "arquivo": "/banco/quatree/produtos/life-castrados-salmao.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree life-castrados-salmao"
   },
   {
    "marca": "Quatree",
@@ -6495,7 +6517,8 @@
    "nome": "Quatree Life Cães Filhotes Raças Médias e Grandes",
    "arquivo": "/banco/quatree/produtos/life-filhotes-rmg.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree life-filhotes-rmg"
   },
   {
    "marca": "Quatree",
@@ -6506,7 +6529,8 @@
    "nome": "Quatree Life Cães Filhotes Raças Pequenas",
    "arquivo": "/banco/quatree/produtos/life-filhotes-rp.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree life-filhotes-rp"
   },
   {
    "marca": "Quatree",
@@ -6517,7 +6541,8 @@
    "nome": "Quatree Life Gatos Filhotes Salmão",
    "arquivo": "/banco/quatree/produtos/life-filhotes-salmao.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree life-filhotes-salmao"
   },
   {
    "marca": "Quatree",
@@ -6550,7 +6575,8 @@
    "nome": "Quatree Nuggets Gatos Salmão",
    "arquivo": "/banco/quatree/produtos/nuggets-salmao.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree nuggets-salmao"
   },
   {
    "marca": "Quatree",
@@ -6561,7 +6587,8 @@
    "nome": "Quatree Pallitus Cães Carne",
    "arquivo": "/banco/quatree/produtos/pallitus-carne.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree pallitus-carne"
   },
   {
    "marca": "Quatree",
@@ -6572,7 +6599,8 @@
    "nome": "Quatree Pallitus Cães Cordeiro",
    "arquivo": "/banco/quatree/produtos/pallitus-cordeiro.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree pallitus-cordeiro"
   },
   {
    "marca": "Quatree",
@@ -6586,7 +6614,8 @@
    "fase": "adulto",
    "raca": [
     "shiba"
-   ]
+   ],
+   "composicao": "Quatree premium-carne-adultos"
   },
   {
    "marca": "Quatree",
@@ -6597,7 +6626,8 @@
    "nome": "Quatree Select Cães Adultos Raças Médias e Grandes",
    "arquivo": "/banco/quatree/produtos/select-adultos-rmg.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree select-adultos-rmg"
   },
   {
    "marca": "Quatree",
@@ -6608,7 +6638,8 @@
    "nome": "Quatree Select Cães Adultos Raças Pequenas",
    "arquivo": "/banco/quatree/produtos/select-adultos-rp.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree select-adultos-rp"
   },
   {
    "marca": "Quatree",
@@ -6619,7 +6650,8 @@
    "nome": "Quatree Select Cães Filhotes Raças Médias e Grandes",
    "arquivo": "/banco/quatree/produtos/select-filhotes-rmg.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree select-filhotes-rmg"
   },
   {
    "marca": "Quatree",
@@ -6630,7 +6662,8 @@
    "nome": "Quatree Select Cães Filhotes Raças Pequenas",
    "arquivo": "/banco/quatree/produtos/select-filhotes-rp.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree select-filhotes-rp"
   },
   {
    "marca": "Quatree",
@@ -6641,7 +6674,8 @@
    "nome": "Quatree Sticks Cães Raças Médias e Grandes",
    "arquivo": "/banco/quatree/produtos/sticks-rmg.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree sticks-rmg"
   },
   {
    "marca": "Quatree",
@@ -6652,7 +6686,8 @@
    "nome": "Quatree Sticks Cães Raças Pequenas",
    "arquivo": "/banco/quatree/produtos/sticks-rp.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree sticks-rp"
   },
   {
    "marca": "Quatree",
@@ -6663,7 +6698,8 @@
    "nome": "Quatree Supreme Adultos Gatos Salmão",
    "arquivo": "/banco/quatree/produtos/supreme-adultos-gatos-salmao.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree supreme-adultos-gatos-salmao"
   },
   {
    "marca": "Quatree",
@@ -6677,7 +6713,8 @@
    "fase": "adulto",
    "raca": [
     "golden"
-   ]
+   ],
+   "composicao": "Quatree supreme-adultos-rmg"
   },
   {
    "marca": "Quatree",
@@ -6691,7 +6728,8 @@
    "fase": "adulto",
    "raca": [
     "bulldog-frances"
-   ]
+   ],
+   "composicao": "Quatree supreme-adultos-rp"
   },
   {
    "marca": "Quatree",
@@ -6702,7 +6740,8 @@
    "nome": "Quatree Supreme Gatos Castrados Frango",
    "arquivo": "/banco/quatree/produtos/supreme-castrados-frango.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree supreme-castrados-frango"
   },
   {
    "marca": "Quatree",
@@ -6713,7 +6752,8 @@
    "nome": "Quatree Supreme Gatos Castrados Salmão",
    "arquivo": "/banco/quatree/produtos/supreme-castrados-salmao.jpg",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree supreme-castrados-salmao"
   },
   {
    "marca": "Quatree",
@@ -6727,7 +6767,8 @@
    "fase": "adulto",
    "raca": [
     "bulldog-ingles"
-   ]
+   ],
+   "composicao": "Quatree supreme-dermato-todas-as-racas"
   },
   {
    "marca": "Quatree",
@@ -6738,7 +6779,8 @@
    "nome": "Quatree Supreme Filhotes Gatos Salmão",
    "arquivo": "/banco/quatree/produtos/supreme-filhotes-gatos-salmao.jpg",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Quatree supreme-filhotes-gatos-salmao"
   },
   {
    "marca": "Quatree",
@@ -6752,7 +6794,8 @@
    "fase": "filhote",
    "raca": [
     "golden"
-   ]
+   ],
+   "composicao": "Quatree supreme-filhotes-rmg"
   },
   {
    "marca": "Quatree",
@@ -6766,7 +6809,8 @@
    "fase": "filhote",
    "raca": [
     "shih-tzu"
-   ]
+   ],
+   "composicao": "Quatree supreme-filhotes-rp"
   },
   {
    "marca": "Quatree",
@@ -6780,7 +6824,8 @@
    "fase": "adulto",
    "raca": [
     "beagle"
-   ]
+   ],
+   "composicao": "Quatree supreme-light-todas-as-racas"
   },
   {
    "marca": "Quatree",
@@ -6866,7 +6911,8 @@
    "fase": "senior",
    "raca": [
     "pastor-alemao"
-   ]
+   ],
+   "composicao": "Quatree supreme-senior-rmg"
   },
   {
    "marca": "Quatree",
@@ -6880,7 +6926,8 @@
    "fase": "senior",
    "raca": [
     "schnauzer"
-   ]
+   ],
+   "composicao": "Quatree supreme-senior-rp"
   },
   {
    "marca": "Ingredientes",
