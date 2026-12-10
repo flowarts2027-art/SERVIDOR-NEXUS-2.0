@@ -34,6 +34,7 @@
     .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 16px; }
     input[type=text] { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line);
       border-radius: 12px; padding: 12px; min-height: 52px; width: 100%; }
+    .img-campo video { max-width: 120px; border-radius: 10px; display: block; margin-top: 6px; }
     .img-campo img { max-width: 120px; border-radius: 10px; display: block; margin-top: 6px; }
     .audio-campo audio { width: 100%; margin-top: 6px; }
     .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
@@ -71,12 +72,13 @@
     .banco-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .banco-item { font: inherit; background: #f4f6f9; border: 2px solid var(--line); border-radius: 12px; padding: 6px; cursor: pointer; text-align: left; }
     .banco-item:hover { border-color: var(--blue); }
+    .banco-item video { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; border-radius: 8px; }
     .banco-item img { width: 100%; aspect-ratio: 9/16; object-fit: contain; display: block; background: repeating-conic-gradient(#e9edf2 0 25%, #fff 0 50%) 0 0/20px 20px; border-radius: 8px; }
     .banco-item span { display: block; font-size: .85rem; margin-top: 4px; line-height: 1.2; max-height: 3.6em; overflow: hidden; }
     [hidden] { display: none !important; }
   </style>
   <script src="/tema.js?v=1"></script>
-  <script src="/reels.js?v=10" defer></script>
+  <script src="/reels.js?v=11" defer></script>
 </head>
 <body>
   <nav class="barra" role="tablist" aria-label="Editor de Reels">

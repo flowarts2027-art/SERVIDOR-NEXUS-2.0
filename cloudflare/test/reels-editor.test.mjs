@@ -258,3 +258,11 @@ test("variações de texto dos clientes só usam campos que existem no modelo", 
   }
   assert.equal(C.clientes.find(c => c.id === "adimax").nexus, "adimax-eduardo-soares");
 });
+
+test("vídeo curto do banco (pet comendo) entra no lugar da foto; vídeo de fora não", () => {
+  const m = modeloPorId("produto-destaque");
+  const c = montarCampos(m, { fotoPet: "/banco/pets/videos/labrador.mp4" }, "https://nexus.test");
+  assert.equal(c.fotoPet, "https://nexus.test/banco/pets/videos/labrador.mp4");
+  assert.throws(() => montarCampos(m, { fotoPet: "https://outro.site/pet.mp4" }, "https://nexus.test"));
+  assert.throws(() => montarCampos(m, { fotoPet: "/banco/../x.mp4" }, "https://nexus.test"));
+});

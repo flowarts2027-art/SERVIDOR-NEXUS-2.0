@@ -23,6 +23,12 @@
     return e;
   };
 
+  const ehVideo = url => /\.(mp4|webm|mov)(\?|$)/i.test(String(url || ""));
+  // miniatura: vídeo do banco (pet comendo) toca sem som e em loop; o resto é foto
+  const miniatura = (src, lazy) => ehVideo(src)
+    ? el("video", { src, muted: "", autoplay: "", loop: "", playsinline: "", preload: lazy ? "metadata" : "auto" })
+    : el("img", { src, alt: "", ...(lazy ? { loading: "lazy" } : {}) });
+
   async function api(path, opts = {}) {
     const r = await fetch(API + path, { credentials: "same-origin", ...opts });
     if (r.status === 401) { location.href = "/api/master/access"; throw new Error("login"); }
@@ -337,9 +343,9 @@
     const oculto = $("campos").querySelector(`input[type=hidden][name="${nomeCampo}"]`);
     if (!oculto) return;
     const caixa = oculto.closest("label");
-    caixa?.querySelector("img")?.remove();
+    caixa?.querySelector("img, video")?.remove();
     oculto.value = item ? item.arquivo : "";
-    if (item && caixa) caixa.append(el("img", { src: item.arquivo, alt: "" }));
+    if (item && caixa) caixa.append(miniatura(item.arquivo));
   }
 
   function encherLinha(m, lista) {
@@ -351,10 +357,10 @@
       const oculto = form.querySelector(`input[type=hidden][name="imagem${k}"]`);
       const nome = form.querySelector(`input[name="nome${k}"]`);
       const caixa = oculto?.closest("label");
-      caixa?.querySelector("img")?.remove();
+      caixa?.querySelector("img, video")?.remove();
       if (oculto) oculto.value = b ? b.arquivo : "";
       if (nome) nome.value = b ? nomeCurto(b.nome) : "";
-      if (b && caixa) caixa.append(el("img", { src: b.arquivo, alt: "" }));
+      if (b && caixa) caixa.append(miniatura(b.arquivo));
       porFoto("pet" + k, b ? petPara(b, k) : null);
     }
     const linhas = [...new Set(usar.map(b => b.linha))];
@@ -406,7 +412,7 @@
       contador.textContent = lista.length + " imagens";
       grade.replaceChildren(...lista.slice(0, 120).map(b => {
         const item = el("button", { type: "button", class: "banco-item", title: b.nome },
-          el("img", { src: b.arquivo, alt: "", loading: "lazy" }), el("span", { text: b.nome }));
+          miniatura(b.arquivo, true), el("span", { text: (ehVideo(b.arquivo) ? "🎬 " : "") + b.nome }));
         item.onclick = () => { if (escolher) { escolher(b.arquivo, b); fundo.remove(); } };
         if (!escolher) item.style.cursor = "default";
         return item;

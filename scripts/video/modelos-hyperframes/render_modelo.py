@@ -10,7 +10,7 @@ Uso:
   mostra/esconde cada cena pelo data-start/data-duration e avança a timeline quadro a quadro.
 Precisa: python com playwright (chromium) e ffmpeg.
 """
-import argparse, asyncio, json, pathlib, subprocess, sys
+import argparse, asyncio, json, pathlib, re, subprocess, sys, tempfile
 
 
 def ler_modelo(pasta):
@@ -35,6 +35,14 @@ SEEK_JS = """
 """
 
 
+# troca o quadro só onde o pet está aparecendo (economiza tempo) e espera a foto carregar
+TROCA_QUADRO_JS = """
+(pares) => Promise.all(pares.flatMap(([k, src]) => [...document.querySelectorAll(`[data-var-src="${k}"]`)]
+  .filter(el => el.style.display !== 'none' && getComputedStyle(el).opacity !== '0')
+  .map(el => new Promise(r => { el.onload = el.onerror = r; el.src = src; setTimeout(r, 3000); }))))
+"""
+
+
 async def renderizar(pasta, textos, saida, gsap, fps, quadros):
     from playwright.async_api import async_playwright
     item, html = ler_modelo(pasta)
@@ -53,6 +61,21 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
             "window.__hyperframes = {getVariables: () => (%s)};" % json.dumps(textos, ensure_ascii=False))
         await page.goto(html.resolve().as_uri())
         await page.evaluate("document.fonts.ready")
+        # vídeo curto no lugar de uma foto (ex.: pet comendo, 10/12/2026): o ffmpeg tira os quadros e,
+        # a cada quadro do Reels, a foto do campo vira o quadro certo do vídeo (em loop). O modelo nem percebe.
+        videos = {}
+        for chave in imagens & set(textos):
+            val = str(textos[chave] or "")
+            if re.search(r"\.(mp4|webm|mov)(\?|$)", val, re.I):
+                pasta_q = pathlib.Path(tempfile.mkdtemp(prefix="vid-" + chave + "-"))
+                r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "8", "-i", val, "-vf",
+                                    f"fps={fps},scale=1080:-2", "-q:v", "4", str(pasta_q / "f%04d.jpg")])
+                qs = sorted(pasta_q.glob("f*.jpg"))
+                if r.returncode or not qs:
+                    textos[chave] = ""  # vídeo com defeito: o campo fica vazio em vez de quebrar o Reels
+                    continue
+                videos[chave] = [q.resolve().as_uri() for q in qs]
+                textos[chave] = videos[chave][0]
         # imagens dos campos: valor "" esconde; caminho relativo vale a partir da pasta do modelo
         for chave in imagens & set(textos):
             val = textos[chave]
@@ -78,6 +101,8 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
         for i in range(total):
             t = i / fps
             await page.evaluate(SEEK_JS, t)
+            if videos:
+                await page.evaluate(TROCA_QUADRO_JS, [[k, q[i % len(q)]] for k, q in videos.items()])
             img = await page.screenshot(type="jpeg", quality=92)
             ff.stdin.write(img)
             if quadros and i % fps == 0:  # 1 quadro por segundo para conferir

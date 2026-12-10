@@ -276,3 +276,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Aba "⚡ Gerar automático": escolhe linha + cães/gatos + quantidade e o Nexus monta vários Reels diferentes (modelo, embalagens, texto, cor, música).
 - Botão "Enviar para o painel do cliente" em cada vídeo pronto: usa o envio do Master (legenda pronta do nicho + chamada do vídeo; espera aprovação do cliente, que escolhe o dia). O GitHub agora devolve uma capa (.jpg) junto do vídeo; vídeos antigos sem capa pedem para gerar de novo.
 - Banco: +90 imagens Muse da Fórmula Natural, bordas cortadas, raças marcadas. Testes 1123/1123. Falta: fotos HD dos pets do Muse e imagens da Quatree.
+
+## 2026-12-10 — Reels: vídeo curto de pet no lugar da foto (Claude)
+- PR #735 (gerador automático, envio ao cliente, 96 embalagens Origens/Magnus) teve merge do Rodrigo.
+- Branch `claude/reels-video-pet`: campo de foto aceita vídeo do banco (.mp4/.webm em /banco/); o render tira os quadros com ffmpeg e troca a foto a cada quadro, em loop; tela mostra miniatura em vídeo. Teste local OK (vídeo sintético). Testes 1124/1124.
+- Próximo: Rodrigo pediu ao Muse vídeos de pets comendo (um por raça, 9:16, 4–6 s, sem som/marca). Quando chegarem, entram em public/banco/pets/videos com raça marcada; depois abrir o PR.
