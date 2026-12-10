@@ -25,8 +25,8 @@ function fakeEnv() {
 
 const call = (fn, env, path, init = {}) => fn(new Request(BASE + path, init), env, new URL(BASE + path));
 
-test("catálogo: 5 modelos em pé, todos com rótulos e padrões em português", () => {
-  assert.equal(REELS_MODELOS.length, 5);
+test("catálogo: 7 modelos em pé, todos com rótulos e padrões em português", () => {
+  assert.equal(REELS_MODELOS.length, 7);
   for (const m of REELS_MODELOS) {
     assert.equal(m.altura, 1920);
     assert.ok(m.campos.length > 0);
@@ -167,4 +167,18 @@ test("gerar manda música e voz ao GitHub", async (t) => {
   assert.ok(Object.keys(enviado.client_payload).length <= 10, "GitHub aceita no máximo 10 campos");
   const ruim = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", { method: "POST", body: JSON.stringify({ modelo: "notes-reveal", voz: "https://evil.example/v.wav" }) });
   assert.equal(ruim.status, 400);
+});
+
+test("modelos de ração: cor do cliente aceita só #rrggbb e todo modelo tem prévia na galeria", () => {
+  const m = modeloPorId("produto-destaque");
+  assert.ok(m, "produto em destaque no catálogo");
+  assert.ok(modeloPorId("vitrine-da-linha"), "vitrine no catálogo");
+  assert.equal(montarCampos(m, { corFundo: "#0A4A5C" }, BASE).corFundo, "#0a4a5c");
+  assert.equal(montarCampos(m, { corFundo: "vermelho; background:url(x)" }, BASE).corFundo, "#0d3b66");
+  for (const x of REELS_MODELOS) {
+    assert.ok(fs.existsSync(new URL("../../public/reels-modelos/" + x.id + ".mp4", import.meta.url)), x.id);
+  }
+  const v = montarCampos(modeloPorId("vitrine-da-linha"), {}, BASE);
+  assert.equal(v.imagem2, "", "embalagem vazia sai do giro");
+  assert.ok(!("imagem1" in v), "a primeira usa o exemplo quando vazia");
 });
