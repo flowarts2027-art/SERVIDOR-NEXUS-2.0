@@ -257,3 +257,12 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Reels clínica montado com as peças do Muse (voz_3), abertura trocada para sala de espera lotada; aprovado pelo Rodrigo; vídeo em `artes/nexus-crm-reel-20261209` (nexus-crm-reel-clinica.mp4), sugerido 12/12 19:20 via Master.
 - Rodrigo pediu: próximos Reels sem logo e sem propaganda do Nexus, para gerar curiosidade. Motor (`engine.html`) sem logo na cena `logo` (vira frase) e no CTA; celular sem "pelo Nexus". Regra em `MUSE_PROTOCOLO.md`. Teste de render ok.
 - Próximo: Muse subir o da clínica após "pode enviar"; próximos Reels já sem marca.
+
+## 10/12/2026 — Claude: teste de modelo de Reels do HyperFrames
+- Pedido: editor de Reels no painel com modelos do HyperFrames (460 peças, licença livre; 183 peças pequenas com campos, só 15 vídeos em pé). Rodrigo pediu antes um modelo só para aprovar.
+- Branch `claude/modelo-reels-hyperframes`: peça `notification-cascade` em `scripts/video/modelos-hyperframes/` (textos fixos em português), `render_modelo.py` (faz o papel do runtime: textos, cenas e timeline GSAP quadro a quadro) e workflow `modelo-reels-teste.yml` (render no GitHub; o MP4 fica na branch `modelo-reels-saida`). Render ok: 1080x1920, 14 s. Sem PR, nada no ar.
+- Próximo: se o Rodrigo aprovar, montar a tela do editor no Master usando os campos `variables` de cada peça.
+- (10/12, 9h) Rodrigo aprovou o modelo de notificações e pediu os outros no painel. Feito: 5 modelos com campos (notificações, bloco de notas, compartilhar com fotos, pergunta e resposta, conversa), página `/reels.html`, rotas `/api/master/reels-editor/*` (login do Master), retorno do GitHub com token de uso único, `reels-editor-render.yml`. Os 5 renderizados e conferidos no GitHub (teclado e textos fixos em português, crédito do HyperFrames escondido). Testes 1110/1110 + 6 novos.
+- Pedido recusado: símbolo oficial do WhatsApp nas notificações (marca da Meta; regra dos Reels sem logo Meta/WhatsApp).
+- Próximo: depois do merge (publica o Nexus), gerar um vídeo pelo editor para provar o caminho de ponta a ponta; depois as 183 peças pequenas num editor por cenas.
+

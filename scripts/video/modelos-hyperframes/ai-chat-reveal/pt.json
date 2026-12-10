@@ -1,0 +1,58 @@
+{
+ "titulo": "Pergunta e resposta",
+ "descricao": "Uma pergunta é digitada e uma assistente responde palavra por palavra, com 3 tópicos. No fim, um cartão com botão.",
+ "campos": {
+  "botName": {
+   "rotulo": "Nome da assistente",
+   "padrao": "Assistente"
+  },
+  "userMessage": {
+   "rotulo": "Pergunta",
+   "padrao": "Como ter clientes chamando no direct?"
+  },
+  "answer1": {
+   "rotulo": "Resposta: parte 1",
+   "padrao": "Você não precisa postar na mão. Com a automação, o Instagram trabalha por você."
+  },
+  "answer2": {
+   "rotulo": "Resposta: parte 2",
+   "padrao": "Não é mágica, é rotina."
+  },
+  "answer3": {
+   "rotulo": "Resposta: abre a lista",
+   "padrao": "O que você ganha:"
+  },
+  "bullet1": {
+   "rotulo": "Tópico 1",
+   "padrao": "Posts saindo sozinhos todo dia"
+  },
+  "bullet2": {
+   "rotulo": "Tópico 2",
+   "padrao": "Resposta na hora no direct"
+  },
+  "bullet3": {
+   "rotulo": "Tópico 3",
+   "padrao": "Cliente indo direto para o WhatsApp"
+  },
+  "ecHeadline": {
+   "rotulo": "Final: título (use | para quebrar a linha)",
+   "padrao": "Não é mágica.|É rotina."
+  },
+  "ecSub": {
+   "rotulo": "Final: frase",
+   "padrao": "Seu Instagram vendendo enquanto você trabalha."
+  },
+  "ecCta": {
+   "rotulo": "Final: botão",
+   "padrao": "Comenta QUERO"
+  },
+  "ecFooter": {
+   "rotulo": "Final: rodapé",
+   "padrao": "CHAMA NO DIRECT"
+  },
+  "brandLogo": {
+   "rotulo": "Logo no final (opcional)",
+   "padrao": ""
+  }
+ }
+}

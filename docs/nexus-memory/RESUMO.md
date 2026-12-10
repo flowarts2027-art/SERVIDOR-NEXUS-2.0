@@ -95,3 +95,9 @@ em vez de só acrescentar texto no fim.
 - Histórico: `HANDOFF_CLAUDE.md` e `HANDOFF_CHATGPT.md` (só as entradas recentes) e `arquivo/` (tudo de antes).
 - Arquivos grandes antigos (`PROJECT_STATE`, `ARCHITECTURE`, `DECISIONS`, `KNOWN_ISSUES`, `TEST_RESULTS`,
   `NEXT_ACTIONS`, `CHANGELOG`, `TASK_BOARD`): **não ler inteiros**. Procure o assunto com grep e abra só o trecho.
+
+- Editor de Reels (10/12): página `/reels.html` (botão no Master). 5 modelos do HyperFrames em pé, com campos em português
+  (`scripts/video/modelos-hyperframes/*/pt.json`; catálogo gerado em `cloudflare/src/reels-catalog.js` por `build_catalogo.py`).
+  Gerar → `reels-editor-render.yml` (GitHub, grátis) → MP4 volta em `/api/internal/reels-editor/upload` → baixar no editor. Não publica.
+  Sem modelos que imitam marca de outros (Spotify, ChatGPT, TikTok, Instagram, Slack) e sem logo do WhatsApp.
+

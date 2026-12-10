@@ -1,0 +1,86 @@
+{
+ "titulo": "Bloco de notas",
+ "descricao": "Uma nota é digitada letra por letra no celular. No fim, um cartão escrito à mão com 3 itens marcados.",
+ "campos": {
+  "titleL1": {
+   "rotulo": "Título: linha 1",
+   "padrao": "O que ninguém me contou"
+  },
+  "titleL2": {
+   "rotulo": "Título: linha 2",
+   "padrao": "sobre o Instagram."
+  },
+  "noteLine1": {
+   "rotulo": "Nota: linha 1",
+   "padrao": "eu postava todo dia"
+  },
+  "noteLine2": {
+   "rotulo": "Nota: linha 2",
+   "padrao": "e ninguém chamava"
+  },
+  "noteLine3": {
+   "rotulo": "Nota: linha 3",
+   "padrao": "e eu perdia horas nisso."
+  },
+  "noteLine4": {
+   "rotulo": "Nota: linha 4 (a virada)",
+   "padrao": "aí deixei tudo no automático"
+  },
+  "noteLine5": {
+   "rotulo": "Nota: linha 5",
+   "padrao": "há três semanas"
+  },
+  "noteLine6": {
+   "rotulo": "Nota: linha 6",
+   "padrao": "o trabalho sumiu, e mais —"
+  },
+  "noteLine7": {
+   "rotulo": "Nota: linha 7 (o resultado)",
+   "padrao": "os clientes chamam sozinhos."
+  },
+  "cardTop": {
+   "rotulo": "Cartão: linha de cima",
+   "padrao": "O PODER"
+  },
+  "cardMid": {
+   "rotulo": "Cartão: palavra do meio",
+   "padrao": "DO"
+  },
+  "cardBottom": {
+   "rotulo": "Cartão: linha de baixo",
+   "padrao": "AUTOMÁTICO"
+  },
+  "check1Label": {
+   "rotulo": "Item 1: rótulo",
+   "padrao": "POSTA"
+  },
+  "check1Value": {
+   "rotulo": "Item 1: valor",
+   "padrao": "SOZINHO"
+  },
+  "check2Label": {
+   "rotulo": "Item 2: rótulo",
+   "padrao": "RESPONDE"
+  },
+  "check2Value": {
+   "rotulo": "Item 2: valor",
+   "padrao": "NA HORA"
+  },
+  "check3Label": {
+   "rotulo": "Item 3: rótulo",
+   "padrao": "VENDE"
+  },
+  "check3Value": {
+   "rotulo": "Item 3: valor",
+   "padrao": "TODO DIA"
+  },
+  "brandLogo": {
+   "rotulo": "Logo no final (opcional)",
+   "padrao": ""
+  },
+  "brandDomain": {
+   "rotulo": "Frase do final",
+   "padrao": "Comenta QUERO"
+  }
+ }
+}

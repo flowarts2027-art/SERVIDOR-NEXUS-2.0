@@ -1,0 +1,568 @@
+// Gerado por scripts/video/modelos-hyperframes/build_catalogo.py. Não edite à mão.
+export const REELS_MODELOS = Object.freeze([
+ {
+  "id": "ai-chat-reveal",
+  "titulo": "Pergunta e resposta",
+  "descricao": "Uma pergunta é digitada e uma assistente responde palavra por palavra, com 3 tópicos. No fim, um cartão com botão.",
+  "duracao": 19.33,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "botName",
+    "tipo": "texto",
+    "rotulo": "Nome da assistente",
+    "padrao": "Assistente",
+    "max": 40
+   },
+   {
+    "id": "userMessage",
+    "tipo": "texto",
+    "rotulo": "Pergunta",
+    "padrao": "Como ter clientes chamando no direct?",
+    "max": 74
+   },
+   {
+    "id": "answer1",
+    "tipo": "texto",
+    "rotulo": "Resposta: parte 1",
+    "padrao": "Você não precisa postar na mão. Com a automação, o Instagram trabalha por você.",
+    "max": 158
+   },
+   {
+    "id": "answer2",
+    "tipo": "texto",
+    "rotulo": "Resposta: parte 2",
+    "padrao": "Não é mágica, é rotina.",
+    "max": 46
+   },
+   {
+    "id": "answer3",
+    "tipo": "texto",
+    "rotulo": "Resposta: abre a lista",
+    "padrao": "O que você ganha:",
+    "max": 40
+   },
+   {
+    "id": "bullet1",
+    "tipo": "texto",
+    "rotulo": "Tópico 1",
+    "padrao": "Posts saindo sozinhos todo dia",
+    "max": 60
+   },
+   {
+    "id": "bullet2",
+    "tipo": "texto",
+    "rotulo": "Tópico 2",
+    "padrao": "Resposta na hora no direct",
+    "max": 52
+   },
+   {
+    "id": "bullet3",
+    "tipo": "texto",
+    "rotulo": "Tópico 3",
+    "padrao": "Cliente indo direto para o WhatsApp",
+    "max": 70
+   },
+   {
+    "id": "ecHeadline",
+    "tipo": "texto",
+    "rotulo": "Final: título (use | para quebrar a linha)",
+    "padrao": "Não é mágica.|É rotina.",
+    "max": 46
+   },
+   {
+    "id": "ecSub",
+    "tipo": "texto",
+    "rotulo": "Final: frase",
+    "padrao": "Seu Instagram vendendo enquanto você trabalha.",
+    "max": 92
+   },
+   {
+    "id": "ecCta",
+    "tipo": "texto",
+    "rotulo": "Final: botão",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "ecFooter",
+    "tipo": "texto",
+    "rotulo": "Final: rodapé",
+    "padrao": "CHAMA NO DIRECT",
+    "max": 40
+   },
+   {
+    "id": "brandLogo",
+    "tipo": "imagem",
+    "rotulo": "Logo no final (opcional)",
+    "padrao": ""
+   }
+  ]
+ },
+ {
+  "id": "message-thread-reveal",
+  "titulo": "Conversa no celular",
+  "descricao": "Uma conversa entre duas pessoas aparece no celular, com um link compartilhado. No fim, um cartão com 3 vantagens e botão.",
+  "duracao": 25.77,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "contactName",
+    "tipo": "texto",
+    "rotulo": "Nome do contato",
+    "padrao": "Ana",
+    "max": 40
+   },
+   {
+    "id": "questionMessage",
+    "tipo": "texto",
+    "rotulo": "Mensagem 1 (ela pergunta)",
+    "padrao": "como vc tá tendo tanto cliente??",
+    "max": 64
+   },
+   {
+    "id": "teaserMessage",
+    "tipo": "texto",
+    "rotulo": "Resposta 1",
+    "padrao": "olha isso 👀",
+    "max": 40
+   },
+   {
+    "id": "cardImage",
+    "tipo": "imagem",
+    "rotulo": "Foto do link",
+    "padrao": null
+   },
+   {
+    "id": "cardTitle",
+    "tipo": "texto",
+    "rotulo": "Título do link",
+    "padrao": "Instagram no automático",
+    "max": 46
+   },
+   {
+    "id": "cardDomain",
+    "tipo": "texto",
+    "rotulo": "Texto embaixo do link",
+    "padrao": "comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "reactionMessage",
+    "tipo": "texto",
+    "rotulo": "Reação dela",
+    "padrao": "NÃO ACREDITO",
+    "max": 40
+   },
+   {
+    "id": "reactionEmoji",
+    "tipo": "texto",
+    "rotulo": "Emoji da reação",
+    "padrao": "🤯🤯🤯",
+    "max": 40
+   },
+   {
+    "id": "benefitMessage",
+    "tipo": "texto",
+    "rotulo": "Vantagem principal",
+    "padrao": "posta sozinho todo dia",
+    "max": 44
+   },
+   {
+    "id": "discoveryMessage",
+    "tipo": "texto",
+    "rotulo": "Pergunta dela",
+    "padrao": "onde vc achou isso",
+    "max": 40
+   },
+   {
+    "id": "sourceMessage",
+    "tipo": "texto",
+    "rotulo": "Resposta",
+    "padrao": "no direct deles",
+    "max": 40
+   },
+   {
+    "id": "workflowMessage",
+    "tipo": "texto",
+    "rotulo": "Como funciona",
+    "padrao": "eu só aprovo pelo celular",
+    "max": 50
+   },
+   {
+    "id": "ownershipMessage",
+    "tipo": "texto",
+    "rotulo": "Fechamento",
+    "padrao": "e os clientes chamam sozinhos",
+    "max": 58
+   },
+   {
+    "id": "installMessage",
+    "tipo": "texto",
+    "rotulo": "Ela decide",
+    "padrao": "vou chamar agora",
+    "max": 40
+   },
+   {
+    "id": "thanksMessage",
+    "tipo": "texto",
+    "rotulo": "Última mensagem",
+    "padrao": "valeu amiga 💚",
+    "max": 40
+   },
+   {
+    "id": "brandLogo",
+    "tipo": "imagem",
+    "rotulo": "Logo no final (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "ecProof",
+    "tipo": "texto",
+    "rotulo": "Frase das estrelas",
+    "padrao": "Clientes chamando todo dia",
+    "max": 52
+   },
+   {
+    "id": "ecFeature1",
+    "tipo": "texto",
+    "rotulo": "Vantagem 1 (use | para quebrar)",
+    "padrao": "Posta|sozinho",
+    "max": 40
+   },
+   {
+    "id": "ecFeature2",
+    "tipo": "texto",
+    "rotulo": "Vantagem 2",
+    "padrao": "Responde|na hora",
+    "max": 40
+   },
+   {
+    "id": "ecFeature3",
+    "tipo": "texto",
+    "rotulo": "Vantagem 3",
+    "padrao": "Leva ao|WhatsApp",
+    "max": 40
+   },
+   {
+    "id": "ecCta",
+    "tipo": "texto",
+    "rotulo": "Botão final",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   }
+  ]
+ },
+ {
+  "id": "notes-reveal",
+  "titulo": "Bloco de notas",
+  "descricao": "Uma nota é digitada letra por letra no celular. No fim, um cartão escrito à mão com 3 itens marcados.",
+  "duracao": 24.85,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "titleL1",
+    "tipo": "texto",
+    "rotulo": "Título: linha 1",
+    "padrao": "O que ninguém me contou",
+    "max": 46
+   },
+   {
+    "id": "titleL2",
+    "tipo": "texto",
+    "rotulo": "Título: linha 2",
+    "padrao": "sobre o Instagram.",
+    "max": 40
+   },
+   {
+    "id": "noteLine1",
+    "tipo": "texto",
+    "rotulo": "Nota: linha 1",
+    "padrao": "eu postava todo dia",
+    "max": 40
+   },
+   {
+    "id": "noteLine2",
+    "tipo": "texto",
+    "rotulo": "Nota: linha 2",
+    "padrao": "e ninguém chamava",
+    "max": 40
+   },
+   {
+    "id": "noteLine3",
+    "tipo": "texto",
+    "rotulo": "Nota: linha 3",
+    "padrao": "e eu perdia horas nisso.",
+    "max": 48
+   },
+   {
+    "id": "noteLine4",
+    "tipo": "texto",
+    "rotulo": "Nota: linha 4 (a virada)",
+    "padrao": "aí deixei tudo no automático",
+    "max": 56
+   },
+   {
+    "id": "noteLine5",
+    "tipo": "texto",
+    "rotulo": "Nota: linha 5",
+    "padrao": "há três semanas",
+    "max": 40
+   },
+   {
+    "id": "noteLine6",
+    "tipo": "texto",
+    "rotulo": "Nota: linha 6",
+    "padrao": "o trabalho sumiu, e mais —",
+    "max": 52
+   },
+   {
+    "id": "noteLine7",
+    "tipo": "texto",
+    "rotulo": "Nota: linha 7 (o resultado)",
+    "padrao": "os clientes chamam sozinhos.",
+    "max": 56
+   },
+   {
+    "id": "cardTop",
+    "tipo": "texto",
+    "rotulo": "Cartão: linha de cima",
+    "padrao": "O PODER",
+    "max": 40
+   },
+   {
+    "id": "cardMid",
+    "tipo": "texto",
+    "rotulo": "Cartão: palavra do meio",
+    "padrao": "DO",
+    "max": 40
+   },
+   {
+    "id": "cardBottom",
+    "tipo": "texto",
+    "rotulo": "Cartão: linha de baixo",
+    "padrao": "AUTOMÁTICO",
+    "max": 40
+   },
+   {
+    "id": "check1Label",
+    "tipo": "texto",
+    "rotulo": "Item 1: rótulo",
+    "padrao": "POSTA",
+    "max": 40
+   },
+   {
+    "id": "check1Value",
+    "tipo": "texto",
+    "rotulo": "Item 1: valor",
+    "padrao": "SOZINHO",
+    "max": 40
+   },
+   {
+    "id": "check2Label",
+    "tipo": "texto",
+    "rotulo": "Item 2: rótulo",
+    "padrao": "RESPONDE",
+    "max": 40
+   },
+   {
+    "id": "check2Value",
+    "tipo": "texto",
+    "rotulo": "Item 2: valor",
+    "padrao": "NA HORA",
+    "max": 40
+   },
+   {
+    "id": "check3Label",
+    "tipo": "texto",
+    "rotulo": "Item 3: rótulo",
+    "padrao": "VENDE",
+    "max": 40
+   },
+   {
+    "id": "check3Value",
+    "tipo": "texto",
+    "rotulo": "Item 3: valor",
+    "padrao": "TODO DIA",
+    "max": 40
+   },
+   {
+    "id": "brandLogo",
+    "tipo": "imagem",
+    "rotulo": "Logo no final (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "brandDomain",
+    "tipo": "texto",
+    "rotulo": "Frase do final",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   }
+  ]
+ },
+ {
+  "id": "notification-cascade",
+  "titulo": "Notificações de clientes",
+  "descricao": "Um celular recebe 4 notificações, uma atrás da outra. No fim, uma tela com duas linhas grandes e uma frase.",
+  "duracao": 14.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "notifTitle",
+    "tipo": "texto",
+    "rotulo": "Título das notificações",
+    "padrao": "Novo cliente",
+    "max": 40
+   },
+   {
+    "id": "message1",
+    "tipo": "texto",
+    "rotulo": "Mensagem 1",
+    "padrao": "Oi! Ainda tem horário hoje?",
+    "max": 54
+   },
+   {
+    "id": "message2",
+    "tipo": "texto",
+    "rotulo": "Mensagem 2",
+    "padrao": "Quero saber o preço.",
+    "max": 40
+   },
+   {
+    "id": "message3",
+    "tipo": "texto",
+    "rotulo": "Mensagem 3",
+    "padrao": "Vi seu post. Quero agendar!",
+    "max": 54
+   },
+   {
+    "id": "message4",
+    "tipo": "texto",
+    "rotulo": "Mensagem 4",
+    "padrao": "Me manda o endereço?",
+    "max": 40
+   },
+   {
+    "id": "appName",
+    "tipo": "texto",
+    "rotulo": "Nome embaixo de cada notificação",
+    "padrao": "Seu negócio",
+    "max": 40
+   },
+   {
+    "id": "headlineTop",
+    "tipo": "texto",
+    "rotulo": "Final: linha 1",
+    "padrao": "SEU CLIENTE",
+    "max": 40
+   },
+   {
+    "id": "headlineAccent",
+    "tipo": "texto",
+    "rotulo": "Final: linha 2 (colorida)",
+    "padrao": "CHAMANDO",
+    "max": 40
+   },
+   {
+    "id": "footerText",
+    "tipo": "texto",
+    "rotulo": "Final: frase de baixo",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "brandLogo",
+    "tipo": "imagem",
+    "rotulo": "Logo no final (opcional)",
+    "padrao": ""
+   }
+  ]
+ },
+ {
+  "id": "share-sheet-carousel",
+  "titulo": "Compartilhar com fotos",
+  "descricao": "Uma janela de compartilhar sobe no celular e passa 4 fotos. Bom para mostrar produtos ou trabalhos.",
+  "duracao": 7.23,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "shareTitle",
+    "tipo": "texto",
+    "rotulo": "Título da janela",
+    "padrao": "Compartilhar",
+    "max": 40
+   },
+   {
+    "id": "senderName",
+    "tipo": "texto",
+    "rotulo": "Quem compartilha",
+    "padrao": "Seu negócio",
+    "max": 40
+   },
+   {
+    "id": "itemLabel",
+    "tipo": "texto",
+    "rotulo": "O que está compartilhando",
+    "padrao": "as novidades",
+    "max": 40
+   },
+   {
+    "id": "stripText",
+    "tipo": "texto",
+    "rotulo": "Frase da faixa de baixo",
+    "padrao": "CHAMA NO DIRECT · COMENTA QUERO",
+    "max": 62
+   },
+   {
+    "id": "acceptLabel",
+    "tipo": "texto",
+    "rotulo": "Botão da direita",
+    "padrao": "Aceitar",
+    "max": 40
+   },
+   {
+    "id": "declineLabel",
+    "tipo": "texto",
+    "rotulo": "Botão da esquerda",
+    "padrao": "Recusar",
+    "max": 40
+   },
+   {
+    "id": "slideImage1",
+    "tipo": "imagem",
+    "rotulo": "Foto 1",
+    "padrao": null
+   },
+   {
+    "id": "slideImage2",
+    "tipo": "imagem",
+    "rotulo": "Foto 2",
+    "padrao": null
+   },
+   {
+    "id": "slideImage3",
+    "tipo": "imagem",
+    "rotulo": "Foto 3",
+    "padrao": null
+   },
+   {
+    "id": "slideImage4",
+    "tipo": "imagem",
+    "rotulo": "Foto 4",
+    "padrao": null
+   },
+   {
+    "id": "brandLogo",
+    "tipo": "imagem",
+    "rotulo": "Logo na faixa (opcional)",
+    "padrao": ""
+   }
+  ]
+ }
+]);
