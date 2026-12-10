@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   render:
@@ -36,3 +36,11 @@ jobs:
           name: modelo-reels-teste
           path: saida/
           retention-days: 7
+      - name: Guardar na branch modelo-reels-saida
+        run: |
+          cd saida
+          git init -q -b modelo-reels-saida
+          git config user.name "nexus-bot"; git config user.email "nexus-bot@users.noreply.github.com"
+          git add -A && git commit -qm "render ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" modelo-reels-saida
+
