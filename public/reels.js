@@ -37,6 +37,14 @@
     return data;
   }
 
+  async function apiCru(path, opts = {}) {
+    const r = await fetch(API + path, { credentials: "same-origin", ...opts });
+    if (r.status === 401) { location.href = "/api/master/access"; throw new Error("login"); }
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(data.message || "Não deu certo. Tente de novo."); e.codigo = data.error || ""; throw e; }
+    return data;
+  }
+
   function abrir(nome) {
     for (const [k, b] of Object.entries(abas)) b.setAttribute("aria-selected", String(k === nome));
     $("tela-modelos").hidden = nome !== "modelos";
@@ -77,7 +85,7 @@
   }
 
   function escolher(m) {
-    atual = m; embAtual = null;
+    atual = m; embAtual = null; vozAuto = ""; enviadoChave = "";
     musica = ""; voz = { url: "", chave: "" };
     $("musica-arquivo").value = ""; $("voz-texto").value = ""; $("voz-player").replaceChildren();
     mostrarMusicas();
@@ -100,7 +108,7 @@
       }
       if (c.tipo === "texto") {
         // nome do ingrediente e vitaminas: só a composição oficial preenche (Rodrigo, 10/12/2026: tudo amarrado)
-        if (/^(nomeIngrediente|nutriente|nomeMolecula)\d$/.test(c.id)) {
+        if (/^(nomeIngrediente|nutriente|nomeMolecula|beneficio)\d$/.test(c.id)) {
           return el("label", {}, c.rotulo + " (automático)",
             el("input", { type: "text", name: c.id, readonly: "", class: "travado", placeholder: "Sai da composição da ração escolhida" }));
         }
@@ -120,7 +128,7 @@
           oculto.value = r.url;
           caixa.querySelector("img")?.remove();
           caixa.append(el("img", { src: r.url, alt: "" }));
-          aviso("");
+          aviso(""); mostrarPrevia();
         } catch (e) { aviso(e.message, "bad"); }
       };
       const doBanco = el("button", { type: "button", class: "send secundario banco-botao", text: "Escolher do banco" });
@@ -163,10 +171,20 @@
         if (c.id === "imagem" && item) {  // Produto em destaque: tópicos e selo com os dados oficiais da ração
           const q = qualidade(item);
           for (const [k, v] of Object.entries(q)) { const inp = $("campos").querySelector(`[name="${k}"]`); if (inp && v) inp.value = v; }
+          const tit = $("campos").querySelector('[name="titulo"]'); if (tit) tit.value = nomeCurto(item.nome);
+          if (atual?.id === "ingredientes-da-racao") {
+            const d = duplaDoPet(item, sorte()); porFoto("fotoPet", d.pet); porFoto("fotoComendo", d.comendo);
+          }
+          escreverNarracao(item);  // narração dos benefícios desta ração (Rodrigo, 10/12/2026)
         }
         const alvo = c.id === "imagem" ? "fotoPet" : (c.id.match(/^imagem(\d+)$/) ? "pet" + c.id.slice(6) : "");
-        if (alvo && item && !ehPet) porFoto(alvo, petPara(item, 0));
-      }, null, ehPet ? { marca: "Pets" } : {}); };
+        if (alvo && item && !ehPet && !(c.id === "imagem" && atual?.id === "ingredientes-da-racao")) porFoto(alvo, petPara(item, sorte()));
+        // trocou o pet da abertura à mão: o pet comendo passa a ser da mesma raça (ou sai, se não tiver vídeo dela)
+        if (c.id === "fotoPet" && item) porFoto("fotoComendo", (banco || []).find(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && racaDe(b) === racaDe(item)) || null);
+        if (c.id === "fotoComendo" && item) { const ab = aberturaDaRaca(racaDe(item), sorte()); if (ab) porFoto("fotoPet", ab); }
+        mostrarPrevia();
+      }, null, ehPet || c.id === "fotoComendo" ? { marca: "Pets", ...(c.id === "fotoComendo" ? { filtro: b => /comendo/.test(b.arquivo) } : { filtro: b => !/comendo/.test(b.arquivo) }) }
+        : ehEmbalagem(c.id) ? { filtro: b => /^embalagem/.test(b.tipo), ordem: b => (ehOficial(b) ? 0 : 1) } : {}); };
       caixa.append(input, doBanco, oculto);
       return caixa;
     }
@@ -175,7 +193,8 @@
       const campo = $("campos").querySelector(`input[name="${k}"]:not([type=hidden])`);
       if (campo) campo.value = v;
     }
-    if (cliente.voz) $("voz-texto").value = cliente.voz;
+    if (cliente.voz) { $("voz-texto").value = cliente.voz; vozAuto = cliente.voz; }
+    mostrarPrevia();
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
     if (vagas >= 6 && m.campos.some(c => c.id === "nome1")) {
       const b = el("button", { type: "button", class: "send", text: "Encher com a linha inteira (até " + vagas + " embalagens)" });
@@ -214,41 +233,72 @@
 
   const chaveVoz = () => [$("voz-texto").value.trim(), $("voz-nome").value, $("voz-jeito").value].join("|");
 
+  const ehMs = v => String(v || "").startsWith("ms:");
+  // troca a voz do Gemini pela da Microsoft do mesmo jeito (homem/mulher) quando o limite do dia acaba
+  function trocarParaMs() {
+    const fem = /Kore|Aoede|Sulafat/.test($("voz-nome").value);
+    $("voz-nome").value = fem ? "ms:pt-BR-FranciscaNeural" : "ms:pt-BR-AntonioNeural";
+  }
+  // devolve { url } (voz pronta do Gemini) ou { texto, ms } (a voz da Microsoft é feita no GitHub)
   async function prepararVoz() {
     const texto = $("voz-texto").value.trim();
-    if (!texto) { voz = { url: "", chave: "" }; return ""; }
-    if (voz.url && voz.chave === chaveVoz()) return voz.url;
+    if (!texto) { voz = { url: "", chave: "" }; return {}; }
+    if (ehMs($("voz-nome").value)) return { texto, ms: $("voz-nome").value };
+    if (voz.url && voz.chave === chaveVoz()) return { url: voz.url };
     aviso("Gerando a voz…");
-    const r = await api("/voz", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ texto, voz: $("voz-nome").value, jeito: $("voz-jeito").value }) });
+    let r;
+    try {
+      r = await apiCru("/voz", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ texto, voz: $("voz-nome").value, jeito: $("voz-jeito").value }) });
+    } catch (e) {
+      if (e.codigo === "limite_gemini") { trocarParaMs(); aviso(e.message, "ok"); return { texto, ms: $("voz-nome").value }; }
+      throw e;
+    }
     voz = { url: r.url, chave: chaveVoz() };
-    const dur = atual ? Math.round(atual.duracao) : 0;
     $("voz-player").replaceChildren(el("audio", { src: r.url, controls: "" }),
-      el("p", { class: "hint", text: "A voz tem " + r.segundos + " s. O vídeo tem " + dur + " s." + (r.segundos > dur ? " Encurte o texto para caber." : "") }));
+      el("p", { class: "hint", text: "A voz tem " + r.segundos + " s. O vídeo vai ter uns " + Math.round(r.segundos + 2) + " s (do tamanho da voz)." }));
     aviso("");
-    return r.url;
+    return { url: r.url };
   }
 
   $("voz-gerar").onclick = async () => {
     $("voz-gerar").disabled = true;
-    try { const u = await prepararVoz(); if (!u) aviso("Escreva o texto da narração primeiro.", "bad"); else $("voz-player").querySelector("audio")?.play(); }
+    try {
+      const u = await prepararVoz();
+      if (!u.url && !u.texto) aviso("Escreva o texto da narração primeiro.", "bad");
+      else if (u.url) $("voz-player").querySelector("audio")?.play();
+      else $("voz-player").replaceChildren(el("p", { class: "hint", text: "A voz da Microsoft é feita na hora de montar o vídeo (não tem prévia aqui). Ela não tem limite por dia." }));
+    }
     catch (e) { aviso(e.message, "bad"); }
     $("voz-gerar").disabled = false;
   };
 
+  // Gerar (10/12/2026): um clique manda UM vídeo. O botão trava enquanto manda, o aviso fica embaixo dele
+  // e o mesmo vídeo não sai de novo sem querer (o 2º clique igual só avisa; mude algo ou clique outra vez).
+  let enviadoChave = "", confirmarRepetido = false;
+  const avisoGerar = (t, tipo = "wait") => $("aviso-gerar").replaceChildren(t ? el("p", { class: tipo, text: t }) : "");
   async function gerar() {
-    if (!atual) return;
+    if (!atual || $("gerar").disabled) return;
     const campos = {};
     new FormData($("campos")).forEach((v, k) => { if (typeof v === "string" && v.trim()) campos[k] = v.trim(); });
-    $("gerar").disabled = true;
+    const chave = JSON.stringify([atual.id, campos, musica, chaveVoz()]);
+    if (chave === enviadoChave && !confirmarRepetido) {
+      confirmarRepetido = true;
+      avisoGerar("Este vídeo já foi mandado. Se quiser uma cópia igual, clique de novo em Gerar vídeo.", "bad");
+      return;
+    }
+    confirmarRepetido = false;
+    $("gerar").disabled = true; $("gerar").textContent = "Mandando…";
     try {
-      const vozUrl = await prepararVoz();
-      aviso("Mandando para montar…");
+      avisoGerar("Preparando a voz…");
+      const v = await prepararVoz();
+      avisoGerar("Mandando para montar…");
       await api("/gerar", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ modelo: atual.id, campos, musica, voz: vozUrl, cliente: cliente.nexus || "" }) });
-      aviso("Pedido enviado. Ele fica pronto em uns 3 a 5 minutos na aba 3. Meus vídeos.", "ok");
-    } catch (e) { aviso(e.message, "bad"); }
-    $("gerar").disabled = false;
+        body: JSON.stringify({ modelo: atual.id, campos, musica, voz: v.url || "", vozTexto: v.texto || "", vozMs: v.ms || "", cliente: cliente.nexus || "" }) });
+      enviadoChave = chave;
+      avisoGerar("✓ Pedido enviado (1 vídeo). Fica pronto em uns 4 a 6 minutos na aba 3. Meus vídeos.", "ok");
+    } catch (e) { avisoGerar(e.message, "bad"); }
+    $("gerar").disabled = false; $("gerar").textContent = "Gerar vídeo";
   }
   $("gerar").onclick = gerar;
 
@@ -302,7 +352,7 @@
       const [fundo, destaque] = paleta[i % paleta.length];
       if (tem("corFundo")) campos.corFundo = fundo;
       if (tem("corDestaque")) campos.corDestaque = destaque;
-      let resumo = "";
+      let resumo = "", narr = "";
       if (m.id === "vitrine-da-linha") {
         const fila = embaralha(transparentes).slice(0, 12);
         fila.forEach((b, k) => { campos["imagem" + (k + 1)] = b.arquivo; campos["nome" + (k + 1)] = nomeCurto(b.nome);
@@ -315,6 +365,7 @@
         Object.assign(campos, qualidade(b));
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
         resumo = nomeCurto(b.nome);
+        narr = narracaoDe(b, paraFinal);
       } else if (m.id === "ingredientes-da-racao") {
         // ração com ingredientes conhecidos; sem nenhum, cai para o Produto em destaque
         const comIng = filaProduto.filter(x => ingredientesDe(x).length);
@@ -322,19 +373,22 @@
         const ings = ingredientesDe(b);
         campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
         const q = qualidade(b); if (q.selo) campos.selo = q.selo;
-        ings.forEach((g, k) => { campos["ingrediente" + (k + 1)] = g.arquivo; campos["nomeIngrediente" + (k + 1)] = g.nome; });
+        ings.forEach((g, k) => { campos["ingrediente" + (k + 1)] = g.arquivo; campos["nomeIngrediente" + (k + 1)] = g.nome;
+          campos["beneficio" + (k + 1)] = beneficioDe(g); });
         for (let k = ings.length + 1; k <= 3; k++) campos["ingrediente" + k] = "";
+        const dupla = duplaDoPet(b, i); campos.fotoComendo = dupla.comendo ? dupla.comendo.arquivo : "";
         const mols = moleculasDe(b), giro = mols.length ? i % mols.length : 0;
         for (let k = 1; k <= 3; k++) {
           const mo = k <= ings.length && mols.length >= k ? mols[(giro + k - 1) % mols.length] : null;
           campos["molecula" + k] = mo ? mo.arquivo : ""; campos["nomeMolecula" + k] = mo ? nomeMol(mo) : "";
         }
-        const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
-        const raca = (b.raca || [])[0];
+        const pet = dupla.pet; if (pet) campos.fotoPet = pet.arquivo;
+        const raca = racaDe(pet) || (b.raca || [])[0];
         const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
         campos.pergunta = paraFinal ? (nomeRaca ? "Tem um " + nomeRaca + " em casa?" : "O que vai na tigela do seu pet?")
                                     : (nomeRaca ? "O tutor de " + nomeRaca + " procura isso" : "Qualidade que vende sozinha");
         resumo = nomeCurto(b.nome) + " · " + (ings.map(g => g.nome).join(", ") || "sem ingrediente em vídeo");
+        narr = narracaoDe(b, paraFinal);
       } else if (m.id === "share-sheet-carousel") {
         embaralha(brancos).slice(0, 4).forEach((b, k) => { campos["slideImage" + (k + 1)] = b.arquivo; });
         resumo = "4 fotos";
@@ -349,7 +403,8 @@
       }
       const musica = musicas.length ? "biblioteca:" + musicas[i % musicas.length].id : "";
       const listaVozes = paraFinal ? (cliente.final?.vozes || cliente.vozes || []) : (cliente.vozes || []);
-      const voz = listaVozes.length ? trocaTexto(listaVozes[i % listaVozes.length], linha, especie) : "";
+      // ração com composição: a narração fala dos benefícios dela; senão, a frase pronta do cliente
+      const voz = narr || (listaVozes.length ? trocaTexto(listaVozes[i % listaVozes.length], linha, especie) : "");
       plano.push({ modelo: m, campos, musica, vozTexto: voz, resumo: resumo + (paraFinal ? " · cliente final" : " · revenda") });
     }
     return plano;
@@ -365,36 +420,42 @@
     $("auto-gerar").disabled = true;
     const itens = plano.map(p => el("li", {}, p.modelo.titulo + " ", el("small", { text: "· " + p.resumo + " · na fila" })));
     $("auto-lista").replaceChildren(...itens);
-    let ok = 0;
+    let ok = 0, semGemini = false;
     for (let i = 0; i < plano.length; i++) {
       const p = plano[i], marca = itens[i].querySelector("small");
       try {
-        let voz = "";
+        let voz = "", vozTexto = "", vozMs = "";
         if (comVoz && p.vozTexto) {
-          marca.textContent = "· " + p.resumo + " · gerando a voz…";
           const vozes = ["Algieba", "Charon", "Puck", "Kore", "Aoede", "Sulafat"];
-          voz = (await api("/voz", { method: "POST", headers: { "content-type": "application/json" },
-            body: JSON.stringify({ texto: p.vozTexto, voz: vozes[i % vozes.length], jeito: i % 2 ? "animado" : "normal" }) })).url;
+          const ms = ["ms:pt-BR-AntonioNeural", "ms:pt-BR-AntonioNeural", "ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-FranciscaNeural", "ms:pt-BR-ThalitaMultilingualNeural", "ms:pt-BR-FranciscaNeural"];
+          if (!semGemini) {
+            marca.textContent = "· " + p.resumo + " · gerando a voz…";
+            try {
+              voz = (await apiCru("/voz", { method: "POST", headers: { "content-type": "application/json" },
+                body: JSON.stringify({ texto: p.vozTexto, voz: vozes[i % vozes.length], jeito: i % 2 ? "animado" : "normal" }) })).url;
+            } catch (e) { if (e.codigo !== "limite_gemini") throw e; semGemini = true; }
+          }
+          if (!voz) { vozTexto = p.vozTexto; vozMs = ms[i % ms.length]; }  // limite do Gemini: voz da Microsoft
         }
         marca.textContent = "· " + p.resumo + " · mandando…";
         await api("/gerar", { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ modelo: p.modelo.id, campos: p.campos, musica: p.musica, voz, cliente: cliente.nexus || "" }) });
+          body: JSON.stringify({ modelo: p.modelo.id, campos: p.campos, musica: p.musica, voz, vozTexto, vozMs, cliente: cliente.nexus || "" }) });
         marca.textContent = "· " + p.resumo + " · ✓ enviado"; ok++;
       } catch (e) { marca.textContent = "· " + p.resumo + " · erro: " + e.message; }
       await new Promise(r => setTimeout(r, 1200));
     }
-    aviso2(ok + " vídeos mandados para montar. Eles aparecem em \"3. Meus vídeos\" em uns 3 a 6 minutos.", ok ? "ok" : "bad");
+    aviso2(ok + " vídeos mandados para montar. Eles aparecem em \"3. Meus vídeos\" em uns 4 a 8 minutos." + (semGemini ? " O limite do Gemini acabou: os outros foram com a voz da Microsoft." : ""), ok ? "ok" : "bad");
     $("auto-gerar").disabled = false;
   };
 
   // nome curto para a vitrine: tira a marca e o "Super Premium"
   const nomeCurto = n => {
-    let t = String(n || "").replace(/^(F[óo]rmula Natural|Origens|Magnus|Quatree)\s*/i, "")
+    let t = String(n || "").split(",")[0].replace(/^(F[óo]rmula Natural|Origens|Magnus|Quatree)\s*/i, "")
       .replace(/\b(Super Premium|Premium Especial|Premium)\b\s*/gi, "").replace(/\bPortes?\s+/gi, "")
       .replace(/\bSabor\s+/gi, "").replace(/\s+/g, " ").trim();
     if (t.length > 40 && /\bRaças\b/.test(t)) t = t.replace(/\bCães\s+/, "");  // "Raças ..." já diz que é cão
     if (t.length > 40) t = t.slice(0, 41).replace(/\s+\S*$/, "");  // corta na palavra, não no meio
-    return t;
+    return t.replace(/[\s,;:.\-–]+$/, "").replace(/\s+(e|de|da|do|com|para|sabor)$/i, "");
   };
 
   // pet da raça da embalagem: mesma raça > mesma fase > mesma espécie (fotos tipo "pet" do banco)
@@ -411,14 +472,137 @@
                             : pets.filter(p => mesmaEspecie(p) && (p.especie || "") !== "");
     if (!cand.length) return null;
     const nome = String(emb.nome || "").toLowerCase();
-    const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio|grande/.test(nome) ? "grande" : "";
-    const noPorte = porte ? cand.filter(p => p.porte === porte) : [];
+    const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio/.test(nome) ? "medio" : /grande|gigante/.test(nome) ? "grande" : "";
+    // porte médio (10/12/2026): raças médias de verdade, não o Boiadeiro (gigante)
+    const noPorte = porte === "medio" ? cand.filter(p => (p.raca || []).some(r => RACAS_MEDIAS.includes(r)))
+      : porte === "grande" ? cand.filter(p => p.porte === "grande" && !(p.raca || []).some(r => RACAS_MEDIAS.includes(r)))
+      : porte ? cand.filter(p => p.porte === porte) : [];
     if (noPorte.length) cand = noPorte;
     const emVideo = cand.filter(p => p.video);  // pet se mexendo chama mais atenção: vídeo primeiro
     if (emVideo.length) cand = emVideo;
     const naFase = cand.filter(p => p.fase && p.fase === emb.fase);
     if (naFase.length) cand = naFase;
     return cand[k % cand.length];  // varia o cão quando a mesma raça aparece várias vezes
+  }
+
+  const RACAS_MEDIAS = ["border-collie", "cocker", "corgi", "pit-bull", "beagle", "schnauzer", "bull-terrier", "bulldog-ingles", "dalmata", "boxer", "shiba"];
+  const sorte = () => Math.floor(Math.random() * 1000);
+  // pet comendo na vasilha (vídeo do Muse): mesma espécie e porte da ração; varia a cada vídeo
+  function comendoPara(emb, k) {
+    const todos = (banco || []).filter(b => b.tipo === "pet" && /comendo/.test(b.arquivo));
+    if (!todos.length || !emb) return null;
+    const especie = String(emb.especie || "");
+    let cand = todos.filter(p => !especie || !p.especie || especie.includes(p.especie));
+    const racas = emb.raca || [];
+    const daRaca = cand.filter(p => (p.raca || []).some(r => racas.includes(r)));
+    if (daRaca.length) cand = daRaca;
+    else {
+      const nome = String(emb.nome || "").toLowerCase();
+      const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio|grande|gigante/.test(nome) ? "grande" : "";
+      const noPorte = porte ? cand.filter(p => p.porte === porte) : [];
+      if (noPorte.length) cand = noPorte;
+    }
+    return cand.length ? cand[k % cand.length] : null;
+  }
+
+  // Mesmo cão do começo ao fim (Rodrigo, 10/12/2026: o cão da abertura tem que ser o mesmo que come a ração).
+  // Escolhe primeiro o vídeo "comendo" (são poucas raças) e a abertura usa a MESMA raça; sem vídeo comendo
+  // dessa raça, o vídeo sai sem a cena de comer (nunca com dois cães diferentes).
+  const racaDe = p => (p?.raca || [])[0] || "";
+  function aberturaDaRaca(raca, k) {
+    const da = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo) && racaDe(b) === raca);
+    const vid = da.filter(b => b.video);
+    const lista = vid.length ? vid : da;
+    return lista.length ? lista[k % lista.length] : null;
+  }
+  function duplaDoPet(emb, k) {
+    const com = comendoPara(emb, k);
+    if (com) {
+      const ab = aberturaDaRaca(racaDe(com), k);
+      if (ab) return { pet: ab, comendo: com };
+    }
+    return { pet: petPara(emb, k), comendo: null };
+  }
+
+  // ===== Narração dos benefícios (Rodrigo, 10/12/2026: o cliente quer que o vídeo fale dos benefícios da ração) =====
+  // Só fala do que está na composição oficial. Frases simples, sem promessa de cura.
+  const BENEFICIOS = {
+    "Frango": ["Proteína para músculos fortes", "O frango é proteína de verdade, que ajuda a manter os músculos fortes."],
+    "Aves": ["Proteína para músculos fortes", "As aves trazem proteína de verdade, que ajuda a manter os músculos fortes."],
+    "Carne bovina": ["Proteína e energia para o dia", "A carne bovina traz proteína e energia para o dia a dia."],
+    "Cordeiro": ["Proteína nobre e saborosa", "O cordeiro é uma proteína nobre e muito saborosa."],
+    "Ovelha": ["Proteína nobre e saborosa", "A carne de ovelha é uma proteína nobre e saborosa."],
+    "Carne ovina": ["Proteína nobre e saborosa", "A carne ovina é uma proteína nobre e saborosa."],
+    "Salmão": ["Ômega 3 para pele e pelo", "O salmão traz ômega 3, que ajuda a deixar a pele e o pelo bonitos."],
+    "Peixe": ["Proteína leve e saborosa", "O peixe é uma proteína leve e saborosa."],
+    "Arroz": ["Energia de fácil digestão", "O arroz dá energia e é fácil de digerir."],
+    "Batata-doce": ["Energia que dura mais", "A batata-doce dá energia que dura mais."],
+    "Abóbora": ["Fibras que ajudam a digestão", "A abóbora tem fibras, que ajudam na digestão."],
+    "Aveia": ["Fibras para o intestino", "A aveia traz fibras, que ajudam o intestino."],
+    "Banana": ["Potássio e energia natural", "A banana traz potássio e energia natural."],
+    "Cenoura": ["Betacaroteno para a visão", "A cenoura tem betacaroteno, que ajuda a cuidar da visão."],
+    "Ervilha": ["Fibras e proteína vegetal", "A ervilha traz fibras e proteína vegetal."],
+    "Maçã": ["Fibras e antioxidantes", "A maçã traz fibras e antioxidantes."],
+    "Linhaça": ["Ômega para o pelo brilhante", "A linhaça tem ômega, que ajuda no pelo brilhante."],
+    "Quinoa": ["Proteína e fibras naturais", "A quinoa traz proteína e fibras naturais."]
+  };
+  const beneficioDe = g => (BENEFICIOS[g.nome] || [""])[0];
+  // nome para falar: marca e linha, sem o resto (ex.: "Fórmula Natural Fresh Meat")
+  const nomeFala = emb => String(emb?.nome || "").split(",")[0].split(/\s+(?:C[ãa]es|Gatos|Filhotes?|Adultos?|para)\b/i)[0].trim() || "esta ração";
+  function narracaoDe(emb, paraFinal) {
+    if (!emb) return "";
+    const ings = ingredientesDe(emb);
+    const c = composicao[emb.composicao] || {};
+    const gato = /Gato/.test(String(emb.especie || "")) && !/C[ãa]es/.test(String(emb.especie || ""));
+    const pet = gato ? "gato" : "cão";
+    const nome = nomeFala(emb);
+    const partes = [gato ? "Você sabe o que vai no pote do seu gato?" : "Você sabe o que vai na tigela do seu cachorro?"];
+    if (ings.length) {
+      const lista = ings.map(g => g.nome.toLowerCase());
+      partes.push("A " + nome + " é feita com " + (lista.length > 1 ? lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1] : lista[0]) + ".");
+      ings.forEach(g => { const f = (BENEFICIOS[g.nome] || [])[1]; if (f) partes.push(f); });
+    } else partes.push("A " + nome + " foi pensada para a nutrição completa do seu " + pet + ".");
+    const nut = [...new Set([...(c.nutrientes || []), ...nutrientesDe(emb)])];
+    const junta = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
+    const falas = [];
+    if (nut.some(n => /^[ÔO]mega/.test(n))) falas.push("ômega, que ajuda a deixar a pele e o pelo bonitos");
+    const art = nut.filter(n => /Glicosamina|Condroitina|Col[aá]geno/.test(n)).map(n => n.toLowerCase());
+    if (art.length) falas.push(junta(art) + ", que " + (art.length > 1 ? "ajudam" : "ajuda") + " a cuidar das articulações");
+    if (nut.some(n => /L-?carnitina/i.test(n))) falas.push("L-carnitina, que ajuda a manter o peso ideal");
+    const vit = nut.filter(n => /^Vitamina/.test(n)).map(n => n.replace("Vitamina ", ""));
+    if (vit.length) falas.push((vit.length > 1 ? "vitaminas " : "vitamina ") + junta(vit.slice(0, 3)) + ", que ajudam na imunidade");
+    if (falas.length) partes.push("Ela ainda tem " + falas.join("; ") + ".");
+    const prot = c.proteina ? String(c.proteina).replace(/,0+$/, "") : "";
+    if (prot && parseFloat(prot.replace(",", ".")) >= 15) partes.push("São " + prot.replace(".", ",") + " por cento de proteína.");
+    const petisco = /bifinho|petisco|biscoit|cookie|snack|osso|palito|sach[eê]|cremoso/i.test(String(emb.nome || ""));
+    partes.push(petisco ? "É o petisco que o seu " + pet + " adora, para dar como recompensa."
+                        : "É sabor que o seu " + pet + " gosta, com nutrição completa em cada refeição.");
+    partes.push(paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
+                          : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
+    return partes.join(" ").slice(0, 1200);
+  }
+  // escreve a narração sozinha, sem apagar o que o Rodrigo escreveu à mão
+  let vozAuto = "";
+  function escreverNarracao(emb) {
+    const atualTxt = $("voz-texto").value.trim();
+    if (atualTxt && atualTxt !== vozAuto && atualTxt !== String(cliente.voz || "")) return;
+    const t = narracaoDe(emb, cliente.publico === "final");
+    if (!t) return;
+    $("voz-texto").value = t; vozAuto = t;
+  }
+
+  // Prévia com as fotos escolhidas (o vídeo do lado é só o exemplo do modelo)
+  const ehEmbalagem = id => /^(imagem\d{0,2}|fotoProduto|cardImage)$/.test(id);
+  function mostrarPrevia() {
+    const f = $("campos");
+    if (!f) return;
+    const pegar = n => f.querySelector(`input[type=hidden][name="${n}"]`)?.value || "";
+    const itens = [["fotoPet", "Pet"], ["imagem", "Embalagem"], ["fotoComendo", "Comendo"]]
+      .map(([k, r]) => [pegar(k), r, k]).filter(([u]) => u);
+    $("minha-previa").hidden = !itens.length;
+    $("minha-previa-fotos").replaceChildren(...itens.map(([u, r, k]) =>
+      el("figure", { class: k === "imagem" ? "emb" : "" }, miniatura(u), el("figcaption", { text: r }))));
+    $("minha-previa-titulo").textContent = f.querySelector('[name="titulo"]')?.value || "";
   }
 
   // embalagem escolhida no editor manual: os ingredientes e vitaminas saem só da composição dela
@@ -430,6 +614,7 @@
       const g = ings[k - 1];
       porFoto("ingrediente" + k, g ? { arquivo: g.arquivo } : null);
       const nome = form.querySelector(`[name="nomeIngrediente${k}"]`); if (nome) nome.value = g ? g.nome : "";
+      const ben = form.querySelector(`[name="beneficio${k}"]`); if (ben) ben.value = g ? beneficioDe(g) : "";
     }
     // uma molécula por ingrediente (diferentes entre si), com o nome embaixo dela
     const mols = moleculasDe(emb);
@@ -488,9 +673,10 @@
     }
     const fundo = el("div", { class: "banco-fundo", role: "dialog", "aria-label": "Banco de imagens" });
     const caixa = el("div", { class: "banco-caixa" });
+    const base0 = opcoes.filtro ? banco.filter(opcoes.filtro) : banco;
     const marcas = [...new Set(banco.map(b => b.marca))];
-    const linhas = [...new Set(banco.map(b => b.linha))];
-    const tipos = [...new Set(banco.map(b => b.tipo))];
+    const linhas = [...new Set(base0.map(b => b.linha))];
+    const tipos = [...new Set(base0.map(b => b.tipo))];
     const selMarca = el("select", {}, ...marcas.map(m => el("option", { value: m, text: m })));
     const marcaFixa = opcoes.marca || cliente.banco;
     if (marcaFixa) {
@@ -502,7 +688,7 @@
     }
     const selLinha = el("select", {}, el("option", { value: "", text: "Todas as linhas" }), ...linhas.map(m => el("option", { value: m, text: m })));
     const selTipo = el("select", {}, el("option", { value: "", text: "Todos os tipos" }), ...tipos.map(m => el("option", { value: m, text: m })));
-    const especies = [...new Set(banco.map(b => b.especie).filter(Boolean))];
+    const especies = [...new Set(base0.map(b => b.especie).filter(Boolean))].filter(e => e !== "Cães e Gatos");
     const selEsp = el("select", {}, el("option", { value: "", text: "Cães e gatos" }), ...especies.map(m => el("option", { value: m, text: m })));
     const busca = el("input", { type: "text", placeholder: "Procurar (ex.: fresh meat, filhote)" });
     const grade = el("div", { class: "banco-grade" });
@@ -512,9 +698,10 @@
     const sem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     function mostrar() {
       const q = sem(busca.value);
-      const lista = banco.filter(b => (!opcoes.somente || opcoes.somente.includes(b.arquivo)) && b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
-        && (!selTipo.value || b.tipo === selTipo.value) && (!selEsp.value || b.especie === selEsp.value)
+      const lista = banco.filter(b => (!opcoes.somente || opcoes.somente.includes(b.arquivo)) && (!opcoes.filtro || opcoes.filtro(b)) && b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
+        && (!selTipo.value || b.tipo === selTipo.value) && (!selEsp.value || String(b.especie || "").includes(selEsp.value) || b.especie === "Cães e Gatos")
         && (!q || q.split(/\s+/).every(p => sem(b.nome + " " + (b.sublinha || "") + " " + (b.especie || "") + " " + (b.raca || []).join(" ")).includes(p))));
+      if (opcoes.ordem) lista.sort((a, b) => opcoes.ordem(a) - opcoes.ordem(b));
       ultimaLista = lista;
       contador.textContent = lista.length + " imagens";
       grade.replaceChildren(...lista.slice(0, 120).map(b => {

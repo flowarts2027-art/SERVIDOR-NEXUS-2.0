@@ -29,8 +29,16 @@
     .modelo span { display: block; padding: 10px 12px; font-weight: 700; font-size: 1.05rem; }
     .modelo small { display: block; color: var(--muted); font-weight: 400; }
     .editar { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
-    .editar video { width: 100%; border-radius: 14px; position: sticky; top: 80px; background: #0b1934; }
-    @media (max-width: 720px) { .editar { grid-template-columns: 1fr; } .editar video { position: static; max-width: 240px; } }
+    .previas { position: sticky; top: 80px; display: grid; gap: 8px; }
+    .previas > video { width: 100%; border-radius: 14px; background: #0b1934; }
+    .minha-previa { border: 2px solid #4fae9a; border-radius: 14px; padding: 10px; display: grid; gap: 8px; }
+    .minha-previa-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .minha-previa-fotos figure { margin: 0; display: grid; gap: 2px; }
+    .minha-previa-fotos img, .minha-previa-fotos video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 8px; background: #0b1934; }
+    .minha-previa-fotos figure.emb img { object-fit: contain; background: transparent; }
+    .minha-previa-fotos figcaption { font-size: 12px; text-align: center; }
+    .minha-previa-titulo { margin: 0; font-weight: 800; font-size: 16px; }
+    @media (max-width: 720px) { .editar { grid-template-columns: 1fr; } .previas { position: static; max-width: 260px; } }
     .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 16px; }
     input[type=text] { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line);
       border-radius: 12px; padding: 12px; min-height: 52px; width: 100%; }
@@ -100,10 +108,18 @@
 
     <section id="tela-editar" hidden>
       <div class="editar">
-        <video id="previa" muted loop playsinline autoplay></video>
+        <div class="previas">
+          <div id="minha-previa" class="minha-previa" hidden>
+            <strong>Sua escolha</strong>
+            <div id="minha-previa-fotos" class="minha-previa-fotos"></div>
+            <p id="minha-previa-titulo" class="minha-previa-titulo"></p>
+          </div>
+          <small class="hint">Exemplo do modelo (não muda com as suas fotos)</small>
+          <video id="previa" muted loop playsinline autoplay></video>
+        </div>
         <div class="card">
           <h2 id="editar-titulo">Modelo</h2>
-          <p class="hint">Campo vazio usa o texto que está escrito em cinza. O vídeo dura <b id="editar-dur">—</b> segundos.</p>
+          <p class="hint">Campo vazio usa o texto que está escrito em cinza. O vídeo dura <b id="editar-dur">—</b> segundos sem narração; com narração, ele cresce até o tamanho da voz.</p>
           <form id="campos" class="grade"></form>
           <div class="som">
             <h3>Música</h3>
@@ -113,7 +129,7 @@
             </label>
             <h3>Narração (voz)</h3>
             <label>Texto da narração (vazio: sem voz)
-              <textarea id="voz-texto" rows="3" maxlength="600" placeholder="Ex.: Ração nova chegou! Comenta QUERO que eu te mando o preço."></textarea>
+              <textarea id="voz-texto" rows="6" maxlength="1200" placeholder="Ex.: Ração nova chegou! Comenta QUERO que eu te mando o preço."></textarea>
             </label>
             <div class="grade">
               <label>Voz <select id="voz-nome"></select></label>
@@ -123,10 +139,11 @@
             </div>
             <button type="button" class="send secundario" id="voz-gerar">Ouvir a voz</button>
             <div id="voz-player"></div>
-            <p class="hint">A voz começa logo no início do vídeo. A música fica mais baixa quando tem voz. Se a voz passar do tempo do vídeo, ela é cortada.</p>
+            <p class="hint">Ao escolher a ração, a narração dos benefícios é escrita sozinha (você pode mudar). O vídeo fica do tamanho da voz: nada é cortado. A música fica mais baixa quando tem voz. Vozes "Microsoft" não têm limite por dia.</p>
           </div>
-          <button class="send" id="gerar" type="button">Gerar vídeo</button>
           <div class="result" id="aviso" aria-live="polite"></div>
+          <button class="send" id="gerar" type="button">Gerar vídeo</button>
+          <div class="result" id="aviso-gerar" aria-live="polite"></div>
         </div>
       </div>
     </section>

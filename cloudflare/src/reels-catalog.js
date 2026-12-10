@@ -109,7 +109,7 @@ export const REELS_MODELOS = Object.freeze([
  {
   "id": "ingredientes-da-racao",
   "titulo": "Ingredientes da ração",
-  "descricao": "O pet abre, os ingredientes de verdade passam com moléculas e vitaminas, e fecha com a embalagem.",
+  "descricao": "O pet abre, os ingredientes de verdade passam com o benefício de cada um, o pet come na vasilha e fecha com a embalagem. O vídeo acompanha a narração.",
   "duracao": 13.0,
   "largura": 1080,
   "altura": 1920,
@@ -168,6 +168,13 @@ export const REELS_MODELOS = Object.freeze([
     "max": 40
    },
    {
+    "id": "beneficio1",
+    "tipo": "texto",
+    "rotulo": "O que o ingrediente 1 faz pelo pet",
+    "padrao": "",
+    "max": 40
+   },
+   {
     "id": "ingrediente2",
     "tipo": "imagem",
     "rotulo": "Vídeo ou foto do ingrediente 2",
@@ -181,6 +188,13 @@ export const REELS_MODELOS = Object.freeze([
     "max": 40
    },
    {
+    "id": "beneficio2",
+    "tipo": "texto",
+    "rotulo": "O que o ingrediente 2 faz pelo pet",
+    "padrao": "",
+    "max": 40
+   },
+   {
     "id": "ingrediente3",
     "tipo": "imagem",
     "rotulo": "Vídeo ou foto do ingrediente 3",
@@ -190,6 +204,13 @@ export const REELS_MODELOS = Object.freeze([
     "id": "nomeIngrediente3",
     "tipo": "texto",
     "rotulo": "Nome do ingrediente 3",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "beneficio3",
+    "tipo": "texto",
+    "rotulo": "O que o ingrediente 3 faz pelo pet",
     "padrao": "",
     "max": 40
    },
@@ -230,6 +251,19 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "texto",
     "rotulo": "Nome da molécula 3",
     "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "fotoComendo",
+    "tipo": "imagem",
+    "rotulo": "Vídeo do pet comendo na vasilha (antes da embalagem)",
+    "padrao": ""
+   },
+   {
+    "id": "fraseComendo",
+    "tipo": "texto",
+    "rotulo": "Frase em cima do pet comendo",
+    "padrao": "Sabor que ele aprova",
     "max": 40
    },
    {
@@ -756,7 +790,8 @@ export const REELS_MODELOS = Object.freeze([
     "rotulo": "Cor de destaque (botão e selo)",
     "padrao": "#ffd166"
    }
-  ]
+  ],
+  "duracaoVariavel": true
  },
  {
   "id": "share-sheet-carousel",

@@ -92,6 +92,16 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
         real = await page.evaluate("window.__duracaoReal || 0")
         if real and 3 <= float(real) <= 90:
             dur = float(real)
+        # narração mais longa que o modelo (10/12/2026): o modelo que sabe crescer já avisou o tempo certo;
+        # o que não sabe fica em câmera lenta até no máximo 2x, para a voz nunca ser cortada.
+        lento = 1.0
+        try:
+            alvo = float(textos.get("duracaoAlvo") or 0)
+        except (TypeError, ValueError):
+            alvo = 0.0
+        if alvo and alvo > dur + 0.5:
+            lento = min(2.0, alvo / dur)
+            dur = dur * lento
         total = int(round(dur * fps))
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps),
                                "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
@@ -100,7 +110,7 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
         if quadros:
             pathlib.Path(quadros).mkdir(parents=True, exist_ok=True)
         for i in range(total):
-            t = i / fps
+            t = i / fps / lento
             await page.evaluate(SEEK_JS, t)
             if videos:
                 await page.evaluate(TROCA_QUADRO_JS, [[k, q[i % len(q)]] for k, q in videos.items()])
