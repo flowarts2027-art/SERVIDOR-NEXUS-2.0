@@ -115,6 +115,26 @@ export const REELS_MODELOS = Object.freeze([
   "altura": 1920,
   "campos": [
    {
+    "id": "imagem",
+    "tipo": "imagem",
+    "rotulo": "1º Escolha a embalagem da ração (os ingredientes e vitaminas saem da composição dela)",
+    "padrao": null
+   },
+   {
+    "id": "titulo",
+    "tipo": "texto",
+    "rotulo": "Nome do produto",
+    "padrao": "Ração Premium",
+    "max": 40
+   },
+   {
+    "id": "selo",
+    "tipo": "texto",
+    "rotulo": "Selo redondo",
+    "padrao": "Qualidade",
+    "max": 40
+   },
+   {
     "id": "pergunta",
     "tipo": "texto",
     "rotulo": "Frase de abertura (em cima do pet)",
@@ -202,24 +222,10 @@ export const REELS_MODELOS = Object.freeze([
     "max": 40
    },
    {
-    "id": "titulo",
-    "tipo": "texto",
-    "rotulo": "Nome do produto",
-    "padrao": "Ração Premium",
-    "max": 40
-   },
-   {
-    "id": "imagem",
+    "id": "molecula",
     "tipo": "imagem",
-    "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
-    "padrao": null
-   },
-   {
-    "id": "selo",
-    "tipo": "texto",
-    "rotulo": "Selo redondo",
-    "padrao": "Qualidade",
-    "max": 40
+    "rotulo": "Molécula girando (automático: de uma vitamina ou nutriente da ração)",
+    "padrao": ""
    },
    {
     "id": "botao",

@@ -74,7 +74,7 @@
   }
 
   function escolher(m) {
-    atual = m;
+    atual = m; embAtual = null;
     musica = ""; voz = { url: "", chave: "" };
     $("musica-arquivo").value = ""; $("voz-texto").value = ""; $("voz-player").replaceChildren();
     mostrarMusicas();
@@ -96,6 +96,11 @@
           el("input", { type: "color", name: c.id, value: c.padrao || "#000000", class: "cor-campo" }));
       }
       if (c.tipo === "texto") {
+        // nome do ingrediente e vitaminas: só a composição oficial preenche (Rodrigo, 10/12/2026: tudo amarrado)
+        if (/^(nomeIngrediente|nutriente)\d$/.test(c.id)) {
+          return el("label", {}, c.rotulo + " (automático)",
+            el("input", { type: "text", name: c.id, readonly: "", class: "travado", placeholder: "Sai da composição da ração escolhida" }));
+        }
         return el("label", {}, c.rotulo,
           el("input", { type: "text", name: c.id, placeholder: c.padrao || "", maxlength: String(c.max || 120) }));
       }
@@ -117,10 +122,38 @@
       };
       const doBanco = el("button", { type: "button", class: "send secundario banco-botao", text: "Escolher do banco" });
       const ehPet = c.id === "fotoPet" || /^pet\d+$/.test(c.id);
+      if (c.id === "molecula") {
+        doBanco.onclick = (ev) => {
+          ev.preventDefault();
+          if (!embAtual) { aviso("Escolha primeiro a embalagem da ração.", "bad"); return; }
+          const mols = moleculasDe(embAtual);
+          if (!mols.length) { aviso("Ainda não tem molécula em vídeo de nenhum nutriente desta ração.", "bad"); return; }
+          abrirBanco((url) => porFoto("molecula", { arquivo: url }), null, { marca: "Moléculas", somente: mols.map(m => m.arquivo) });
+        };
+        caixa.append(el("small", { class: "hint", text: "Só aparecem moléculas de vitaminas e nutrientes desta ração." }), doBanco, oculto);
+        return caixa;
+      }
+      if (/^ingrediente\d$/.test(c.id)) {
+        doBanco.onclick = (ev) => {
+          ev.preventDefault();
+          if (!embAtual) { aviso("Escolha primeiro a embalagem da ração. Os ingredientes saem da composição dela.", "bad"); return; }
+          const ings = ingredientesDe(embAtual);
+          if (!ings.length) { aviso("A composição desta ração não tem ingrediente com vídeo no banco.", "bad"); return; }
+          abrirBanco((url) => {
+            const g = ings.find(x => x.arquivo === url); if (!g) return;
+            porFoto(c.id, { arquivo: url });
+            const nome = $("campos").querySelector(`[name="nomeIngrediente${c.id.slice(11)}"]`); if (nome) nome.value = g.nome;
+          }, null, { marca: "Ingredientes", somente: ings.map(g => g.arquivo) });
+        };
+        caixa.append(el("small", { class: "hint", text: "Só aparecem os ingredientes que estão na composição da ração escolhida." }), doBanco, oculto);
+        return caixa;
+      }
       doBanco.onclick = (ev) => { ev.preventDefault(); abrirBanco((url, item) => {
         oculto.value = url; input.value = "";
         caixa.querySelector("img, video")?.remove();
         caixa.append(miniatura(url));
+        if (c.id === "imagem" && item) embAtual = item;
+        if (c.id === "imagem" && item && atual?.id === "ingredientes-da-racao") preencherIngredientes(item);
         if (c.id === "imagem" && item) {  // Produto em destaque: tópicos e selo com os dados oficiais da ração
           const q = qualidade(item);
           for (const [k, v] of Object.entries(q)) { const inp = $("campos").querySelector(`[name="${k}"]`); if (inp && v) inp.value = v; }
@@ -281,6 +314,7 @@
         ings.forEach((g, k) => { campos["ingrediente" + (k + 1)] = g.arquivo; campos["nomeIngrediente" + (k + 1)] = g.nome; });
         for (let k = ings.length + 1; k <= 3; k++) campos["ingrediente" + k] = "";
         nutrientesDe(b).forEach((n, k) => { campos["nutriente" + (k + 1)] = n; });
+        const mols = moleculasDe(b); campos.molecula = mols.length ? mols[i % mols.length].arquivo : "";
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
         const raca = (b.raca || [])[0];
         const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
@@ -372,6 +406,27 @@
     return cand[k % cand.length];  // varia o cão quando a mesma raça aparece várias vezes
   }
 
+  // embalagem escolhida no editor manual: os ingredientes e vitaminas saem só da composição dela
+  let embAtual = null;
+  function preencherIngredientes(emb) {
+    const form = $("campos");
+    const ings = ingredientesDe(emb);
+    for (let k = 1; k <= 3; k++) {
+      const g = ings[k - 1];
+      porFoto("ingrediente" + k, g ? { arquivo: g.arquivo } : null);
+      const nome = form.querySelector(`[name="nomeIngrediente${k}"]`); if (nome) nome.value = g ? g.nome : "";
+    }
+    const nut = nutrientesDe(emb);
+    for (let k = 1; k <= 4; k++) { const n = form.querySelector(`[name="nutriente${k}"]`); if (n) n.value = nut[k - 1] || ""; }
+    const mols = moleculasDe(emb);
+    porFoto("molecula", mols.length ? { arquivo: mols[0].arquivo } : null);
+    const q = qualidade(emb);
+    const selo = form.querySelector('[name="selo"]'); if (selo && q.selo) selo.value = q.selo;
+    const tit = form.querySelector('[name="titulo"]'); if (tit) tit.value = nomeCurto(emb.nome);
+    aviso(ings.length ? "Ingredientes da composição oficial: " + ings.map(g => g.nome).join(", ") + "."
+                      : "Esta ração não tem composição no banco: o vídeo sai sem a parte dos ingredientes.", ings.length ? "ok" : "bad");
+  }
+
   function porFoto(nomeCampo, item) {
     const oculto = $("campos").querySelector(`input[type=hidden][name="${nomeCampo}"]`);
     if (!oculto) return;
@@ -439,7 +494,7 @@
     const sem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     function mostrar() {
       const q = sem(busca.value);
-      const lista = banco.filter(b => b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
+      const lista = banco.filter(b => (!opcoes.somente || opcoes.somente.includes(b.arquivo)) && b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
         && (!selTipo.value || b.tipo === selTipo.value) && (!selEsp.value || b.especie === selEsp.value)
         && (!q || q.split(/\s+/).every(p => sem(b.nome + " " + (b.sublinha || "") + " " + (b.especie || "") + " " + (b.raca || []).join(" ")).includes(p))));
       ultimaLista = lista;
@@ -553,8 +608,21 @@
   }
   function nutrientesDe(emb) {
     const c = emb && composicao[emb.composicao];
-    const n = c?.nutrientes || [];
-    return [...n.filter(x => !/^Vitamina/.test(x)), ...n.filter(x => /^Vitamina/.test(x))].slice(0, 4);
+    const txt = String(c?.composicao || "").toLowerCase();
+    const extras = [["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]]
+      .filter(([, re]) => re.test(txt)).map(([n]) => n);
+    const n = [...(c?.nutrientes || []), ...extras];
+    return [...n.filter(x => !/^Vitamina/.test(x)), ...n.filter(x => /^Vitamina/.test(x))].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
+  }
+  // molécula em vídeo (Muse) de um nutriente que está na ração; nunca de um que ela não tem
+  const slugNut = n => String(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  function moleculasDe(emb) {
+    const c = emb && composicao[emb.composicao];
+    const txt = String(c?.composicao || "").toLowerCase();
+    const todos = [...(c?.nutrientes || []), ...[["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]]
+      .filter(([, re]) => re.test(txt)).map(([n]) => n)];
+    const slugs = todos.map(slugNut);
+    return (banco || []).filter(b => b.tipo === "molecula" && slugs.includes(b.nutriente));
   }
 
   fetch("/banco/indice.json", { cache: "no-store" }).then(r => r.json()).then(d => { if (!banco) banco = d.imagens || []; racasNomes = d.racas || {}; }).catch(() => {});

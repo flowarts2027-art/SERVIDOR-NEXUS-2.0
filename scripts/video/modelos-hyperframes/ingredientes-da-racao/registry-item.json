@@ -15,6 +15,18 @@
  "license": "Modelo próprio do Nexus (Flow Arts). Fonte Montserrat: OFL (assets/OFL-Montserrat.txt).",
  "variables": [
   {
+   "id": "imagem",
+   "type": "image"
+  },
+  {
+   "id": "titulo",
+   "type": "string"
+  },
+  {
+   "id": "selo",
+   "type": "string"
+  },
+  {
    "id": "pergunta",
    "type": "string"
   },
@@ -67,16 +79,8 @@
    "type": "string"
   },
   {
-   "id": "titulo",
-   "type": "string"
-  },
-  {
-   "id": "imagem",
+   "id": "molecula",
    "type": "image"
-  },
-  {
-   "id": "selo",
-   "type": "string"
   },
   {
    "id": "botao",

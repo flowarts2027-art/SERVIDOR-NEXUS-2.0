@@ -288,3 +288,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Produto em destaque: tópicos e selo vêm da composição (proteína real, categoria certa); padrões sem promessa falsa. Pet sempre na metade de cima, embalagem embaixo (cara nunca coberta). Vídeo "comendo" não vai de fundo.
 - Modelo novo "Ingredientes da ração": pet abre → ingredientes que estão na composição (aves vira "Aves", não "Frango") com molécula e vitaminas → embalagem. Gerador: 1 vídeo em 8 para o cliente final.
 - Render: campo de foto aceita vídeo (quadros pelo ffmpeg). Testes 1125/1125. Teste visual local com GSAP simplificado; render real só depois do merge.
+
+## 2026-12-10 (fim da tarde) — Editor amarrado à ração + molécula em vídeo (Claude)
+- PR #736 com merge; render real do "Ingredientes da ração" (Pit Bull) conferido: OK no GitHub (13,5 s).
+- Branch `claude/ingredientes-amarrados`: no editor manual a embalagem vem primeiro; ingredientes, vitaminas, selo, pet e molécula se preenchem pela composição oficial; banco dos ingredientes/moléculas mostra só os daquela ração; nomes travados.
+- Molécula desenhada saiu; o modelo recebe vídeo de molécula (Muse, fundo preto, mix-blend screen), escolhido entre os nutrientes da ração. Aguardando os vídeos do Muse para abrir o PR.
