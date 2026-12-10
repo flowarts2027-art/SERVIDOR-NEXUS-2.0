@@ -24,11 +24,10 @@
     .ing-nome span { display: inline-block; font-size: 88px; font-weight: 900; padding: 18px 54px; border-radius: 999px; background: var(--destaque, #ffd166); color: #111;
       box-shadow: 0 16px 40px rgba(0,0,0,.5); }
     /* molécula em vídeo (Muse, fundo preto): o "screen" some com o preto e ela flutua em cima do ingrediente */
-    #ir-mol { position: absolute; right: -20px; top: 230px; width: 520px; height: 520px; object-fit: contain; mix-blend-mode: screen; opacity: 0; }
-    #ir-chips { position: absolute; left: 50px; right: 50px; bottom: 120px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-    .chip { display: flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.95); color: #111;
-      font-size: 38px; font-weight: 800; box-shadow: 0 10px 26px rgba(0,0,0,.4); opacity: 0; }
-    .chip svg { width: 40px; height: 40px; }
+    /* uma molécula por ingrediente (vídeo do Muse, fundo preto some com o "screen"), com o nome logo abaixo */
+    .mol { position: absolute; right: -20px; top: 230px; width: 520px; height: 520px; object-fit: contain; mix-blend-mode: screen; opacity: 0; }
+    .mol-nome { position: absolute; right: 20px; width: 440px; top: 730px; text-align: center; font-size: 46px; font-weight: 800; color: #fff;
+      text-shadow: 0 4px 18px rgba(0,0,0,.8); opacity: 0; }
     /* cena 3: produto */
     #ir-c3 { background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.25), transparent 45%), var(--fundo, #0a2a4a); }
     #ir-fundo-mol { position: absolute; left: 140px; top: 260px; width: 800px; height: 800px; object-fit: contain; mix-blend-mode: screen; opacity: .22; }
@@ -53,15 +52,13 @@
       <div id="ir-pergunta">O que vai na tigela do seu pet?</div>
     </div>
     <div class="cena" id="ir-c2">
-      <div class="ing"><img class="tela" data-var-src="ingrediente1" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n1"></span></div></div>
-      <div class="ing"><img class="tela" data-var-src="ingrediente2" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n2"></span></div></div>
-      <div class="ing"><img class="tela" data-var-src="ingrediente3" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n3"></span></div></div>
-      <img id="ir-mol" data-var-src="molecula" src="" alt="" />
+      <div class="ing"><img class="tela" data-var-src="ingrediente1" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n1"></span></div><img class="mol" data-var-src="molecula1" src="" alt="" /><div class="mol-nome" id="ir-mn1"></div></div>
+      <div class="ing"><img class="tela" data-var-src="ingrediente2" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n2"></span></div><img class="mol" data-var-src="molecula2" src="" alt="" /><div class="mol-nome" id="ir-mn2"></div></div>
+      <div class="ing"><img class="tela" data-var-src="ingrediente3" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n3"></span></div><img class="mol" data-var-src="molecula3" src="" alt="" /><div class="mol-nome" id="ir-mn3"></div></div>
       <div id="ir-ti">O QUE TEM DENTRO</div>
-      <div id="ir-chips"></div>
     </div>
     <div class="cena" id="ir-c3">
-      <img id="ir-fundo-mol" data-var-src="molecula" src="" alt="" />
+      <img id="ir-fundo-mol" data-var-src="molecula1" src="" alt="" />
       <div id="ir-nome">Ração Premium</div>
       <div id="ir-produto"><img data-var-src="imagem" src="assets/exemplo.png" alt="" /></div>
       <div id="ir-selo">Qualidade</div>
@@ -87,11 +84,7 @@
       for (let tam = 82; tam > 50 && $("ir-nome").scrollHeight > 270; tam -= 6) $("ir-nome").style.fontSize = tam + "px";
       for (let tam = 96; tam > 56 && $("ir-pergunta").scrollHeight > 420; tam -= 6) $("ir-pergunta").style.fontSize = tam + "px";
 
-      const temMol = () => { const m = $("ir-mol"); return m.style.display !== "none" && m.getAttribute("src"); };
-      // vitaminas e nutrientes (da composição oficial)
-      const ICONE = '<svg viewBox="-12 -12 24 24"><polygon points="0,-10 8.7,-5 8.7,5 0,10 -8.7,5 -8.7,-5" fill="var(--destaque, #ffd166)" stroke="#111" stroke-width="1.6"/><circle r="3" fill="#111"/></svg>';
-      const chips = [1, 2, 3, 4].map(k => txt("nutriente" + k, "")).filter(Boolean).map(n => {
-        const c = document.createElement("div"); c.className = "chip"; c.innerHTML = ICONE; c.append(document.createTextNode(n)); $("ir-chips").append(c); return c; });
+      const temFoto = im => im && im.style.display !== "none" && im.getAttribute("src");
 
       // as fotos/vídeos dos campos só chegam depois do carregamento: o modelo se monta no primeiro quadro
       const focoPet = src => /comendo/.test(src) ? "50% 75%" : /fundo/.test(src) ? "50% 15%" : "50% 30%";
@@ -100,6 +93,7 @@
         pronto = true;
         ings = [...document.querySelectorAll(".ing")].map((el, i) => ({ el, img: el.querySelector("img"), i }))
           .filter(it => { $("ir-n" + (it.i + 1)).textContent = txt("nomeIngrediente" + (it.i + 1), "");
+            $("ir-mn" + (it.i + 1)).textContent = txt("nomeMolecula" + (it.i + 1), "");
             const ok = it.img.style.display !== "none" && it.img.getAttribute("src"); if (!ok) it.el.style.display = "none"; return ok; });
         pet = $("ir-pet");
         temPet = Boolean(pet.style.display !== "none" && pet.getAttribute("src"));
@@ -125,11 +119,15 @@
           if (i === ings.length - 1) it.el.style.opacity = String(cl((l + 0.3) / 0.3));
           const nome = it.el.querySelector(".ing-nome span");
           nome.style.transform = `scale(${0.6 + 0.4 * ease(l / 0.45)})`; nome.style.opacity = String(cl(l / 0.25));
+          // molécula deste ingrediente: entra depois do nome do ingrediente, e o nome dela aparece embaixo
+          const mol = it.el.querySelector(".mol"), mn = it.el.querySelector(".mol-nome");
+          if (temFoto(mol)) {
+            mol.style.opacity = String(cl((l - 0.2) / 0.4)); mol.style.transform = `scale(${0.8 + 0.2 * ease((l - 0.2) / 0.6)})`;
+            mn.style.opacity = mn.textContent ? String(cl((l - 0.5) / 0.3)) : "0"; mn.style.transform = `translateY(${30 * (1 - ease((l - 0.5) / 0.4))}px)`;
+          }
         });
         const l2 = t - T1;
-        if (temMol()) { $("ir-mol").style.opacity = String(cl(l2 / 0.5)); $("ir-mol").style.transform = `scale(${0.75 + 0.25 * ease(l2 / 0.8)})`; }
         $("ir-ti").style.opacity = String(cl(l2 / 0.5));
-        chips.forEach((c, k) => { const lk = l2 - 0.5 - k * 0.45; c.style.opacity = String(cl(lk / 0.3)); c.style.transform = `translateY(${40 * (1 - ease(lk / 0.4))}px)`; });
         // cena 3
         const l3 = t - T2;
         $("ir-c3").style.opacity = String(cl((l3 + 0.35) / 0.35));

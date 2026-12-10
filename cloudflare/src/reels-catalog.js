@@ -194,38 +194,43 @@ export const REELS_MODELOS = Object.freeze([
     "max": 40
    },
    {
-    "id": "nutriente1",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 1",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "nutriente2",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 2",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "nutriente3",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 3",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "nutriente4",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 4",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "molecula",
+    "id": "molecula1",
     "tipo": "imagem",
-    "rotulo": "Molécula girando (automático: de uma vitamina ou nutriente da ração)",
+    "rotulo": "Molécula 1 (automático: vitamina ou nutriente da ração)",
     "padrao": ""
+   },
+   {
+    "id": "nomeMolecula1",
+    "tipo": "texto",
+    "rotulo": "Nome da molécula 1",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "molecula2",
+    "tipo": "imagem",
+    "rotulo": "Molécula 2 (automático: vitamina ou nutriente da ração)",
+    "padrao": ""
+   },
+   {
+    "id": "nomeMolecula2",
+    "tipo": "texto",
+    "rotulo": "Nome da molécula 2",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "molecula3",
+    "tipo": "imagem",
+    "rotulo": "Molécula 3 (automático: vitamina ou nutriente da ração)",
+    "padrao": ""
+   },
+   {
+    "id": "nomeMolecula3",
+    "tipo": "texto",
+    "rotulo": "Nome da molécula 3",
+    "padrao": "",
+    "max": 40
    },
    {
     "id": "botao",

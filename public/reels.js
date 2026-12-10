@@ -100,7 +100,7 @@
       }
       if (c.tipo === "texto") {
         // nome do ingrediente e vitaminas: só a composição oficial preenche (Rodrigo, 10/12/2026: tudo amarrado)
-        if (/^(nomeIngrediente|nutriente)\d$/.test(c.id)) {
+        if (/^(nomeIngrediente|nutriente|nomeMolecula)\d$/.test(c.id)) {
           return el("label", {}, c.rotulo + " (automático)",
             el("input", { type: "text", name: c.id, readonly: "", class: "travado", placeholder: "Sai da composição da ração escolhida" }));
         }
@@ -125,13 +125,16 @@
       };
       const doBanco = el("button", { type: "button", class: "send secundario banco-botao", text: "Escolher do banco" });
       const ehPet = c.id === "fotoPet" || /^pet\d+$/.test(c.id);
-      if (c.id === "molecula") {
+      if (/^molecula\d$/.test(c.id)) {
         doBanco.onclick = (ev) => {
           ev.preventDefault();
           if (!embAtual) { aviso("Escolha primeiro a embalagem da ração.", "bad"); return; }
           const mols = moleculasDe(embAtual);
           if (!mols.length) { aviso("Ainda não tem molécula em vídeo de nenhum nutriente desta ração.", "bad"); return; }
-          abrirBanco((url) => porFoto("molecula", { arquivo: url }), null, { marca: "Moléculas", somente: mols.map(m => m.arquivo) });
+          abrirBanco((url, item) => {
+            porFoto(c.id, { arquivo: url });
+            const nome = $("campos").querySelector(`[name="nomeMolecula${c.id.slice(8)}"]`); if (nome) nome.value = nomeMol(item);
+          }, null, { marca: "Moléculas", somente: mols.map(m => m.arquivo) });
         };
         caixa.append(el("small", { class: "hint", text: "Só aparecem moléculas de vitaminas e nutrientes desta ração." }), doBanco, oculto);
         return caixa;
@@ -321,8 +324,11 @@
         const q = qualidade(b); if (q.selo) campos.selo = q.selo;
         ings.forEach((g, k) => { campos["ingrediente" + (k + 1)] = g.arquivo; campos["nomeIngrediente" + (k + 1)] = g.nome; });
         for (let k = ings.length + 1; k <= 3; k++) campos["ingrediente" + k] = "";
-        nutrientesDe(b).forEach((n, k) => { campos["nutriente" + (k + 1)] = n; });
-        const mols = moleculasDe(b); campos.molecula = mols.length ? mols[i % mols.length].arquivo : "";
+        const mols = moleculasDe(b), giro = mols.length ? i % mols.length : 0;
+        for (let k = 1; k <= 3; k++) {
+          const mo = k <= ings.length && mols.length >= k ? mols[(giro + k - 1) % mols.length] : null;
+          campos["molecula" + k] = mo ? mo.arquivo : ""; campos["nomeMolecula" + k] = mo ? nomeMol(mo) : "";
+        }
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
         const raca = (b.raca || [])[0];
         const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
@@ -425,10 +431,13 @@
       porFoto("ingrediente" + k, g ? { arquivo: g.arquivo } : null);
       const nome = form.querySelector(`[name="nomeIngrediente${k}"]`); if (nome) nome.value = g ? g.nome : "";
     }
-    const nut = nutrientesDe(emb);
-    for (let k = 1; k <= 4; k++) { const n = form.querySelector(`[name="nutriente${k}"]`); if (n) n.value = nut[k - 1] || ""; }
+    // uma molécula por ingrediente (diferentes entre si), com o nome embaixo dela
     const mols = moleculasDe(emb);
-    porFoto("molecula", mols.length ? { arquivo: mols[0].arquivo } : null);
+    for (let k = 1; k <= 3; k++) {
+      const mo = k <= ings.length ? mols[k - 1] : null;
+      porFoto("molecula" + k, mo ? { arquivo: mo.arquivo } : null);
+      const nm = form.querySelector(`[name="nomeMolecula${k}"]`); if (nm) nm.value = mo ? nomeMol(mo) : "";
+    }
     const q = qualidade(emb);
     const selo = form.querySelector('[name="selo"]'); if (selo && q.selo) selo.value = q.selo;
     const tit = form.querySelector('[name="titulo"]'); if (tit) tit.value = nomeCurto(emb.nome);
@@ -627,6 +636,7 @@
   }
   // molécula em vídeo (Muse) de um nutriente que está na ração; nunca de um que ela não tem
   const slugNut = n => String(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const nomeMol = b => String(b?.nome || "").replace(/\s*\(ilustrativa\)\s*$/, "");
   function moleculasDe(emb) {
     const c = emb && composicao[emb.composicao];
     const txt = String(c?.composicao || "").toLowerCase();

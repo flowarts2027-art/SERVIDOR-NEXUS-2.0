@@ -63,24 +63,28 @@
    "type": "string"
   },
   {
-   "id": "nutriente1",
-   "type": "string"
-  },
-  {
-   "id": "nutriente2",
-   "type": "string"
-  },
-  {
-   "id": "nutriente3",
-   "type": "string"
-  },
-  {
-   "id": "nutriente4",
-   "type": "string"
-  },
-  {
-   "id": "molecula",
+   "id": "molecula1",
    "type": "image"
+  },
+  {
+   "id": "nomeMolecula1",
+   "type": "string"
+  },
+  {
+   "id": "molecula2",
+   "type": "image"
+  },
+  {
+   "id": "nomeMolecula2",
+   "type": "string"
+  },
+  {
+   "id": "molecula3",
+   "type": "image"
+  },
+  {
+   "id": "nomeMolecula3",
+   "type": "string"
   },
   {
    "id": "botao",

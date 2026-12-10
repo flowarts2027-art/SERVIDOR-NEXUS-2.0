@@ -33,7 +33,7 @@ test("catálogo: 8 modelos em pé, todos com rótulos e padrões em português",
     for (const c of m.campos) {
       assert.ok(c.rotulo);
       // ingrediente e vitamina vêm vazios de propósito: sem dado oficial, nada aparece (nunca um texto inventado)
-      const opcional = /^(nutriente|nomeIngrediente)\d$/.test(c.id);
+      const opcional = /^(nutriente|nomeIngrediente|nomeMolecula)\d$/.test(c.id);
       if (c.tipo === "texto") assert.ok((c.padrao || opcional) && c.max >= 40, m.id + "." + c.id);
     }
   }
@@ -269,11 +269,11 @@ test("vídeo curto do banco (pet comendo) entra no lugar da foto; vídeo de fora
   assert.throws(() => montarCampos(m, { fotoPet: "/banco/../x.mp4" }, "https://nexus.test"));
 });
 
-test("ingredientes da ração: vídeos dos ingredientes e composição oficial no banco, modelo com 3 ingredientes e 4 nutrientes", () => {
+test("ingredientes da ração: vídeos dos ingredientes e composição oficial no banco, modelo com 3 ingredientes, cada um com sua molécula", () => {
   const m = modeloPorId("ingredientes-da-racao");
   assert.ok(m.duracaoVariavel);
   for (const k of [1, 2, 3]) assert.ok(m.campos.some(c => c.id === "ingrediente" + k && c.tipo === "imagem"));
-  for (const k of [1, 2, 3, 4]) assert.ok(m.campos.some(c => c.id === "nutriente" + k));
+  for (const k of [1, 2, 3]) assert.ok(m.campos.some(c => c.id === "molecula" + k) && m.campos.some(c => c.id === "nomeMolecula" + k));
   const idx = JSON.parse(fs.readFileSync(new URL("../../public/banco/indice.json", import.meta.url), "utf8"));
   const ings = idx.imagens.filter(b => b.tipo === "ingrediente");
   assert.ok(ings.length >= 12);
@@ -292,6 +292,6 @@ test("moléculas em vídeo: banco com nutriente marcado e vídeo aceito pelo ser
   assert.ok(mols.length >= 6);
   for (const b of mols) assert.match(b.nutriente, /^[a-z0-9-]+$/);
   const m = modeloPorId("ingredientes-da-racao");
-  assert.ok(m.campos.some(c => c.id === "molecula" && c.tipo === "imagem"));
-  assert.equal(montarCampos(m, { molecula: mols[0].arquivo }, "https://nexus.test").molecula, "https://nexus.test" + mols[0].arquivo);
+  assert.ok(m.campos.some(c => c.id === "molecula1" && c.tipo === "imagem"));
+  assert.equal(montarCampos(m, { molecula1: mols[0].arquivo }, "https://nexus.test").molecula1, "https://nexus.test" + mols[0].arquivo);
 });

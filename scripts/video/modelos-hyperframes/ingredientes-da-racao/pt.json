@@ -51,24 +51,28 @@
    "rotulo": "Nome do ingrediente 3",
    "padrao": ""
   },
-  "nutriente1": {
-   "rotulo": "Vitamina ou nutriente 1",
+  "molecula1": {
+   "rotulo": "Molécula 1 (automático: vitamina ou nutriente da ração)",
    "padrao": ""
   },
-  "nutriente2": {
-   "rotulo": "Vitamina ou nutriente 2",
+  "nomeMolecula1": {
+   "rotulo": "Nome da molécula 1",
    "padrao": ""
   },
-  "nutriente3": {
-   "rotulo": "Vitamina ou nutriente 3",
+  "molecula2": {
+   "rotulo": "Molécula 2 (automático: vitamina ou nutriente da ração)",
    "padrao": ""
   },
-  "nutriente4": {
-   "rotulo": "Vitamina ou nutriente 4",
+  "nomeMolecula2": {
+   "rotulo": "Nome da molécula 2",
    "padrao": ""
   },
-  "molecula": {
-   "rotulo": "Molécula girando (automático: de uma vitamina ou nutriente da ração)",
+  "molecula3": {
+   "rotulo": "Molécula 3 (automático: vitamina ou nutriente da ração)",
+   "padrao": ""
+  },
+  "nomeMolecula3": {
+   "rotulo": "Nome da molécula 3",
    "padrao": ""
   },
   "botao": {
