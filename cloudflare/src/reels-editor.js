@@ -27,8 +27,24 @@ export const REELS_VOZES = Object.freeze([
   { id: "Puck", nome: "Masculina animada" },
   { id: "Kore", nome: "Feminina firme" },
   { id: "Aoede", nome: "Feminina leve" },
-  { id: "Sulafat", nome: "Feminina calorosa" }
+  { id: "Sulafat", nome: "Feminina calorosa" },
+  // Vozes da Microsoft (10/12/2026): sem limite por dia, feitas no GitHub na hora de montar o vídeo.
+  // Viram a reserva automática quando o limite grátis do Gemini acaba.
+  { id: "ms:pt-BR-AntonioNeural", nome: "Masculina Microsoft (sem limite)" },
+  { id: "ms:pt-BR-MacerioMultilingualNeural", nome: "Masculina Microsoft 2 (sem limite)" },
+  { id: "ms:pt-BR-FranciscaNeural", nome: "Feminina Microsoft (sem limite)" },
+  { id: "ms:pt-BR-ThalitaMultilingualNeural", nome: "Feminina Microsoft 2 (sem limite)" }
 ]);
+export const VOZES_MS = Object.freeze(REELS_VOZES.filter(v => v.id.startsWith("ms:")).map(v => v.id.slice(3)));
+export const MAX_NARRACAO = 1200;
+
+// Narração com voz da Microsoft: o texto vai ao GitHub, que faz a voz antes de montar o vídeo.
+export function narracaoMs(texto, voz) {
+  const t = String(texto || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_NARRACAO);
+  const v = String(voz || "").replace(/^ms:/, "");
+  if (!t || !VOZES_MS.includes(v)) return { texto: "", voz: "" };
+  return { texto: t, voz: v };
+}
 const JEITOS = Object.freeze({
   normal: "Say in a natural, friendly Brazilian Portuguese voice:",
   animado: "Say in an energetic, upbeat Brazilian Portuguese voice, like a short radio ad:",
@@ -51,8 +67,8 @@ function wavDePcm(pcm, rate = 24000) {
 
 async function gerarVoz(request, env) {
   const body = await request.json().catch(() => ({}));
-  const texto = String(body?.texto || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 600);
-  const voz = REELS_VOZES.find(v => v.id === body?.voz)?.id || "Algieba";
+  const texto = String(body?.texto || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, MAX_NARRACAO);
+  const voz = REELS_VOZES.find(v => v.id === body?.voz && !v.id.startsWith("ms:"))?.id || "Algieba";
   const jeito = JEITOS[body?.jeito] || JEITOS.normal;
   if (!texto) return json({ error: "texto_obrigatorio", message: "Escreva o texto da narração." }, 400);
   const key = String(env.GEMINI_API_KEY || "").trim();
@@ -85,8 +101,8 @@ async function gerarVoz(request, env) {
     return json({ ok: true, url: publicBase(env) + "/media/" + k, segundos: Math.round(pcm.length / 2 / rate * 10) / 10 }, 201);
   }
   console.error("reels_editor_tts_failed", { ultimo });
-  const msg = ultimo === "429" ? "O limite grátis da voz do Gemini acabou por hoje. Tente mais tarde." : "Não consegui gerar a voz agora (" + ultimo + "). Tente de novo.";
-  return json({ error: "tts_failed", message: msg }, 502);
+  const msg = ultimo === "429" ? "O limite grátis da voz do Gemini acabou por hoje. O vídeo vai com a voz da Microsoft (sem limite)." : "Não consegui gerar a voz agora (" + ultimo + "). Tente de novo.";
+  return json({ error: ultimo === "429" ? "limite_gemini" : "tts_failed", message: msg }, 502);
 }
 
 // Música: "" (sem), id da lista (biblioteca:animada) ou arquivo que subiu pelo editor.
@@ -215,6 +231,8 @@ async function gerar(request, env) {
   let musica, voz;
   try { musica = musicaValida(body?.musica, base); voz = audioValido(body?.voz, base); }
   catch { return json({ error: "audio_invalido", message: "Escolha a música e a voz pelo editor." }, 400); }
+  // voz da Microsoft: só vale sem a voz pronta do Gemini (uma ou outra)
+  const ms = voz ? { texto: "", voz: "" } : narracaoMs(body?.vozTexto, body?.vozMs);
   const ghToken = String(env.GITHUB_ACTIONS_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!ghToken) return json({ error: "github_token_missing", message: "O Nexus está sem a chave do GitHub." }, 500);
 
@@ -224,7 +242,7 @@ async function gerar(request, env) {
   const cliente = /^[a-z0-9:-]{2,60}$/.test(String(body?.cliente || "")) ? String(body.cliente) : "";
   const chamada = String(campos.titulo2 || campos.titulo || campos.headlineTop || campos.titleL1 || "").slice(0, 80);
   jobs.push({ id, modelo: modelo.id, titulo: modelo.titulo, criadoEm: new Date().toISOString(), status: "gerando",
-    comMusica: Boolean(musica), comVoz: Boolean(voz), cliente, chamada, token });
+    comMusica: Boolean(musica), comVoz: Boolean(voz || ms.texto), vozMs: ms.voz, cliente, chamada, token });
   await gravarJobs(env, jobs);
 
   const [owner, name] = String(env.GITHUB_INGEST_REPOSITORY || "flowarts2027-art/SERVIDOR-NEXUS-2.0").trim().split("/");
@@ -234,7 +252,7 @@ async function gerar(request, env) {
       method: "POST",
       headers: { authorization: `Bearer ${ghToken}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "NEXUS-Reels-Editor" },
       body: JSON.stringify({ event_type: "reels-editor-render", client_payload: {
-        job_id: id, modelo: modelo.id, campos: JSON.stringify(campos), musica, voz,
+        job_id: id, modelo: modelo.id, campos: JSON.stringify(campos), musica, voz, voz_texto: ms.texto, voz_ms: ms.voz,
         callback_url: base + CALLBACK_PATH, callback_token: token } }),
       signal: AbortSignal.timeout(15000)
     });

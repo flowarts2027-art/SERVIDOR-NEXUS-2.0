@@ -54,5 +54,6 @@
    "rotulo": "Cor de destaque (botão e selo)",
    "padrao": "#ffd166"
   }
- }
+ },
+ "duracaoVariavel": true
 }

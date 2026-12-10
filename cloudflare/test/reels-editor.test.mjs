@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView, musicaValida, REELS_VOZES } from "../src/reels-editor.js";
+import { handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView, musicaValida, REELS_VOZES, narracaoMs } from "../src/reels-editor.js";
 import { REELS_MODELOS } from "../src/reels-catalog.js";
 
 const BASE = "https://nexus.test";
@@ -33,7 +33,7 @@ test("catálogo: 8 modelos em pé, todos com rótulos e padrões em português",
     for (const c of m.campos) {
       assert.ok(c.rotulo);
       // ingrediente e vitamina vêm vazios de propósito: sem dado oficial, nada aparece (nunca um texto inventado)
-      const opcional = /^(nutriente|nomeIngrediente|nomeMolecula)\d$/.test(c.id);
+      const opcional = /^(nutriente|nomeIngrediente|nomeMolecula|beneficio)\d$/.test(c.id);
       if (c.tipo === "texto") assert.ok((c.padrao || opcional) && c.max >= 40, m.id + "." + c.id);
     }
   }
@@ -294,4 +294,40 @@ test("moléculas em vídeo: banco com nutriente marcado e vídeo aceito pelo ser
   const m = modeloPorId("ingredientes-da-racao");
   assert.ok(m.campos.some(c => c.id === "molecula1" && c.tipo === "imagem"));
   assert.equal(montarCampos(m, { molecula1: mols[0].arquivo }, "https://nexus.test").molecula1, "https://nexus.test" + mols[0].arquivo);
+});
+
+test("voz da Microsoft (sem limite): o texto vai ao GitHub; voz de fora da lista e voz junto com a do Gemini não vão", async (t) => {
+  assert.deepEqual(narracaoMs("  Olá\n mundo  ", "ms:pt-BR-AntonioNeural"), { texto: "Olá mundo", voz: "pt-BR-AntonioNeural" });
+  assert.deepEqual(narracaoMs("Olá", "ms:en-US-GuyNeural"), { texto: "", voz: "" });
+  assert.deepEqual(narracaoMs("", "ms:pt-BR-AntonioNeural"), { texto: "", voz: "" });
+  assert.equal(narracaoMs("x".repeat(5000), "ms:pt-BR-FranciscaNeural").texto.length, 1200);
+  assert.ok(REELS_VOZES.some(v => v.id === "ms:pt-BR-AntonioNeural"));
+  const env = fakeEnv();
+  let enviado = null;
+  t.mock.method(globalThis, "fetch", async (url, init) => { enviado = JSON.parse(init.body); return new Response(null, { status: 204 }); });
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ modelo: "ingredientes-da-racao", campos: {}, vozTexto: "Narração longa dos benefícios.", vozMs: "ms:pt-BR-AntonioNeural" }) });
+  assert.equal(r.status, 202);
+  assert.equal(enviado.client_payload.voz_texto, "Narração longa dos benefícios.");
+  assert.equal(enviado.client_payload.voz_ms, "pt-BR-AntonioNeural");
+  assert.ok(Object.keys(enviado.client_payload).length <= 10, "o GitHub aceita no máximo 10 campos");
+  const r2 = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ modelo: "ingredientes-da-racao", campos: {}, voz: BASE + "/media/posts/reels-editor/audio/voz-1.wav", vozTexto: "outra", vozMs: "ms:pt-BR-AntonioNeural" }) });
+  assert.equal(r2.status, 202);
+  assert.equal(enviado.client_payload.voz_texto, "", "com a voz do Gemini pronta, a da Microsoft não vai");
+});
+
+test("ingredientes da ração: benefício de cada ingrediente, pet comendo e vídeo do tamanho da narração", () => {
+  const m = modeloPorId("ingredientes-da-racao");
+  for (const id of ["beneficio1", "beneficio2", "beneficio3", "fotoComendo", "fraseComendo"]) assert.ok(m.campos.some(c => c.id === id), id);
+  const html = fs.readFileSync(new URL("../../scripts/video/modelos-hyperframes/ingredientes-da-racao/ingredientes-da-racao.html", import.meta.url), "utf8");
+  assert.match(html, /duracaoAlvo/);
+  const pd = fs.readFileSync(new URL("../../scripts/video/modelos-hyperframes/produto-destaque/produto-destaque.html", import.meta.url), "utf8");
+  assert.match(pd, /duracaoAlvo/);
+  const wf = fs.readFileSync(new URL("../../.github/workflows/reels-editor-render.yml", import.meta.url), "utf8");
+  assert.match(wf, /duracaoAlvo/, "o GitHub mede a voz antes de montar o vídeo");
+  assert.match(wf, /edge-tts/, "voz da Microsoft como reserva");
+  assert.match(wf, /tirar_fundo\.py/, "embalagem sem margem branca");
 });

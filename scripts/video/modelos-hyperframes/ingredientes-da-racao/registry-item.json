@@ -1,7 +1,7 @@
 {
  "name": "ingredientes-da-racao",
  "type": "hyperframes:block",
- "description": "Pet abre, ingredientes de verdade com moléculas e vitaminas, fecha com a embalagem.",
+ "description": "Pet abre, ingredientes de verdade com o benefício de cada um, pet comendo e fecha com a embalagem. O vídeo cresce com a narração.",
  "duration": 13,
  "dimensions": {
   "width": 1080,
@@ -47,6 +47,10 @@
    "type": "string"
   },
   {
+   "id": "beneficio1",
+   "type": "string"
+  },
+  {
    "id": "ingrediente2",
    "type": "image"
   },
@@ -55,11 +59,19 @@
    "type": "string"
   },
   {
+   "id": "beneficio2",
+   "type": "string"
+  },
+  {
    "id": "ingrediente3",
    "type": "image"
   },
   {
    "id": "nomeIngrediente3",
+   "type": "string"
+  },
+  {
+   "id": "beneficio3",
    "type": "string"
   },
   {
@@ -84,6 +96,14 @@
   },
   {
    "id": "nomeMolecula3",
+   "type": "string"
+  },
+  {
+   "id": "fotoComendo",
+   "type": "image"
+  },
+  {
+   "id": "fraseComendo",
    "type": "string"
   },
   {

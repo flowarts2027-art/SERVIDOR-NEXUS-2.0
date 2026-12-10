@@ -22,6 +22,9 @@ jobs:
       CAMPOS: ${{ github.event.client_payload.campos }}
       MUSICA: ${{ github.event.client_payload.musica }}
       VOZ_URL: ${{ github.event.client_payload.voz }}
+      # voz da Microsoft (sem limite, reserva do Gemini): o texto vai junto e a voz é feita aqui
+      VOZ_TEXTO: ${{ github.event.client_payload.voz_texto }}
+      VOZ_MS: ${{ github.event.client_payload.voz_ms }}
       CALLBACK_URL: ${{ github.event.client_payload.callback_url }}
       CALLBACK_TOKEN: ${{ github.event.client_payload.callback_token }}
     steps:
@@ -34,6 +37,8 @@ jobs:
           A=https://servidor-nexus.diamantehinode2015.workers.dev/media/posts/reels-editor/audio/
           case "$MUSICA" in ""|biblioteca:animada|biblioteca:calma|biblioteca:corporativa|biblioteca:urgente|$A*) ;; *) exit 1 ;; esac
           case "$VOZ_URL" in ""|$A*) ;; *) exit 1 ;; esac
+          case "$VOZ_MS" in ""|pt-BR-AntonioNeural|pt-BR-FranciscaNeural|pt-BR-ThalitaMultilingualNeural|pt-BR-MacerioMultilingualNeural) ;; *) exit 1 ;; esac
+          test "${#VOZ_TEXTO}" -le 1500
           case "$CALLBACK_URL" in https://servidor-nexus.diamantehinode2015.workers.dev/api/internal/reels-editor/upload|https://painel.flowarts.com.br/api/internal/reels-editor/upload) ;; *) exit 1 ;; esac
           echo "::add-mask::$CALLBACK_TOKEN"
       - uses: actions/checkout@v4
@@ -50,18 +55,42 @@ jobs:
             echo "$(dirname "$FF")" >> "$GITHUB_PATH"; export PATH="$(dirname "$FF"):$PATH"
           fi
           ffmpeg -version | head -1; ffprobe -version | head -1
-          pip install -q playwright==1.48.0
+          pip install -q playwright==1.48.0 pillow edge-tts==7.0.2
+          # tirar o fundo branco das embalagens do Muse (se falhar, o vídeo sai com a foto original)
+          pip install -q "rembg[cpu]==2.0.61" || echo "rembg não instalou: embalagens ficam como vieram"
           python -m playwright install --with-deps chromium || python -m playwright install chromium
           mkdir -p /tmp/gsap && cd /tmp/gsap && npm pack -s gsap@3.14.2 && tar xzf gsap-3.14.2.tgz
+      - name: Guardar o modelo que tira o fundo
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-isnet-general-use-v1
+      - name: Narração (antes do vídeo, para ele ter o tamanho da voz)
+        run: |
+          set -euo pipefail
+          python -c 'import json,os; json.dump(json.loads(os.environ["CAMPOS"]), open("/tmp/campos.json","w"), ensure_ascii=False)'
+          if [ -n "$VOZ_URL" ]; then
+            curl -fsS --max-filesize 16000000 -o /tmp/voz.bin "$VOZ_URL"
+          elif [ -n "$VOZ_TEXTO" ] && [ -n "$VOZ_MS" ]; then
+            printf '%s' "$VOZ_TEXTO" > /tmp/voz.txt
+            for i in 1 2 3; do edge-tts --voice "$VOZ_MS" --rate=+6% -f /tmp/voz.txt --write-media /tmp/voz.mp3 && break; sleep 5; done
+            mv /tmp/voz.mp3 /tmp/voz.bin
+          fi
+          if [ -f /tmp/voz.bin ]; then
+            DV=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/voz.bin)
+            echo "voz: ${DV}s"
+            # vídeo = voz + 0,3 s de entrada + 1,8 s de final (a voz nunca é cortada)
+            DV="$DV" python -c 'import json,os; c=json.load(open("/tmp/campos.json")); c["duracaoAlvo"]=str(round(float(os.environ["DV"])+2.1,2)); json.dump(c,open("/tmp/campos.json","w"),ensure_ascii=False)'
+          fi
       - name: Renderizar
         run: |
           set -euo pipefail
           M=scripts/video/modelos-hyperframes
           test -f "$M/$MODELO/pt.json"
-          python -c 'import json,os; json.dump(json.loads(os.environ["CAMPOS"]), open("/tmp/campos.json","w"), ensure_ascii=False)'
+          python $M/tirar_fundo.py /tmp/campos.json || true
           python $M/render_modelo.py "$M/$MODELO" /tmp/campos.json /tmp/reel.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
       - name: Juntar voz e música
-        if: env.MUSICA != '' || env.VOZ_URL != ''
+        if: env.MUSICA != '' || env.VOZ_URL != '' || env.VOZ_TEXTO != ''
         run: |
           set -euo pipefail
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/reel.mp4)
@@ -69,11 +98,10 @@ jobs:
           IN=(-i /tmp/reel.mp4); FILTRO=""; N=1; MIX=""
           if [ -n "$MUSICA" ]; then
             case "$MUSICA" in biblioteca:*) M="public/reels-musicas/${MUSICA#biblioteca:}.mp3";; *) curl -fsS --max-filesize 16000000 -o /tmp/musica.bin "$MUSICA"; M=/tmp/musica.bin;; esac
-            VOL=0.9; [ -n "$VOZ_URL" ] && VOL=0.28
+            VOL=0.9; [ -f /tmp/voz.bin ] && VOL=0.28
             IN+=(-stream_loop -1 -i "$M"); FILTRO+="[$N:a]volume=$VOL[m];"; MIX+="[m]"; N=$((N+1))
           fi
-          if [ -n "$VOZ_URL" ]; then
-            curl -fsS --max-filesize 16000000 -o /tmp/voz.bin "$VOZ_URL"
+          if [ -f /tmp/voz.bin ]; then
             IN+=(-i /tmp/voz.bin); FILTRO+="[$N:a]adelay=300|300,volume=1.6[v];"; MIX+="[v]"; N=$((N+1))
           fi
           K=$((N-1))

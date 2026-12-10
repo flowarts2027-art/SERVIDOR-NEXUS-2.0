@@ -111,3 +111,4 @@ em vez de só acrescentar texto no fim.
 
 - 10/12/2026: Editor de Reels ganhou gerador automático por linha e botão "Enviar para o painel do cliente" (legenda automática, espera aprovação). Aguardando fotos HD dos pets do Muse.
 - 10/12/2026 (tarde): Reels com pets por raça (fotos e vídeos), ingredientes reais da composição oficial da Adimax e modelo "Ingredientes da ração". PR aberto aguardando merge.
+- 10/12/2026 (noite): Editor de Reels corrigido depois do teste do Rodrigo. O vídeo cresce até o tamanho da narração (não corta a voz). A narração dos benefícios é escrita sozinha pela composição oficial. Entram o benefício de cada ingrediente e a cena do pet comendo, sempre o mesmo cão da abertura. Embalagem maior e sem margem branca (rembg no GitHub). Fundo com a foto do pet desfocada. Voz da Microsoft (edge-tts, sem limite) como reserva do Gemini. Botão Gerar não duplica. PR `claude/reels-narracao-completa`.
