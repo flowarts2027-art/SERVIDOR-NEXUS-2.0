@@ -58,8 +58,11 @@
 
   const previa = id => "/reels-modelos/" + id + ".mp4";
 
+  // modelos liberados para o cliente (Rodrigo, 10/12/2026): a Adimax começa só com "Ingredientes da ração";
+  // cliente sem a lista vê todos. Para liberar mais, acrescente o id em "modelosLiberados" no reels-clientes.json.
+  const liberado = m => !cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id);
   function mostrarGaleria() {
-    $("galeria").replaceChildren(...modelos.map(m => {
+    $("galeria").replaceChildren(...modelos.filter(liberado).map(m => {
       const v = el("video", { src: previa(m.id), poster: "/reels-modelos/" + m.id + ".jpg", muted: "", loop: "", playsinline: "", preload: "metadata" });
       v.muted = true;
       const b = el("button", { type: "button", class: "modelo", title: m.descricao }, v,
@@ -281,7 +284,10 @@
     for (let i = 0; i < qtd; i++) {
       // Adimax: 90% revenda, 10% cliente final (Rodrigo, 10/12/2026). O vídeo do cliente final é Produto ou Vitrine.
       const paraFinal = Boolean(cliente.final) && i % 8 === 7;
-      const m = modelos.find(x => x.id === (paraFinal ? (i % 16 === 7 ? "ingredientes-da-racao" : "produto-destaque") : ordem[i % ordem.length]));
+      const ordemLiberada = ordem.filter(id => liberado({ id }));
+      const escolhaFinal = (i % 16 === 7 || !liberado({ id: "produto-destaque" })) ? "ingredientes-da-racao" : "produto-destaque";
+      const m = modelos.find(x => x.id === (paraFinal && liberado({ id: escolhaFinal }) ? escolhaFinal
+        : (ordemLiberada.length ? ordemLiberada[i % ordemLiberada.length] : ordem[i % ordem.length])));
       if (!m) continue;
       const tem = id => m.campos.some(c => c.id === id);
       const campos = { ...(cliente.todos || {}), ...((cliente.modelos || {})[m.id] || {}) };
@@ -635,6 +641,8 @@
       cliente = clientes.find(c => c.id === id) || clientes[0] || cliente;
       $("cliente").value = cliente.id;
       try { localStorage.setItem("reels-cliente", cliente.id); } catch { /* sem memória do navegador */ }
+      if (modelos.length) mostrarGaleria();
+      if (atual && !liberado(atual)) { atual = null; abrir("modelos"); }
       if (atual) escolher(atual); // reabre o modelo com os textos do cliente
     };
     $("cliente").onchange = () => trocar($("cliente").value);

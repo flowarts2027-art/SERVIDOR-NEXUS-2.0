@@ -293,3 +293,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - PR #736 com merge; render real do "Ingredientes da ração" (Pit Bull) conferido: OK no GitHub (13,5 s).
 - Branch `claude/ingredientes-amarrados`: no editor manual a embalagem vem primeiro; ingredientes, vitaminas, selo, pet e molécula se preenchem pela composição oficial; banco dos ingredientes/moléculas mostra só os daquela ração; nomes travados.
 - Molécula desenhada saiu; o modelo recebe vídeo de molécula (Muse, fundo preto, mix-blend screen), escolhido entre os nutrientes da ração. Aguardando os vídeos do Muse para abrir o PR.
+- Regra do Rodrigo (10/12/2026): cada cliente vê só os modelos liberados para ele (`modelosLiberados` em public/reels-clientes.json). Adimax/Eduardo: só "Ingredientes da ração" por enquanto; os outros modelos ficam para outros clientes e vão sendo liberados aos poucos. Cliente sem a lista vê todos.

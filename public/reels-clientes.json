@@ -337,7 +337,10 @@
             ]
           }
         }
-      }
+      },
+      "modelosLiberados": [
+        "ingredientes-da-racao"
+      ]
     },
     {
       "id": "quatree",
