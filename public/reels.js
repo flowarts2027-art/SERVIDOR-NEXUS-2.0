@@ -283,9 +283,10 @@
     const plano = [];
     for (let i = 0; i < qtd; i++) {
       // Adimax: 90% revenda, 10% cliente final (Rodrigo, 10/12/2026). O vídeo do cliente final é Produto ou Vitrine.
-      const paraFinal = Boolean(cliente.final) && i % 8 === 7;
+      // cliente que vende ao dono do pet (Quatree): todo vídeo fala com o tutor
+      const paraFinal = cliente.publico === "final" || (Boolean(cliente.final) && i % 8 === 7);
       const ordemLiberada = ordem.filter(id => liberado({ id }));
-      const escolhaFinal = (i % 16 === 7 || !liberado({ id: "produto-destaque" })) ? "ingredientes-da-racao" : "produto-destaque";
+      const escolhaFinal = (cliente.publico === "final" || i % 16 === 7 || !liberado({ id: "produto-destaque" })) ? "ingredientes-da-racao" : "produto-destaque";
       const m = modelos.find(x => x.id === (paraFinal && liberado({ id: escolhaFinal }) ? escolhaFinal
         : (ordemLiberada.length ? ordemLiberada[i % ordemLiberada.length] : ordem[i % ordem.length])));
       if (!m) continue;

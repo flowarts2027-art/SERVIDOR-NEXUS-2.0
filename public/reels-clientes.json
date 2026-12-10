@@ -339,7 +339,9 @@
         }
       },
       "modelosLiberados": [
-        "ingredientes-da-racao"
+        "ingredientes-da-racao",
+        "vitrine-da-linha",
+        "produto-destaque"
       ]
     },
     {
@@ -377,6 +379,11 @@
           "headlineTop": "SEU PET",
           "headlineAccent": "BEM ALIMENTADO",
           "footerText": "Comenta QUERO"
+        },
+        "ingredientes-da-racao": {
+          "tituloIngredientes": "O QUE TEM DENTRO",
+          "botao": "Comenta QUERO",
+          "rodape": "PEÇA O PREÇO NO DIRECT"
         }
       },
       "paleta": [
@@ -428,7 +435,13 @@
           ]
         }
       },
-      "nexus": "grupo:quatree-dog"
+      "nexus": "grupo:quatree-dog",
+      "modelosLiberados": [
+        "ingredientes-da-racao",
+        "vitrine-da-linha",
+        "produto-destaque"
+      ],
+      "publico": "final"
     },
     {
       "id": "flowarts",
