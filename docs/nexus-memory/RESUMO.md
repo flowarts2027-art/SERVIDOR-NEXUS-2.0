@@ -110,3 +110,4 @@ em vez de só acrescentar texto no fim.
 - Banco de imagens (10/12, 15h): `public/banco/` + `public/banco/indice.json` (marca, linha, tipo, nome, arquivo). Adimax: 34 do Muse (1152x2048, fundo branco e 4 cenas com pet) + 205 embalagens oficiais do site (fundo transparente, sem Qualidy). No Editor de Reels, botão "Escolher do banco" em cada campo de foto; o Worker aceita `/banco/...` e troca pelo endereço do Nexus. Para acrescentar: pôr os arquivos em `public/banco/<marca>/...` e a linha no índice.
 
 - 10/12/2026: Editor de Reels ganhou gerador automático por linha e botão "Enviar para o painel do cliente" (legenda automática, espera aprovação). Aguardando fotos HD dos pets do Muse.
+- 10/12/2026 (tarde): Reels com pets por raça (fotos e vídeos), ingredientes reais da composição oficial da Adimax e modelo "Ingredientes da ração". PR aberto aguardando merge.

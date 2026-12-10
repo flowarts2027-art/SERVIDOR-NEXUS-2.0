@@ -276,3 +276,15 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Aba "⚡ Gerar automático": escolhe linha + cães/gatos + quantidade e o Nexus monta vários Reels diferentes (modelo, embalagens, texto, cor, música).
 - Botão "Enviar para o painel do cliente" em cada vídeo pronto: usa o envio do Master (legenda pronta do nicho + chamada do vídeo; espera aprovação do cliente, que escolhe o dia). O GitHub agora devolve uma capa (.jpg) junto do vídeo; vídeos antigos sem capa pedem para gerar de novo.
 - Banco: +90 imagens Muse da Fórmula Natural, bordas cortadas, raças marcadas. Testes 1123/1123. Falta: fotos HD dos pets do Muse e imagens da Quatree.
+
+## 2026-12-10 — Reels: vídeo curto de pet no lugar da foto (Claude)
+- PR #735 (gerador automático, envio ao cliente, 96 embalagens Origens/Magnus) teve merge do Rodrigo.
+- Branch `claude/reels-video-pet`: campo de foto aceita vídeo do banco (.mp4/.webm em /banco/); o render tira os quadros com ffmpeg e troca a foto a cada quadro, em loop; tela mostra miniatura em vídeo. Teste local OK (vídeo sintético). Testes 1124/1124.
+- Próximo: Rodrigo pediu ao Muse vídeos de pets comendo (um por raça, 9:16, 4–6 s, sem som/marca). Quando chegarem, entram em public/banco/pets/videos com raça marcada; depois abrir o PR.
+
+## 2026-12-10 (tarde) — Reels: pets por raça, vídeos, ingredientes reais e "Ingredientes da ração" (Claude)
+- Banco: 63 fotos de pets (21 raças, 3 poses), vídeos Muse "comendo" (6) e "abertura" (6), 14 vídeos de ingredientes. Pet com porte (pequeno/grande).
+- Composição oficial das 205 rações Adimax (sem Qualidy) lida do site (scripts/banco-imagens/composicao_adimax.py, rodado no GitHub) em public/banco/composicao.json; 392 embalagens ligadas.
+- Produto em destaque: tópicos e selo vêm da composição (proteína real, categoria certa); padrões sem promessa falsa. Pet sempre na metade de cima, embalagem embaixo (cara nunca coberta). Vídeo "comendo" não vai de fundo.
+- Modelo novo "Ingredientes da ração": pet abre → ingredientes que estão na composição (aves vira "Aves", não "Frango") com molécula e vitaminas → embalagem. Gerador: 1 vídeo em 8 para o cliente final.
+- Render: campo de foto aceita vídeo (quadros pelo ffmpeg). Testes 1125/1125. Teste visual local com GSAP simplificado; render real só depois do merge.

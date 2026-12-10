@@ -127,7 +127,7 @@ export function montarCampos(modelo, entrada, base) {
       campos[c.id] = valor;
     } else if (bruto) {
       // foto do Banco de imagens do editor (arquivo fixo do painel, ex.: /banco/adimax/origens/muse/select.jpg)
-      if (/^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp)$/.test(bruto) && !bruto.includes("..") && base) {
+      if (/^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp|mp4|webm)$/.test(bruto) && !bruto.includes("..") && base) {
         campos[c.id] = base + bruto;
         continue;
       }

@@ -25,14 +25,16 @@ function fakeEnv() {
 
 const call = (fn, env, path, init = {}) => fn(new Request(BASE + path, init), env, new URL(BASE + path));
 
-test("catálogo: 7 modelos em pé, todos com rótulos e padrões em português", () => {
-  assert.equal(REELS_MODELOS.length, 7);
+test("catálogo: 8 modelos em pé, todos com rótulos e padrões em português", () => {
+  assert.equal(REELS_MODELOS.length, 8);
   for (const m of REELS_MODELOS) {
     assert.equal(m.altura, 1920);
     assert.ok(m.campos.length > 0);
     for (const c of m.campos) {
       assert.ok(c.rotulo);
-      if (c.tipo === "texto") assert.ok(c.padrao && c.max >= 40);
+      // ingrediente e vitamina vêm vazios de propósito: sem dado oficial, nada aparece (nunca um texto inventado)
+      const opcional = /^(nutriente|nomeIngrediente)\d$/.test(c.id);
+      if (c.tipo === "texto") assert.ok((c.padrao || opcional) && c.max >= 40, m.id + "." + c.id);
     }
   }
   // Sem modelos que imitam marcas de terceiros
@@ -198,7 +200,7 @@ test("banco de imagens: índice aponta só para arquivos que existem, sem Qualid
   for (const b of idx.imagens) {
     assert.ok(fs.existsSync(new URL("../../public" + b.arquivo, import.meta.url)), b.arquivo);
     assert.ok(!/qualidy/i.test(b.nome + b.arquivo), b.nome);
-    assert.match(b.arquivo, /^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp)$/);
+    assert.match(b.arquivo, /^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp|mp4|webm)$/);
   }
 });
 
@@ -257,4 +259,29 @@ test("variações de texto dos clientes só usam campos que existem no modelo", 
     for (const [k, ops] of Object.entries(campos)) { assert.ok(m.campos.some(x => x.id === k), mid + "." + k); assert.ok(ops.length >= 2, mid + "." + k); }
   }
   assert.equal(C.clientes.find(c => c.id === "adimax").nexus, "adimax-eduardo-soares");
+});
+
+test("vídeo curto do banco (pet comendo) entra no lugar da foto; vídeo de fora não", () => {
+  const m = modeloPorId("produto-destaque");
+  const c = montarCampos(m, { fotoPet: "/banco/pets/videos/labrador.mp4" }, "https://nexus.test");
+  assert.equal(c.fotoPet, "https://nexus.test/banco/pets/videos/labrador.mp4");
+  assert.throws(() => montarCampos(m, { fotoPet: "https://outro.site/pet.mp4" }, "https://nexus.test"));
+  assert.throws(() => montarCampos(m, { fotoPet: "/banco/../x.mp4" }, "https://nexus.test"));
+});
+
+test("ingredientes da ração: vídeos dos ingredientes e composição oficial no banco, modelo com 3 ingredientes e 4 nutrientes", () => {
+  const m = modeloPorId("ingredientes-da-racao");
+  assert.ok(m.duracaoVariavel);
+  for (const k of [1, 2, 3]) assert.ok(m.campos.some(c => c.id === "ingrediente" + k && c.tipo === "imagem"));
+  for (const k of [1, 2, 3, 4]) assert.ok(m.campos.some(c => c.id === "nutriente" + k));
+  const idx = JSON.parse(fs.readFileSync(new URL("../../public/banco/indice.json", import.meta.url), "utf8"));
+  const ings = idx.imagens.filter(b => b.tipo === "ingrediente");
+  assert.ok(ings.length >= 12);
+  const comp = JSON.parse(fs.readFileSync(new URL("../../public/banco/composicao.json", import.meta.url), "utf8"));
+  assert.ok(Object.keys(comp).length >= 200);
+  assert.ok(!Object.keys(comp).some(k => /qualidy/i.test(k)));
+  for (const b of idx.imagens.filter(b => b.composicao)) assert.ok(comp[b.composicao], b.nome);
+  // vídeo de ingrediente passa pela validação do servidor
+  const c = montarCampos(m, { ingrediente1: "/banco/ingredientes/frango.mp4" }, "https://nexus.test");
+  assert.equal(c.ingrediente1, "https://nexus.test/banco/ingredientes/frango.mp4");
 });

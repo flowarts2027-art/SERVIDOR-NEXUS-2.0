@@ -23,6 +23,12 @@
     return e;
   };
 
+  const ehVideo = url => /\.(mp4|webm|mov)(\?|$)/i.test(String(url || ""));
+  // miniatura: vídeo do banco (pet comendo) toca sem som e em loop; o resto é foto
+  const miniatura = (src, lazy) => ehVideo(src)
+    ? el("video", { src, muted: "", autoplay: "", loop: "", playsinline: "", preload: lazy ? "metadata" : "auto" })
+    : el("img", { src, alt: "", ...(lazy ? { loading: "lazy" } : {}) });
+
   async function api(path, opts = {}) {
     const r = await fetch(API + path, { credentials: "same-origin", ...opts });
     if (r.status === 401) { location.href = "/api/master/access"; throw new Error("login"); }
@@ -113,8 +119,12 @@
       const ehPet = c.id === "fotoPet" || /^pet\d+$/.test(c.id);
       doBanco.onclick = (ev) => { ev.preventDefault(); abrirBanco((url, item) => {
         oculto.value = url; input.value = "";
-        caixa.querySelector("img")?.remove();
-        caixa.append(el("img", { src: url, alt: "" }));
+        caixa.querySelector("img, video")?.remove();
+        caixa.append(miniatura(url));
+        if (c.id === "imagem" && item) {  // Produto em destaque: tópicos e selo com os dados oficiais da ração
+          const q = qualidade(item);
+          for (const [k, v] of Object.entries(q)) { const inp = $("campos").querySelector(`[name="${k}"]`); if (inp && v) inp.value = v; }
+        }
         const alvo = c.id === "imagem" ? "fotoPet" : (c.id.match(/^imagem(\d+)$/) ? "pet" + c.id.slice(6) : "");
         if (alvo && item && !ehPet) porFoto(alvo, petPara(item, 0));
       }, null, ehPet ? { marca: "Pets" } : {}); };
@@ -230,17 +240,20 @@
     const transparentes = packs.filter(ehOficial).length >= 3 ? packs.filter(ehOficial) : packs;
     const brancos = packs.filter(b => !ehOficial(b)).length >= 4 ? packs.filter(b => !ehOficial(b)) : packs;
     if (!packs.length) return [];
-    const ordem = ["vitrine-da-linha", "produto-destaque", "notification-cascade", "share-sheet-carousel", "produto-destaque",
-      "message-thread-reveal", "ai-chat-reveal", "notes-reveal", "vitrine-da-linha", "produto-destaque"];
+    const ordem = ["vitrine-da-linha", "ingredientes-da-racao", "produto-destaque", "notification-cascade", "ingredientes-da-racao",
+      "share-sheet-carousel", "produto-destaque", "message-thread-reveal", "ingredientes-da-racao", "ai-chat-reveal", "notes-reveal", "vitrine-da-linha"];
     const paleta = cliente.paleta || [[cliente.todos?.corFundo || "#0a4a5c", cliente.todos?.corDestaque || "#f2b705"]];
     const filaProduto = embaralha(transparentes);
     const plano = [];
     for (let i = 0; i < qtd; i++) {
-      const m = modelos.find(x => x.id === ordem[i % ordem.length]);
+      // Adimax: 90% revenda, 10% cliente final (Rodrigo, 10/12/2026). O vídeo do cliente final é Produto ou Vitrine.
+      const paraFinal = Boolean(cliente.final) && i % 8 === 7;
+      const m = modelos.find(x => x.id === (paraFinal ? (i % 16 === 7 ? "ingredientes-da-racao" : "produto-destaque") : ordem[i % ordem.length]));
       if (!m) continue;
       const tem = id => m.campos.some(c => c.id === id);
       const campos = { ...(cliente.todos || {}), ...((cliente.modelos || {})[m.id] || {}) };
       for (const [k, op] of Object.entries((cliente.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
+      if (paraFinal) for (const [k, op] of Object.entries((cliente.final.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
       for (const k of Object.keys(campos)) { if (!tem(k)) delete campos[k]; else campos[k] = trocaTexto(campos[k], linha, especie); }
       const [fundo, destaque] = paleta[i % paleta.length];
       if (tem("corFundo")) campos.corFundo = fundo;
@@ -255,8 +268,25 @@
       } else if (m.id === "produto-destaque") {
         const b = filaProduto[i % filaProduto.length];
         campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
+        Object.assign(campos, qualidade(b));
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
         resumo = nomeCurto(b.nome);
+      } else if (m.id === "ingredientes-da-racao") {
+        // ração com ingredientes conhecidos; sem nenhum, cai para o Produto em destaque
+        const comIng = filaProduto.filter(x => ingredientesDe(x).length);
+        const b = comIng.length ? comIng[i % comIng.length] : filaProduto[i % filaProduto.length];
+        const ings = ingredientesDe(b);
+        campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
+        const q = qualidade(b); if (q.selo) campos.selo = q.selo;
+        ings.forEach((g, k) => { campos["ingrediente" + (k + 1)] = g.arquivo; campos["nomeIngrediente" + (k + 1)] = g.nome; });
+        for (let k = ings.length + 1; k <= 3; k++) campos["ingrediente" + k] = "";
+        nutrientesDe(b).forEach((n, k) => { campos["nutriente" + (k + 1)] = n; });
+        const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
+        const raca = (b.raca || [])[0];
+        const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
+        campos.pergunta = paraFinal ? (nomeRaca ? "Tem um " + nomeRaca + " em casa?" : "O que vai na tigela do seu pet?")
+                                    : (nomeRaca ? "O tutor de " + nomeRaca + " procura isso" : "Qualidade que vende sozinha");
+        resumo = nomeCurto(b.nome) + " · " + (ings.map(g => g.nome).join(", ") || "sem ingrediente em vídeo");
       } else if (m.id === "share-sheet-carousel") {
         embaralha(brancos).slice(0, 4).forEach((b, k) => { campos["slideImage" + (k + 1)] = b.arquivo; });
         resumo = "4 fotos";
@@ -270,8 +300,9 @@
         }
       }
       const musica = musicas.length ? "biblioteca:" + musicas[i % musicas.length].id : "";
-      const voz = (cliente.vozes && cliente.vozes.length) ? trocaTexto(cliente.vozes[i % cliente.vozes.length], linha, especie) : "";
-      plano.push({ modelo: m, campos, musica, vozTexto: voz, resumo });
+      const listaVozes = paraFinal ? (cliente.final.vozes || []) : (cliente.vozes || []);
+      const voz = listaVozes.length ? trocaTexto(listaVozes[i % listaVozes.length], linha, especie) : "";
+      plano.push({ modelo: m, campos, musica, vozTexto: voz, resumo: resumo + (paraFinal ? " · cliente final" : " · revenda") });
     }
     return plano;
   }
@@ -319,15 +350,23 @@
 
   // pet da raça da embalagem: mesma raça > mesma fase > mesma espécie (fotos tipo "pet" do banco)
   function petPara(emb, k) {
-    const pets = (banco || []).filter(b => b.tipo === "pet");
+    // vídeo "comendo" não vai de fundo: o cão mexe a cabeça e a embalagem acabaria tampando a cara (10/12/2026)
+    const pets = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo));
     if (!pets.length || !emb) return null;
     const especie = String(emb.especie || "");
     const mesmaEspecie = p => !especie || !p.especie || especie.includes(p.especie);
     // embalagem com raça: só cão daquela raça. Sem raça: pet genérico (sem raça) da mesma espécie.
+    // embalagem sem raça: qualquer raça bonita da mesma espécie, de preferência do mesmo porte (10/12/2026)
     const racas = emb.raca || [];
     let cand = racas.length ? pets.filter(p => (p.raca || []).some(r => racas.includes(r)))
-                            : pets.filter(p => !(p.raca || []).length && mesmaEspecie(p));
+                            : pets.filter(p => mesmaEspecie(p) && (p.especie || "") !== "");
     if (!cand.length) return null;
+    const nome = String(emb.nome || "").toLowerCase();
+    const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio|grande/.test(nome) ? "grande" : "";
+    const noPorte = porte ? cand.filter(p => p.porte === porte) : [];
+    if (noPorte.length) cand = noPorte;
+    const emVideo = cand.filter(p => p.video);  // pet se mexendo chama mais atenção: vídeo primeiro
+    if (emVideo.length) cand = emVideo;
     const naFase = cand.filter(p => p.fase && p.fase === emb.fase);
     if (naFase.length) cand = naFase;
     return cand[k % cand.length];  // varia o cão quando a mesma raça aparece várias vezes
@@ -337,9 +376,9 @@
     const oculto = $("campos").querySelector(`input[type=hidden][name="${nomeCampo}"]`);
     if (!oculto) return;
     const caixa = oculto.closest("label");
-    caixa?.querySelector("img")?.remove();
+    caixa?.querySelector("img, video")?.remove();
     oculto.value = item ? item.arquivo : "";
-    if (item && caixa) caixa.append(el("img", { src: item.arquivo, alt: "" }));
+    if (item && caixa) caixa.append(miniatura(item.arquivo));
   }
 
   function encherLinha(m, lista) {
@@ -351,10 +390,10 @@
       const oculto = form.querySelector(`input[type=hidden][name="imagem${k}"]`);
       const nome = form.querySelector(`input[name="nome${k}"]`);
       const caixa = oculto?.closest("label");
-      caixa?.querySelector("img")?.remove();
+      caixa?.querySelector("img, video")?.remove();
       if (oculto) oculto.value = b ? b.arquivo : "";
       if (nome) nome.value = b ? nomeCurto(b.nome) : "";
-      if (b && caixa) caixa.append(el("img", { src: b.arquivo, alt: "" }));
+      if (b && caixa) caixa.append(miniatura(b.arquivo));
       porFoto("pet" + k, b ? petPara(b, k) : null);
     }
     const linhas = [...new Set(usar.map(b => b.linha))];
@@ -368,6 +407,7 @@
 
   // Banco de imagens (fotos prontas por cliente e linha, em /banco/indice.json)
   let banco = null;
+  let racasNomes = {};
   async function abrirBanco(escolher, escolherLista, opcoes = {}) {
     if (!banco) {
       try { banco = (await (await fetch("/banco/indice.json", { cache: "no-store" })).json()).imagens || []; }
@@ -406,7 +446,7 @@
       contador.textContent = lista.length + " imagens";
       grade.replaceChildren(...lista.slice(0, 120).map(b => {
         const item = el("button", { type: "button", class: "banco-item", title: b.nome },
-          el("img", { src: b.arquivo, alt: "", loading: "lazy" }), el("span", { text: b.nome }));
+          miniatura(b.arquivo, true), el("span", { text: (ehVideo(b.arquivo) ? "🎬 " : "") + b.nome }));
         item.onclick = () => { if (escolher) { escolher(b.arquivo, b); fundo.remove(); } };
         if (!escolher) item.style.cursor = "default";
         return item;
@@ -467,7 +507,57 @@
     if (videos.some(v => v.status === "gerando") && !$("tela-videos").hidden) espera = setTimeout(carregarVideos, 20000);
   }
 
-  fetch("/banco/indice.json", { cache: "no-store" }).then(r => r.json()).then(d => { if (!banco) banco = d.imagens || []; }).catch(() => {});
+  // Composição oficial de cada ração (site da Adimax, 10/12/2026): tópicos e selo verdadeiros, nada inventado
+  let composicao = {};
+  fetch("/banco/composicao.json", { cache: "no-store" }).then(r => r.json()).then(d => { composicao = d || {}; }).catch(() => {});
+  function qualidade(emb) {
+    const c0 = emb && composicao[emb.composicao];
+    if (!c0) return {};
+    const c = { ...c0, proteina: c0.proteina ? String(c0.proteina).replace(/,0+$/, "").replace(/(,\d)0$/, "$1") : "" };
+    const nut = (c.nutrientes || []).filter(n => /^Vitamina/.test(n)).slice(0, 3).map(n => n.replace("Vitamina ", ""));
+    const extra = [];
+    if (nut.length >= 2) extra.push("Vitaminas " + nut.slice(0, -1).join(", ") + " e " + nut[nut.length - 1]);
+    if ((c.nutrientes || []).includes("Ômega 3")) extra.push("Com Ômega 3");
+    if (c.proteina && parseFloat(c.proteina.replace(",", ".")) >= 15) extra.push(c.proteina + "% de proteína");
+    const topicos = [...(c.curtos || []), ...extra].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 3);
+    const nome = String(emb.composicao);
+    const cat = /super premium/i.test(nome) ? "Super Premium" : /premium especial/i.test(nome) ? "Premium Especial" : /premium/i.test(nome) ? "Premium" : "";
+    const prot = c.proteina && parseFloat(c.proteina.replace(",", ".")) >= 15 ? "Proteína " + c.proteina + "%" : "";
+    const out = {};
+    if (prot || cat) out.selo = prot || cat;
+    topicos.forEach((t, i) => { out["vantagem" + (i + 1)] = t.slice(0, 40); });
+    return out;
+  }
+
+  // Ingredientes de verdade: só entra o que está escrito na composição oficial, na ordem dela (o principal primeiro)
+  const INGREDIENTES = [
+    ["frango", /\bfrango\b/, "Frango"], ["frango", /\baves\b/, "Aves"], ["carne-bovina", /bovin/, "Carne bovina"],
+    ["cordeiro", /cordeiro/, "Cordeiro"], ["cordeiro", /ovelha/, "Ovelha"], ["cordeiro", /\bovin/, "Carne ovina"],
+    ["salmao", /salm[aã]o/, "Salmão"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
+    ["abobora", /ab[oó]bora/, "Abóbora"], ["aveia", /aveia/, "Aveia"], ["banana", /banana/, "Banana"],
+    ["cenoura", /cenoura/, "Cenoura"], ["ervilha", /ervilha/, "Ervilha"], ["maca", /\bma[cç][aã]\b/, "Maçã"],
+    ["linhaca", /linha[cç]a/, "Linhaça"], ["quinoa", /quinoa/, "Quinoa"]];
+  function ingredientesDe(emb) {
+    const c = emb && composicao[emb.composicao];
+    const txt = String(c?.composicao || "").toLowerCase();
+    if (!txt) return [];
+    const vistos = new Set(), achados = [];
+    for (const [id, re, nome] of INGREDIENTES) {
+      const m = txt.match(re);
+      if (!m || vistos.has(id)) continue;
+      const video = (banco || []).find(b => b.tipo === "ingrediente" && b.ingrediente === id);
+      if (!video) continue;
+      vistos.add(id); achados.push({ pos: m.index, nome, arquivo: video.arquivo });
+    }
+    return achados.sort((a, b) => a.pos - b.pos).slice(0, 3);
+  }
+  function nutrientesDe(emb) {
+    const c = emb && composicao[emb.composicao];
+    const n = c?.nutrientes || [];
+    return [...n.filter(x => !/^Vitamina/.test(x)), ...n.filter(x => /^Vitamina/.test(x))].slice(0, 4);
+  }
+
+  fetch("/banco/indice.json", { cache: "no-store" }).then(r => r.json()).then(d => { if (!banco) banco = d.imagens || []; racasNomes = d.racas || {}; }).catch(() => {});
   fetch("/reels-clientes.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     clientes = d.clientes || [];
     let salvo = "";

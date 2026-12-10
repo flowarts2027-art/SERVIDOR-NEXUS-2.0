@@ -107,6 +107,156 @@ export const REELS_MODELOS = Object.freeze([
   ]
  },
  {
+  "id": "ingredientes-da-racao",
+  "titulo": "Ingredientes da ração",
+  "descricao": "O pet abre, os ingredientes de verdade passam com moléculas e vitaminas, e fecha com a embalagem.",
+  "duracao": 13.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "pergunta",
+    "tipo": "texto",
+    "rotulo": "Frase de abertura (em cima do pet)",
+    "padrao": "O que vai na tigela do seu pet?",
+    "max": 62
+   },
+   {
+    "id": "fotoPet",
+    "tipo": "imagem",
+    "rotulo": "Foto ou vídeo do pet (abertura)",
+    "padrao": ""
+   },
+   {
+    "id": "tituloIngredientes",
+    "tipo": "texto",
+    "rotulo": "Título dos ingredientes",
+    "padrao": "O QUE TEM DENTRO",
+    "max": 40
+   },
+   {
+    "id": "ingrediente1",
+    "tipo": "imagem",
+    "rotulo": "Vídeo ou foto do ingrediente 1",
+    "padrao": ""
+   },
+   {
+    "id": "nomeIngrediente1",
+    "tipo": "texto",
+    "rotulo": "Nome do ingrediente 1",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "ingrediente2",
+    "tipo": "imagem",
+    "rotulo": "Vídeo ou foto do ingrediente 2",
+    "padrao": ""
+   },
+   {
+    "id": "nomeIngrediente2",
+    "tipo": "texto",
+    "rotulo": "Nome do ingrediente 2",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "ingrediente3",
+    "tipo": "imagem",
+    "rotulo": "Vídeo ou foto do ingrediente 3",
+    "padrao": ""
+   },
+   {
+    "id": "nomeIngrediente3",
+    "tipo": "texto",
+    "rotulo": "Nome do ingrediente 3",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "nutriente1",
+    "tipo": "texto",
+    "rotulo": "Vitamina ou nutriente 1",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "nutriente2",
+    "tipo": "texto",
+    "rotulo": "Vitamina ou nutriente 2",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "nutriente3",
+    "tipo": "texto",
+    "rotulo": "Vitamina ou nutriente 3",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "nutriente4",
+    "tipo": "texto",
+    "rotulo": "Vitamina ou nutriente 4",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "titulo",
+    "tipo": "texto",
+    "rotulo": "Nome do produto",
+    "padrao": "Ração Premium",
+    "max": 40
+   },
+   {
+    "id": "imagem",
+    "tipo": "imagem",
+    "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
+    "padrao": null
+   },
+   {
+    "id": "selo",
+    "tipo": "texto",
+    "rotulo": "Selo redondo",
+    "padrao": "Qualidade",
+    "max": 40
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "rodape",
+    "tipo": "texto",
+    "rotulo": "Texto embaixo do botão",
+    "padrao": "PEÇA PELO DIRECT",
+    "max": 40
+   },
+   {
+    "id": "logo",
+    "tipo": "imagem",
+    "rotulo": "Logo (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "corFundo",
+    "tipo": "cor",
+    "rotulo": "Cor do fundo",
+    "padrao": "#0a2a4a"
+   },
+   {
+    "id": "corDestaque",
+    "tipo": "cor",
+    "rotulo": "Cor de destaque",
+    "padrao": "#ffd166"
+   }
+  ],
+  "duracaoVariavel": true
+ },
+ {
   "id": "message-thread-reveal",
   "titulo": "Conversa no celular",
   "descricao": "Uma conversa entre duas pessoas aparece no celular, com um link compartilhado. No fim, um cartão com 3 vantagens e botão.",
@@ -539,29 +689,29 @@ export const REELS_MODELOS = Object.freeze([
     "id": "selo",
     "tipo": "texto",
     "rotulo": "Selo redondo",
-    "padrao": "Super Premium",
+    "padrao": "Qualidade",
     "max": 40
    },
    {
     "id": "vantagem1",
     "tipo": "texto",
     "rotulo": "Vantagem 1",
-    "padrao": "Carne de verdade",
-    "max": 40
+    "padrao": "Ingredientes selecionados",
+    "max": 50
    },
    {
     "id": "vantagem2",
     "tipo": "texto",
     "rotulo": "Vantagem 2",
-    "padrao": "Sem corantes",
+    "padrao": "Sabor que o pet ama",
     "max": 40
    },
    {
     "id": "vantagem3",
     "tipo": "texto",
     "rotulo": "Vantagem 3",
-    "padrao": "Pelo bonito e brilhante",
-    "max": 46
+    "padrao": "Marca de confiança",
+    "max": 40
    },
    {
     "id": "botao",
