@@ -100,4 +100,9 @@ em vez de só acrescentar texto no fim.
   (`scripts/video/modelos-hyperframes/*/pt.json`; catálogo gerado em `cloudflare/src/reels-catalog.js` por `build_catalogo.py`).
   Gerar → `reels-editor-render.yml` (GitHub, grátis) → MP4 volta em `/api/internal/reels-editor/upload` → baixar no editor. Não publica.
   Sem modelos que imitam marca de outros (Spotify, ChatGPT, TikTok, Instagram, Slack) e sem logo do WhatsApp.
+- Editor de Reels (10/12, tarde): abas no topo (Modelos / Editar / Meus vídeos), galeria em vídeo (roda ao passar o mouse,
+  prévias em `public/reels-modelos/`), foto em todos os modelos (ração, pet, produto), 4 músicas próprias
+  (`public/reels-musicas/`, feitas por `scripts/video/modelos-hyperframes/musicas/compor.py`) ou música enviada, e
+  narração com a voz do Gemini (Algieba e mais 5; mesma GEMINI_API_KEY da Alice; rota `/api/master/reels-editor/voz`).
+  Atalhos do Editor e da Biblioteca no topo do Início do Master. Plano B do ffmpeg no GitHub (pacote static-ffmpeg).
 

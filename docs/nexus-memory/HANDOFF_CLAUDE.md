@@ -265,4 +265,6 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - (10/12, 9h) Rodrigo aprovou o modelo de notificações e pediu os outros no painel. Feito: 5 modelos com campos (notificações, bloco de notas, compartilhar com fotos, pergunta e resposta, conversa), página `/reels.html`, rotas `/api/master/reels-editor/*` (login do Master), retorno do GitHub com token de uso único, `reels-editor-render.yml`. Os 5 renderizados e conferidos no GitHub (teclado e textos fixos em português, crédito do HyperFrames escondido). Testes 1110/1110 + 6 novos.
 - Pedido recusado: símbolo oficial do WhatsApp nas notificações (marca da Meta; regra dos Reels sem logo Meta/WhatsApp).
 - Próximo: depois do merge (publica o Nexus), gerar um vídeo pelo editor para provar o caminho de ponta a ponta; depois as 183 peças pequenas num editor por cenas.
+- (10/12, 9h) Pedidos do Rodrigo no editor: abas no topo, escolher modelo pelo vídeo (passar o mouse), campo de foto em todos (Adimax/Quatree com ração e cães), música e voz. Voz pelo Gemini no Worker (o MoneyPrinterTurbo do PC usa a mesma voz, mas o painel não alcança o PC). Duração fixa por modelo (7 a 26 s). Render conferido no GitHub com foto do catálogo e música. Testes do editor 11/11.
+- O apt do GitHub falhou 2x ao instalar o ffmpeg: o workflow agora usa static-ffmpeg como plano B.
 
