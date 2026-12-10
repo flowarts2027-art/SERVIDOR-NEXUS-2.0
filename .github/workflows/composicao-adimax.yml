@@ -1,0 +1,22 @@
+name: Composição das rações Adimax (ler o site)
+# Lê composição/vitaminas/destaques no site oficial e guarda na branch composicao-saida. Não publica nada.
+on:
+  push:
+    branches: [claude/composicao-adimax]
+    paths: ["scripts/banco-imagens/composicao_adimax.py", ".github/workflows/composicao-adimax.yml"]
+permissions:
+  contents: write
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ler o site
+        run: python scripts/banco-imagens/composicao_adimax.py
+      - name: Guardar
+        run: |
+          cd composicao && git init -q -b composicao-saida && git config user.name nexus-bot && git config user.email nexus-bot@users.noreply.github.com
+          git add -A && git commit -qm "composicao adimax ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" composicao-saida
