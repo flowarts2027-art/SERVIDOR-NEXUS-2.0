@@ -49,10 +49,20 @@
     #voz-player audio, .som audio { width: 100%; }
     textarea { min-height: 90px; }
     input[type=color].cor-campo { display: block; width: 100%; height: 56px; padding: 4px; border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+    .banco-botao { margin-top: 8px; }
+    .banco-fundo { position: fixed; inset: 0; z-index: 60; background: rgba(5,10,20,.6); display: grid; place-items: center; padding: 16px; }
+    .banco-caixa { background: #fff; border-radius: 18px; width: min(1100px, 100%); max-height: 90vh; overflow: auto; padding: 18px; }
+    .banco-filtros { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .banco-filtros select, .banco-filtros input { font: inherit; padding: 10px; border: 2px solid var(--line); border-radius: 10px; min-height: 48px; }
+    .banco-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .banco-item { font: inherit; background: #f4f6f9; border: 2px solid var(--line); border-radius: 12px; padding: 6px; cursor: pointer; text-align: left; }
+    .banco-item:hover { border-color: var(--blue); }
+    .banco-item img { width: 100%; aspect-ratio: 9/16; object-fit: contain; display: block; background: repeating-conic-gradient(#e9edf2 0 25%, #fff 0 50%) 0 0/20px 20px; border-radius: 8px; }
+    .banco-item span { display: block; font-size: .85rem; margin-top: 4px; line-height: 1.2; max-height: 3.6em; overflow: hidden; }
     [hidden] { display: none !important; }
   </style>
   <script src="/tema.js?v=1"></script>
-  <script src="/reels.js?v=4" defer></script>
+  <script src="/reels.js?v=5" defer></script>
 </head>
 <body>
   <nav class="barra" role="tablist" aria-label="Editor de Reels">

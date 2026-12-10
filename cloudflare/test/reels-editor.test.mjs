@@ -182,3 +182,22 @@ test("modelos de ração: cor do cliente aceita só #rrggbb e todo modelo tem pr
   assert.equal(v.imagem2, "", "embalagem vazia sai do giro");
   assert.ok(!("imagem1" in v), "a primeira usa o exemplo quando vazia");
 });
+
+test("banco de imagens: foto do banco vira endereço do Nexus; caminho estranho é recusado", () => {
+  const m = modeloPorId("produto-destaque");
+  const ok = montarCampos(m, { imagem: "/banco/adimax/origens/muse/select.jpg" }, BASE);
+  assert.equal(ok.imagem, BASE + "/banco/adimax/origens/muse/select.jpg");
+  assert.throws(() => montarCampos(m, { imagem: "/banco/../segredo.jpg" }, BASE));
+  assert.throws(() => montarCampos(m, { imagem: "/banco/x.svg" }, BASE));
+  assert.throws(() => montarCampos(m, { imagem: "//evil.example/banco/x.jpg" }, BASE));
+});
+
+test("banco de imagens: índice aponta só para arquivos que existem, sem Qualidy", () => {
+  const idx = JSON.parse(fs.readFileSync(new URL("../../public/banco/indice.json", import.meta.url), "utf8"));
+  assert.ok(idx.imagens.length >= 200);
+  for (const b of idx.imagens) {
+    assert.ok(fs.existsSync(new URL("../../public" + b.arquivo, import.meta.url)), b.arquivo);
+    assert.ok(!/qualidy/i.test(b.nome + b.arquivo), b.nome);
+    assert.match(b.arquivo, /^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp)$/);
+  }
+});
