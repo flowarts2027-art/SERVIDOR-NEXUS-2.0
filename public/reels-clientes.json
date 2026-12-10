@@ -29,11 +29,11 @@
         },
         "produto-destaque": {
           "etiqueta": "PARA SUA LOJA",
-          "selo": "Super Premium",
           "vantagem1": "Giro rápido na prateleira",
           "vantagem2": "Margem boa para o lojista",
           "vantagem3": "Marca que o cliente procura",
-          "rodape": "PEÇA A TABELA DE REVENDA"
+          "rodape": "PEÇA A TABELA DE REVENDA",
+          "selo": "Qualidade Adimax"
         },
         "notification-cascade": {
           "notifTitle": "Novo pedido",
@@ -107,6 +107,11 @@
           "check3Label": "CLIENTE",
           "check3Value": "FIEL",
           "brandDomain": "Comenta QUERO"
+        },
+        "ingredientes-da-racao": {
+          "tituloIngredientes": "O QUE TEM DENTRO",
+          "botao": "Comenta QUERO",
+          "rodape": "PEÇA A TABELA DE REVENDA"
         }
       },
       "paleta": [
@@ -175,27 +180,6 @@
             "NOVIDADE",
             "DESTAQUE DA SEMANA",
             "LINHA {LINHA}"
-          ],
-          "selo": [
-            "Super Premium",
-            "Premium Especial",
-            "Campeão de vendas",
-            "Giro rápido"
-          ],
-          "vantagem1": [
-            "Giro rápido na prateleira",
-            "Cliente que volta para comprar",
-            "Marca que o tutor procura"
-          ],
-          "vantagem2": [
-            "Margem boa para o lojista",
-            "Preço de revenda competitivo",
-            "Reposição rápida"
-          ],
-          "vantagem3": [
-            "Entrega com o representante",
-            "Linha completa para {especie}",
-            "Material de divulgação"
           ],
           "rodape": [
             "PEÇA A TABELA DE REVENDA",
@@ -294,7 +278,66 @@
           ]
         }
       },
-      "nexus": "adimax-eduardo-soares"
+      "nexus": "adimax-eduardo-soares",
+      "final": {
+        "vozes": [
+          "Seu cão merece {linha}. Ingredientes selecionados para {especie}. Comenta QUERO.",
+          "Pelo bonito, energia e saúde todo dia. {linha} da Adimax para {especie}. Comenta QUERO e peça a sua.",
+          "Cada raça tem a sua necessidade. Conheça a linha {linha} para {especie}. Comenta QUERO."
+        ],
+        "variacoes": {
+          "vitrine-da-linha": {
+            "titulo1": [
+              "PARA O SEU PET",
+              "NUTRIÇÃO DE VERDADE"
+            ],
+            "titulo2": [
+              "Linha {linha}",
+              "{linha} para {especie}"
+            ],
+            "final1": [
+              "Tem a certa para o seu pet",
+              "Saúde em cada tigela"
+            ],
+            "final2": [
+              "Peça a sua com o Eduardo",
+              "Entrega na sua região"
+            ]
+          },
+          "produto-destaque": {
+            "etiqueta": [
+              "PARA O SEU PET",
+              "NUTRIÇÃO COMPLETA"
+            ],
+            "rodape": [
+              "PEÇA A SUA",
+              "FALE COM O EDUARDO"
+            ],
+            "vantagem1": [
+              "Ingredientes selecionados",
+              "Marca de confiança"
+            ],
+            "vantagem2": [
+              "Sabor que o pet ama",
+              "Pet feliz todo dia"
+            ],
+            "vantagem3": [
+              "Qualidade Adimax",
+              "Peça a sua com o Eduardo"
+            ]
+          },
+          "ingredientes-da-racao": {
+            "rodape": [
+              "PEÇA A SUA",
+              "FALE COM O EDUARDO"
+            ],
+            "tituloIngredientes": [
+              "O QUE TEM DENTRO",
+              "FEITA COM"
+            ]
+          }
+        }
+      }
     },
     {
       "id": "quatree",

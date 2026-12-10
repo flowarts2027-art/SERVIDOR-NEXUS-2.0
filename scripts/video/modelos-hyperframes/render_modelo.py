@@ -67,7 +67,8 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
         for chave in imagens & set(textos):
             val = str(textos[chave] or "")
             if re.search(r"\.(mp4|webm|mov)(\?|$)", val, re.I):
-                pasta_q = pathlib.Path(tempfile.mkdtemp(prefix="vid-" + chave + "-"))
+                nome = re.sub(r"[^a-z0-9-]", "", pathlib.Path(val.split("?")[0]).stem.lower())[:60]
+                pasta_q = pathlib.Path(tempfile.mkdtemp(prefix="vid-" + chave + "-" + nome + "-"))
                 r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "8", "-i", val, "-vf",
                                     f"fps={fps},scale=1080:-2", "-q:v", "4", str(pasta_q / "f%04d.jpg")])
                 qs = sorted(pasta_q.glob("f*.jpg"))

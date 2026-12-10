@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <!-- Modelo próprio do Nexus (Flow Arts, 10/12/2026): o pet abre, os ingredientes de verdade da ração passam
+       com moléculas e vitaminas, e fecha com a embalagem. Todo texto vem dos campos (composição oficial). -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    #ir-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff;
+      background: var(--fundo, #0a2a4a); }
+    .cena { position: absolute; inset: 0; opacity: 0; }
+    .tela { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .escuro { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75) 100%); }
+    /* cena 1: pet */
+    #ir-pergunta { position: absolute; left: 60px; right: 60px; bottom: 260px; text-align: center; font-size: 96px; font-weight: 900; line-height: 1.04;
+      text-shadow: 0 8px 30px rgba(0,0,0,.6); }
+    /* cena 2: ingredientes */
+    #ir-ti { position: absolute; top: 120px; left: 60px; right: 60px; text-align: center; font-size: 46px; font-weight: 800; letter-spacing: .14em;
+      color: var(--destaque, #ffd166); text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+    .ing { position: absolute; inset: 0; opacity: 0; }
+    .ing-nome { position: absolute; left: 0; right: 0; bottom: 330px; text-align: center; }
+    .ing-nome span { display: inline-block; font-size: 88px; font-weight: 900; padding: 18px 54px; border-radius: 999px; background: var(--destaque, #ffd166); color: #111;
+      box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+    #ir-mol { position: absolute; right: -40px; top: 230px; width: 520px; height: 520px; opacity: .9; }
+    #ir-chips { position: absolute; left: 50px; right: 50px; bottom: 120px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+    .chip { display: flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.95); color: #111;
+      font-size: 38px; font-weight: 800; box-shadow: 0 10px 26px rgba(0,0,0,.4); opacity: 0; }
+    .chip svg { width: 40px; height: 40px; }
+    /* cena 3: produto */
+    #ir-c3 { background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.25), transparent 45%), var(--fundo, #0a2a4a); }
+    #ir-fundo-mol { position: absolute; inset: 0; opacity: .14; }
+    #ir-nome { position: absolute; top: 130px; left: 60px; right: 60px; text-align: center; font-size: 82px; font-weight: 900; line-height: 1.04;
+      text-shadow: 0 6px 24px rgba(0,0,0,.35); }
+    #ir-produto { position: absolute; left: 540px; top: 960px; width: 600px; height: 800px; margin: -400px 0 0 -300px; }
+    #ir-produto img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 40px 50px rgba(0,0,0,.5)); }
+    #ir-selo { position: absolute; left: 770px; top: 560px; width: 240px; height: 240px; border-radius: 50%; background: var(--destaque, #ffd166); color: #111;
+      display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; font-size: 40px; line-height: 1.05; padding: 26px;
+      box-sizing: border-box; box-shadow: 0 14px 30px rgba(0,0,0,.35); border: 8px dashed rgba(0,0,0,.18); }
+    #ir-fim { position: absolute; left: 0; right: 0; bottom: 150px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    #ir-botao { padding: 34px 74px; border-radius: 999px; background: var(--destaque, #ffd166); color: #111; font-size: 64px; font-weight: 900; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+    #ir-rodape { font-size: 38px; font-weight: 700; letter-spacing: .06em; opacity: .9; }
+    #ir-logo { position: absolute; left: 60px; top: 1720px; max-width: 220px; max-height: 120px; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <div id="ir-root" data-composition-id="ingredientes-da-racao" data-width="1080" data-height="1920" data-duration="13">
+    <div class="cena" id="ir-c1">
+      <img class="tela" id="ir-pet" data-var-src="fotoPet" src="" alt="" />
+      <div class="escuro"></div>
+      <div id="ir-pergunta">O que vai na tigela do seu pet?</div>
+    </div>
+    <div class="cena" id="ir-c2">
+      <div class="ing"><img class="tela" data-var-src="ingrediente1" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n1"></span></div></div>
+      <div class="ing"><img class="tela" data-var-src="ingrediente2" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n2"></span></div></div>
+      <div class="ing"><img class="tela" data-var-src="ingrediente3" src="" alt="" /><div class="escuro"></div><div class="ing-nome"><span id="ir-n3"></span></div></div>
+      <svg id="ir-mol" viewBox="-130 -130 260 260"></svg>
+      <div id="ir-ti">O QUE TEM DENTRO</div>
+      <div id="ir-chips"></div>
+    </div>
+    <div class="cena" id="ir-c3">
+      <svg id="ir-fundo-mol" viewBox="0 0 1080 1920"></svg>
+      <div id="ir-nome">Ração Premium</div>
+      <div id="ir-produto"><img data-var-src="imagem" src="assets/exemplo.png" alt="" /></div>
+      <div id="ir-selo">Qualidade</div>
+      <div id="ir-fim"><div id="ir-botao">Comenta QUERO</div><div id="ir-rodape">PEÇA PELO DIRECT</div></div>
+      <img id="ir-logo" data-var-src="logo" src="" alt="" />
+    </div>
+  </div>
+  <script>
+    (function () {
+      const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const txt = (k, d) => (typeof V[k] === "string" && V[k].trim()) ? V[k].trim() : d;
+      const $ = id => document.getElementById(id);
+      const root = $("ir-root");
+      const cor = (k, d) => /^#[0-9a-f]{6}$/i.test(V[k] || "") ? V[k] : d;
+      root.style.setProperty("--fundo", cor("corFundo", "#0a2a4a"));
+      root.style.setProperty("--destaque", cor("corDestaque", "#ffd166"));
+      $("ir-pergunta").textContent = txt("pergunta", "O que vai na tigela do seu pet?");
+      $("ir-ti").textContent = txt("tituloIngredientes", "O QUE TEM DENTRO");
+      $("ir-nome").textContent = txt("titulo", "Ração Premium");
+      $("ir-selo").textContent = txt("selo", "Qualidade");
+      $("ir-botao").textContent = txt("botao", "Comenta QUERO");
+      $("ir-rodape").textContent = txt("rodape", "PEÇA PELO DIRECT");
+      for (let tam = 82; tam > 50 && $("ir-nome").scrollHeight > 270; tam -= 6) $("ir-nome").style.fontSize = tam + "px";
+      for (let tam = 96; tam > 56 && $("ir-pergunta").scrollHeight > 420; tam -= 6) $("ir-pergunta").style.fontSize = tam + "px";
+
+      // molécula desenhada por código (bola e vareta): anel de 6 átomos com ramos
+      const NS = "http://www.w3.org/2000/svg";
+      function molecula(svg, cx, cy, r, escala) {
+        const g = document.createElementNS(NS, "g"); g.setAttribute("transform", `translate(${cx} ${cy}) scale(${escala})`);
+        const pts = []; for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k - Math.PI / 2; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+        const ramos = [[0, -1.9], [2, 1.9], [4, 1.9]].map(([k, f]) => [pts[k][0] * f, pts[k][1] * f, k]);
+        const linha = (a, b) => { const l = document.createElementNS(NS, "line"); l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]);
+          l.setAttribute("stroke", "rgba(255,255,255,.85)"); l.setAttribute("stroke-width", "7"); l.setAttribute("stroke-linecap", "round"); g.append(l); };
+        pts.forEach((p, k) => linha(p, pts[(k + 1) % 6]));
+        ramos.forEach(([x, y, k]) => linha(pts[k], [x, y]));
+        const bola = (x, y, rr, c) => { const c1 = document.createElementNS(NS, "circle"); c1.setAttribute("cx", x); c1.setAttribute("cy", y); c1.setAttribute("r", rr); c1.setAttribute("fill", c);
+          c1.setAttribute("stroke", "rgba(0,0,0,.25)"); c1.setAttribute("stroke-width", "3"); g.append(c1); };
+        pts.forEach(p => bola(p[0], p[1], 15, "#ffffff"));
+        ramos.forEach(([x, y], i) => bola(x, y, 19, i === 0 ? "var(--destaque, #ffd166)" : i === 1 ? "#7ad3ff" : "#ff8a7a"));
+        svg.append(g); return g;
+      }
+      const mol = molecula($("ir-mol"), 0, 0, 55, 1);
+      const fundoMols = [[180, 360, 1.3], [900, 300, 0.9], [140, 1500, 1.0], [930, 1450, 1.4], [520, 1780, 0.8]].map(([x, y, e]) => molecula($("ir-fundo-mol"), x, y, 55, e));
+
+      // vitaminas e nutrientes (da composição oficial)
+      const ICONE = '<svg viewBox="-12 -12 24 24"><polygon points="0,-10 8.7,-5 8.7,5 0,10 -8.7,5 -8.7,-5" fill="var(--destaque, #ffd166)" stroke="#111" stroke-width="1.6"/><circle r="3" fill="#111"/></svg>';
+      const chips = [1, 2, 3, 4].map(k => txt("nutriente" + k, "")).filter(Boolean).map(n => {
+        const c = document.createElement("div"); c.className = "chip"; c.innerHTML = ICONE; c.append(document.createTextNode(n)); $("ir-chips").append(c); return c; });
+
+      // as fotos/vídeos dos campos só chegam depois do carregamento: o modelo se monta no primeiro quadro
+      const focoPet = src => /comendo/.test(src) ? "50% 75%" : /fundo/.test(src) ? "50% 15%" : "50% 30%";
+      let ings = [], pet, temPet = false, T1 = 0, PASSO = 2.1, T2 = 0, TOTAL = 4.6, pronto = false;
+      function montar() {
+        pronto = true;
+        ings = [...document.querySelectorAll(".ing")].map((el, i) => ({ el, img: el.querySelector("img"), i }))
+          .filter(it => { $("ir-n" + (it.i + 1)).textContent = txt("nomeIngrediente" + (it.i + 1), "");
+            const ok = it.img.style.display !== "none" && it.img.getAttribute("src"); if (!ok) it.el.style.display = "none"; return ok; });
+        pet = $("ir-pet");
+        temPet = Boolean(pet.style.display !== "none" && pet.getAttribute("src"));
+        if (temPet) pet.style.objectPosition = focoPet(pet.getAttribute("src"));
+        // tempos: pet 2,6 s (se houver) → 2,1 s por ingrediente → produto 4,6 s
+        T1 = temPet ? 2.6 : 0; T2 = T1 + ings.length * PASSO; TOTAL = T2 + 4.6;
+        window.__duracaoReal = Math.round(TOTAL * 100) / 100;
+        tl.clear(); tl.set({}, {}, TOTAL);
+      }
+      const cl = (x) => Math.max(0, Math.min(1, x));
+      const ease = x => 1 - Math.pow(1 - cl(x), 3);
+      function desenhar(t) {
+        // cena 1
+        $("ir-c1").style.opacity = temPet ? String(cl((T1 - t) / 0.35)) : "0";
+        if (temPet) { pet.style.transform = `scale(${1.12 - 0.12 * cl(t / T1)})`;
+          $("ir-pergunta").style.transform = `translateY(${60 * (1 - ease((t - 0.2) / 0.6))}px)`; $("ir-pergunta").style.opacity = String(ease((t - 0.2) / 0.5)); }
+        // cena 2
+        const em2 = ings.length && t >= T1 - 0.35 && t < T2;
+        $("ir-c2").style.opacity = ings.length ? String(Math.min(cl((t - T1 + 0.35) / 0.35), cl((T2 - t) / 0.35))) : "0";
+        ings.forEach((it, i) => {
+          const s = T1 + i * PASSO, l = t - s;
+          it.el.style.opacity = String(i === 0 ? cl((s + PASSO + 0.3 - t) / 0.3) : Math.min(cl((l + 0.3) / 0.3), cl((s + PASSO + 0.3 - t) / 0.3)));
+          if (i === ings.length - 1) it.el.style.opacity = String(cl((l + 0.3) / 0.3));
+          const nome = it.el.querySelector(".ing-nome span");
+          nome.style.transform = `scale(${0.6 + 0.4 * ease(l / 0.45)})`; nome.style.opacity = String(cl(l / 0.25));
+        });
+        const l2 = t - T1;
+        mol.setAttribute("transform", `rotate(${l2 * 40}) scale(${0.7 + 0.3 * ease(l2 / 0.8)})`);
+        $("ir-mol").style.opacity = String(0.9 * cl(l2 / 0.5));
+        $("ir-ti").style.opacity = String(cl(l2 / 0.5));
+        chips.forEach((c, k) => { const lk = l2 - 0.5 - k * 0.45; c.style.opacity = String(cl(lk / 0.3)); c.style.transform = `translateY(${40 * (1 - ease(lk / 0.4))}px)`; });
+        // cena 3
+        const l3 = t - T2;
+        $("ir-c3").style.opacity = String(cl((l3 + 0.35) / 0.35));
+        fundoMols.forEach((g, k) => { const [x, y, e] = [[180, 360, 1.3], [900, 300, 0.9], [140, 1500, 1.0], [930, 1450, 1.4], [520, 1780, 0.8]][k];
+          g.setAttribute("transform", `translate(${x} ${y + Math.sin(t * 1.3 + k) * 14}) rotate(${t * (k % 2 ? -18 : 22)}) scale(${e})`); });
+        $("ir-nome").style.opacity = String(ease(l3 / 0.5)); $("ir-nome").style.transform = `translateY(${-50 * (1 - ease(l3 / 0.5))}px)`;
+        $("ir-produto").style.transform = `translateY(${700 * (1 - ease((l3 - 0.1) / 0.8)) - 16 * Math.sin(Math.max(0, l3 - 0.9) * 2.2)}px) scale(${0.65 + 0.35 * ease((l3 - 0.1) / 0.8)})`;
+        $("ir-selo").style.transform = `scale(${ease((l3 - 0.8) / 0.5)}) rotate(${-180 * (1 - ease((l3 - 0.8) / 0.6)) + 10 * Math.sin(l3 * 1.5)}deg)`;
+        $("ir-fim").style.opacity = String(cl((l3 - 1.4) / 0.4));
+        $("ir-botao").style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin((l3 - 2) * 5))})`;
+        $("ir-logo").style.opacity = String(cl((l3 - 0.6) / 0.5));
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, TOTAL);
+      const seek0 = tl.seek.bind(tl);
+      tl.seek = (t, s) => { if (!pronto) montar(); desenhar(Math.max(0, t)); return seek0(t, s); };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["ingredientes-da-racao"] = tl;
+    })();
+  </script>
+</body>
+</html>

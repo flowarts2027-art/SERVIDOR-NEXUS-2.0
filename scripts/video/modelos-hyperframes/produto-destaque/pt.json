@@ -20,19 +20,19 @@
   },
   "selo": {
    "rotulo": "Selo redondo",
-   "padrao": "Super Premium"
+   "padrao": "Qualidade"
   },
   "vantagem1": {
    "rotulo": "Vantagem 1",
-   "padrao": "Carne de verdade"
+   "padrao": "Ingredientes selecionados"
   },
   "vantagem2": {
    "rotulo": "Vantagem 2",
-   "padrao": "Sem corantes"
+   "padrao": "Sabor que o pet ama"
   },
   "vantagem3": {
    "rotulo": "Vantagem 3",
-   "padrao": "Pelo bonito e brilhante"
+   "padrao": "Marca de confiança"
   },
   "botao": {
    "rotulo": "Botão",

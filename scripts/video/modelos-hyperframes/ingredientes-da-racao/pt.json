@@ -1,0 +1,91 @@
+{
+ "titulo": "Ingredientes da ração",
+ "descricao": "O pet abre, os ingredientes de verdade passam com moléculas e vitaminas, e fecha com a embalagem.",
+ "duracaoVariavel": true,
+ "campos": {
+  "pergunta": {
+   "rotulo": "Frase de abertura (em cima do pet)",
+   "padrao": "O que vai na tigela do seu pet?"
+  },
+  "fotoPet": {
+   "rotulo": "Foto ou vídeo do pet (abertura)",
+   "padrao": ""
+  },
+  "tituloIngredientes": {
+   "rotulo": "Título dos ingredientes",
+   "padrao": "O QUE TEM DENTRO"
+  },
+  "ingrediente1": {
+   "rotulo": "Vídeo ou foto do ingrediente 1",
+   "padrao": ""
+  },
+  "nomeIngrediente1": {
+   "rotulo": "Nome do ingrediente 1",
+   "padrao": ""
+  },
+  "ingrediente2": {
+   "rotulo": "Vídeo ou foto do ingrediente 2",
+   "padrao": ""
+  },
+  "nomeIngrediente2": {
+   "rotulo": "Nome do ingrediente 2",
+   "padrao": ""
+  },
+  "ingrediente3": {
+   "rotulo": "Vídeo ou foto do ingrediente 3",
+   "padrao": ""
+  },
+  "nomeIngrediente3": {
+   "rotulo": "Nome do ingrediente 3",
+   "padrao": ""
+  },
+  "nutriente1": {
+   "rotulo": "Vitamina ou nutriente 1",
+   "padrao": ""
+  },
+  "nutriente2": {
+   "rotulo": "Vitamina ou nutriente 2",
+   "padrao": ""
+  },
+  "nutriente3": {
+   "rotulo": "Vitamina ou nutriente 3",
+   "padrao": ""
+  },
+  "nutriente4": {
+   "rotulo": "Vitamina ou nutriente 4",
+   "padrao": ""
+  },
+  "titulo": {
+   "rotulo": "Nome do produto",
+   "padrao": "Ração Premium"
+  },
+  "imagem": {
+   "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
+   "padrao": null
+  },
+  "selo": {
+   "rotulo": "Selo redondo",
+   "padrao": "Qualidade"
+  },
+  "botao": {
+   "rotulo": "Botão",
+   "padrao": "Comenta QUERO"
+  },
+  "rodape": {
+   "rotulo": "Texto embaixo do botão",
+   "padrao": "PEÇA PELO DIRECT"
+  },
+  "logo": {
+   "rotulo": "Logo (opcional)",
+   "padrao": ""
+  },
+  "corFundo": {
+   "rotulo": "Cor do fundo",
+   "padrao": "#0a2a4a"
+  },
+  "corDestaque": {
+   "rotulo": "Cor de destaque",
+   "padrao": "#ffd166"
+  }
+ }
+}

@@ -42,6 +42,19 @@
     #pd-botao { padding: 34px 74px; border-radius: 999px; background: var(--destaque, #ffd166); color: #111; font-size: 64px; font-weight: 900;
       box-shadow: 0 18px 40px rgba(0,0,0,.4); }
     #pd-rodape { font-size: 38px; font-weight: 700; letter-spacing: .06em; opacity: .9; }
+    /* com pet: pet na metade de cima, embalagem e tópicos embaixo (nada na frente da cara) */
+    .com-pet #pd-pet { height: 1080px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+    .com-pet #pd-pet-sombra { height: 1080px; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 100%); }
+    .com-pet #pd-raios { display: none; }
+    .com-pet #pd-produto { left: 790px; top: 1390px; width: 440px; height: 600px; margin: -300px 0 0 -220px; }
+    .com-pet #pd-sombra { left: 610px; width: 360px; top: 1665px; }
+    .com-pet #pd-selo { left: 870px; top: 930px; width: 180px; height: 180px; font-size: 30px; padding: 18px; }
+    .com-pet #pd-vantagens { left: 44px; right: 520px; top: 1130px; gap: 18px; }
+    .com-pet .pd-v { font-size: 34px; padding: 16px 18px; gap: 16px; border-radius: 22px; }
+    .com-pet .pd-v i { flex-basis: 50px; height: 50px; }
+    .com-pet #pd-fim { left: 30px; right: 520px; bottom: 300px; }
+    .com-pet #pd-botao { font-size: 44px; padding: 26px 38px; text-align: center; }
+    .com-pet #pd-rodape { font-size: 30px; }
     #pd-logo { position: absolute; left: 60px; top: 1700px; max-width: 220px; max-height: 120px; object-fit: contain; }
   </style>
 </head>
@@ -54,11 +67,11 @@
     <div id="pd-topo"><div id="pd-t1">NOVIDADE</div><div id="pd-t2">Ração Premium Cães Adultos</div></div>
     <div id="pd-sombra"></div>
     <div id="pd-produto"><img data-var-src="imagem" src="assets/exemplo.png" alt="" /></div>
-    <div id="pd-selo">Super Premium</div>
+    <div id="pd-selo">Qualidade</div>
     <div id="pd-vantagens">
-      <div class="pd-v"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span id="pd-v1">Carne de verdade</span></div>
-      <div class="pd-v"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span id="pd-v2">Sem corantes</span></div>
-      <div class="pd-v"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span id="pd-v3">Pelo bonito e brilhante</span></div>
+      <div class="pd-v"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span id="pd-v1">Ingredientes selecionados</span></div>
+      <div class="pd-v"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span id="pd-v2">Sabor que o pet ama</span></div>
+      <div class="pd-v"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span id="pd-v3">Marca de confiança</span></div>
     </div>
     <div id="pd-fim"><div id="pd-botao">Comenta QUERO</div><div id="pd-rodape">PEÇA O SEU PELO DIRECT</div></div>
     <img id="pd-logo" data-var-src="logo" src="" alt="" />
@@ -73,8 +86,8 @@
       root.style.setProperty("--destaque", cor("corDestaque", "#ffd166"));
       const por = (id, k, d) => { document.getElementById(id).textContent = txt(k, d); };
       por("pd-t1", "etiqueta", "NOVIDADE"); por("pd-t2", "titulo", "Ração Premium Cães Adultos");
-      por("pd-selo", "selo", "Super Premium");
-      por("pd-v1", "vantagem1", "Carne de verdade"); por("pd-v2", "vantagem2", "Sem corantes"); por("pd-v3", "vantagem3", "Pelo bonito e brilhante");
+      por("pd-selo", "selo", "Qualidade");
+      por("pd-v1", "vantagem1", "Ingredientes selecionados"); por("pd-v2", "vantagem2", "Sabor que o pet ama"); por("pd-v3", "vantagem3", "Marca de confiança");
       por("pd-botao", "botao", "Comenta QUERO"); por("pd-rodape", "rodape", "PEÇA O SEU PELO DIRECT");
       // título longo: diminui a letra para caber em até 3 linhas
       const t2 = document.getElementById("pd-t2");
@@ -82,6 +95,10 @@
 
       const pet = document.getElementById("pd-pet");
       const temPet = () => pet.style.display !== "none" && pet.getAttribute("src");
+      // enquadra a cara do pet na metade de cima (10/12/2026: a embalagem nunca tampa a cara).
+      // Vídeo "comendo": cara mais embaixo; foto e "abertura": cara mais em cima.
+      const focoPet = src => /comendo/.test(src) ? "50% 80%" : /fundo/.test(src) ? "50% 0%" : /abertura/.test(src) ? "50% 22%" : "50% 9%";
+
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(pet, { scale: 1.12 }, { scale: 1.0, duration: 11, ease: "none" }, 0);
       tl.from("#pd-raios", { opacity: 0, scale: 0.6, duration: 1.2, ease: "power2.out" }, 0)
@@ -105,7 +122,8 @@
       window.__timelines["produto-destaque"] = tl;
       // com foto do pet: escurece em cima e embaixo para o texto ler bem, e os raios ficam mais leves
       const seek0 = tl.seek.bind(tl); let ok = false;
-      tl.seek = (t, s) => { if (!ok) { ok = true; if (temPet()) { document.getElementById("pd-pet-sombra").style.display = "block";
+      tl.seek = (t, s) => { if (!ok) { ok = true; if (temPet()) { document.getElementById("pd-root").classList.add("com-pet"); pet.style.objectPosition = focoPet(pet.getAttribute("src"));
+        document.getElementById("pd-pet-sombra").style.display = "block";
         document.getElementById("pd-raios").style.opacity = ".35"; document.getElementById("pd-luz").style.opacity = ".5"; } } return seek0(t, s); };
     })();
   </script>

@@ -29,6 +29,12 @@
     .vl-item img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
     #vl-nome { position: absolute; top: 1320px; left: 80px; right: 80px; text-align: center; font-size: 58px; font-weight: 800;
       text-shadow: 0 4px 18px rgba(0,0,0,.4); }
+    /* com pet: pet na metade de cima, fila de embalagens embaixo (nada na frente da cara) */
+    .com-pet .vl-pet { height: 1100px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+    .com-pet #vl-pet-sombra { height: 1100px; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 100%) !important; }
+    .com-pet .vl-item { top: 1420px; width: 430px; height: 600px; margin: -300px 0 0 -215px; }
+    .com-pet #vl-chao { top: 1670px; }
+    .com-pet #vl-nome { top: 1760px; font-size: 50px; }
     #vl-fim { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 34px; background: var(--fundo, #0b3d2e); opacity: 0; }
     #vl-fim-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 45%, rgba(255,255,255,.22), transparent 70%); }
@@ -116,6 +122,10 @@
       const pets = [...document.querySelectorAll(".vl-pet")];
       const itens = [...document.querySelectorAll(".vl-item")].map((el, i) => ({ el, img: el.querySelector("img"), nome: NOMES[i], pet: pets[i] }));
       const temFoto = im => im && im.style.display !== "none" && im.getAttribute("src");
+      // enquadra a cara do pet na metade de cima (10/12/2026: a embalagem nunca tampa a cara).
+      // Vídeo "comendo": cara mais embaixo; foto e "abertura": cara mais em cima.
+      const focoPet = src => /comendo/.test(src) ? "50% 80%" : /fundo/.test(src) ? "50% 0%" : /abertura/.test(src) ? "50% 22%" : "50% 9%";
+
       const ativos = () => itens.filter(it => it.img.style.display !== "none" && it.img.getAttribute("src"));
       const nomeEl = document.getElementById("vl-nome");
       const estado = { giro: 0 };  // giro em "posições": 1 = um produto para o lado
@@ -155,6 +165,10 @@
       const tl = gsap.timeline({ paused: true, onUpdate: desenhar });
       function montar() {
         tl.clear();
+        if (itens.some(it => temFoto(it.pet) && temFoto(it.img))) {
+          document.getElementById("vl-root").classList.add("com-pet");
+          itens.forEach(it => { if (temFoto(it.pet)) it.pet.style.objectPosition = focoPet(it.pet.getAttribute("src")); });
+        }
         const n = Math.max(1, ativos().length);
         const fimFila = 1.6 + (n - 1) * PASSO + 1.4;      // a última fica um pouco mais na frente
         const total = fimFila + 3.4;
