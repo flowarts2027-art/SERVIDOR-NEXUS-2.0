@@ -4,7 +4,14 @@
   "type": "hyperframes:block",
   "title": "Notes Reveal",
   "description": "A personal note is typed character by character in a notes app - caret riding every letter, the page scrolling up on measured settle curves as each line lands - then cuts to a hand-lettered paper card with a marker headline and a ticked checklist",
-  "tags": ["showcase", "mock-ui", "notes", "typing", "vertical", "ad-template"],
+  "tags": [
+    "showcase",
+    "mock-ui",
+    "notes",
+    "typing",
+    "vertical",
+    "ad-template"
+  ],
   "author": "Miao Yang",
   "dimensions": {
     "width": 1080,
@@ -162,7 +169,9 @@
       "role": "content",
       "label": "Brand logo",
       "description": "Transparent mark of the brand this video promotes, in the sign-off strip under the card.",
-      "portrays": ["subject_logo"],
+      "portrays": [
+        "subject_logo"
+      ],
       "default": "assets/hyperframes-logo-black.svg"
     },
     {
@@ -171,8 +180,18 @@
       "role": "content",
       "label": "Sign-off domain",
       "description": "Domain of the brand this video promotes, closing the sign-off strip. Use the real domain, or a call to action when no domain fits.",
-      "portrays": ["subject_domain"],
+      "portrays": [
+        "subject_domain"
+      ],
       "default": "hyperframes.heygen.com"
+    },
+    {
+      "id": "fotoProduto",
+      "type": "image",
+      "role": "content",
+      "label": "fotoProduto",
+      "description": "Foto no cartão final (Nexus)",
+      "default": ""
     }
   ],
   "files": [

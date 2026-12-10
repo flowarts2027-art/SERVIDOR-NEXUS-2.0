@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView } from "../src/reels-editor.js";
+import { handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView, musicaValida, REELS_VOZES } from "../src/reels-editor.js";
 import { REELS_MODELOS } from "../src/reels-catalog.js";
 
 const BASE = "https://nexus.test";
@@ -111,4 +111,60 @@ test("rotas do editor exigem login do Master e o retorno fica fora do login", ()
   const wf = fs.readFileSync(new URL("../../.github/workflows/reels-editor-render.yml", import.meta.url), "utf8");
   assert.match(wf, /reels-editor-render/);
   assert.match(wf, /case "\$CALLBACK_URL" in https:\/\/servidor-nexus\.diamantehinode2015\.workers\.dev\/api\/internal\/reels-editor\/upload/);
+});
+
+test("todo modelo tem pelo menos um lugar para foto (ração, pet, produto)", () => {
+  for (const m of REELS_MODELOS) assert.ok(m.campos.some(c => c.tipo === "imagem" && c.id !== "brandLogo"), m.id);
+});
+
+test("música: lista própria, arquivo do editor ou nada; o resto é recusado", () => {
+  assert.equal(musicaValida("", BASE), "");
+  assert.equal(musicaValida("biblioteca:animada", BASE), "biblioteca:animada");
+  assert.throws(() => musicaValida("biblioteca:nao-existe", BASE));
+  assert.throws(() => musicaValida("https://evil.example/m.mp3", BASE));
+  const u = BASE + "/media/posts/reels-editor/audio/a.mp3";
+  assert.equal(musicaValida(u, BASE), u);
+  for (const f of ["animada", "calma", "corporativa", "urgente"]) assert.ok(fs.existsSync(new URL("../../public/reels-musicas/" + f + ".mp3", import.meta.url)), f);
+});
+
+test("voz: Gemini devolve PCM e o editor guarda um WAV; voz padrão é a Algieba", async (t) => {
+  const env = { ...fakeEnv(), GEMINI_API_KEY: "k" };
+  let pedido = null;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    pedido = { url, body: JSON.parse(init.body) };
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/L16;codec=pcm;rate=24000", data: btoa("\u0000\u0000".repeat(24000)) } }] } }] }), { status: 200 });
+  });
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/voz", { method: "POST", body: JSON.stringify({ texto: "Ração nova chegou", voz: "inventada", jeito: "animado" }) });
+  assert.equal(r.status, 201);
+  const d = await r.json();
+  assert.equal(d.segundos, 1);
+  assert.equal(pedido.body.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, "Algieba");
+  assert.match(pedido.body.contents[0].parts[0].text, /energetic[\s\S]*Ração nova chegou/);
+  const key = [...env._media.keys()].find(k => k.startsWith("posts/reels-editor/audio/voz-"));
+  const wav = env._media.get(key);
+  assert.equal(String.fromCharCode(...wav.slice(0, 4)), "RIFF");
+  assert.equal(wav.length, 44 + 48000);
+  assert.equal(REELS_VOZES[0].id, "Algieba");
+});
+
+test("voz: limite do Gemini vira aviso claro", async (t) => {
+  const env = { ...fakeEnv(), GEMINI_API_KEY: "k" };
+  t.mock.method(globalThis, "fetch", async () => new Response("quota", { status: 429 }));
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/voz", { method: "POST", body: JSON.stringify({ texto: "oi" }) });
+  assert.equal(r.status, 502);
+  assert.match((await r.json()).message, /limite/);
+});
+
+test("gerar manda música e voz ao GitHub", async (t) => {
+  const env = fakeEnv();
+  let enviado = null;
+  t.mock.method(globalThis, "fetch", async (url, init) => { enviado = JSON.parse(init.body); return new Response(null, { status: 204 }); });
+  const voz = BASE + "/media/posts/reels-editor/audio/voz-1.wav";
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", { method: "POST", body: JSON.stringify({ modelo: "notes-reveal", musica: "biblioteca:calma", voz }) });
+  assert.equal(r.status, 202);
+  assert.equal(enviado.client_payload.musica, "biblioteca:calma");
+  assert.equal(enviado.client_payload.voz, voz);
+  assert.ok(Object.keys(enviado.client_payload).length <= 10, "GitHub aceita no máximo 10 campos");
+  const ruim = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", { method: "POST", body: JSON.stringify({ modelo: "notes-reveal", voz: "https://evil.example/v.wav" }) });
+  assert.equal(ruim.status, 400);
 });

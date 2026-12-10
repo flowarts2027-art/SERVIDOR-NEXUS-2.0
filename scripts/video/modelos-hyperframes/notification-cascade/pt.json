@@ -41,6 +41,10 @@
   "brandLogo": {
    "rotulo": "Logo no final (opcional)",
    "padrao": ""
+  },
+  "fotoFundo": {
+   "rotulo": "Foto de fundo (ex.: a ração na mesa)",
+   "padrao": null
   }
  }
 }

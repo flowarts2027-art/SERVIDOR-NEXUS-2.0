@@ -97,6 +97,12 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "imagem",
     "rotulo": "Logo no final (opcional)",
     "padrao": ""
+   },
+   {
+    "id": "fotoProduto",
+    "tipo": "imagem",
+    "rotulo": "Foto no quadro do final (produto ou pet, opcional)",
+    "padrao": ""
    }
   ]
  },
@@ -401,6 +407,12 @@ export const REELS_MODELOS = Object.freeze([
     "rotulo": "Frase do final",
     "padrao": "Comenta QUERO",
     "max": 40
+   },
+   {
+    "id": "fotoProduto",
+    "tipo": "imagem",
+    "rotulo": "Foto no cartão final (produto ou pet, opcional)",
+    "padrao": ""
    }
   ]
  },
@@ -480,6 +492,12 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "imagem",
     "rotulo": "Logo no final (opcional)",
     "padrao": ""
+   },
+   {
+    "id": "fotoFundo",
+    "tipo": "imagem",
+    "rotulo": "Foto de fundo (ex.: a ração na mesa)",
+    "padrao": null
    }
   ]
  },

@@ -53,6 +53,10 @@
   "brandLogo": {
    "rotulo": "Logo no final (opcional)",
    "padrao": ""
+  },
+  "fotoProduto": {
+   "rotulo": "Foto no quadro do final (produto ou pet, opcional)",
+   "padrao": ""
   }
  }
 }

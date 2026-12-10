@@ -4,7 +4,14 @@
   "type": "hyperframes:block",
   "title": "AI Chat Reveal",
   "description": "A question is typed on a rising keyboard, sent, and answered by an AI that streams its reply word by word on a measured token rhythm - thinking dot, uneven bursts, bulleted list - before the app cuts to a branded closing card",
-  "tags": ["showcase", "mock-ui", "ai", "chat", "vertical", "ad-template"],
+  "tags": [
+    "showcase",
+    "mock-ui",
+    "ai",
+    "chat",
+    "vertical",
+    "ad-template"
+  ],
   "author": "Miao Yang",
   "dimensions": {
     "width": 1080,
@@ -18,7 +25,9 @@
       "role": "content",
       "label": "Assistant name",
       "description": "Name of the assistant answering in this mock chat. It belongs to the host product, never to the brand this video promotes.",
-      "portrays": ["host_identity"],
+      "portrays": [
+        "host_identity"
+      ],
       "default": "Assistant"
     },
     {
@@ -91,7 +100,9 @@
       "role": "content",
       "label": "End-card subline",
       "description": "Positioning sentence of the brand this video promotes, on the closing card.",
-      "portrays": ["subject_tagline"],
+      "portrays": [
+        "subject_tagline"
+      ],
       "default": "Open-source video rendering — write HTML, ship pixel-perfect video."
     },
     {
@@ -100,7 +111,9 @@
       "role": "content",
       "label": "End-card CTA",
       "description": "Closing-card button label, which names the brand this video promotes. Use the real name of that brand.",
-      "portrays": ["subject_name"],
+      "portrays": [
+        "subject_name"
+      ],
       "default": "Try HyperFrames"
     },
     {
@@ -109,7 +122,9 @@
       "role": "content",
       "label": "End-card footer",
       "description": "Domain of the brand this video promotes, letter-spaced at the very bottom. Use the real domain.",
-      "portrays": ["subject_domain"],
+      "portrays": [
+        "subject_domain"
+      ],
       "default": "HYPERFRAMES.HEYGEN.COM"
     },
     {
@@ -118,8 +133,18 @@
       "role": "content",
       "label": "Brand logo",
       "description": "Transparent mark of the brand this video promotes, in the closing-card header.",
-      "portrays": ["subject_logo"],
+      "portrays": [
+        "subject_logo"
+      ],
       "default": "assets/hyperframes-logo-white.svg"
+    },
+    {
+      "id": "fotoProduto",
+      "type": "image",
+      "role": "content",
+      "label": "fotoProduto",
+      "description": "Foto no quadro do final (Nexus)",
+      "default": ""
     }
   ],
   "files": [
