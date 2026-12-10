@@ -285,3 +285,13 @@ test("ingredientes da ração: vídeos dos ingredientes e composição oficial n
   const c = montarCampos(m, { ingrediente1: "/banco/ingredientes/frango.mp4" }, "https://nexus.test");
   assert.equal(c.ingrediente1, "https://nexus.test/banco/ingredientes/frango.mp4");
 });
+
+test("moléculas em vídeo: banco com nutriente marcado e vídeo aceito pelo servidor", () => {
+  const idx = JSON.parse(fs.readFileSync(new URL("../../public/banco/indice.json", import.meta.url), "utf8"));
+  const mols = idx.imagens.filter(b => b.tipo === "molecula");
+  assert.ok(mols.length >= 6);
+  for (const b of mols) assert.match(b.nutriente, /^[a-z0-9-]+$/);
+  const m = modeloPorId("ingredientes-da-racao");
+  assert.ok(m.campos.some(c => c.id === "molecula" && c.tipo === "imagem"));
+  assert.equal(montarCampos(m, { molecula: mols[0].arquivo }, "https://nexus.test").molecula, "https://nexus.test" + mols[0].arquivo);
+});

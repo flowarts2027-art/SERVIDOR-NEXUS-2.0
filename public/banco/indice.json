@@ -7000,6 +7000,72 @@
    "arquivo": "/banco/ingredientes/quatree/salmao.mp4",
    "origem": "Muse",
    "video": true
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "Glicosamina (ilustrativa)",
+   "nutriente": "glicosamina",
+   "arquivo": "/banco/moleculas/glicosamina.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "L-carnitina (ilustrativa)",
+   "nutriente": "l-carnitina",
+   "arquivo": "/banco/moleculas/l-carnitina.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "Ômega 3 (ilustrativa)",
+   "nutriente": "omega-3",
+   "arquivo": "/banco/moleculas/omega-3.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "Vitamina A (ilustrativa)",
+   "nutriente": "vitamina-a",
+   "arquivo": "/banco/moleculas/vitamina-a.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "Vitamina D3 (ilustrativa)",
+   "nutriente": "vitamina-d3",
+   "arquivo": "/banco/moleculas/vitamina-d3.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "Vitamina E (ilustrativa)",
+   "nutriente": "vitamina-e",
+   "arquivo": "/banco/moleculas/vitamina-e.mp4",
+   "origem": "Muse",
+   "video": true
   }
  ],
  "racas": {
