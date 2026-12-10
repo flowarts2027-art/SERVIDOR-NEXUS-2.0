@@ -58,8 +58,11 @@
 
   const previa = id => "/reels-modelos/" + id + ".mp4";
 
+  // modelos liberados para o cliente (Rodrigo, 10/12/2026): a Adimax começa só com "Ingredientes da ração";
+  // cliente sem a lista vê todos. Para liberar mais, acrescente o id em "modelosLiberados" no reels-clientes.json.
+  const liberado = m => !cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id);
   function mostrarGaleria() {
-    $("galeria").replaceChildren(...modelos.map(m => {
+    $("galeria").replaceChildren(...modelos.filter(liberado).map(m => {
       const v = el("video", { src: previa(m.id), poster: "/reels-modelos/" + m.id + ".jpg", muted: "", loop: "", playsinline: "", preload: "metadata" });
       v.muted = true;
       const b = el("button", { type: "button", class: "modelo", title: m.descricao }, v,
@@ -74,7 +77,7 @@
   }
 
   function escolher(m) {
-    atual = m;
+    atual = m; embAtual = null;
     musica = ""; voz = { url: "", chave: "" };
     $("musica-arquivo").value = ""; $("voz-texto").value = ""; $("voz-player").replaceChildren();
     mostrarMusicas();
@@ -96,6 +99,11 @@
           el("input", { type: "color", name: c.id, value: c.padrao || "#000000", class: "cor-campo" }));
       }
       if (c.tipo === "texto") {
+        // nome do ingrediente e vitaminas: só a composição oficial preenche (Rodrigo, 10/12/2026: tudo amarrado)
+        if (/^(nomeIngrediente|nutriente|nomeMolecula)\d$/.test(c.id)) {
+          return el("label", {}, c.rotulo + " (automático)",
+            el("input", { type: "text", name: c.id, readonly: "", class: "travado", placeholder: "Sai da composição da ração escolhida" }));
+        }
         return el("label", {}, c.rotulo,
           el("input", { type: "text", name: c.id, placeholder: c.padrao || "", maxlength: String(c.max || 120) }));
       }
@@ -117,10 +125,41 @@
       };
       const doBanco = el("button", { type: "button", class: "send secundario banco-botao", text: "Escolher do banco" });
       const ehPet = c.id === "fotoPet" || /^pet\d+$/.test(c.id);
+      if (/^molecula\d$/.test(c.id)) {
+        doBanco.onclick = (ev) => {
+          ev.preventDefault();
+          if (!embAtual) { aviso("Escolha primeiro a embalagem da ração.", "bad"); return; }
+          const mols = moleculasDe(embAtual);
+          if (!mols.length) { aviso("Ainda não tem molécula em vídeo de nenhum nutriente desta ração.", "bad"); return; }
+          abrirBanco((url, item) => {
+            porFoto(c.id, { arquivo: url });
+            const nome = $("campos").querySelector(`[name="nomeMolecula${c.id.slice(8)}"]`); if (nome) nome.value = nomeMol(item);
+          }, null, { marca: "Moléculas", somente: mols.map(m => m.arquivo) });
+        };
+        caixa.append(el("small", { class: "hint", text: "Só aparecem moléculas de vitaminas e nutrientes desta ração." }), doBanco, oculto);
+        return caixa;
+      }
+      if (/^ingrediente\d$/.test(c.id)) {
+        doBanco.onclick = (ev) => {
+          ev.preventDefault();
+          if (!embAtual) { aviso("Escolha primeiro a embalagem da ração. Os ingredientes saem da composição dela.", "bad"); return; }
+          const ings = ingredientesDe(embAtual);
+          if (!ings.length) { aviso("A composição desta ração não tem ingrediente com vídeo no banco.", "bad"); return; }
+          abrirBanco((url) => {
+            const g = ings.find(x => x.arquivo === url); if (!g) return;
+            porFoto(c.id, { arquivo: url });
+            const nome = $("campos").querySelector(`[name="nomeIngrediente${c.id.slice(11)}"]`); if (nome) nome.value = g.nome;
+          }, null, { marca: "Ingredientes", somente: ings.map(g => g.arquivo) });
+        };
+        caixa.append(el("small", { class: "hint", text: "Só aparecem os ingredientes que estão na composição da ração escolhida." }), doBanco, oculto);
+        return caixa;
+      }
       doBanco.onclick = (ev) => { ev.preventDefault(); abrirBanco((url, item) => {
         oculto.value = url; input.value = "";
         caixa.querySelector("img, video")?.remove();
         caixa.append(miniatura(url));
+        if (c.id === "imagem" && item) embAtual = item;
+        if (c.id === "imagem" && item && atual?.id === "ingredientes-da-racao") preencherIngredientes(item);
         if (c.id === "imagem" && item) {  // Produto em destaque: tópicos e selo com os dados oficiais da ração
           const q = qualidade(item);
           for (const [k, v] of Object.entries(q)) { const inp = $("campos").querySelector(`[name="${k}"]`); if (inp && v) inp.value = v; }
@@ -247,13 +286,18 @@
     const plano = [];
     for (let i = 0; i < qtd; i++) {
       // Adimax: 90% revenda, 10% cliente final (Rodrigo, 10/12/2026). O vídeo do cliente final é Produto ou Vitrine.
-      const paraFinal = Boolean(cliente.final) && i % 8 === 7;
-      const m = modelos.find(x => x.id === (paraFinal ? (i % 16 === 7 ? "ingredientes-da-racao" : "produto-destaque") : ordem[i % ordem.length]));
+      // cliente que vende ao dono do pet (Quatree): todo vídeo fala com o tutor
+      const paraFinal = cliente.publico === "final" || (Boolean(cliente.final) && i % 8 === 7);
+      const ordemLiberada = ordem.filter(id => liberado({ id }));
+      const escolhaFinal = (cliente.publico === "final" || i % 16 === 7 || !liberado({ id: "produto-destaque" })) ? "ingredientes-da-racao" : "produto-destaque";
+      // só a Adimax (que tem o bloco "final") força o modelo do vídeo de cliente final; a Quatree alterna normal
+      const m = modelos.find(x => x.id === (paraFinal && cliente.final && liberado({ id: escolhaFinal }) ? escolhaFinal
+        : (ordemLiberada.length ? ordemLiberada[i % ordemLiberada.length] : ordem[i % ordem.length])));
       if (!m) continue;
       const tem = id => m.campos.some(c => c.id === id);
       const campos = { ...(cliente.todos || {}), ...((cliente.modelos || {})[m.id] || {}) };
       for (const [k, op] of Object.entries((cliente.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
-      if (paraFinal) for (const [k, op] of Object.entries((cliente.final.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
+      if (paraFinal) for (const [k, op] of Object.entries((cliente.final?.variacoes || {})[m.id] || {})) campos[k] = sorteia(op);
       for (const k of Object.keys(campos)) { if (!tem(k)) delete campos[k]; else campos[k] = trocaTexto(campos[k], linha, especie); }
       const [fundo, destaque] = paleta[i % paleta.length];
       if (tem("corFundo")) campos.corFundo = fundo;
@@ -280,7 +324,11 @@
         const q = qualidade(b); if (q.selo) campos.selo = q.selo;
         ings.forEach((g, k) => { campos["ingrediente" + (k + 1)] = g.arquivo; campos["nomeIngrediente" + (k + 1)] = g.nome; });
         for (let k = ings.length + 1; k <= 3; k++) campos["ingrediente" + k] = "";
-        nutrientesDe(b).forEach((n, k) => { campos["nutriente" + (k + 1)] = n; });
+        const mols = moleculasDe(b), giro = mols.length ? i % mols.length : 0;
+        for (let k = 1; k <= 3; k++) {
+          const mo = k <= ings.length && mols.length >= k ? mols[(giro + k - 1) % mols.length] : null;
+          campos["molecula" + k] = mo ? mo.arquivo : ""; campos["nomeMolecula" + k] = mo ? nomeMol(mo) : "";
+        }
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
         const raca = (b.raca || [])[0];
         const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
@@ -300,7 +348,7 @@
         }
       }
       const musica = musicas.length ? "biblioteca:" + musicas[i % musicas.length].id : "";
-      const listaVozes = paraFinal ? (cliente.final.vozes || []) : (cliente.vozes || []);
+      const listaVozes = paraFinal ? (cliente.final?.vozes || cliente.vozes || []) : (cliente.vozes || []);
       const voz = listaVozes.length ? trocaTexto(listaVozes[i % listaVozes.length], linha, especie) : "";
       plano.push({ modelo: m, campos, musica, vozTexto: voz, resumo: resumo + (paraFinal ? " · cliente final" : " · revenda") });
     }
@@ -341,9 +389,10 @@
 
   // nome curto para a vitrine: tira a marca e o "Super Premium"
   const nomeCurto = n => {
-    let t = String(n || "").replace(/^(F[óo]rmula Natural|Origens|Magnus)\s*/i, "")
+    let t = String(n || "").replace(/^(F[óo]rmula Natural|Origens|Magnus|Quatree)\s*/i, "")
       .replace(/\b(Super Premium|Premium Especial|Premium)\b\s*/gi, "").replace(/\bPortes?\s+/gi, "")
       .replace(/\bSabor\s+/gi, "").replace(/\s+/g, " ").trim();
+    if (t.length > 40 && /\bRaças\b/.test(t)) t = t.replace(/\bCães\s+/, "");  // "Raças ..." já diz que é cão
     if (t.length > 40) t = t.slice(0, 41).replace(/\s+\S*$/, "");  // corta na palavra, não no meio
     return t;
   };
@@ -370,6 +419,30 @@
     const naFase = cand.filter(p => p.fase && p.fase === emb.fase);
     if (naFase.length) cand = naFase;
     return cand[k % cand.length];  // varia o cão quando a mesma raça aparece várias vezes
+  }
+
+  // embalagem escolhida no editor manual: os ingredientes e vitaminas saem só da composição dela
+  let embAtual = null;
+  function preencherIngredientes(emb) {
+    const form = $("campos");
+    const ings = ingredientesDe(emb);
+    for (let k = 1; k <= 3; k++) {
+      const g = ings[k - 1];
+      porFoto("ingrediente" + k, g ? { arquivo: g.arquivo } : null);
+      const nome = form.querySelector(`[name="nomeIngrediente${k}"]`); if (nome) nome.value = g ? g.nome : "";
+    }
+    // uma molécula por ingrediente (diferentes entre si), com o nome embaixo dela
+    const mols = moleculasDe(emb);
+    for (let k = 1; k <= 3; k++) {
+      const mo = k <= ings.length ? mols[k - 1] : null;
+      porFoto("molecula" + k, mo ? { arquivo: mo.arquivo } : null);
+      const nm = form.querySelector(`[name="nomeMolecula${k}"]`); if (nm) nm.value = mo ? nomeMol(mo) : "";
+    }
+    const q = qualidade(emb);
+    const selo = form.querySelector('[name="selo"]'); if (selo && q.selo) selo.value = q.selo;
+    const tit = form.querySelector('[name="titulo"]'); if (tit) tit.value = nomeCurto(emb.nome);
+    aviso(ings.length ? "Ingredientes da composição oficial: " + ings.map(g => g.nome).join(", ") + "."
+                      : "Esta ração não tem composição no banco: o vídeo sai sem a parte dos ingredientes.", ings.length ? "ok" : "bad");
   }
 
   function porFoto(nomeCampo, item) {
@@ -439,7 +512,7 @@
     const sem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     function mostrar() {
       const q = sem(busca.value);
-      const lista = banco.filter(b => b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
+      const lista = banco.filter(b => (!opcoes.somente || opcoes.somente.includes(b.arquivo)) && b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
         && (!selTipo.value || b.tipo === selTipo.value) && (!selEsp.value || b.especie === selEsp.value)
         && (!q || q.split(/\s+/).every(p => sem(b.nome + " " + (b.sublinha || "") + " " + (b.especie || "") + " " + (b.raca || []).join(" ")).includes(p))));
       ultimaLista = lista;
@@ -533,7 +606,7 @@
   const INGREDIENTES = [
     ["frango", /\bfrango\b/, "Frango"], ["frango", /\baves\b/, "Aves"], ["carne-bovina", /bovin/, "Carne bovina"],
     ["cordeiro", /cordeiro/, "Cordeiro"], ["cordeiro", /ovelha/, "Ovelha"], ["cordeiro", /\bovin/, "Carne ovina"],
-    ["salmao", /salm[aã]o/, "Salmão"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
+    ["salmao", /salm[aã]o/, "Salmão"], ["peixe", /\bpeixe/, "Peixe"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
     ["abobora", /ab[oó]bora/, "Abóbora"], ["aveia", /aveia/, "Aveia"], ["banana", /banana/, "Banana"],
     ["cenoura", /cenoura/, "Cenoura"], ["ervilha", /ervilha/, "Ervilha"], ["maca", /\bma[cç][aã]\b/, "Maçã"],
     ["linhaca", /linha[cç]a/, "Linhaça"], ["quinoa", /quinoa/, "Quinoa"]];
@@ -545,7 +618,9 @@
     for (const [id, re, nome] of INGREDIENTES) {
       const m = txt.match(re);
       if (!m || vistos.has(id)) continue;
-      const video = (banco || []).find(b => b.tipo === "ingrediente" && b.ingrediente === id);
+      // vídeo do próprio cliente primeiro (ex.: ingredientes da Quatree), senão o geral
+      const opcoes = (banco || []).filter(b => b.tipo === "ingrediente" && b.ingrediente === id);
+      const video = opcoes.find(b => b.dona && b.dona === emb.marca) || opcoes.find(b => !b.dona);
       if (!video) continue;
       vistos.add(id); achados.push({ pos: m.index, nome, arquivo: video.arquivo });
     }
@@ -553,8 +628,22 @@
   }
   function nutrientesDe(emb) {
     const c = emb && composicao[emb.composicao];
-    const n = c?.nutrientes || [];
-    return [...n.filter(x => !/^Vitamina/.test(x)), ...n.filter(x => /^Vitamina/.test(x))].slice(0, 4);
+    const txt = String(c?.composicao || "").toLowerCase();
+    const extras = [["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]]
+      .filter(([, re]) => re.test(txt)).map(([n]) => n);
+    const n = [...(c?.nutrientes || []), ...extras];
+    return [...n.filter(x => !/^Vitamina/.test(x)), ...n.filter(x => /^Vitamina/.test(x))].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
+  }
+  // molécula em vídeo (Muse) de um nutriente que está na ração; nunca de um que ela não tem
+  const slugNut = n => String(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const nomeMol = b => String(b?.nome || "").replace(/\s*\(ilustrativa\)\s*$/, "");
+  function moleculasDe(emb) {
+    const c = emb && composicao[emb.composicao];
+    const txt = String(c?.composicao || "").toLowerCase();
+    const todos = [...(c?.nutrientes || []), ...[["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]]
+      .filter(([, re]) => re.test(txt)).map(([n]) => n)];
+    const slugs = todos.map(slugNut);
+    return (banco || []).filter(b => b.tipo === "molecula" && slugs.includes(b.nutriente));
   }
 
   fetch("/banco/indice.json", { cache: "no-store" }).then(r => r.json()).then(d => { if (!banco) banco = d.imagens || []; racasNomes = d.racas || {}; }).catch(() => {});
@@ -567,6 +656,8 @@
       cliente = clientes.find(c => c.id === id) || clientes[0] || cliente;
       $("cliente").value = cliente.id;
       try { localStorage.setItem("reels-cliente", cliente.id); } catch { /* sem memória do navegador */ }
+      if (modelos.length) mostrarGaleria();
+      if (atual && !liberado(atual)) { atual = null; abrir("modelos"); }
       if (atual) escolher(atual); // reabre o modelo com os textos do cliente
     };
     $("cliente").onchange = () => trocar($("cliente").value);

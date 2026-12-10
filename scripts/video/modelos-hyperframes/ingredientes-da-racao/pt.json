@@ -3,6 +3,18 @@
  "descricao": "O pet abre, os ingredientes de verdade passam com moléculas e vitaminas, e fecha com a embalagem.",
  "duracaoVariavel": true,
  "campos": {
+  "imagem": {
+   "rotulo": "1º Escolha a embalagem da ração (os ingredientes e vitaminas saem da composição dela)",
+   "padrao": null
+  },
+  "titulo": {
+   "rotulo": "Nome do produto",
+   "padrao": "Ração Premium"
+  },
+  "selo": {
+   "rotulo": "Selo redondo",
+   "padrao": "Qualidade"
+  },
   "pergunta": {
    "rotulo": "Frase de abertura (em cima do pet)",
    "padrao": "O que vai na tigela do seu pet?"
@@ -39,33 +51,29 @@
    "rotulo": "Nome do ingrediente 3",
    "padrao": ""
   },
-  "nutriente1": {
-   "rotulo": "Vitamina ou nutriente 1",
+  "molecula1": {
+   "rotulo": "Molécula 1 (automático: vitamina ou nutriente da ração)",
    "padrao": ""
   },
-  "nutriente2": {
-   "rotulo": "Vitamina ou nutriente 2",
+  "nomeMolecula1": {
+   "rotulo": "Nome da molécula 1",
    "padrao": ""
   },
-  "nutriente3": {
-   "rotulo": "Vitamina ou nutriente 3",
+  "molecula2": {
+   "rotulo": "Molécula 2 (automático: vitamina ou nutriente da ração)",
    "padrao": ""
   },
-  "nutriente4": {
-   "rotulo": "Vitamina ou nutriente 4",
+  "nomeMolecula2": {
+   "rotulo": "Nome da molécula 2",
    "padrao": ""
   },
-  "titulo": {
-   "rotulo": "Nome do produto",
-   "padrao": "Ração Premium"
+  "molecula3": {
+   "rotulo": "Molécula 3 (automático: vitamina ou nutriente da ração)",
+   "padrao": ""
   },
-  "imagem": {
-   "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
-   "padrao": null
-  },
-  "selo": {
-   "rotulo": "Selo redondo",
-   "padrao": "Qualidade"
+  "nomeMolecula3": {
+   "rotulo": "Nome da molécula 3",
+   "padrao": ""
   },
   "botao": {
    "rotulo": "Botão",

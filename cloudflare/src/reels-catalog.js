@@ -115,6 +115,26 @@ export const REELS_MODELOS = Object.freeze([
   "altura": 1920,
   "campos": [
    {
+    "id": "imagem",
+    "tipo": "imagem",
+    "rotulo": "1º Escolha a embalagem da ração (os ingredientes e vitaminas saem da composição dela)",
+    "padrao": null
+   },
+   {
+    "id": "titulo",
+    "tipo": "texto",
+    "rotulo": "Nome do produto",
+    "padrao": "Ração Premium",
+    "max": 40
+   },
+   {
+    "id": "selo",
+    "tipo": "texto",
+    "rotulo": "Selo redondo",
+    "padrao": "Qualidade",
+    "max": 40
+   },
+   {
     "id": "pergunta",
     "tipo": "texto",
     "rotulo": "Frase de abertura (em cima do pet)",
@@ -174,51 +194,42 @@ export const REELS_MODELOS = Object.freeze([
     "max": 40
    },
    {
-    "id": "nutriente1",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 1",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "nutriente2",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 2",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "nutriente3",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 3",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "nutriente4",
-    "tipo": "texto",
-    "rotulo": "Vitamina ou nutriente 4",
-    "padrao": "",
-    "max": 40
-   },
-   {
-    "id": "titulo",
-    "tipo": "texto",
-    "rotulo": "Nome do produto",
-    "padrao": "Ração Premium",
-    "max": 40
-   },
-   {
-    "id": "imagem",
+    "id": "molecula1",
     "tipo": "imagem",
-    "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
-    "padrao": null
+    "rotulo": "Molécula 1 (automático: vitamina ou nutriente da ração)",
+    "padrao": ""
    },
    {
-    "id": "selo",
+    "id": "nomeMolecula1",
     "tipo": "texto",
-    "rotulo": "Selo redondo",
-    "padrao": "Qualidade",
+    "rotulo": "Nome da molécula 1",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "molecula2",
+    "tipo": "imagem",
+    "rotulo": "Molécula 2 (automático: vitamina ou nutriente da ração)",
+    "padrao": ""
+   },
+   {
+    "id": "nomeMolecula2",
+    "tipo": "texto",
+    "rotulo": "Nome da molécula 2",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "molecula3",
+    "tipo": "imagem",
+    "rotulo": "Molécula 3 (automático: vitamina ou nutriente da ração)",
+    "padrao": ""
+   },
+   {
+    "id": "nomeMolecula3",
+    "tipo": "texto",
+    "rotulo": "Nome da molécula 3",
+    "padrao": "",
     "max": 40
    },
    {
