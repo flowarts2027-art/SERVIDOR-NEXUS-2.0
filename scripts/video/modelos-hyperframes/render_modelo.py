@@ -59,6 +59,9 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
             await page.evaluate(
                 """([k, v]) => document.querySelectorAll(`[data-var-src="${k}"]`).forEach(el => {
                        if (!v) el.style.display = 'none'; else el.src = v; })""", [chave, val])
+        # espera as imagens carregarem (fotos vindas do Nexus) antes do primeiro quadro
+        await page.evaluate("""() => Promise.all([...document.images].map(i => i.complete ? 0 :
+                               new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 15000); })))""")
         if not await page.evaluate(SEEK_JS, 0):
             sys.exit("timeline do modelo não carregou (GSAP faltando?)")
         total = int(round(dur * fps))

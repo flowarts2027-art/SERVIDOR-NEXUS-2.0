@@ -1,0 +1,46 @@
+{
+ "titulo": "Notificações de clientes",
+ "descricao": "Um celular recebe 4 notificações, uma atrás da outra. No fim, uma tela com duas linhas grandes e uma frase.",
+ "campos": {
+  "notifTitle": {
+   "rotulo": "Título das notificações",
+   "padrao": "Novo cliente"
+  },
+  "message1": {
+   "rotulo": "Mensagem 1",
+   "padrao": "Oi! Ainda tem horário hoje?"
+  },
+  "message2": {
+   "rotulo": "Mensagem 2",
+   "padrao": "Quero saber o preço."
+  },
+  "message3": {
+   "rotulo": "Mensagem 3",
+   "padrao": "Vi seu post. Quero agendar!"
+  },
+  "message4": {
+   "rotulo": "Mensagem 4",
+   "padrao": "Me manda o endereço?"
+  },
+  "appName": {
+   "rotulo": "Nome embaixo de cada notificação",
+   "padrao": "Seu negócio"
+  },
+  "headlineTop": {
+   "rotulo": "Final: linha 1",
+   "padrao": "SEU CLIENTE"
+  },
+  "headlineAccent": {
+   "rotulo": "Final: linha 2 (colorida)",
+   "padrao": "CHAMANDO"
+  },
+  "footerText": {
+   "rotulo": "Final: frase de baixo",
+   "padrao": "Comenta QUERO"
+  },
+  "brandLogo": {
+   "rotulo": "Logo no final (opcional)",
+   "padrao": ""
+  }
+ }
+}

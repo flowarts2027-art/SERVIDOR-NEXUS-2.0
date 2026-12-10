@@ -37,6 +37,7 @@ import { buildAutonomyHealthSummary } from "./autonomy-health-summary.js";
 import { emergencyPublisherStatus, isD1Emergency, runEmergencyPublisher } from "./emergency-publisher.js";
 import { emergencyPublisherDiagnostic } from "./emergency-publisher-diagnostic.js";
 import { handleSocialFormatRenderCallback, handleCarouselRenderCallback } from "./format-builder.js";
+import { handleReelsEditorMaster, handleReelsEditorCallback } from "./reels-editor.js";
 import { runCommentAutoReplies, handleInstagramWebhook } from "./comment-autoreply.js";
 import { handleGiftRequest } from "./gift.js";
 import { runGiftInbox } from "./gift-dm.js";
@@ -891,6 +892,13 @@ export default {
 
     // Gerar agora a campanha do dia com o Gemini (botão do Master / teste). Só com login do Master.
     // Biblioteca de artes de qualquer cliente pelo Master (?clientId=). Mesmas regras do painel do cliente.
+    // Editor de Reels (10/12/2026): modelos do HyperFrames, vídeo montado no GitHub. Só com login do Master.
+    if (url.pathname.startsWith("/api/master/reels-editor")) {
+      const master = await resolveMasterSession(env, request).catch(() => null);
+      if (!master) return json({ error: "unauthorized" }, 401);
+      const response = await handleReelsEditorMaster(request, env, url);
+      if (response) return response;
+    }
     if (url.pathname.startsWith("/api/master/biblioteca")) {
       const master = await resolveMasterSession(env, request).catch(() => null);
       if (!master) return json({ error: "unauthorized" }, 401);
@@ -1092,6 +1100,8 @@ export default {
     const instagramComplianceResponse = await handleInstagramComplianceRequest(env, request, url);
     if (instagramComplianceResponse) return instagramComplianceResponse;
 
+    const reelsEditorCallback = await handleReelsEditorCallback(request, env, url);
+    if (reelsEditorCallback) return reelsEditorCallback;
     const socialFormatResponse = await handleSocialFormatRenderCallback(request, env, url);
     if (socialFormatResponse) return socialFormatResponse;
     const carouselRenderResponse = await handleCarouselRenderCallback(request, env, url);

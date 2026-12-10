@@ -1,0 +1,50 @@
+{
+ "titulo": "Compartilhar com fotos",
+ "descricao": "Uma janela de compartilhar sobe no celular e passa 4 fotos. Bom para mostrar produtos ou trabalhos.",
+ "campos": {
+  "shareTitle": {
+   "rotulo": "Título da janela",
+   "padrao": "Compartilhar"
+  },
+  "senderName": {
+   "rotulo": "Quem compartilha",
+   "padrao": "Seu negócio"
+  },
+  "itemLabel": {
+   "rotulo": "O que está compartilhando",
+   "padrao": "as novidades"
+  },
+  "stripText": {
+   "rotulo": "Frase da faixa de baixo",
+   "padrao": "CHAMA NO DIRECT · COMENTA QUERO"
+  },
+  "acceptLabel": {
+   "rotulo": "Botão da direita",
+   "padrao": "Aceitar"
+  },
+  "declineLabel": {
+   "rotulo": "Botão da esquerda",
+   "padrao": "Recusar"
+  },
+  "slideImage1": {
+   "rotulo": "Foto 1",
+   "padrao": null
+  },
+  "slideImage2": {
+   "rotulo": "Foto 2",
+   "padrao": null
+  },
+  "slideImage3": {
+   "rotulo": "Foto 3",
+   "padrao": null
+  },
+  "slideImage4": {
+   "rotulo": "Foto 4",
+   "padrao": null
+  },
+  "brandLogo": {
+   "rotulo": "Logo na faixa (opcional)",
+   "padrao": ""
+  }
+ }
+}

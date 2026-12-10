@@ -1,0 +1,90 @@
+{
+ "titulo": "Conversa no celular",
+ "descricao": "Uma conversa entre duas pessoas aparece no celular, com um link compartilhado. No fim, um cartão com 3 vantagens e botão.",
+ "campos": {
+  "contactName": {
+   "rotulo": "Nome do contato",
+   "padrao": "Ana"
+  },
+  "questionMessage": {
+   "rotulo": "Mensagem 1 (ela pergunta)",
+   "padrao": "como vc tá tendo tanto cliente??"
+  },
+  "teaserMessage": {
+   "rotulo": "Resposta 1",
+   "padrao": "olha isso 👀"
+  },
+  "cardImage": {
+   "rotulo": "Foto do link",
+   "padrao": null
+  },
+  "cardTitle": {
+   "rotulo": "Título do link",
+   "padrao": "Instagram no automático"
+  },
+  "cardDomain": {
+   "rotulo": "Texto embaixo do link",
+   "padrao": "comenta QUERO"
+  },
+  "reactionMessage": {
+   "rotulo": "Reação dela",
+   "padrao": "NÃO ACREDITO"
+  },
+  "reactionEmoji": {
+   "rotulo": "Emoji da reação",
+   "padrao": "🤯🤯🤯"
+  },
+  "benefitMessage": {
+   "rotulo": "Vantagem principal",
+   "padrao": "posta sozinho todo dia"
+  },
+  "discoveryMessage": {
+   "rotulo": "Pergunta dela",
+   "padrao": "onde vc achou isso"
+  },
+  "sourceMessage": {
+   "rotulo": "Resposta",
+   "padrao": "no direct deles"
+  },
+  "workflowMessage": {
+   "rotulo": "Como funciona",
+   "padrao": "eu só aprovo pelo celular"
+  },
+  "ownershipMessage": {
+   "rotulo": "Fechamento",
+   "padrao": "e os clientes chamam sozinhos"
+  },
+  "installMessage": {
+   "rotulo": "Ela decide",
+   "padrao": "vou chamar agora"
+  },
+  "thanksMessage": {
+   "rotulo": "Última mensagem",
+   "padrao": "valeu amiga 💚"
+  },
+  "brandLogo": {
+   "rotulo": "Logo no final (opcional)",
+   "padrao": ""
+  },
+  "ecProof": {
+   "rotulo": "Frase das estrelas",
+   "padrao": "Clientes chamando todo dia"
+  },
+  "ecFeature1": {
+   "rotulo": "Vantagem 1 (use | para quebrar)",
+   "padrao": "Posta|sozinho"
+  },
+  "ecFeature2": {
+   "rotulo": "Vantagem 2",
+   "padrao": "Responde|na hora"
+  },
+  "ecFeature3": {
+   "rotulo": "Vantagem 3",
+   "padrao": "Leva ao|WhatsApp"
+  },
+  "ecCta": {
+   "rotulo": "Botão final",
+   "padrao": "Comenta QUERO"
+  }
+ }
+}
