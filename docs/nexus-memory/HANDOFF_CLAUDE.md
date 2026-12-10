@@ -269,3 +269,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - O apt do GitHub falhou 2x ao instalar o ffmpeg: o workflow agora usa static-ffmpeg como plano B.
 - (10/12, 9h40) Rodrigo pediu tela escura no Master e manter só os 5 modelos do editor. Feito `public/tema.js` (botão no topo do Master, nas abas do editor e flutuante na Biblioteca); conferido em tela. Testes ok.
 - (10/12, 14h45) Rodrigo aprovou os testes ("muito bom") dos modelos Vitrine da linha e Produto em destaque, feitos com embalagens oficiais Fresh Meat. Modelos próprios no padrão HyperFrames, tipo de campo `cor` no catálogo, Worker e editor. Testes 1117/1117. Muse gerando embalagens 1152x2048 da Fórmula Natural (letras pequenas podem sair erradas; as oficiais do site são fiéis).
+- (10/12, 15h) Rodrigo mandou 2 zips do Muse (o 2º repetia o 1º) e pediu para subir. Criado o Banco de imagens no Editor de Reels com Adimax (Muse + oficiais). Próximo: Quatree Dog e mais imagens do Muse quando ele mandar.

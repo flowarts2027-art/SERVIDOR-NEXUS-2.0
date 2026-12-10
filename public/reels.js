@@ -96,7 +96,13 @@
           aviso("");
         } catch (e) { aviso(e.message, "bad"); }
       };
-      caixa.append(input, oculto);
+      const doBanco = el("button", { type: "button", class: "send secundario banco-botao", text: "Escolher do banco" });
+      doBanco.onclick = (ev) => { ev.preventDefault(); abrirBanco(url => {
+        oculto.value = url; input.value = "";
+        caixa.querySelector("img")?.remove();
+        caixa.append(el("img", { src: url, alt: "" }));
+      }); };
+      caixa.append(input, doBanco, oculto);
       return caixa;
     }));
     aviso("");
@@ -167,6 +173,47 @@
     $("gerar").disabled = false;
   }
   $("gerar").onclick = gerar;
+
+  // Banco de imagens (fotos prontas por cliente e linha, em /banco/indice.json)
+  let banco = null;
+  async function abrirBanco(escolher) {
+    if (!banco) {
+      try { banco = (await (await fetch("/banco/indice.json", { cache: "no-store" })).json()).imagens || []; }
+      catch { aviso("Não consegui abrir o banco de imagens.", "bad"); return; }
+    }
+    const fundo = el("div", { class: "banco-fundo", role: "dialog", "aria-label": "Banco de imagens" });
+    const caixa = el("div", { class: "banco-caixa" });
+    const marcas = [...new Set(banco.map(b => b.marca))];
+    const linhas = [...new Set(banco.map(b => b.linha))];
+    const tipos = [...new Set(banco.map(b => b.tipo))];
+    const selMarca = el("select", {}, ...marcas.map(m => el("option", { value: m, text: m })));
+    const selLinha = el("select", {}, el("option", { value: "", text: "Todas as linhas" }), ...linhas.map(m => el("option", { value: m, text: m })));
+    const selTipo = el("select", {}, el("option", { value: "", text: "Todos os tipos" }), ...tipos.map(m => el("option", { value: m, text: m })));
+    const busca = el("input", { type: "text", placeholder: "Procurar (ex.: filhote, gato, sênior)" });
+    const grade = el("div", { class: "banco-grade" });
+    const fechar = el("button", { type: "button", class: "send secundario", text: "Fechar" });
+    const sem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    function mostrar() {
+      const q = sem(busca.value);
+      const lista = banco.filter(b => b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
+        && (!selTipo.value || b.tipo === selTipo.value) && (!q || sem(b.nome + " " + (b.especie || "")).includes(q)));
+      grade.replaceChildren(...lista.slice(0, 120).map(b => {
+        const item = el("button", { type: "button", class: "banco-item", title: b.nome },
+          el("img", { src: b.arquivo, alt: "", loading: "lazy" }), el("span", { text: b.nome }));
+        item.onclick = () => { escolher(b.arquivo); fundo.remove(); };
+        return item;
+      }));
+      if (!lista.length) grade.replaceChildren(el("p", { class: "hint", text: "Nada encontrado." }));
+    }
+    [selMarca, selLinha, selTipo].forEach(s => s.onchange = mostrar);
+    busca.oninput = mostrar;
+    fechar.onclick = () => fundo.remove();
+    fundo.onclick = ev => { if (ev.target === fundo) fundo.remove(); };
+    caixa.append(el("h2", { text: "Banco de imagens" }), el("div", { class: "banco-filtros" }, selMarca, selLinha, selTipo, busca), grade, fechar);
+    fundo.append(caixa);
+    document.body.append(fundo);
+    mostrar();
+  }
 
   function dataBR(iso) {
     try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); } catch { return ""; }

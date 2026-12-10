@@ -124,6 +124,11 @@ export function montarCampos(modelo, entrada, base) {
       const valor = (bruto || c.padrao || "").replace(/[\u0000-\u001f]/g, " ").slice(0, c.max || 120);
       campos[c.id] = valor;
     } else if (bruto) {
+      // foto do Banco de imagens do editor (arquivo fixo do painel, ex.: /banco/adimax/origens/muse/select.jpg)
+      if (/^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp)$/.test(bruto) && !bruto.includes("..") && base) {
+        campos[c.id] = base + bruto;
+        continue;
+      }
       if (!base || !bruto.startsWith(prefixo) || bruto.includes("..")) throw new Error("imagem_invalida:" + c.id);
       campos[c.id] = bruto;
     } else if (c.padrao === "") {
