@@ -55,7 +55,9 @@ jobs:
             echo "$(dirname "$FF")" >> "$GITHUB_PATH"; export PATH="$(dirname "$FF"):$PATH"
           fi
           ffmpeg -version | head -1; ffprobe -version | head -1
-          pip install -q playwright==1.48.0 pillow edge-tts==7.0.2
+          pip install -q playwright==1.48.0 pillow
+          # edge-tts sempre na versão mais nova: a Microsoft recusa (403) versões antigas (10/12/2026)
+          pip install -q -U edge-tts
           # tirar o fundo branco das embalagens do Muse (se falhar, o vídeo sai com a foto original)
           pip install -q "rembg[cpu]==2.0.61" || echo "rembg não instalou: embalagens ficam como vieram"
           python -m playwright install --with-deps chromium || python -m playwright install chromium
