@@ -1,0 +1,22 @@
+name: Banco de imagens Adimax (baixar)
+# Baixa as embalagens oficiais e guarda na branch banco-imagens-saida para conferência. Não publica nada.
+on:
+  push:
+    branches: [claude/banco-imagens-adimax]
+    paths: ["scripts/banco-imagens/**", ".github/workflows/banco-imagens-adimax.yml"]
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Baixar
+        run: python scripts/banco-imagens/baixar_adimax.py
+      - name: Guardar
+        run: |
+          cd banco && git init -q -b banco-imagens-saida && git config user.name nexus-bot && git config user.email nexus-bot@users.noreply.github.com
+          git add -A && git commit -qm "banco adimax ${GITHUB_SHA::7}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" banco-imagens-saida
