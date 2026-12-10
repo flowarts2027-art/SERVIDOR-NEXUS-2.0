@@ -52,6 +52,12 @@ def produtos_da_pagina(texto):
     return achados
 
 
+def nome_do_link(link):
+    s = link.rstrip("/").split("/")[-1]
+    s = re.sub(r"-\d+$", "", s).replace("-", " ")
+    return s[:1].upper() + s[1:]
+
+
 def slug(link):
     return link.rstrip("/").split("/")[-1][:90]
 
@@ -60,12 +66,17 @@ def main():
     indice = []
     for linha, nome_linha in LINHAS.items():
         for esp, pasta in ESPECIES.items():
-            url = f"https://adimax.com.br/{linha}/{esp}"
-            try:
-                pagina = get(url)
-            except Exception as e:  # noqa: BLE001
-                print("falhou a lista", url, e); continue
-            itens = produtos_da_pagina(pagina)
+            itens = []
+            for n in range(1, 15):  # a lista mostra 12 por página
+                url = f"https://adimax.com.br/{linha}/{esp}" + ("" if n == 1 else f"/page/{n}/")
+                try:
+                    pagina = get(url)
+                except Exception:  # noqa: BLE001
+                    break
+                novos = [x for x in produtos_da_pagina(pagina) if all(x["link"] != y["link"] for y in itens)]
+                if not novos:
+                    break
+                itens += novos
             print(f"{nome_linha} / {pasta}: {len(itens)} produtos")
             for it in itens:
                 if "qualidy" in it["link"].lower():
@@ -77,7 +88,7 @@ def main():
                 destino = SAIDA / linha / pasta / f"{slug(it['link'])}.{ext}"
                 destino.parent.mkdir(parents=True, exist_ok=True)
                 destino.write_bytes(dados)
-                indice.append({"linha": nome_linha, "especie": pasta, "nome": it["nome"], "produto": it["link"],
+                indice.append({"linha": nome_linha, "especie": pasta, "nome": it["nome"] or nome_do_link(it["link"]), "produto": it["link"],
                                "arquivo": str(destino), "fonte": fonte, "bytes": len(dados)})
                 time.sleep(0.5)
     SAIDA.mkdir(parents=True, exist_ok=True)
