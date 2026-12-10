@@ -182,6 +182,86 @@
       "type": "string"
     },
     {
+      "id": "pet1",
+      "type": "image"
+    },
+    {
+      "id": "pet2",
+      "type": "image"
+    },
+    {
+      "id": "pet3",
+      "type": "image"
+    },
+    {
+      "id": "pet4",
+      "type": "image"
+    },
+    {
+      "id": "pet5",
+      "type": "image"
+    },
+    {
+      "id": "pet6",
+      "type": "image"
+    },
+    {
+      "id": "pet7",
+      "type": "image"
+    },
+    {
+      "id": "pet8",
+      "type": "image"
+    },
+    {
+      "id": "pet9",
+      "type": "image"
+    },
+    {
+      "id": "pet10",
+      "type": "image"
+    },
+    {
+      "id": "pet11",
+      "type": "image"
+    },
+    {
+      "id": "pet12",
+      "type": "image"
+    },
+    {
+      "id": "pet13",
+      "type": "image"
+    },
+    {
+      "id": "pet14",
+      "type": "image"
+    },
+    {
+      "id": "pet15",
+      "type": "image"
+    },
+    {
+      "id": "pet16",
+      "type": "image"
+    },
+    {
+      "id": "pet17",
+      "type": "image"
+    },
+    {
+      "id": "pet18",
+      "type": "image"
+    },
+    {
+      "id": "pet19",
+      "type": "image"
+    },
+    {
+      "id": "pet20",
+      "type": "image"
+    },
+    {
       "id": "final1",
       "type": "string"
     },

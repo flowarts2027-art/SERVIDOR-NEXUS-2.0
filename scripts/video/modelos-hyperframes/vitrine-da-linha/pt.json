@@ -197,6 +197,86 @@
   "nome20": {
    "rotulo": "Nome da embalagem 20",
    "padrao": "Produto 20"
+  },
+  "pet1": {
+   "rotulo": "Foto do pet da embalagem 1 (opcional)",
+   "padrao": ""
+  },
+  "pet2": {
+   "rotulo": "Foto do pet da embalagem 2 (opcional)",
+   "padrao": ""
+  },
+  "pet3": {
+   "rotulo": "Foto do pet da embalagem 3 (opcional)",
+   "padrao": ""
+  },
+  "pet4": {
+   "rotulo": "Foto do pet da embalagem 4 (opcional)",
+   "padrao": ""
+  },
+  "pet5": {
+   "rotulo": "Foto do pet da embalagem 5 (opcional)",
+   "padrao": ""
+  },
+  "pet6": {
+   "rotulo": "Foto do pet da embalagem 6 (opcional)",
+   "padrao": ""
+  },
+  "pet7": {
+   "rotulo": "Foto do pet da embalagem 7 (opcional)",
+   "padrao": ""
+  },
+  "pet8": {
+   "rotulo": "Foto do pet da embalagem 8 (opcional)",
+   "padrao": ""
+  },
+  "pet9": {
+   "rotulo": "Foto do pet da embalagem 9 (opcional)",
+   "padrao": ""
+  },
+  "pet10": {
+   "rotulo": "Foto do pet da embalagem 10 (opcional)",
+   "padrao": ""
+  },
+  "pet11": {
+   "rotulo": "Foto do pet da embalagem 11 (opcional)",
+   "padrao": ""
+  },
+  "pet12": {
+   "rotulo": "Foto do pet da embalagem 12 (opcional)",
+   "padrao": ""
+  },
+  "pet13": {
+   "rotulo": "Foto do pet da embalagem 13 (opcional)",
+   "padrao": ""
+  },
+  "pet14": {
+   "rotulo": "Foto do pet da embalagem 14 (opcional)",
+   "padrao": ""
+  },
+  "pet15": {
+   "rotulo": "Foto do pet da embalagem 15 (opcional)",
+   "padrao": ""
+  },
+  "pet16": {
+   "rotulo": "Foto do pet da embalagem 16 (opcional)",
+   "padrao": ""
+  },
+  "pet17": {
+   "rotulo": "Foto do pet da embalagem 17 (opcional)",
+   "padrao": ""
+  },
+  "pet18": {
+   "rotulo": "Foto do pet da embalagem 18 (opcional)",
+   "padrao": ""
+  },
+  "pet19": {
+   "rotulo": "Foto do pet da embalagem 19 (opcional)",
+   "padrao": ""
+  },
+  "pet20": {
+   "rotulo": "Foto do pet da embalagem 20 (opcional)",
+   "padrao": ""
   }
  },
  "duracaoVariavel": true

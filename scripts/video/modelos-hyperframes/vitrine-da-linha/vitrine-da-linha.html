@@ -15,6 +15,9 @@
       radial-gradient(ellipse 70% 38% at 50% 52%, rgba(255,255,255,.30), transparent 70%),
       radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0,0,0,.55), transparent 70%),
       linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.35)); }
+    .vl-pet { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    #vl-pet-sombra { position: absolute; inset: 0; display: none;
+      background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.2) 28%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.8) 100%); }
     #vl-chao { position: absolute; left: 90px; right: 90px; top: 1250px; height: 120px; border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(0,0,0,.45), transparent 70%); filter: blur(6px); }
     #vl-topo { position: absolute; top: 150px; left: 60px; right: 60px; text-align: center; }
@@ -39,6 +42,27 @@
 </head>
 <body>
   <div id="vl-root" data-composition-id="vitrine-da-linha" data-width="1080" data-height="1920" data-duration="30">
+    <img class="vl-pet" data-var-src="pet1" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet2" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet3" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet4" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet5" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet6" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet7" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet8" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet9" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet10" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet11" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet12" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet13" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet14" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet15" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet16" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet17" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet18" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet19" src="" alt="" />
+    <img class="vl-pet" data-var-src="pet20" src="" alt="" />
+    <div id="vl-pet-sombra"></div>
     <div id="vl-luz"></div>
     <div id="vl-chao"></div>
     <div id="vl-topo"><div id="vl-t1">LINHA COMPLETA</div><div id="vl-t2">Sua marca de ração</div></div>
@@ -89,7 +113,9 @@
       document.getElementById("vl-botao").textContent = txt("botao", "Comenta QUERO");
       document.getElementById("vl-rodape").textContent = txt("rodape", "CHAMA NO DIRECT");
       const NOMES = Array.from({ length: 20 }, (_, i) => txt("nome" + (i + 1), ""));
-      const itens = [...document.querySelectorAll(".vl-item")].map((el, i) => ({ el, img: el.querySelector("img"), nome: NOMES[i] }));
+      const pets = [...document.querySelectorAll(".vl-pet")];
+      const itens = [...document.querySelectorAll(".vl-item")].map((el, i) => ({ el, img: el.querySelector("img"), nome: NOMES[i], pet: pets[i] }));
+      const temFoto = im => im && im.style.display !== "none" && im.getAttribute("src");
       const ativos = () => itens.filter(it => it.img.style.display !== "none" && it.img.getAttribute("src"));
       const nomeEl = document.getElementById("vl-nome");
       const estado = { giro: 0 };  // giro em "posições": 1 = um produto para o lado
@@ -112,6 +138,14 @@
           it.el.style.filter = `brightness(${1 - 0.22 * Math.min(ad, 1.5)})`;
           if (-ad > melhor) { melhor = -ad; frente = it; }
         });
+        let algumPet = false;
+        lista.forEach((it, i) => {
+          let d = ((i - estado.giro) % n + n) % n; if (d > n / 2) d -= n;
+          const vis = temFoto(it.pet) ? Math.max(0, 1 - Math.abs(d)) * estado.alfa : 0;
+          if (it.pet) { it.pet.style.opacity = String(vis); it.pet.style.transform = `scale(${1.08 - 0.08 * (1 - Math.min(1, Math.abs(d)))})`; }
+          if (temFoto(it.pet)) algumPet = true;
+        });
+        document.getElementById("vl-pet-sombra").style.display = algumPet ? "block" : "none";
         nomeEl.textContent = frente ? frente.nome : "";
         nomeEl.style.opacity = String(Math.max(0, 1 + melhor / 0.12) * estado.alfa);
       }
@@ -129,7 +163,8 @@
           .from("#vl-t2", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3)
           .fromTo(estado, { alfa: 0 }, { alfa: 1, duration: 0.8, ease: "power2.out", onUpdate: desenhar }, 0.5);
         for (let k = 1; k < n; k++) tl.fromTo(estado, { giro: k - 1 }, { giro: k, duration: 0.75, ease: "power2.inOut", onUpdate: desenhar, immediateRender: false }, 1.6 + (k - 1) * PASSO);
-        tl.to(["#vl-topo", "#vl-palco", "#vl-nome", "#vl-chao"], { opacity: 0, duration: 0.5 }, fimFila)
+        tl.to(estado, { alfa: 0, duration: 0.5, onUpdate: desenhar }, fimFila)
+          .to(["#vl-topo", "#vl-chao", "#vl-pet-sombra"], { opacity: 0, duration: 0.5 }, fimFila)
           .to("#vl-fim", { opacity: 1, duration: 0.6 }, fimFila + 0.2)
           .from("#vl-logo", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, fimFila + 0.4)
           .from("#vl-f1", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, fimFila + 0.5)

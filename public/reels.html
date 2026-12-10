@@ -52,6 +52,15 @@
     .banco-botao { margin-top: 8px; }
     .cliente-sel { color: #fff; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-right: 10px; }
     .cliente-sel select { font: inherit; font-weight: 700; padding: 8px 10px; border-radius: 10px; border: 0; min-height: 44px; }
+    .aba-auto { background: #f2b705; color: #111; }
+    .aba-auto[aria-selected=true] { background: #fff; }
+    .check { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .check input { width: 24px; height: 24px; }
+    input[type=number] { font: inherit; padding: 12px; border: 2px solid var(--line); border-radius: 12px; min-height: 52px; width: 100%; }
+    .auto-lista { margin: 16px 0 0; padding-left: 26px; display: grid; gap: 8px; font-size: 1.05rem; }
+    .auto-lista li small { color: var(--muted); }
+    .envio { margin-top: 10px; display: grid; gap: 8px; } .envio select { font: inherit; padding: 8px; border-radius: 10px; border: 2px solid var(--line); width: 100%; }
+    .pets-bloco { grid-column: 1 / -1; margin: 12px 0; } .pets-bloco summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
     .linha-inteira { grid-column: 1 / -1; margin-bottom: 10px; }
     .banco-contador { display: block; margin: 0 0 10px; }
     .banco-acoes { display: flex; gap: 10px; flex-wrap: wrap; position: sticky; bottom: 0; background: #fff; padding-top: 8px; }
@@ -67,7 +76,7 @@
     [hidden] { display: none !important; }
   </style>
   <script src="/tema.js?v=1"></script>
-  <script src="/reels.js?v=7" defer></script>
+  <script src="/reels.js?v=10" defer></script>
 </head>
 <body>
   <nav class="barra" role="tablist" aria-label="Editor de Reels">
@@ -77,6 +86,7 @@
     <button class="aba" role="tab" id="aba-modelos" aria-selected="true">1. Modelos</button>
     <button class="aba" role="tab" id="aba-editar" aria-selected="false" disabled>2. Editar</button>
     <button class="aba" role="tab" id="aba-videos" aria-selected="false">3. Meus vídeos</button>
+    <button class="aba aba-auto" role="tab" id="aba-auto" aria-selected="false">⚡ Gerar automático</button>
     <button class="tema-botao" data-tema-botao style="margin-left:auto">🌙 Tela escura</button>
   </nav>
   <main class="wrap">
@@ -115,6 +125,22 @@
           <button class="send" id="gerar" type="button">Gerar vídeo</button>
           <div class="result" id="aviso" aria-live="polite"></div>
         </div>
+      </div>
+    </section>
+
+    <section id="tela-auto" hidden>
+      <div class="card">
+        <h2>⚡ Gerar vários Reels de uma linha</h2>
+        <p class="hint">Escolha a linha. O Nexus monta vídeos diferentes entre si: modelos, embalagens, textos, cores e músicas variados, com o cão da raça de cada embalagem quando tiver foto no banco.</p>
+        <div class="grade">
+          <label>Linha <select id="auto-linha"></select></label>
+          <label>Para <select id="auto-especie"><option value="">Cães e gatos</option><option value="Cães">Cães</option><option value="Gatos">Gatos</option></select></label>
+          <label>Quantos vídeos <input type="number" id="auto-qtd" min="2" max="10" value="6"></label>
+          <label class="check"><input type="checkbox" id="auto-voz"> Com narração (gasta o limite grátis da voz)</label>
+        </div>
+        <button class="send" id="auto-gerar" type="button">⚡ Gerar os vídeos</button>
+        <div class="result" id="auto-aviso" aria-live="polite"></div>
+        <ol id="auto-lista" class="auto-lista"></ol>
       </div>
     </section>
 

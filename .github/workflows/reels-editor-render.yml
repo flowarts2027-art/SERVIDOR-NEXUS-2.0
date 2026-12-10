@@ -83,6 +83,9 @@ jobs:
           mv /tmp/reel-som.mp4 /tmp/reel.mp4
       - name: Devolver ao Nexus
         run: |
+          ffmpeg -v error -y -ss 2.5 -i /tmp/reel.mp4 -frames:v 1 -q:v 3 /tmp/capa.jpg || ffmpeg -v error -y -i /tmp/reel.mp4 -frames:v 1 -q:v 3 /tmp/capa.jpg
+          curl -fsS -X PUT "$CALLBACK_URL" -H "content-type: image/jpeg" -H "x-nexus-capa: 1" \
+            -H "x-nexus-job-id: $JOB_ID" -H "x-nexus-callback-token: $CALLBACK_TOKEN" --data-binary @/tmp/capa.jpg
           curl -fsS -X PUT "$CALLBACK_URL" -H "content-type: video/mp4" \
             -H "x-nexus-job-id: $JOB_ID" -H "x-nexus-callback-token: $CALLBACK_TOKEN" \
             --data-binary @/tmp/reel.mp4

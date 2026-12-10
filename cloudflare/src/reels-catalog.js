@@ -530,6 +530,12 @@ export const REELS_MODELOS = Object.freeze([
     "padrao": null
    },
    {
+    "id": "fotoPet",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet ao fundo (opcional; o editor sugere a raça da embalagem)",
+    "padrao": ""
+   },
+   {
     "id": "selo",
     "tipo": "texto",
     "rotulo": "Selo redondo",
@@ -954,6 +960,126 @@ export const REELS_MODELOS = Object.freeze([
     "rotulo": "Nome da embalagem 20",
     "padrao": "Produto 20",
     "max": 40
+   },
+   {
+    "id": "pet1",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 1 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet2",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 2 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet3",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 3 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet4",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 4 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet5",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 5 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet6",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 6 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet7",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 7 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet8",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 8 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet9",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 9 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet10",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 10 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet11",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 11 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet12",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 12 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet13",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 13 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet14",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 14 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet15",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 15 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet16",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 16 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet17",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 17 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet18",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 18 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet19",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 19 (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "pet20",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da embalagem 20 (opcional)",
+    "padrao": ""
    },
    {
     "id": "final1",
