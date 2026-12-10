@@ -72,6 +72,10 @@
     $("editar-dur").textContent = String(Math.round(m.duracao));
     $("previa").src = previa(m.id);
     $("campos").replaceChildren(...m.campos.map(c => {
+      if (c.tipo === "cor") {
+        return el("label", {}, c.rotulo,
+          el("input", { type: "color", name: c.id, value: c.padrao || "#000000", class: "cor-campo" }));
+      }
       if (c.tipo === "texto") {
         return el("label", {}, c.rotulo,
           el("input", { type: "text", name: c.id, placeholder: c.padrao || "", maxlength: String(c.max || 120) }));

@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Vitrine da linha (Nexus, 10/12/2026). Modelo próprio no padrão HyperFrames: até 6 embalagens giram num
+     anel em 3D, a da frente fica grande e mostra o nome; no fim, cartão com botão. Foto vazia sai do anel. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    #vl-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif;
+      color: #fff; background: var(--fundo, #0b3d2e); }
+    #vl-luz { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 70% 38% at 50% 52%, rgba(255,255,255,.30), transparent 70%),
+      radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0,0,0,.55), transparent 70%),
+      linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.35)); }
+    #vl-chao { position: absolute; left: 90px; right: 90px; top: 1250px; height: 120px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,.45), transparent 70%); filter: blur(6px); }
+    #vl-topo { position: absolute; top: 150px; left: 60px; right: 60px; text-align: center; }
+    #vl-t1 { font-size: 46px; font-weight: 700; letter-spacing: .18em; color: var(--destaque, #ffd166); }
+    #vl-t2 { font-size: 96px; font-weight: 900; line-height: 1.02; margin-top: 14px; text-shadow: 0 6px 24px rgba(0,0,0,.35); }
+    #vl-palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .vl-item { position: absolute; left: 540px; top: 900px; width: 540px; height: 760px; margin: -380px 0 0 -270px;
+      will-change: transform, opacity; }
+    .vl-item img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+    #vl-nome { position: absolute; top: 1320px; left: 80px; right: 80px; text-align: center; font-size: 58px; font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0,0,0,.4); }
+    #vl-fim { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 34px; background: var(--fundo, #0b3d2e); opacity: 0; }
+    #vl-fim-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 45%, rgba(255,255,255,.22), transparent 70%); }
+    #vl-fim h2 { position: relative; margin: 0 80px; font-size: 92px; font-weight: 900; line-height: 1.05; text-align: center; }
+    #vl-fim p { position: relative; margin: 0 90px; font-size: 46px; font-weight: 600; text-align: center; opacity: .92; }
+    #vl-botao { position: relative; padding: 34px 70px; border-radius: 999px; background: var(--destaque, #ffd166);
+      color: #111; font-size: 60px; font-weight: 900; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    #vl-logo { position: relative; max-width: 360px; max-height: 160px; object-fit: contain; }
+    #vl-rodape { position: relative; font-size: 38px; font-weight: 700; letter-spacing: .08em; opacity: .85; }
+  </style>
+</head>
+<body>
+  <div id="vl-root" data-composition-id="vitrine-da-linha" data-width="1080" data-height="1920" data-duration="13">
+    <div id="vl-luz"></div>
+    <div id="vl-chao"></div>
+    <div id="vl-topo"><div id="vl-t1">LINHA COMPLETA</div><div id="vl-t2">Sua marca de ração</div></div>
+    <div id="vl-palco">
+      <div class="vl-item"><img data-var-src="imagem1" src="assets/exemplo-1.png" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem2" src="assets/exemplo-2.png" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem3" src="assets/exemplo-3.png" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem4" src="assets/exemplo-4.png" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem5" src="assets/exemplo-5.png" alt="" /></div>
+      <div class="vl-item"><img data-var-src="imagem6" src="assets/exemplo-6.png" alt="" /></div>
+    </div>
+    <div id="vl-nome"></div>
+    <div id="vl-fim">
+      <div id="vl-fim-luz"></div>
+      <img id="vl-logo" data-var-src="logo" src="" alt="" />
+      <h2 id="vl-f1">Tem pra todo pet</h2>
+      <p id="vl-f2">Peça a tabela completa</p>
+      <div id="vl-botao">Comenta QUERO</div>
+      <div id="vl-rodape">CHAMA NO DIRECT</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const txt = (k, d) => (typeof V[k] === "string" && V[k].trim()) ? V[k].trim() : d;
+      const cor = (k, d) => (/^#[0-9a-f]{6}$/i.test(V[k] || "") ? V[k] : d);
+      const root = document.getElementById("vl-root");
+      root.style.setProperty("--fundo", cor("corFundo", "#0b3d2e"));
+      root.style.setProperty("--destaque", cor("corDestaque", "#ffd166"));
+      document.getElementById("vl-t1").textContent = txt("titulo1", "LINHA COMPLETA");
+      document.getElementById("vl-t2").textContent = txt("titulo2", "Sua marca de ração");
+      document.getElementById("vl-f1").textContent = txt("final1", "Tem pra todo pet");
+      document.getElementById("vl-f2").textContent = txt("final2", "Peça a tabela completa");
+      document.getElementById("vl-botao").textContent = txt("botao", "Comenta QUERO");
+      document.getElementById("vl-rodape").textContent = txt("rodape", "CHAMA NO DIRECT");
+      const NOMES = [1, 2, 3, 4, 5, 6].map(n => txt("nome" + n, ""));
+      const itens = [...document.querySelectorAll(".vl-item")].map((el, i) => ({ el, img: el.querySelector("img"), nome: NOMES[i] }));
+      const ativos = () => itens.filter(it => it.img.style.display !== "none");
+      const nomeEl = document.getElementById("vl-nome");
+      const estado = { giro: 0 };  // giro em "posições": 1 = um produto para o lado
+
+      function desenhar() {
+        const lista = ativos();
+        const n = Math.max(1, lista.length);
+        let frente = null, melhor = -2;
+        itens.forEach(it => { if (it.img.style.display === "none") it.el.style.opacity = 0; });
+        lista.forEach((it, i) => {
+          const a = ((i - estado.giro) / n) * Math.PI * 2;
+          const x = Math.sin(a) * 360, z = Math.cos(a);          // z: 1 na frente, -1 atrás
+          const escala = 0.46 + 0.54 * ((z + 1) / 2);
+          const y = -40 * (1 - (z + 1) / 2);
+          it.el.style.transform = `translate(${x}px, ${y}px) scale(${escala}) rotateY(${-Math.sin(a) * 18}deg)`;
+          it.el.style.zIndex = String(Math.round((z + 1) * 50));
+          it.el.style.opacity = String(Math.max(0.25, 0.35 + 0.65 * ((z + 1) / 2)) * estado.alfa);
+          it.el.style.filter = `brightness(${0.6 + 0.4 * ((z + 1) / 2)})`;
+          if (z > melhor) { melhor = z; frente = it; }
+        });
+        nomeEl.textContent = frente ? frente.nome : "";
+        nomeEl.style.opacity = String(Math.max(0, (melhor - 0.92) / 0.08) * estado.alfa);
+      }
+      estado.alfa = 0;
+
+      const tl = gsap.timeline({ paused: true, onUpdate: desenhar });
+      tl.from("#vl-t1", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.1)
+        .from("#vl-t2", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3)
+        .to(estado, { alfa: 1, duration: 0.8, ease: "power2.out", onUpdate: desenhar }, 0.5);
+      // um produto por vez: gira, para, mostra o nome (6 paradas em ~8 s; com menos fotos, dá a volta e repete)
+      let t = 1.6;
+      for (let k = 1; k <= 6; k++) { tl.to(estado, { giro: k, duration: 0.75, ease: "power2.inOut", onUpdate: desenhar }, t); t += 1.3; }
+      tl.to(["#vl-topo", "#vl-palco", "#vl-nome", "#vl-chao"], { opacity: 0, duration: 0.5 }, 9.6)
+        .to("#vl-fim", { opacity: 1, duration: 0.6 }, 9.8)
+        .from("#vl-logo", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, 10.0)
+        .from("#vl-f1", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 10.1)
+        .from("#vl-f2", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, 10.3)
+        .from("#vl-botao", { scale: 0.6, opacity: 0, duration: 0.55, ease: "back.out(2.2)" }, 10.6)
+        .to("#vl-botao", { scale: 1.07, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 11.2)
+        .from("#vl-rodape", { opacity: 0, duration: 0.5 }, 11.0)
+        .set({}, {}, 13);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["vitrine-da-linha"] = tl;
+      desenhar();
+    })();
+  </script>
+</body>
+</html>

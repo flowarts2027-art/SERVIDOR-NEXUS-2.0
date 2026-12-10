@@ -106,3 +106,4 @@ em vez de só acrescentar texto no fim.
   narração com a voz do Gemini (Algieba e mais 5; mesma GEMINI_API_KEY da Alice; rota `/api/master/reels-editor/voz`).
   Atalhos do Editor e da Biblioteca no topo do Início do Master. Plano B do ffmpeg no GitHub (pacote static-ffmpeg).
 - Tela escura (10/12): botão 🌙 no topo do Master (e no Editor de Reels e na Biblioteca). `public/tema.js` inverte as cores da página e mantém fotos, vídeos e logos; a escolha fica no navegador. Editor de Reels fica com os 5 modelos (pedido do Rodrigo).
+- Editor de Reels (10/12, 14h): 7 modelos. Novos, feitos do zero para ração/produto: **Vitrine da linha** (até 6 embalagens girando em 3D, foto vazia sai do giro) e **Produto em destaque** (embalagem, selo, 3 vantagens, botão). Campo de cor do cliente (#rrggbb). Embalagens oficiais da Adimax em alta (206, fundo transparente, sem Qualidy) na branch `banco-imagens-saida` (script `scripts/banco-imagens/baixar_adimax.py`).

@@ -1,0 +1,90 @@
+{
+ "titulo": "Vitrine da linha",
+ "descricao": "Até 6 embalagens giram num anel em 3D, uma de cada vez na frente, com o nome. No fim, um cartão com botão.",
+ "campos": {
+  "titulo1": {
+   "rotulo": "Linha pequena de cima",
+   "padrao": "LINHA COMPLETA"
+  },
+  "titulo2": {
+   "rotulo": "Título grande",
+   "padrao": "Sua marca de ração"
+  },
+  "imagem1": {
+   "rotulo": "Embalagem 1",
+   "padrao": null
+  },
+  "imagem2": {
+   "rotulo": "Embalagem 2 (vazio: sai do giro)",
+   "padrao": ""
+  },
+  "imagem3": {
+   "rotulo": "Embalagem 3 (vazio: sai do giro)",
+   "padrao": ""
+  },
+  "imagem4": {
+   "rotulo": "Embalagem 4 (vazio: sai do giro)",
+   "padrao": ""
+  },
+  "imagem5": {
+   "rotulo": "Embalagem 5 (vazio: sai do giro)",
+   "padrao": ""
+  },
+  "imagem6": {
+   "rotulo": "Embalagem 6 (vazio: sai do giro)",
+   "padrao": ""
+  },
+  "nome1": {
+   "rotulo": "Nome da embalagem 1",
+   "padrao": "Cães Filhotes"
+  },
+  "nome2": {
+   "rotulo": "Nome da embalagem 2",
+   "padrao": "Cães Adultos"
+  },
+  "nome3": {
+   "rotulo": "Nome da embalagem 3",
+   "padrao": "Cães Sênior"
+  },
+  "nome4": {
+   "rotulo": "Nome da embalagem 4",
+   "padrao": "Gatos Filhotes"
+  },
+  "nome5": {
+   "rotulo": "Nome da embalagem 5",
+   "padrao": "Gatos Castrados"
+  },
+  "nome6": {
+   "rotulo": "Nome da embalagem 6",
+   "padrao": "Light"
+  },
+  "final1": {
+   "rotulo": "Final: título",
+   "padrao": "Tem pra todo pet"
+  },
+  "final2": {
+   "rotulo": "Final: frase",
+   "padrao": "Peça a tabela completa"
+  },
+  "botao": {
+   "rotulo": "Botão",
+   "padrao": "Comenta QUERO"
+  },
+  "rodape": {
+   "rotulo": "Rodapé",
+   "padrao": "CHAMA NO DIRECT"
+  },
+  "logo": {
+   "rotulo": "Logo no final (opcional)",
+   "padrao": ""
+  },
+  "corFundo": {
+   "rotulo": "Cor do fundo",
+   "padrao": "#0b3d2e"
+  },
+  "corDestaque": {
+   "rotulo": "Cor de destaque (botão)",
+   "padrao": "#ffd166"
+  }
+ }
+}
