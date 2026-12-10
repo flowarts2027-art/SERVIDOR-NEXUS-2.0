@@ -1,11 +1,10 @@
 name: Modelo de Reels (teste HyperFrames)
 
-# Renderiza o modelo de teste e guarda o MP4 como artefato. Não publica nada e não mexe no Nexus.
+# Teste temporário da branch: renderiza todos os modelos com os textos padrão e guarda na branch modelo-reels-saida.
 on:
   push:
     branches: [claude/modelo-reels-hyperframes]
     paths: ["scripts/video/modelos-hyperframes/**", ".github/workflows/modelo-reels-teste.yml"]
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,7 +12,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,21 +20,28 @@ jobs:
           python-version: "3.12"
       - name: Ferramentas
         run: |
-          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && break; sleep 15; done; which ffmpeg
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-color-emoji && break; sleep 15; done; which ffmpeg
           pip install -q playwright==1.48.0
           python -m playwright install --with-deps chromium
           mkdir -p /tmp/gsap && cd /tmp/gsap && npm pack -s gsap@3.14.2 && tar xzf gsap-3.14.2.tgz
-      - name: Renderizar
+      - name: Renderizar todos
         run: |
           M=scripts/video/modelos-hyperframes
           mkdir -p saida
-          python $M/render_modelo.py $M/notification-cascade $M/notification-cascade/textos-teste.json \
-            saida/notification-cascade-teste.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js --quadros saida/quadros
-      - uses: actions/upload-artifact@v4
-        with:
-          name: modelo-reels-teste
-          path: saida/
-          retention-days: 7
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "scripts/video/modelos-hyperframes")
+          from build_catalogo import catalogo
+          for m in catalogo():
+              campos = {}
+              for c in m["campos"]:
+                  if c["tipo"] == "texto": campos[c["id"]] = c["padrao"]
+                  elif c["padrao"] == "": campos[c["id"]] = ""
+              json.dump(campos, open(f"/tmp/{m['id']}.json", "w"), ensure_ascii=False)
+              print(m["id"])
+          PY
+          for d in $M/*/pt.json; do n=$(basename $(dirname $d)); \
+            python $M/render_modelo.py $M/$n /tmp/$n.json saida/$n.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js --fps 30 || exit 1; done
       - name: Guardar na branch modelo-reels-saida
         run: |
           cd saida
@@ -43,4 +49,3 @@ jobs:
           git config user.name "nexus-bot"; git config user.email "nexus-bot@users.noreply.github.com"
           git add -A && git commit -qm "render ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" modelo-reels-saida
-
