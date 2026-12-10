@@ -1,6 +1,6 @@
 {
  "titulo": "Vitrine da linha",
- "descricao": "Até 6 embalagens giram num anel em 3D, uma de cada vez na frente, com o nome. No fim, um cartão com botão.",
+ "descricao": "Até 20 embalagens passam em fila, uma de cada vez na frente, com o nome. O vídeo fica mais longo quanto mais embalagens (cerca de 1,3 s cada). No fim, um cartão com botão.",
  "campos": {
   "titulo1": {
    "rotulo": "Linha pequena de cima",
@@ -15,23 +15,23 @@
    "padrao": null
   },
   "imagem2": {
-   "rotulo": "Embalagem 2 (vazio: sai do giro)",
+   "rotulo": "Embalagem 2 (vazio: sai da fila)",
    "padrao": ""
   },
   "imagem3": {
-   "rotulo": "Embalagem 3 (vazio: sai do giro)",
+   "rotulo": "Embalagem 3 (vazio: sai da fila)",
    "padrao": ""
   },
   "imagem4": {
-   "rotulo": "Embalagem 4 (vazio: sai do giro)",
+   "rotulo": "Embalagem 4 (vazio: sai da fila)",
    "padrao": ""
   },
   "imagem5": {
-   "rotulo": "Embalagem 5 (vazio: sai do giro)",
+   "rotulo": "Embalagem 5 (vazio: sai da fila)",
    "padrao": ""
   },
   "imagem6": {
-   "rotulo": "Embalagem 6 (vazio: sai do giro)",
+   "rotulo": "Embalagem 6 (vazio: sai da fila)",
    "padrao": ""
   },
   "nome1": {
@@ -85,6 +85,119 @@
   "corDestaque": {
    "rotulo": "Cor de destaque (botão)",
    "padrao": "#ffd166"
+  },
+  "imagem7": {
+   "rotulo": "Embalagem 7 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome7": {
+   "rotulo": "Nome da embalagem 7",
+   "padrao": "Produto 7"
+  },
+  "imagem8": {
+   "rotulo": "Embalagem 8 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome8": {
+   "rotulo": "Nome da embalagem 8",
+   "padrao": "Produto 8"
+  },
+  "imagem9": {
+   "rotulo": "Embalagem 9 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome9": {
+   "rotulo": "Nome da embalagem 9",
+   "padrao": "Produto 9"
+  },
+  "imagem10": {
+   "rotulo": "Embalagem 10 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome10": {
+   "rotulo": "Nome da embalagem 10",
+   "padrao": "Produto 10"
+  },
+  "imagem11": {
+   "rotulo": "Embalagem 11 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome11": {
+   "rotulo": "Nome da embalagem 11",
+   "padrao": "Produto 11"
+  },
+  "imagem12": {
+   "rotulo": "Embalagem 12 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome12": {
+   "rotulo": "Nome da embalagem 12",
+   "padrao": "Produto 12"
+  },
+  "imagem13": {
+   "rotulo": "Embalagem 13 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome13": {
+   "rotulo": "Nome da embalagem 13",
+   "padrao": "Produto 13"
+  },
+  "imagem14": {
+   "rotulo": "Embalagem 14 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome14": {
+   "rotulo": "Nome da embalagem 14",
+   "padrao": "Produto 14"
+  },
+  "imagem15": {
+   "rotulo": "Embalagem 15 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome15": {
+   "rotulo": "Nome da embalagem 15",
+   "padrao": "Produto 15"
+  },
+  "imagem16": {
+   "rotulo": "Embalagem 16 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome16": {
+   "rotulo": "Nome da embalagem 16",
+   "padrao": "Produto 16"
+  },
+  "imagem17": {
+   "rotulo": "Embalagem 17 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome17": {
+   "rotulo": "Nome da embalagem 17",
+   "padrao": "Produto 17"
+  },
+  "imagem18": {
+   "rotulo": "Embalagem 18 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome18": {
+   "rotulo": "Nome da embalagem 18",
+   "padrao": "Produto 18"
+  },
+  "imagem19": {
+   "rotulo": "Embalagem 19 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome19": {
+   "rotulo": "Nome da embalagem 19",
+   "padrao": "Produto 19"
+  },
+  "imagem20": {
+   "rotulo": "Embalagem 20 (vazio: sai da fila)",
+   "padrao": ""
+  },
+  "nome20": {
+   "rotulo": "Nome da embalagem 20",
+   "padrao": "Produto 20"
   }
- }
+ },
+ "duracaoVariavel": true
 }

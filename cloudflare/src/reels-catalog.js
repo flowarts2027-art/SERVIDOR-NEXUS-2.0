@@ -676,8 +676,8 @@ export const REELS_MODELOS = Object.freeze([
  {
   "id": "vitrine-da-linha",
   "titulo": "Vitrine da linha",
-  "descricao": "Até 6 embalagens giram num anel em 3D, uma de cada vez na frente, com o nome. No fim, um cartão com botão.",
-  "duracao": 13.0,
+  "descricao": "Até 20 embalagens passam em fila, uma de cada vez na frente, com o nome. O vídeo fica mais longo quanto mais embalagens (cerca de 1,3 s cada). No fim, um cartão com botão.",
+  "duracao": 30.0,
   "largura": 1080,
   "altura": 1920,
   "campos": [
@@ -704,31 +704,115 @@ export const REELS_MODELOS = Object.freeze([
    {
     "id": "imagem2",
     "tipo": "imagem",
-    "rotulo": "Embalagem 2 (vazio: sai do giro)",
+    "rotulo": "Embalagem 2 (vazio: sai da fila)",
     "padrao": ""
    },
    {
     "id": "imagem3",
     "tipo": "imagem",
-    "rotulo": "Embalagem 3 (vazio: sai do giro)",
+    "rotulo": "Embalagem 3 (vazio: sai da fila)",
     "padrao": ""
    },
    {
     "id": "imagem4",
     "tipo": "imagem",
-    "rotulo": "Embalagem 4 (vazio: sai do giro)",
+    "rotulo": "Embalagem 4 (vazio: sai da fila)",
     "padrao": ""
    },
    {
     "id": "imagem5",
     "tipo": "imagem",
-    "rotulo": "Embalagem 5 (vazio: sai do giro)",
+    "rotulo": "Embalagem 5 (vazio: sai da fila)",
     "padrao": ""
    },
    {
     "id": "imagem6",
     "tipo": "imagem",
-    "rotulo": "Embalagem 6 (vazio: sai do giro)",
+    "rotulo": "Embalagem 6 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem7",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 7 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem8",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 8 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem9",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 9 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem10",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 10 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem11",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 11 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem12",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 12 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem13",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 13 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem14",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 14 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem15",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 15 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem16",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 16 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem17",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 17 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem18",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 18 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem19",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 19 (vazio: sai da fila)",
+    "padrao": ""
+   },
+   {
+    "id": "imagem20",
+    "tipo": "imagem",
+    "rotulo": "Embalagem 20 (vazio: sai da fila)",
     "padrao": ""
    },
    {
@@ -771,6 +855,104 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "texto",
     "rotulo": "Nome da embalagem 6",
     "padrao": "Light",
+    "max": 40
+   },
+   {
+    "id": "nome7",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 7",
+    "padrao": "Produto 7",
+    "max": 40
+   },
+   {
+    "id": "nome8",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 8",
+    "padrao": "Produto 8",
+    "max": 40
+   },
+   {
+    "id": "nome9",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 9",
+    "padrao": "Produto 9",
+    "max": 40
+   },
+   {
+    "id": "nome10",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 10",
+    "padrao": "Produto 10",
+    "max": 40
+   },
+   {
+    "id": "nome11",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 11",
+    "padrao": "Produto 11",
+    "max": 40
+   },
+   {
+    "id": "nome12",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 12",
+    "padrao": "Produto 12",
+    "max": 40
+   },
+   {
+    "id": "nome13",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 13",
+    "padrao": "Produto 13",
+    "max": 40
+   },
+   {
+    "id": "nome14",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 14",
+    "padrao": "Produto 14",
+    "max": 40
+   },
+   {
+    "id": "nome15",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 15",
+    "padrao": "Produto 15",
+    "max": 40
+   },
+   {
+    "id": "nome16",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 16",
+    "padrao": "Produto 16",
+    "max": 40
+   },
+   {
+    "id": "nome17",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 17",
+    "padrao": "Produto 17",
+    "max": 40
+   },
+   {
+    "id": "nome18",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 18",
+    "padrao": "Produto 18",
+    "max": 40
+   },
+   {
+    "id": "nome19",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 19",
+    "padrao": "Produto 19",
+    "max": 40
+   },
+   {
+    "id": "nome20",
+    "tipo": "texto",
+    "rotulo": "Nome da embalagem 20",
+    "padrao": "Produto 20",
     "max": 40
    },
    {
@@ -819,6 +1001,7 @@ export const REELS_MODELOS = Object.freeze([
     "rotulo": "Cor de destaque (botão)",
     "padrao": "#ffd166"
    }
-  ]
+  ],
+  "duracaoVariavel": true
  }
 ]);

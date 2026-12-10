@@ -7,7 +7,8 @@
    "tipo": "cena com pet",
    "nome": "Cao adulto",
    "arquivo": "/banco/adimax/formula-natural/muse/cao-adulto.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães"
   },
   {
    "marca": "Adimax",
@@ -15,7 +16,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Dog biscuits",
    "arquivo": "/banco/adimax/formula-natural/muse/dog-biscuits.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -23,7 +25,8 @@
    "tipo": "cena com pet",
    "nome": "Filhote",
    "arquivo": "/banco/adimax/formula-natural/muse/filhote.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -31,7 +34,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Fresh meat cookies",
    "arquivo": "/banco/adimax/formula-natural/muse/fresh-meat-cookies.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -39,7 +43,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Fresh meat",
    "arquivo": "/banco/adimax/formula-natural/muse/fresh-meat.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -47,7 +52,8 @@
    "tipo": "cena com pet",
    "nome": "Gato",
    "arquivo": "/banco/adimax/formula-natural/muse/gato.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Gatos"
   },
   {
    "marca": "Adimax",
@@ -55,7 +61,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Gourmet",
    "arquivo": "/banco/adimax/formula-natural/muse/gourmet.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -63,7 +70,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Life",
    "arquivo": "/banco/adimax/formula-natural/muse/life.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -71,7 +79,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Organic",
    "arquivo": "/banco/adimax/formula-natural/muse/organic.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -79,7 +88,8 @@
    "tipo": "cena com pet",
    "nome": "Petisco",
    "arquivo": "/banco/adimax/formula-natural/muse/petisco.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -87,7 +97,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Pro",
    "arquivo": "/banco/adimax/formula-natural/muse/pro.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -95,7 +106,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Receitas caseiras",
    "arquivo": "/banco/adimax/formula-natural/muse/receitas-caseiras.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -103,7 +115,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Snacks",
    "arquivo": "/banco/adimax/formula-natural/muse/snacks.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -111,7 +124,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Vet care baixa gordura",
    "arquivo": "/banco/adimax/formula-natural/muse/vet-care-baixa-gordura.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -119,7 +133,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Vet care gastrointestinal cozinha",
    "arquivo": "/banco/adimax/formula-natural/muse/vet-care-gastrointestinal-cozinha.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -127,7 +142,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Vet care gastrointestinal",
    "arquivo": "/banco/adimax/formula-natural/muse/vet-care-gastrointestinal.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -135,7 +151,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Vet care obesidade",
    "arquivo": "/banco/adimax/formula-natural/muse/vet-care-obesidade.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -143,7 +160,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Bifinho",
    "arquivo": "/banco/adimax/magnus/muse/bifinho.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -151,7 +169,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Biscoitos",
    "arquivo": "/banco/adimax/magnus/muse/biscoitos.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -159,7 +178,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Cat petisco",
    "arquivo": "/banco/adimax/magnus/muse/cat-petisco.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -167,7 +187,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Cat",
    "arquivo": "/banco/adimax/magnus/muse/cat.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -175,7 +196,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Dental clean",
    "arquivo": "/banco/adimax/magnus/muse/dental-clean.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -183,7 +205,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Premium",
    "arquivo": "/banco/adimax/magnus/muse/premium.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -191,7 +214,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Biscoito",
    "arquivo": "/banco/adimax/origens/muse/biscoito.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -199,7 +223,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Class",
    "arquivo": "/banco/adimax/origens/muse/class.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -207,7 +232,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Creminho",
    "arquivo": "/banco/adimax/origens/muse/creminho.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -215,7 +241,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Dental",
    "arquivo": "/banco/adimax/origens/muse/dental.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -223,7 +250,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Energy",
    "arquivo": "/banco/adimax/origens/muse/energy.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -231,7 +259,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Natural",
    "arquivo": "/banco/adimax/origens/muse/natural.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -239,7 +268,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Petiscos gatos",
    "arquivo": "/banco/adimax/origens/muse/petiscos-gatos.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Gatos"
   },
   {
    "marca": "Adimax",
@@ -247,7 +277,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Petiscos naturais",
    "arquivo": "/banco/adimax/origens/muse/petiscos-naturais.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -255,7 +286,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Racas especificas",
    "arquivo": "/banco/adimax/origens/muse/racas-especificas.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -263,7 +295,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Sache",
    "arquivo": "/banco/adimax/origens/muse/sache.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -271,7 +304,8 @@
    "tipo": "embalagem (fundo branco)",
    "nome": "Select",
    "arquivo": "/banco/adimax/origens/muse/select.jpg",
-   "origem": "Muse"
+   "origem": "Muse",
+   "especie": "Cães e Gatos"
   },
   {
    "marca": "Adimax",
@@ -2117,6 +2151,906 @@
    "nome": "Origens Premium Especial Raças Específicas Cães Filhotes Yorkshire, Maltês e Spitz",
    "arquivo": "/banco/adimax/origens/oficial-caes/origens-premium-especial-racas-especificas-caes-filhotes-yorkshire-mal-973a33.webp",
    "origem": "site adimax.com.br"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Dog Biscuits",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Dog Biscuits Cães Adultos Abóbora Coco Quinoa",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/dog-biscuits-caes-adultos-abobora-coco-quinoa.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Dog Biscuits",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Dog Biscuits Cães Adultos Batata Doce Banana Linhaça",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/dog-biscuits-caes-adultos-batata-doce-banana-linhaca.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Dog Biscuits",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Dog Biscuits Cães Adultos Filhotes Pequeno Porte Abóbora Coco Quinoa",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/dog-biscuits-caes-adultos-filhotes-pequeno-porte-abobora-coco-quinoa.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Dog Biscuits",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Dog Biscuits Cães Adultos Filhotes Pequeno Porte Batata Doce Banana Linhaça",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/dog-biscuits-caes-adultos-filhotes-pequeno-porte-batata-doce-banana-linhaca.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Controle Peso Médio e Grande Frango Abóbora Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-controle-peso-medio-grande-frango-abobora-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Controle Peso Mini e Pequeno Frango Abóbora Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-controle-peso-mini-pequeno-frango-abobora-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Cuidado Oral Médio e Grande Frango Mandioca Hortelã",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-cuidado-oral-medio-grande-frango-mandioca-hortela.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Cuidado Oral Mini e Pequeno Frango Mandioca Hortelã",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-cuidado-oral-mini-pequeno-frango-mandioca-hortela.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Grande e Gigante Frango Mandioca Alecrim",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-grande-gigante-frango-mandioca-alecrim.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Médio Frango Mandioca Alecrim",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-medio-frango-mandioca-alecrim.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Mini e Pequeno Frango Mandioca Alecrim",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-mini-pequeno-frango-mandioca-alecrim.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Sensitive Médio e Grande Cordeiro Mandioca Aloe Vera",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-sensitive-medio-grande-cordeiro-mandioca-aloe-vera.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Adultos Sensitive Mini e Pequeno Cordeiro Mandioca Aloe Vera",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-adultos-sensitive-mini-pequeno-cordeiro-mandioca-aloe-vera.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Filhotes Grande e Gigante Frango Mandioca Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-filhotes-grande-gigante-frango-mandioca-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Filhotes Médio Frango Mandioca Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-filhotes-medio-frango-mandioca-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cães Filhotes Mini e Pequeno Frango Mandioca Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-caes-filhotes-mini-pequeno-frango-mandioca-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cão Sênior Médio e Grande Frango Tomate Chá Verde",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-cao-senior-medio-grande-frango-tomate-cha-verde.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cão Sênior Mini e Pequeno Frango Tomate Chá Verde",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-cao-senior-mini-pequeno-frango-tomate-cha-verde.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat Cookies",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cookies Cães Adultos Cordeiro",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-cookies-caes-adultos-cordeiro.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat Cookies",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Fresh Meat Cookies Cães Adultos Frango",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-cookies-caes-adultos-frango.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat Cookies",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Cookies Gatos Frango",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-cookies-gatos-frango.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat Cookies",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Cookies Gatos Salmão",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-cookies-gatos-salmao.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Gato Sênior Frango Tomate Chá Verde",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-gato-senior-frango-tomate-cha-verde.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Gatos Adultos Frango Chá Verde Alecrim",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-gatos-adultos-frango-cha-verde-alecrim.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Gatos Adultos Hairball Salmão Cenoura Aloe Vera",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-gatos-adultos-hairball-salmao-cenoura-aloe-vera.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Gatos Castrados Carne Batata Doce Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-gatos-castrados-carne-batata-doce-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Gatos Castrados Salmão Abóbora Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-gatos-castrados-salmao-abobora-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Fresh Meat",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Fresh Meat Gatos Filhotes Frango Maçã Cúrcuma",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/fresh-meat-gatos-filhotes-frango-maca-curcuma.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Gourmet Cães Adultos Carne Abóbora Chia",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/gourmet-caes-adultos-carne-abobora-chia.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Gourmet Cães Adultos Frango Batata Doce Chia",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/gourmet-caes-adultos-frango-batata-doce-chia.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Gourmet Cães Adultos Peru Cenoura Linhaça",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/gourmet-caes-adultos-peru-cenoura-linhaca.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Gourmet Gatos Adultos Atum Pedaços",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/gourmet-gatos-adultos-atum-pedacos.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Gourmet Gatos Adultos Carne Desfiada",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/gourmet-gatos-adultos-carne-desfiada.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Gourmet",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Gourmet Gatos Adultos Peito Frango",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/gourmet-gatos-adultos-peito-frango.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Life Cães Adultos Médio e Grande Frango Linhaça",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-caes-adultos-medio-grande-frango-linhaca.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Life Cães Adultos Mini e Pequeno Frango Linhaça",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-caes-adultos-mini-pequeno-frango-linhaca.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Life Cães Filhotes Médio e Grande Frango Maçã",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-caes-filhotes-medio-grande-frango-maca.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Life Cães Filhotes Mini e Pequeno Frango Maçã",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-caes-filhotes-mini-pequeno-frango-maca.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Life Cão Sênior Médio e Grande Frango Cenoura",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-cao-senior-medio-grande-frango-cenoura.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Life Cão Sênior Mini e Pequeno Frango Cenoura",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-cao-senior-mini-pequeno-frango-cenoura.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Life Gatos Adultos Frango Salmão",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-gatos-adultos-frango-salmao.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Life Gatos Castrados 7+ Frango Salmão",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-gatos-castrados-7-frango-salmao.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Life Gatos Castrados Frango",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-gatos-castrados-frango.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Life Gatos Castrados Salmão",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-gatos-castrados-salmao.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Life",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Life Gatos Filhotes Frango Salmão",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/life-gatos-filhotes-frango-salmao.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Organic",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Organic Biscoito Cães Banana Aveia Mel",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/organic-biscoito-caes-banana-aveia-mel.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Organic",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Organic Biscoito Cães Manga Linhaça Chá Verde",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/organic-biscoito-caes-manga-linhaca-cha-verde.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Organic",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Organic Biscoito Cães Maracujá Melissa Camomila",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/organic-biscoito-caes-maracuja-melissa-camomila.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Pro Cães Adultos Médio e Grande Frango Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-caes-adultos-medio-grande-frango-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Pro Cães Adultos Mini e Pequeno Frango Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-caes-adultos-mini-pequeno-frango-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Pro Cães Filhotes Médio e Grande Frango Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-caes-filhotes-medio-grande-frango-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Pro Cães Filhotes Mini e Pequeno Frango Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-caes-filhotes-mini-pequeno-frango-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Pro Cão Sênior Médio e Grande Frango Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-cao-senior-medio-grande-frango-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Pro Cão Sênior Mini e Pequeno Frango Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-cao-senior-mini-pequeno-frango-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Pro Controle Peso Castrados Médio e Grande Peru Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-controle-peso-castrados-medio-grande-peru-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Pro Controle Peso Castrados Mini e Pequeno Peru Batata Doce",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-controle-peso-castrados-mini-pequeno-peru-batata-doce.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Pro Skin Coat Médio e Grande Cordeiro",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-skin-coat-medio-grande-cordeiro.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Pro",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Pro Skin Coat Mini e Pequeno Cordeiro",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/pro-skin-coat-mini-pequeno-cordeiro.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Receitas Caseiras Cães Cordeiro Batata Hortelã",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-caes-cordeiro-batata-hortela.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Receitas Caseiras Cães Frango Moda Caipira",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-caes-frango-moda-caipira.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Receitas Caseiras Cães Picadinho Carne Abóbora Mandioquinha",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-caes-picadinho-carne-abobora-mandioquinha.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Receitas Caseiras Cães Risoto Frango Brócolis Espinafre",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-caes-risoto-frango-brocolis-espinafre.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Receitas Caseiras Gatos Carne Bacon Molho",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-gatos-carne-bacon-molho.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Receitas Caseiras Gatos Cordeiro Alecrim Molho",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-gatos-cordeiro-alecrim-molho.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Receitas Caseiras Gatos Frango Ervas Finas Molho",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-gatos-frango-ervas-finas-molho.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Receitas Caseiras",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Receitas Caseiras Gatos Salmão Maracujá Molho",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/receitas-caseiras-gatos-salmao-maracuja-molho.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Antiestresse Médio e Grande",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-antiestresse-medio-grande.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Antiestresse Mini e Pequeno",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-antiestresse-mini-pequeno.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Dental Mini e Pequeno",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-dental-mini-pequeno.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Dental Porte Grande",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-dental-porte-grande.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Dental Porte Médio",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-dental-porte-medio.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Pele Pelagem Médio e Grande",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-pele-pelagem-medio-grande.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Pele Pelagem Mini e Pequeno",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-pele-pelagem-mini-pequeno.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Vitalidade Médio e Grande",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-vitalidade-medio-grande.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Snacks",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Snacks Vitalidade Mini e Pequeno",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/snacks-vitalidade-mini-pequeno.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Gastrointestinal Baixa Gordura",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-gastrointestinal-baixa-gordura.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Gastrointestinal",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-gastrointestinal.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães e Gatos",
+   "nome": "Vet Care Cães Gatos Recuperação Úmido",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-gatos-recuperacao-umido.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Hipoalergênica Médio e Grande",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-hipoalergenica-medio-grande.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Hipoalergênica Mini e Pequeno",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-hipoalergenica-mini-pequeno.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Obesidade Médio e Grande",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-obesidade-medio-grande.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Obesidade Mini e Pequeno",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-obesidade-mini-pequeno.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Obesidade Úmido",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-obesidade-umido.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Osteoartrite",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-osteoartrite.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Renal Úmido",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-renal-umido.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Cães",
+   "nome": "Vet Care Cães Renal",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-caes-renal.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Vet Care Gatos Renal Úmido",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-gatos-renal-umido.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Vet Care Gatos Renal",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-gatos-renal.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Vet Care Gatos Urinária Úmido",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-gatos-urinaria-umido.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Adimax",
+   "linha": "Fórmula Natural",
+   "sublinha": "Vet Care",
+   "tipo": "embalagem (fundo branco)",
+   "especie": "Gatos",
+   "nome": "Vet Care Gatos Urinária",
+   "arquivo": "/banco/adimax/formula-natural/muse-produtos/vet-care-gatos-urinaria.jpg",
+   "origem": "Muse"
   }
  ]
 }

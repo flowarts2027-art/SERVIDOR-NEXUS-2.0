@@ -1,8 +1,8 @@
 {
   "name": "vitrine-da-linha",
   "type": "hyperframes:block",
-  "description": "Até 6 embalagens girando num anel 3D; no fim, cartão com botão.",
-  "duration": 13,
+  "description": "Até 20 embalagens passando em fila; o tempo depende da quantidade; no fim, cartão com botão.",
+  "duration": 30,
   "dimensions": {
     "width": 1080,
     "height": 1920
@@ -46,6 +46,62 @@
       "type": "image"
     },
     {
+      "id": "imagem7",
+      "type": "image"
+    },
+    {
+      "id": "imagem8",
+      "type": "image"
+    },
+    {
+      "id": "imagem9",
+      "type": "image"
+    },
+    {
+      "id": "imagem10",
+      "type": "image"
+    },
+    {
+      "id": "imagem11",
+      "type": "image"
+    },
+    {
+      "id": "imagem12",
+      "type": "image"
+    },
+    {
+      "id": "imagem13",
+      "type": "image"
+    },
+    {
+      "id": "imagem14",
+      "type": "image"
+    },
+    {
+      "id": "imagem15",
+      "type": "image"
+    },
+    {
+      "id": "imagem16",
+      "type": "image"
+    },
+    {
+      "id": "imagem17",
+      "type": "image"
+    },
+    {
+      "id": "imagem18",
+      "type": "image"
+    },
+    {
+      "id": "imagem19",
+      "type": "image"
+    },
+    {
+      "id": "imagem20",
+      "type": "image"
+    },
+    {
       "id": "nome1",
       "type": "string"
     },
@@ -67,6 +123,62 @@
     },
     {
       "id": "nome6",
+      "type": "string"
+    },
+    {
+      "id": "nome7",
+      "type": "string"
+    },
+    {
+      "id": "nome8",
+      "type": "string"
+    },
+    {
+      "id": "nome9",
+      "type": "string"
+    },
+    {
+      "id": "nome10",
+      "type": "string"
+    },
+    {
+      "id": "nome11",
+      "type": "string"
+    },
+    {
+      "id": "nome12",
+      "type": "string"
+    },
+    {
+      "id": "nome13",
+      "type": "string"
+    },
+    {
+      "id": "nome14",
+      "type": "string"
+    },
+    {
+      "id": "nome15",
+      "type": "string"
+    },
+    {
+      "id": "nome16",
+      "type": "string"
+    },
+    {
+      "id": "nome17",
+      "type": "string"
+    },
+    {
+      "id": "nome18",
+      "type": "string"
+    },
+    {
+      "id": "nome19",
+      "type": "string"
+    },
+    {
+      "id": "nome20",
       "type": "string"
     },
     {

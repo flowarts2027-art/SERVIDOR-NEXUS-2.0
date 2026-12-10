@@ -26,7 +26,8 @@ def catalogo():
         dims = item.get("dimensions") or {"width": 1080, "height": 1920}
         modelos.append({"id": pasta.name, "titulo": pt["titulo"], "descricao": pt["descricao"],
                         "duracao": round(float(item.get("duration") or 10), 2),
-                        "largura": dims["width"], "altura": dims["height"], "campos": campos})
+                        "largura": dims["width"], "altura": dims["height"], "campos": campos,
+                        **({"duracaoVariavel": True} if pt.get("duracaoVariavel") else {})})
     return modelos
 
 

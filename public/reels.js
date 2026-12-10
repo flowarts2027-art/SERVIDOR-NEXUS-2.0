@@ -52,7 +52,7 @@
       const v = el("video", { src: previa(m.id), poster: "/reels-modelos/" + m.id + ".jpg", muted: "", loop: "", playsinline: "", preload: "metadata" });
       v.muted = true;
       const b = el("button", { type: "button", class: "modelo", title: m.descricao }, v,
-        el("span", {}, m.titulo, el("small", { text: Math.round(m.duracao) + " segundos" })));
+        el("span", {}, m.titulo, el("small", { text: (m.duracaoVariavel ? "até " : "") + Math.round(m.duracao) + " segundos" })));
       const tocar = () => v.play().catch(() => {});
       const parar = () => { v.pause(); v.currentTime = 0; };
       b.onmouseenter = tocar; b.onfocus = tocar; b.onmouseleave = parar; b.onblur = parar;
@@ -69,7 +69,7 @@
     mostrarMusicas();
     abas.editar.disabled = false;
     $("editar-titulo").textContent = m.titulo;
-    $("editar-dur").textContent = String(Math.round(m.duracao));
+    $("editar-dur").textContent = (m.duracaoVariavel ? "até " : "") + String(Math.round(m.duracao));
     $("previa").src = previa(m.id);
     $("campos").replaceChildren(...m.campos.map(c => {
       if (c.tipo === "cor") {
@@ -105,6 +105,13 @@
       caixa.append(input, doBanco, oculto);
       return caixa;
     }));
+    const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
+    if (vagas >= 6 && m.campos.some(c => c.id === "nome1")) {
+      const b = el("button", { type: "button", class: "send", text: "Encher com a linha inteira (até " + vagas + " embalagens)" });
+      b.onclick = () => abrirBanco(null, lista => encherLinha(m, lista));
+      $("campos").prepend(el("div", { class: "linha-inteira" }, b,
+        el("p", { class: "hint", text: "Escolha a marca, a linha e o tipo no banco; as fotos e os nomes entram sozinhos, na ordem." })));
+    }
     aviso("");
     abrir("editar");
   }
@@ -174,9 +181,30 @@
   }
   $("gerar").onclick = gerar;
 
+  // nome curto para a vitrine: tira a marca e o "Super Premium"
+  const nomeCurto = n => String(n || "").replace(/^(F[óo]rmula Natural|Origens|Magnus)\s*/i, "")
+    .replace(/\b(Super Premium|Premium Especial|Premium)\b\s*/gi, "").replace(/\s+/g, " ").trim().slice(0, 40);
+
+  function encherLinha(m, lista) {
+    const form = $("campos");
+    const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
+    const usar = lista.slice(0, vagas);
+    for (let k = 1; k <= vagas; k++) {
+      const b = usar[k - 1];
+      const oculto = form.querySelector(`input[type=hidden][name="imagem${k}"]`);
+      const nome = form.querySelector(`input[name="nome${k}"]`);
+      const caixa = oculto?.closest("label");
+      caixa?.querySelector("img")?.remove();
+      if (oculto) oculto.value = b ? b.arquivo : "";
+      if (nome) nome.value = b ? nomeCurto(b.nome) : "";
+      if (b && caixa) caixa.append(el("img", { src: b.arquivo, alt: "" }));
+    }
+    aviso(usar.length + " embalagens na fila." + (lista.length > vagas ? " Ficaram de fora " + (lista.length - vagas) + ": use a busca para escolher uma parte da linha." : ""), "ok");
+  }
+
   // Banco de imagens (fotos prontas por cliente e linha, em /banco/indice.json)
   let banco = null;
-  async function abrirBanco(escolher) {
+  async function abrirBanco(escolher, escolherLista) {
     if (!banco) {
       try { banco = (await (await fetch("/banco/indice.json", { cache: "no-store" })).json()).imagens || []; }
       catch { aviso("Não consegui abrir o banco de imagens.", "bad"); return; }
@@ -189,27 +217,42 @@
     const selMarca = el("select", {}, ...marcas.map(m => el("option", { value: m, text: m })));
     const selLinha = el("select", {}, el("option", { value: "", text: "Todas as linhas" }), ...linhas.map(m => el("option", { value: m, text: m })));
     const selTipo = el("select", {}, el("option", { value: "", text: "Todos os tipos" }), ...tipos.map(m => el("option", { value: m, text: m })));
-    const busca = el("input", { type: "text", placeholder: "Procurar (ex.: filhote, gato, sênior)" });
+    const especies = [...new Set(banco.map(b => b.especie).filter(Boolean))];
+    const selEsp = el("select", {}, el("option", { value: "", text: "Cães e gatos" }), ...especies.map(m => el("option", { value: m, text: m })));
+    const busca = el("input", { type: "text", placeholder: "Procurar (ex.: fresh meat, filhote)" });
     const grade = el("div", { class: "banco-grade" });
+    const contador = el("strong", { class: "banco-contador" });
+    let ultimaLista = [];
     const fechar = el("button", { type: "button", class: "send secundario", text: "Fechar" });
     const sem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     function mostrar() {
       const q = sem(busca.value);
       const lista = banco.filter(b => b.marca === selMarca.value && (!selLinha.value || b.linha === selLinha.value)
-        && (!selTipo.value || b.tipo === selTipo.value) && (!q || sem(b.nome + " " + (b.especie || "")).includes(q)));
+        && (!selTipo.value || b.tipo === selTipo.value) && (!selEsp.value || b.especie === selEsp.value)
+        && (!q || q.split(/\s+/).every(p => sem(b.nome + " " + (b.sublinha || "") + " " + (b.especie || "")).includes(p))));
+      ultimaLista = lista;
+      contador.textContent = lista.length + " imagens";
       grade.replaceChildren(...lista.slice(0, 120).map(b => {
         const item = el("button", { type: "button", class: "banco-item", title: b.nome },
           el("img", { src: b.arquivo, alt: "", loading: "lazy" }), el("span", { text: b.nome }));
-        item.onclick = () => { escolher(b.arquivo); fundo.remove(); };
+        item.onclick = () => { if (escolher) { escolher(b.arquivo); fundo.remove(); } };
+        if (!escolher) item.style.cursor = "default";
         return item;
       }));
       if (!lista.length) grade.replaceChildren(el("p", { class: "hint", text: "Nada encontrado." }));
     }
-    [selMarca, selLinha, selTipo].forEach(s => s.onchange = mostrar);
+    [selMarca, selLinha, selTipo, selEsp].forEach(s => s.onchange = mostrar);
     busca.oninput = mostrar;
     fechar.onclick = () => fundo.remove();
     fundo.onclick = ev => { if (ev.target === fundo) fundo.remove(); };
-    caixa.append(el("h2", { text: "Banco de imagens" }), el("div", { class: "banco-filtros" }, selMarca, selLinha, selTipo, busca), grade, fechar);
+    const acoes = el("div", { class: "banco-acoes" }, fechar);
+    if (escolherLista) {
+      const usar = el("button", { type: "button", class: "send", text: "Usar estas na fila" });
+      usar.onclick = () => { escolherLista(ultimaLista); fundo.remove(); };
+      acoes.prepend(usar);
+    }
+    caixa.append(el("h2", { text: escolherLista ? "Escolha a linha" : "Banco de imagens" }),
+      el("div", { class: "banco-filtros" }, selMarca, selLinha, selTipo, selEsp, busca), contador, grade, acoes);
     fundo.append(caixa);
     document.body.append(fundo);
     mostrar();
