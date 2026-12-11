@@ -333,5 +333,5 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 ## 2026-12-11 (12h30) — Pets filhotes e idosos no banco (Claude)
 - Problema do Rodrigo: ração de filhote saía com cão adulto (todos os 74 pets do banco eram adultos).
 - Branch `claude/pets-filhotes-idosos`: 27 fotos do Muse (17 filhotes, 10 idosos, 1080x1920) em `public/banco/pets/fases/`, com `fase` filhote/senior no `indice.json` (vira-lata e gato sem raça). `public/reels.js` (`?v=20261211f`): o pet tem que ter a MESMA idade da ração (`faseDe`; pet sem fase = adulto) na foto, na abertura e no vídeo comendo. Teste no navegador: 151 pets, 0 com idade errada.
-- Falta: vídeos de abertura e comendo dos filhotes e idosos (o limite diário do Muse acabou); até lá ração de filhote/idoso sai sem a cena de comer. A foto do Boxer idoso não parece Boxer: pedir outra ao Muse.
+- Falta: vídeos de abertura e comendo dos filhotes e idosos (o limite diário do Muse acabou); até lá ração de filhote/idoso sai sem a cena de comer. Foto do Boxer idoso trocada pela nova do Muse (12h33).
 - Pendente (pedido do Rodrigo, não começado): pedido de ajuste do cliente fica vermelho "em análise", sem a IA refazer, e o Master sobe a arte nova que substitui a errada no painel do cliente, com a mensagem da correção.
