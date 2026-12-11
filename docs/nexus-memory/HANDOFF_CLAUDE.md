@@ -323,3 +323,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Causa: `enviarAoCliente` (cloudflare/src/reels-editor.js) mandava `when=client` (o cliente escolhia o dia).
 - Branch `claude/reels-envio-com-data`: o editor (public/reels.js, `?v=20261211d`) tem campos Dia e Hora (padrão: amanhã 19:00); o servidor exige os dois e usa `noDuplicate` (horário ocupado dá aviso). Testes 1132/1132.
 - Os 2 Reels que já chegaram sem data: o Rodrigo marca o dia no próprio painel ("Salvar dia"). Demora no envio: ainda não medida.
+
+## 2026-12-11 (12h) — Gerador automático de Reels: sorteio sem repetir, velocidade da voz e cores (Claude)
+- Pedido do Rodrigo: o gerador escolhe sozinho a embalagem (nunca repetindo), o pet da raça da embalagem (foto e vídeo) e gera; ele escolhe só a velocidade da voz e as cores. Substitui a regra da manhã "o pet é escolhido pelo Rodrigo" no gerador automático (o editor manual continua igual).
+- Branch `claude/reels-auto-sem-repetir`: rota `/usados` (GET/POST, por cliente, em `nexus_state` namespace `reels-usados:<id>`) guarda rações, linhas da vitrine e pets já usados. Uma ração só volta depois que todas as do cliente viraram vídeo (rodada nova = `zerar`). Linha e espécie ficaram em "Mais opções" (padrão: todas). Cores: tema fixo ou sorteio. Velocidade 0.9/1/1.1/1.2 vai como `voz_velocidade` e o workflow aplica `atempo` na voz pronta e divide os tempos das cenas.
+- Raça sem foto no banco (Beagle, Boxer, Bull Terrier, Bulldog Inglês, Dálmata, Pastor Alemão, Schnauzer, Shiba): entra um pet da mesma espécie e porte. Raça com foto mas sem vídeo comendo: sai sem a cena de comer (nunca outra raça). Gato: só Maine Coon no banco.
+- Testes 1134/1134. Teste no navegador (API falsa): Adimax 30 vídeos sem repetir ração; Quatree 90 vídeos, 1ª repetição só no 55º (depois das 55). `reels.js?v=20261211e`. Graphify não rodou (sem o comando na nuvem). Falta: merge e 1 lote real pelo painel.

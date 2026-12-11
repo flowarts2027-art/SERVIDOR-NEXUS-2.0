@@ -7,6 +7,11 @@ import { getClient } from "./clients.js";
 
 const NS = "reels-editor";
 const MAX_JOBS = 60;
+// Gerador automático sem repetir (Rodrigo, 11/12/2026): o Nexus lembra, por cliente, as rações, as linhas e os
+// pets que já viraram vídeo. Só repete uma ração depois que todas as do cliente já foram usadas.
+const USADOS_LIMITE = Object.freeze({ produtos: 1500, linhas: 200, pets: 60 });
+// velocidade da voz (1 = normal). O GitHub ajusta a voz pronta com o ffmpeg (vale para todas as vozes).
+export const VELOCIDADES_VOZ = Object.freeze(["0.9", "1", "1.1", "1.2"]);
 const MAX_IMG = 8 * 1024 * 1024;
 const IMG_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 const AUDIO_TYPES = { "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/ogg": "ogg" };
@@ -199,6 +204,53 @@ export function montarCampos(modelo, entrada, base) {
   return campos;
 }
 
+const usadosNs = cliente => "reels-usados:" + cliente;
+const usadosVazio = () => ({ produtos: [], linhas: [], pets: [] });
+const clienteUsadosValido = c => /^[a-z0-9-]{2,40}$/.test(String(c || ""));
+
+export async function lerUsados(env, cliente) {
+  const row = await env.DB.prepare(
+    "SELECT value_json FROM nexus_state WHERE namespace=?1 AND item_key='usados' AND client_id='' LIMIT 1"
+  ).bind(usadosNs(cliente)).first().catch(() => null);
+  const out = usadosVazio();
+  try {
+    const v = JSON.parse(String(row?.value_json || "{}"));
+    for (const k of Object.keys(out)) if (Array.isArray(v[k])) out[k] = v[k].map(String);
+  } catch { /* vazio */ }
+  return out;
+}
+
+// Junta o que acabou de ser usado. zerar: true começa a rodada nova (todas as rações já foram usadas).
+export function juntarUsados(atual, novo, zerar = {}) {
+  const out = usadosVazio();
+  for (const k of Object.keys(out)) {
+    const antes = zerar[k] ? [] : (atual[k] || []);
+    const add = (Array.isArray(novo?.[k]) ? novo[k] : []).map(x => String(x).slice(0, 200)).filter(Boolean);
+    const lista = antes.filter(x => !add.includes(x)).concat(add);
+    out[k] = lista.slice(-USADOS_LIMITE[k]);
+  }
+  return out;
+}
+
+async function usados(request, env, url) {
+  if (request.method === "GET") {
+    const cliente = url.searchParams.get("cliente");
+    if (!clienteUsadosValido(cliente)) return json({ error: "cliente_invalido" }, 400);
+    return json({ ok: true, usados: await lerUsados(env, cliente) });
+  }
+  const body = await request.json().catch(() => ({}));
+  if (!clienteUsadosValido(body?.cliente)) return json({ error: "cliente_invalido" }, 400);
+  const z = body?.zerar && typeof body.zerar === "object" ? body.zerar : {};
+  const zerar = { produtos: z.produtos === true, linhas: z.linhas === true, pets: z.pets === true };
+  const novo = juntarUsados(await lerUsados(env, body.cliente), body, zerar);
+  await env.DB.prepare(
+    `INSERT INTO nexus_state(namespace, item_key, client_id, value_json, updated_at)
+     VALUES(?1, 'usados', '', ?2, CURRENT_TIMESTAMP)
+     ON CONFLICT(namespace, item_key, client_id) DO UPDATE SET value_json=excluded.value_json, updated_at=CURRENT_TIMESTAMP`
+  ).bind(usadosNs(body.cliente), JSON.stringify(novo)).run();
+  return json({ ok: true, usados: novo });
+}
+
 async function lerJobs(env) {
   const row = await env.DB.prepare(
     "SELECT value_json FROM nexus_state WHERE namespace=?1 AND item_key='jobs' AND client_id='' LIMIT 1"
@@ -277,6 +329,7 @@ async function gerar(request, env) {
   // voz da Microsoft: só vale sem a voz pronta do Gemini (uma ou outra)
   // com a voz pronta do Gemini, o texto vai só para o GitHub saber onde começa cada cena
   const ms = voz ? { texto: textoCenas(body?.vozTexto), voz: "" } : narracaoMs(body?.vozTexto, body?.vozMs);
+  const velocidade = VELOCIDADES_VOZ.includes(String(body?.velocidade ?? "1")) ? String(body?.velocidade ?? "1") : "1";
   const ghToken = String(env.GITHUB_ACTIONS_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!ghToken) return json({ error: "github_token_missing", message: "O Nexus está sem a chave do GitHub." }, 500);
 
@@ -297,7 +350,7 @@ async function gerar(request, env) {
       headers: { authorization: `Bearer ${ghToken}`, accept: "application/vnd.github+json", "content-type": "application/json", "user-agent": "NEXUS-Reels-Editor" },
       body: JSON.stringify({ event_type: "reels-editor-render", client_payload: {
         job_id: id, modelo: modelo.id, campos: JSON.stringify(campos), musica, voz, voz_texto: ms.texto, voz_ms: ms.voz,
-        callback_url: base + CALLBACK_PATH, callback_token: token } }),
+        voz_velocidade: velocidade, callback_url: base + CALLBACK_PATH, callback_token: token } }),
       signal: AbortSignal.timeout(15000)
     });
   } catch { resp = null; }
@@ -376,6 +429,7 @@ export async function handleReelsEditorMaster(request, env, url) {
   if (rota === "/audio" && request.method === "POST") return salvarAudio(request, env);
   if (rota === "/gerar" && request.method === "POST") return gerar(request, env);
   if (rota === "/excluir" && request.method === "POST") return excluirVideo(request, env);
+  if (rota === "/usados" && (request.method === "GET" || request.method === "POST")) return usados(request, env, url);
   if (rota === "/videos" && request.method === "GET") return json({ ok: true, videos: jobsView(await lerJobs(env)) });
   return json({ error: "not_found" }, 404);
 }

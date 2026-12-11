@@ -396,3 +396,33 @@ test("voz do Gemini: chave recusada (403) passa para a próxima chave", async (t
   assert.equal(r.status, 201);
   assert.deepEqual([usadas[0], usadas.at(-1)], ["nova", "antiga"]);
 });
+
+test("usados: guarda por cliente o que já virou vídeo e começa a rodada nova quando pede", async () => {
+  const env = fakeEnv();
+  const post = body => call(handleReelsEditorMaster, env, "/api/master/reels-editor/usados", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const ler = async c => (await (await call(handleReelsEditorMaster, env, "/api/master/reels-editor/usados?cliente=" + c)).json()).usados;
+  assert.deepEqual(await ler("adimax"), { produtos: [], linhas: [], pets: [] });
+  await post({ cliente: "adimax", produtos: ["a", "b"], pets: ["/banco/pets/x.jpg"] });
+  await post({ cliente: "adimax", produtos: ["c", "a"] });
+  assert.deepEqual((await ler("adimax")).produtos, ["b", "c", "a"], "sem repetir na lista; o último usado fica no fim");
+  assert.deepEqual((await ler("quatree")).produtos, [], "cada cliente tem a sua memória");
+  await post({ cliente: "adimax", produtos: ["d"], zerar: { produtos: true } });
+  const z = await ler("adimax");
+  assert.deepEqual(z.produtos, ["d"]);
+  assert.deepEqual(z.pets, ["/banco/pets/x.jpg"], "zerar as rações não apaga os pets");
+  const ruim = await post({ cliente: "../x", produtos: ["a"] });
+  assert.equal(ruim.status, 400);
+});
+
+test("gerar: velocidade da voz vai ao GitHub e valor estranho vira normal", async (t) => {
+  const env = fakeEnv();
+  const enviados = [];
+  t.mock.method(globalThis, "fetch", async (url, init) => { enviados.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); });
+  const gerar = velocidade => call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ modelo: "notes-reveal", velocidade }) });
+  await gerar("1.2");
+  await gerar("9; rm -rf");
+  await gerar(undefined);
+  assert.deepEqual(enviados.map(e => e.client_payload.voz_velocidade), ["1.2", "1", "1"]);
+});
