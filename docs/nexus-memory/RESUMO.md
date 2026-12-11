@@ -54,6 +54,11 @@ em vez de só acrescentar texto no fim.
 - Contato do CRM de busca sem mensagem em 24 h é apagado. Nada de envio automático a quem não chamou.
 - Não gastar com API paga nem ligar automação nova sem OK do Rodrigo.
 
+## Editor de Reels (11/12/2026)
+- Gerador automático (aba ⚡): sorteia as rações sem repetir (memória por cliente na rota `/usados`), põe o pet da raça
+  da embalagem e gera; o Rodrigo escolhe só a velocidade da voz e as cores. Toda mudança em `public/reels.js` troca o
+  `?v=` no `reels.html`.
+
 ## Estado em 27/11/2026
 - No ar: correções da auditoria (trava do login antes da senha; páginas de status só com login; nenhuma página abre
   dentro de outro site; webhook do Instagram sem senha padrão; testes antes do deploy) e privacidade da memória.

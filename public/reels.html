@@ -72,6 +72,13 @@
     input[type=number] { font: inherit; padding: 12px; border: 2px solid var(--line); border-radius: 12px; min-height: 52px; width: 100%; }
     .auto-lista { margin: 16px 0 0; padding-left: 26px; display: grid; gap: 8px; font-size: 1.05rem; }
     .auto-lista li small { color: var(--muted); }
+    .rotulo-cores { font-weight: 700; margin: 14px 0 8px; }
+    .cores { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .cor-op { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; border: 3px solid transparent; background: var(--card, #fff); cursor: pointer; font-size: 1.05rem; font-weight: 700; color: inherit; }
+    .cor-op[aria-checked="true"] { border-color: currentColor; }
+    .cor-op i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); }
+    .mais-opcoes { margin: 6px 0 14px; }
+    .mais-opcoes summary { cursor: pointer; font-weight: 700; }
     .envio { margin-top: 10px; display: grid; gap: 8px; } .envio select { font: inherit; padding: 8px; border-radius: 10px; border: 2px solid var(--line); width: 100%; }
     input.travado { background: #eef2f6; color: #333; cursor: not-allowed; }
     .pets-bloco { grid-column: 1 / -1; margin: 12px 0; } .pets-bloco summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
@@ -91,7 +98,7 @@
     [hidden] { display: none !important; }
   </style>
   <script src="/tema.js?v=1"></script>
-  <script src="/reels.js?v=20261211d" defer></script>
+  <script src="/reels.js?v=20261211e" defer></script>
 </head>
 <body>
   <nav class="barra" role="tablist" aria-label="Editor de Reels">
@@ -155,14 +162,22 @@
 
     <section id="tela-auto" hidden>
       <div class="card">
-        <h2>⚡ Gerar vários Reels de uma linha</h2>
-        <p class="hint">Escolha a linha. O Nexus monta vídeos diferentes entre si: modelos, embalagens, textos, cores e músicas variados, com o cão da raça de cada embalagem quando tiver foto no banco.</p>
+        <h2>⚡ Gerar Reels automáticos</h2>
+        <p class="hint">O Nexus sorteia as rações sozinho e não repete: só volta a usar uma ração depois que todas já viraram vídeo. O cão ou gato é o da raça da embalagem. Você escolhe só a velocidade da voz e as cores.</p>
         <div class="grade">
-          <label>Linha <select id="auto-linha"></select></label>
-          <label>Para <select id="auto-especie"><option value="">Cães e gatos</option><option value="Cães">Cães</option><option value="Gatos">Gatos</option></select></label>
+          <label>Velocidade da voz <select id="auto-vel"><option value="0.9">Calma</option><option value="1" selected>Normal</option><option value="1.1">Rápida</option><option value="1.2">Bem rápida</option></select></label>
           <label>Quantos vídeos <input type="number" id="auto-qtd" min="2" max="10" value="6"></label>
           <label class="check"><input type="checkbox" id="auto-voz" checked> Com narração (Algieba do Gemini; quando o limite do dia acaba, a voz Alex do Kaggle)</label>
         </div>
+        <p class="rotulo-cores">Cores</p>
+        <div id="auto-cores" class="cores" role="radiogroup" aria-label="Cores dos vídeos"></div>
+        <details class="mais-opcoes">
+          <summary>Mais opções (não precisa mexer)</summary>
+          <div class="grade">
+            <label>Linha <select id="auto-linha"></select></label>
+            <label>Para <select id="auto-especie"><option value="">Cães e gatos</option><option value="Cães">Cães</option><option value="Gatos">Gatos</option></select></label>
+          </div>
+        </details>
         <button class="send" id="auto-gerar" type="button">⚡ Gerar os vídeos</button>
         <div class="result" id="auto-aviso" aria-live="polite"></div>
         <ol id="auto-lista" class="auto-lista"></ol>

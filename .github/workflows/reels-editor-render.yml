@@ -25,6 +25,8 @@ jobs:
       # voz da Microsoft (sem limite, reserva do Gemini): o texto vai junto e a voz é feita aqui
       VOZ_TEXTO: ${{ github.event.client_payload.voz_texto }}
       VOZ_MS: ${{ github.event.client_payload.voz_ms }}
+      # velocidade da voz escolhida no gerador automático (11/12/2026): 0.9, 1, 1.1 ou 1.2
+      VOZ_VEL: ${{ github.event.client_payload.voz_velocidade }}
       CALLBACK_URL: ${{ github.event.client_payload.callback_url }}
       CALLBACK_TOKEN: ${{ github.event.client_payload.callback_token }}
     steps:
@@ -37,6 +39,7 @@ jobs:
           A=https://servidor-nexus.diamantehinode2015.workers.dev/media/posts/reels-editor/audio/
           case "$MUSICA" in ""|biblioteca:animada|biblioteca:calma|biblioteca:corporativa|biblioteca:urgente|$A*) ;; *) exit 1 ;; esac
           case "$VOZ_URL" in ""|$A*) ;; *) exit 1 ;; esac
+          case "${VOZ_VEL:-1}" in 0.9|1|1.1|1.2) ;; *) exit 1 ;; esac
           case "$VOZ_MS" in ""|clone-alex|clone-algieba|pt-BR-AntonioNeural|pt-BR-FranciscaNeural|pt-BR-ThalitaMultilingualNeural|pt-BR-MacerioMultilingualNeural) ;; *) exit 1 ;; esac
           test "${#VOZ_TEXTO}" -le 1500
           case "$CALLBACK_URL" in https://servidor-nexus.diamantehinode2015.workers.dev/api/internal/reels-editor/upload|https://painel.flowarts.com.br/api/internal/reels-editor/upload) ;; *) exit 1 ;; esac
@@ -113,6 +116,15 @@ jobs:
                 mv /tmp/voz.mp3 /tmp/voz.bin; rm -f /tmp/voz.wav.tempos.json
               fi
             fi
+          fi
+          VEL="${VOZ_VEL:-1}"
+          if [ -f /tmp/voz.bin ] && [ "$VEL" != "1" ]; then
+            # velocidade da voz (11/12/2026): o atempo muda a rapidez sem mudar o tom; os tempos das cenas acompanham
+            ffmpeg -v error -y -i /tmp/voz.bin -filter:a "atempo=$VEL" -ar 24000 /tmp/voz-vel.wav && mv /tmp/voz-vel.wav /tmp/voz.bin
+            if [ -f /tmp/voz.wav.tempos.json ]; then
+              VEL="$VEL" python -c 'import json,os; v=float(os.environ["VEL"]); t=json.load(open("/tmp/voz.wav.tempos.json")); json.dump([round(float(x)/v,2) for x in t],open("/tmp/voz.wav.tempos.json","w"))'
+            fi
+            echo "voz na velocidade ${VEL}x"
           fi
           if [ -f /tmp/voz.bin ]; then
             DV=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/voz.bin)

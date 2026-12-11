@@ -334,13 +334,45 @@
   const embaralha = lista => lista.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
   const ehOficial = b => /oficial/.test(b.tipo);
 
-  function prepararAuto() {
+  // Sorteio sem repetir (Rodrigo, 11/12/2026): o Nexus guarda por cliente as rações e os pets já usados.
+  let usadosAuto = { produtos: [], linhas: [], pets: [] }, usadosDe = "", corAuto = "sortear";
+  const semAcento = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  // a mesma ração pode estar no banco em duas fotos (oficial e Muse): conta como uma só
+  const chaveProduto = b => semAcento(b.marca + "|" + b.linha + "|" + nomeCurto(b.nome) + "|" + (b.especie || ""));
+  const NOMES_CORES = ["Tema 1", "Tema 2", "Tema 3", "Tema 4", "Tema 5", "Tema 6", "Tema 7", "Tema 8"];
+
+  function mostrarCores() {
+    const paleta = cliente.paleta || [];
+    const botao = (valor, rotulo, cores) => {
+      const b = el("button", { type: "button", class: "cor-op", role: "radio", "aria-checked": String(corAuto === valor) },
+        ...cores.map(c => { const i = el("i"); i.style.background = c; return i; }), rotulo);
+      b.onclick = () => { corAuto = valor; mostrarCores(); };
+      return b;
+    };
+    if (corAuto !== "sortear" && !paleta[Number(corAuto)]) corAuto = "sortear";
+    $("auto-cores").replaceChildren(botao("sortear", "🎲 Sortear cores", []),
+      ...paleta.map((p, k) => botao(String(k), NOMES_CORES[k] || "Tema " + (k + 1), p)));
+  }
+
+  async function carregarUsados() {
+    if (!cliente.banco) return;
+    try { usadosAuto = (await api("/usados?cliente=" + encodeURIComponent(cliente.id))).usados || usadosAuto; usadosDe = cliente.id; }
+    catch { usadosAuto = { produtos: [], linhas: [], pets: [] }; usadosDe = ""; }
+  }
+
+  async function prepararAuto() {
     const lista = (banco || []).filter(b => b.marca === cliente.banco && /^embalagem/.test(b.tipo));
     const linhas = [...new Set(lista.map(b => b.linha))];
-    $("auto-linha").replaceChildren(...linhas.map(l => el("option", { value: l, text: l })));
-    if (!cliente.banco) aviso2("Escolha um cliente lá em cima (ex.: Adimax).", "bad");
-    else if (!linhas.length) aviso2("Ainda não tem embalagens deste cliente no banco.", "bad");
-    else aviso2("");
+    $("auto-linha").replaceChildren(el("option", { value: "", text: "Todas as linhas (sorteio)" }),
+      ...linhas.map(l => el("option", { value: l, text: l })));
+    mostrarCores();
+    if (!cliente.banco) { aviso2("Escolha um cliente lá em cima (ex.: Adimax).", "bad"); return; }
+    if (!linhas.length) { aviso2("Ainda não tem embalagens deste cliente no banco.", "bad"); return; }
+    aviso2("");
+    await carregarUsados();
+    const total = new Set(lista.map(chaveProduto)).size;
+    const usadas = new Set(usadosAuto.produtos).size;
+    aviso2("Rações deste cliente que já viraram vídeo: " + Math.min(usadas, total) + " de " + total + ".", "ok");
   }
   function aviso2(t, tipo = "wait") { $("auto-aviso").replaceChildren(t ? el("p", { class: tipo, text: t }) : ""); }
 
@@ -349,17 +381,43 @@
     return String(t).replaceAll("{linha}", linha).replaceAll("{LINHA}", linha.toUpperCase()).replaceAll("{especie}", esp);
   }
 
-  function planejar(linha, especie, qtd) {
-    const doCliente = (banco || []).filter(b => b.marca === cliente.banco && b.linha === linha);
+  // Uma foto por ração (prefere a oficial, de fundo transparente). Devolve a fila das que ainda não viraram
+  // vídeo, embaralhada; quando acabam, começa a rodada nova (zerar) com as outras, sem repetir as desta vez.
+  function filaSemRepetir(packs, qtd, usados) {
+    const porChave = new Map();
+    for (const b of embaralha(packs)) {
+      const k = chaveProduto(b), ja = porChave.get(k);
+      if (!ja || (!ehOficial(ja) && ehOficial(b))) porChave.set(k, b);
+    }
+    const unicos = [...porChave.values()];
+    const ja = new Set(usados || []);
+    let fila = embaralha(unicos.filter(b => !ja.has(chaveProduto(b))));
+    let zerar = false;
+    if (fila.length < qtd) {
+      zerar = true;  // todas já foram usadas: rodada nova, as últimas usadas vão para o fim da fila
+      const recentes = (usados || []).slice(-Math.floor(unicos.length / 2));
+      const resto = embaralha(unicos.filter(b => !fila.includes(b)));
+      resto.sort((a, b) => recentes.indexOf(chaveProduto(a)) - recentes.indexOf(chaveProduto(b)));
+      fila = fila.concat(resto);
+    }
+    return { fila, zerar, unicos };
+  }
+
+  function planejar(linha, especie, qtd, usados = { produtos: [], linhas: [], pets: [] }) {
+    const doCliente = (banco || []).filter(b => b.marca === cliente.banco && (!linha || b.linha === linha));
     const daEspecie = b => !especie || String(b.especie || "").includes(especie) || b.especie === "Cães e Gatos";
     const packs = doCliente.filter(b => /^embalagem/.test(b.tipo) && daEspecie(b));
-    const transparentes = packs.filter(ehOficial).length >= 3 ? packs.filter(ehOficial) : packs;
     const brancos = packs.filter(b => !ehOficial(b)).length >= 4 ? packs.filter(b => !ehOficial(b)) : packs;
     if (!packs.length) return [];
     const ordem = ["vitrine-da-linha", "ingredientes-da-racao", "produto-destaque", "notification-cascade", "ingredientes-da-racao",
       "share-sheet-carousel", "produto-destaque", "message-thread-reveal", "ingredientes-da-racao", "ai-chat-reveal", "notes-reveal", "vitrine-da-linha"];
-    const paleta = cliente.paleta || [[cliente.todos?.corFundo || "#0a4a5c", cliente.todos?.corDestaque || "#f2b705"]];
-    const filaProduto = embaralha(transparentes);
+    const paletaToda = cliente.paleta || [[cliente.todos?.corFundo || "#0a4a5c", cliente.todos?.corDestaque || "#f2b705"]];
+    // cores: o tema que o Rodrigo escolheu em todos os vídeos, ou sorteadas (sem repetir seguido)
+    const paleta = corAuto !== "sortear" && paletaToda[Number(corAuto)] ? [paletaToda[Number(corAuto)]] : embaralha(paletaToda);
+    const { fila: filaProduto, zerar } = filaSemRepetir(packs, qtd, usados.produtos);
+    // pets: evita os usados nos últimos vídeos e não repete o mesmo pet neste lote
+    petsEvitar = new Set(usados.pets || []);
+    const inicio = Math.floor(Math.random() * 12);  // cada lote começa num modelo diferente
     const plano = [];
     for (let i = 0; i < qtd; i++) {
       // Adimax: 90% revenda, 10% cliente final (Rodrigo, 10/12/2026). O vídeo do cliente final é Produto ou Vitrine.
@@ -369,7 +427,7 @@
       const escolhaFinal = (cliente.publico === "final" || i % 16 === 7 || !liberado({ id: "produto-destaque" })) ? "ingredientes-da-racao" : "produto-destaque";
       // só a Adimax (que tem o bloco "final") força o modelo do vídeo de cliente final; a Quatree alterna normal
       const m = modelos.find(x => x.id === (paraFinal && cliente.final && liberado({ id: escolhaFinal }) ? escolhaFinal
-        : (ordemLiberada.length ? ordemLiberada[i % ordemLiberada.length] : ordem[i % ordem.length])));
+        : (ordemLiberada.length ? ordemLiberada[(i + inicio) % ordemLiberada.length] : ordem[(i + inicio) % ordem.length])));
       if (!m) continue;
       const tem = id => m.campos.some(c => c.id === id);
       const campos = { ...(cliente.todos || {}), ...((cliente.modelos || {})[m.id] || {}) };
@@ -380,15 +438,25 @@
       if (tem("corFundo")) campos.corFundo = fundo;
       if (tem("corDestaque")) campos.corDestaque = destaque;
       let resumo = "", narr = "";
+      const usadosAqui = [], linhasAqui = [];
       if (m.id === "vitrine-da-linha") {
-        const fila = embaralha(transparentes).slice(0, MAX_VITRINE);
+        // a linha da próxima ração da fila; a linha que já teve vitrine vai para o fim
+        const chaveLinha = b => semAcento(b.marca + "|" + b.linha + "|" + (especie || ""));
+        const linhasFeitas = new Set((usados.linhas || []).concat(plano.flatMap(p => p.linhas)));
+        const lider = filaProduto.find(b => !linhasFeitas.has(chaveLinha(b))) || filaProduto[i % filaProduto.length];
+        const daLinha = packs.filter(b => b.linha === lider.linha);
+        const oficiais = daLinha.filter(ehOficial).length >= 3 ? daLinha.filter(ehOficial) : daLinha;
+        const vistos = new Set([chaveProduto(lider)]);
+        const fila = [lider].concat(embaralha(oficiais).filter(b => !vistos.has(chaveProduto(b)) && vistos.add(chaveProduto(b)))).slice(0, MAX_VITRINE);
+        linhasAqui.push(chaveLinha(lider));
         fila.forEach((b, k) => { campos["imagem" + (k + 1)] = b.arquivo; campos["nome" + (k + 1)] = nomeCurto(b.nome);
           const pet = petPara(b, k + i); if (pet) campos["pet" + (k + 1)] = pet.arquivo; });
         for (let k = fila.length + 1; k <= 20; k++) campos["imagem" + k] = "";
         resumo = fila.length + " embalagens";
         narr = narracaoLinha(fila, paraFinal);
       } else if (m.id === "produto-destaque") {
-        const b = filaProduto[i % filaProduto.length];
+        const b = proximaRacao(filaProduto, plano, () => true);
+        usadosAqui.push(chaveProduto(b));
         campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
         Object.assign(campos, qualidade(b));
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
@@ -396,8 +464,8 @@
         narr = narracaoProduto(b, paraFinal, [campos.vantagem1, campos.vantagem2, campos.vantagem3]);
       } else if (m.id === "ingredientes-da-racao") {
         // ração com ingredientes conhecidos; sem nenhum, cai para o Produto em destaque
-        const comIng = filaProduto.filter(x => ingredientesDe(x).length);
-        const b = comIng.length ? comIng[i % comIng.length] : filaProduto[i % filaProduto.length];
+        const b = proximaRacao(filaProduto, plano, x => ingredientesDe(x).length > 0);
+        usadosAqui.push(chaveProduto(b));
         const ings = ingredientesDe(b);
         campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
         const q = qualidade(b); if (q.selo) campos.selo = q.selo;
@@ -433,22 +501,36 @@
       const listaVozes = paraFinal ? (cliente.final?.vozes || cliente.vozes || []) : (cliente.vozes || []);
       // ração com composição: a narração fala dos benefícios dela; senão, a frase pronta do cliente
       const voz = narr || (listaVozes.length ? trocaTexto(listaVozes[i % listaVozes.length], linha, especie) : "");
-      plano.push({ modelo: m, campos, musica, vozTexto: voz, resumo: resumo + (paraFinal ? " · cliente final" : " · revenda") });
+      const pets = ["fotoPet", "fotoComendo", "fotoFundo"].map(k => campos[k]).concat(
+        Object.keys(campos).filter(k => /^pet\d+$/.test(k)).map(k => campos[k])).filter(Boolean);
+      plano.push({ modelo: m, campos, musica, vozTexto: voz, resumo: resumo + (paraFinal ? " · cliente final" : " · revenda"),
+        produtos: usadosAqui, linhas: linhasAqui, pets });
     }
+    petsEvitar = null;
+    if (plano.length) plano[0].zerar = zerar;
     return plano;
+  }
+
+  // a próxima ração da fila que ainda não entrou neste lote (de preferência uma que sirva ao modelo)
+  function proximaRacao(fila, plano, serve) {
+    const ja = new Set(plano.flatMap(p => p.produtos));
+    return fila.find(b => !ja.has(chaveProduto(b)) && serve(b)) || fila.find(b => !ja.has(chaveProduto(b)))
+      || fila.find(serve) || fila[0];
   }
 
   $("auto-gerar").onclick = async () => {
     const linha = $("auto-linha").value, especie = $("auto-especie").value;
     const qtd = Math.max(2, Math.min(10, Number($("auto-qtd").value) || 6));
     const comVoz = $("auto-voz").checked;
-    if (!linha) { prepararAuto(); return; }
-    const plano = planejar(linha, especie, qtd);
+    const velocidade = $("auto-vel").value || "1";
+    if (!cliente.banco) { prepararAuto(); return; }
+    if (usadosDe !== cliente.id) await carregarUsados();
+    const plano = planejar(linha, especie, qtd, usadosAuto);
     if (!plano.length) { aviso2("Não achei embalagens dessa linha para essa escolha.", "bad"); return; }
     $("auto-gerar").disabled = true;
     const itens = plano.map(p => el("li", {}, p.modelo.titulo + " ", el("small", { text: "· " + p.resumo + " · na fila" })));
     $("auto-lista").replaceChildren(...itens);
-    let ok = 0, semGemini = false;
+    let ok = 0, semGemini = false, zerado = false;
     for (let i = 0; i < plano.length; i++) {
       const p = plano[i], marca = itens[i].querySelector("small");
       try {
@@ -468,12 +550,19 @@
         }
         marca.textContent = "· " + p.resumo + " · mandando…";
         await api("/gerar", { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ modelo: p.modelo.id, campos: p.campos, musica: p.musica, voz, vozTexto, vozMs, cliente: cliente.nexus || "" }) });
+          body: JSON.stringify({ modelo: p.modelo.id, campos: p.campos, musica: p.musica, voz, vozTexto, vozMs, velocidade, cliente: cliente.nexus || "" }) });
         marca.textContent = "· " + p.resumo + " · ✓ enviado"; ok++;
+        // guarda no Nexus o que este vídeo usou, para o próximo sorteio não repetir
+        const zerar = { produtos: Boolean(plano[0].zerar && !zerado) };
+        zerado = zerado || zerar.produtos;
+        try {
+          usadosAuto = (await api("/usados", { method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify({ cliente: cliente.id, produtos: p.produtos, linhas: p.linhas, pets: p.pets, zerar }) })).usados || usadosAuto;
+        } catch { /* sem a memória, o próximo lote ainda evita os deste */ }
       } catch (e) { marca.textContent = "· " + p.resumo + " · erro: " + e.message; }
       await new Promise(r => setTimeout(r, 1200));
     }
-    aviso2(ok + " vídeos mandados para montar. Eles aparecem em \"3. Meus vídeos\" em uns 4 a 8 minutos." + (semGemini ? " O limite do Gemini acabou: os outros foram com a voz Alex do Kaggle." : ""), ok ? "ok" : "bad");
+    aviso2((plano[0].zerar ? "Todas as rações já tinham virado vídeo: começou uma rodada nova. " : "") + ok + " vídeos mandados para montar. Eles aparecem em \"3. Meus vídeos\" em uns 4 a 8 minutos." + (semGemini ? " O limite do Gemini acabou: os outros foram com a voz Alex do Kaggle." : ""), ok ? "ok" : "bad");
     $("auto-gerar").disabled = false;
   };
 
@@ -488,6 +577,15 @@
   };
 
   // pet da raça da embalagem: mesma raça > mesma fase > mesma espécie (fotos tipo "pet" do banco)
+  let petsEvitar = null;  // pets usados nos últimos vídeos (só durante o sorteio do gerador automático)
+  function escolhePet(cand, k) {
+    if (!cand.length) return null;
+    const novos = petsEvitar ? cand.filter(p => !petsEvitar.has(p.arquivo)) : [];
+    const lista = novos.length ? novos : cand;
+    const p = lista[k % lista.length];
+    if (petsEvitar && p) petsEvitar.add(p.arquivo);
+    return p;
+  }
   function petPara(emb, k) {
     // vídeo "comendo" não vai de fundo: o cão mexe a cabeça e a embalagem acabaria tampando a cara (10/12/2026)
     const pets = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo));
@@ -497,8 +595,9 @@
     // embalagem com raça: só cão daquela raça. Sem raça: pet genérico (sem raça) da mesma espécie.
     // embalagem sem raça: qualquer raça bonita da mesma espécie, de preferência do mesmo porte (10/12/2026)
     const racas = emb.raca || [];
-    let cand = racas.length ? pets.filter(p => (p.raca || []).some(r => racas.includes(r)))
-                            : pets.filter(p => mesmaEspecie(p) && (p.especie || "") !== "");
+    let cand = racas.length ? pets.filter(p => (p.raca || []).some(r => racas.includes(r))) : [];
+    // sem foto dessa raça no banco (ex.: Beagle): um pet da mesma espécie e do mesmo porte (11/12/2026)
+    if (!cand.length) cand = pets.filter(p => mesmaEspecie(p) && (p.especie || "") !== "");
     if (!cand.length) return null;
     const nome = String(emb.nome || "").toLowerCase();
     const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio/.test(nome) ? "medio" : /grande|gigante/.test(nome) ? "grande" : "";
@@ -507,11 +606,14 @@
       : porte === "grande" ? cand.filter(p => p.porte === "grande" && !(p.raca || []).some(r => RACAS_MEDIAS.includes(r)))
       : porte ? cand.filter(p => p.porte === porte) : [];
     if (noPorte.length) cand = noPorte;
+    // gerador automático: primeiro os pets que ainda não apareceram (antes de preferir vídeo), para variar o cão
+    const frescos = petsEvitar ? cand.filter(p => !petsEvitar.has(p.arquivo)) : [];
+    if (frescos.length) cand = frescos;
     const emVideo = cand.filter(p => p.video);  // pet se mexendo chama mais atenção: vídeo primeiro
     if (emVideo.length) cand = emVideo;
     const naFase = cand.filter(p => p.fase && p.fase === emb.fase);
     if (naFase.length) cand = naFase;
-    return cand[k % cand.length];  // varia o cão quando a mesma raça aparece várias vezes
+    return escolhePet(cand, k);  // varia o cão quando a mesma raça aparece várias vezes
   }
 
   const RACAS_MEDIAS = ["border-collie", "cocker", "corgi", "pit-bull", "beagle", "schnauzer", "bull-terrier", "bulldog-ingles", "dalmata", "boxer", "shiba"];
@@ -525,13 +627,15 @@
     const racas = emb.raca || [];
     const daRaca = cand.filter(p => (p.raca || []).some(r => racas.includes(r)));
     if (daRaca.length) cand = daRaca;
+    // tem foto dessa raça, mas não comendo: o vídeo sai sem a cena de comer (nunca outra raça no lugar)
+    else if (racas.length && (banco || []).some(b => b.tipo === "pet" && (b.raca || []).some(r => racas.includes(r)))) return null;
     else {
       const nome = String(emb.nome || "").toLowerCase();
       const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio|grande|gigante/.test(nome) ? "grande" : "";
       const noPorte = porte ? cand.filter(p => p.porte === porte) : [];
       if (noPorte.length) cand = noPorte;
     }
-    return cand.length ? cand[k % cand.length] : null;
+    return escolhePet(cand, k);
   }
 
   // Mesmo cão do começo ao fim (Rodrigo, 10/12/2026: o cão da abertura tem que ser o mesmo que come a ração).
@@ -541,8 +645,7 @@
   function aberturaDaRaca(raca, k) {
     const da = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo) && racaDe(b) === raca);
     const vid = da.filter(b => b.video);
-    const lista = vid.length ? vid : da;
-    return lista.length ? lista[k % lista.length] : null;
+    return escolhePet(vid.length ? vid : da, k);
   }
   function duplaDoPet(emb, k) {
     const com = comendoPara(emb, k);
@@ -992,6 +1095,8 @@
       if (modelos.length) mostrarGaleria();
       if (atual && !liberado(atual)) { atual = null; abrir("modelos"); }
       if (atual) escolher(atual); // reabre o modelo com os textos do cliente
+      corAuto = "sortear";
+      if (!$("tela-auto").hidden) prepararAuto();
     };
     $("cliente").onchange = () => trocar($("cliente").value);
     trocar(salvo || "geral");
