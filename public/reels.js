@@ -286,12 +286,19 @@
 
   // Gerar (10/12/2026): um clique manda UM vídeo. O botão trava enquanto manda, o aviso fica embaixo dele
   // e o mesmo vídeo não sai de novo sem querer (o 2º clique igual só avisa; mude algo ou clique outra vez).
-  let enviadoChave = "", confirmarRepetido = false;
+  let enviadoChave = "", confirmarRepetido = false, confirmarSemVoz = false;
   const avisoGerar = (t, tipo = "wait") => $("aviso-gerar").replaceChildren(t ? el("p", { class: tipo, text: t }) : "");
   async function gerar() {
     if (!atual || $("gerar").disabled) return;
     const campos = {};
     new FormData($("campos")).forEach((v, k) => { if (typeof v === "string" && v.trim()) campos[k] = v.trim(); });
+    // sem narração o vídeo sai mudo e curto: avisa antes (Rodrigo, 10/12/2026); 2º clique gera assim mesmo
+    if (!$("voz-texto").value.trim() && !confirmarSemVoz) {
+      confirmarSemVoz = true;
+      avisoGerar("Atenção: está sem narração, o vídeo vai sair sem voz e curto. Escreva a narração ou clique de novo para gerar assim.", "bad");
+      return;
+    }
+    confirmarSemVoz = false;
     const chave = JSON.stringify([atual.id, campos, musica, chaveVoz()]);
     if (chave === enviadoChave && !confirmarRepetido) {
       confirmarRepetido = true;
