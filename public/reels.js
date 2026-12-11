@@ -473,9 +473,9 @@
           campos["beneficio" + (k + 1)] = beneficioDe(g); });
         for (let k = ings.length + 1; k <= 3; k++) campos["ingrediente" + k] = "";
         const dupla = duplaDoPet(b, i); campos.fotoComendo = dupla.comendo ? dupla.comendo.arquivo : "";
-        const mols = moleculasDe(b), giro = mols.length ? i % mols.length : 0;
+        const molsIng = moleculasDosIngredientes(b, ings);
         for (let k = 1; k <= 3; k++) {
-          const mo = k <= ings.length && mols.length >= k ? mols[(giro + k - 1) % mols.length] : null;
+          const mo = molsIng[k - 1] || null;
           campos["molecula" + k] = mo ? mo.arquivo : ""; campos["nomeMolecula" + k] = mo ? nomeMol(mo) : "";
         }
         const pet = dupla.pet; if (pet) campos.fotoPet = pet.arquivo;
@@ -693,12 +693,12 @@
     const gato = /Gato/.test(String(emb.especie || "")) && !/C[ãa]es/.test(String(emb.especie || ""));
     const pet = gato ? "gato" : "cão";
     const nome = nomeFala(emb);
-    const partes = [gato ? "Você sabe o que vai no pote do seu gato?" : "Você sabe o que vai na tigela do seu cachorro?"];
-    if (ings.length) {
-      const lista = ings.map(g => g.nome.toLowerCase());
-      partes.push("A " + nome + " é feita com " + (lista.length > 1 ? lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1] : lista[0]) + ".");
-      ings.forEach(g => { const f = (BENEFICIOS[g.nome] || [])[1]; if (f) partes.push(f); });
-    } else partes.push("A " + nome + " foi pensada para a nutrição completa do seu " + pet + ".");
+    // Uma LINHA por cena (11/12/2026: a fala citava os 3 ingredientes antes de eles aparecerem). Linha 0 = abertura
+    // com o pet; depois uma linha por ingrediente (na mesma ordem da tela); depois a linha do pet comendo; por fim a
+    // embalagem com o botão. O modelo troca a cena no segundo em que a linha começa a ser falada.
+    const linhas = [(gato ? "Você sabe o que vai no pote do seu gato?" : "Você sabe o que vai na tigela do seu cachorro?")
+      + (ings.length ? " Olha o que tem na " + nome + "." : " A " + nome + " foi pensada para a nutrição completa do seu " + pet + ".")];
+    ings.slice(0, 3).forEach(g => linhas.push((BENEFICIOS[g.nome] || [])[1] || g.nome + "."));
     // todos os nutrientes da composição (sem o corte de 4 da molécula), para a fala bater com a molécula do vídeo
     const txtComp = composicaoReal(c);
     const extrasComp = [["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]].filter(([, re]) => re.test(txtComp)).map(([n]) => n);
@@ -711,16 +711,17 @@
     if (nut.some(n => /L-?carnitina/i.test(n))) falas.push("L-carnitina, que ajuda a manter o peso ideal");
     const vit = nut.filter(n => /^Vitamina/.test(n)).map(n => n.replace("Vitamina ", ""));
     if (vit.length) falas.push((vit.length > 1 ? "vitaminas " : "vitamina ") + junta(vit.slice(0, 3)) + ", que ajudam na imunidade");
-    if (falas.length) partes.push("Ela ainda tem " + falas.join("; ") + ".");
     const prot = c.proteina ? String(c.proteina).replace(/,0+$/, "") : "";
-    if (prot && parseFloat(prot.replace(",", ".")) >= 15) partes.push("São " + prot.replace(".", ",") + " por cento de proteína.");
+    const temProt = prot && parseFloat(prot.replace(",", ".")) >= 15;
+    linhas.push(falas.length ? "Ela ainda tem " + falas.join("; ") + "." + (temProt ? " São " + prot.replace(".", ",") + " por cento de proteína." : "")
+      : temProt ? "São " + prot.replace(".", ",") + " por cento de proteína." : "É um sabor que o seu " + pet + " aprova.");
     const petisco = /bifinho|petisco|biscoit|cookie|snack|osso|palito|sach[eê]|cremoso/i.test(String(emb.nome || ""));
-    partes.push(petisco ? "É o petisco que o seu " + pet + " adora, para dar como recompensa."
-                        : "É sabor que o seu " + pet + " gosta, com nutrição completa em cada refeição.");
-    partes.push(cliente.cta ? String(cliente.cta)
-      : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
-                  : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
-    return partes.join(" ").slice(0, 1200);
+    linhas.push((petisco ? "É o petisco que o seu " + pet + " adora, para dar como recompensa. "
+                         : "É sabor que o seu " + pet + " gosta, com nutrição completa em cada refeição. ")
+      + (cliente.cta ? String(cliente.cta)
+        : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
+                    : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct."));
+    return linhas.join("\n").slice(0, 1200);
   }
   // Vitrine da linha (11/12/2026): no máximo 8 embalagens. Com 20, cada uma ficava 1,3 s e a voz não acompanhava.
   const MAX_VITRINE = 8;
@@ -835,9 +836,9 @@
       const ben = form.querySelector(`[name="beneficio${k}"]`); if (ben) ben.value = g ? beneficioDe(g) : "";
     }
     // uma molécula por ingrediente (diferentes entre si), com o nome embaixo dela
-    const mols = moleculasDe(emb);
+    const molsIng = moleculasDosIngredientes(emb, ings);
     for (let k = 1; k <= 3; k++) {
-      const mo = k <= ings.length ? mols[k - 1] : null;
+      const mo = molsIng[k - 1] || null;
       porFoto("molecula" + k, mo ? { arquivo: mo.arquivo } : null);
       const nm = form.querySelector(`[name="nomeMolecula${k}"]`); if (nm) nm.value = mo ? nomeMol(mo) : "";
     }
@@ -1095,6 +1096,20 @@
   // molécula em vídeo (Muse) de um nutriente que está na ração; nunca de um que ela não tem
   const slugNut = n => String(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const nomeMol = b => String(b?.nome || "").replace(/\s*\(ilustrativa\)\s*$/, "");
+  // Molécula certa para cada ingrediente (Rodrigo, 11/12/2026: saiu "Vitamina D3" na linhaça e "Vitamina E" no
+  // cordeiro). Só aparece quando o ingrediente é fonte daquele nutriente E a ração tem esse nutriente; carne e grão
+  // ficam sem molécula.
+  const MOLECULA_DO_INGREDIENTE = { "Linhaça": "omega-3", "Óleo de salmão": "omega-3", "Óleo de peixe": "omega-3",
+    "Salmão": "omega-3", "Peixe": "omega-3", "Cenoura": "vitamina-a", "Abóbora": "vitamina-a", "Batata-doce": "vitamina-a" };
+  function moleculasDosIngredientes(emb, ings) {
+    const mols = moleculasDe(emb), usadas = new Set();
+    return ings.map(g => {
+      const alvo = MOLECULA_DO_INGREDIENTE[g.nome];
+      const mo = alvo && !usadas.has(alvo) ? mols.find(m => m.nutriente === alvo) : null;
+      if (mo) usadas.add(alvo);
+      return mo || null;
+    });
+  }
   function moleculasDe(emb) {
     const c = emb && composicao[emb.composicao];
     const txt = composicaoReal(c);
