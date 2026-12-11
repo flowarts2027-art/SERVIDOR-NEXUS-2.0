@@ -370,6 +370,7 @@
           const pet = petPara(b, k + i); if (pet) campos["pet" + (k + 1)] = pet.arquivo; });
         for (let k = fila.length + 1; k <= 20; k++) campos["imagem" + k] = "";
         resumo = fila.length + " embalagens";
+        narr = narracaoLinha(fila, paraFinal);
       } else if (m.id === "produto-destaque") {
         const b = filaProduto[i % filaProduto.length];
         campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
@@ -591,9 +592,41 @@
     const petisco = /bifinho|petisco|biscoit|cookie|snack|osso|palito|sach[eê]|cremoso/i.test(String(emb.nome || ""));
     partes.push(petisco ? "É o petisco que o seu " + pet + " adora, para dar como recompensa."
                         : "É sabor que o seu " + pet + " gosta, com nutrição completa em cada refeição.");
-    partes.push(paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
-                          : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
+    partes.push(cliente.cta ? String(cliente.cta)
+      : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
+                  : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
     return partes.join(" ").slice(0, 1200);
+  }
+  // Vitrine da linha (10/12/2026): narração da linha inteira, uma frase curta por embalagem (o que tem dentro)
+  function narracaoLinha(lista, paraFinal) {
+    const itens = (lista || []).filter(Boolean);
+    if (!itens.length) return "";
+    const linhas = [...new Set(itens.map(b => b.linha).filter(Boolean))];
+    const marca = itens[0].marca || "";
+    const partes = [linhas.length === 1 ? "Conheça a linha " + linhas[0] + (marca ? " da " + marca : "") + "." : "Conheça as rações " + (marca ? "da " + marca : "da linha") + "."];
+    const junta = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
+    itens.slice(0, 8).forEach(b => {
+      const ings = ingredientesDe(b).slice(0, 2).map(g => g.nome.toLowerCase());
+      const nome = nomeCurto(b.nome);
+      partes.push(ings.length ? nome + ", com " + junta(ings) + "." : nome + ".");
+    });
+    if (itens.length > 8) partes.push("E mais " + (itens.length - 8) + " opções na linha.");
+    const nut = new Set();
+    itens.forEach(b => { const c = composicao[b.composicao] || {}; (c.nutrientes || []).forEach(n => nut.add(n)); });
+    const vit = [...nut].filter(n => /^Vitamina/.test(n)).map(n => n.replace("Vitamina ", "")).slice(0, 3);
+    if ([...nut].some(n => /^[ÔO]mega/.test(n))) partes.push("Tem ômega, que ajuda a deixar a pele e o pelo bonitos.");
+    if (vit.length) partes.push((vit.length > 1 ? "Vitaminas " : "Vitamina ") + junta(vit) + ", que ajudam na imunidade.");
+    partes.push("Tem opção para cada fase e cada porte do seu pet.");
+    partes.push(cliente.cta ? String(cliente.cta)
+      : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
+                  : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
+    return partes.join(" ").slice(0, 1200);
+  }
+  function escreverNarracaoLinha(lista) {
+    const atualTxt = $("voz-texto").value.trim();
+    if (atualTxt && atualTxt !== vozAuto && atualTxt !== String(cliente.voz || "")) return;
+    const t = narracaoLinha(lista, cliente.publico === "final");
+    if (t) { $("voz-texto").value = t; vozAuto = t; }
   }
   // escreve a narração sozinha, sem apagar o que o Rodrigo escreveu à mão
   let vozAuto = "";
@@ -674,6 +707,7 @@
       const esp = [...new Set(usar.map(b => b.especie))];
       t2.value = ("Linha " + linhas[0] + (esp.length === 1 && esp[0] !== "Cães e Gatos" ? " " + esp[0] : "")).slice(0, 40);
     }
+    escreverNarracaoLinha(usar);
     aviso(usar.length + " embalagens na fila." + (lista.length > vagas ? " Ficaram de fora " + (lista.length - vagas) + ": use a busca para escolher uma parte da linha." : ""), "ok");
   }
 
@@ -689,8 +723,6 @@
     const caixa = el("div", { class: "banco-caixa" });
     const base0 = opcoes.filtro ? banco.filter(opcoes.filtro) : banco;
     const marcas = [...new Set(banco.map(b => b.marca))];
-    const linhas = [...new Set(base0.map(b => b.linha))];
-    const tipos = [...new Set(base0.map(b => b.tipo))];
     const selMarca = el("select", {}, ...marcas.map(m => el("option", { value: m, text: m })));
     const marcaFixa = opcoes.marca || cliente.banco;
     if (marcaFixa) {
@@ -700,10 +732,16 @@
       }
       selMarca.value = marcaFixa; selMarca.disabled = true;
     }
-    const selLinha = el("select", {}, el("option", { value: "", text: "Todas as linhas" }), ...linhas.map(m => el("option", { value: m, text: m })));
-    const selTipo = el("select", {}, el("option", { value: "", text: "Todos os tipos" }), ...tipos.map(m => el("option", { value: m, text: m })));
-    const especies = [...new Set(base0.map(b => b.especie).filter(Boolean))].filter(e => e !== "Cães e Gatos");
-    const selEsp = el("select", {}, el("option", { value: "", text: "Cães e gatos" }), ...especies.map(m => el("option", { value: m, text: m })));
+    // Linha, tipo e espécie só da marca escolhida (Rodrigo, 10/12/2026: a Adimax mostrava as linhas da Quatree)
+    const selLinha = el("select", {}), selTipo = el("select", {}), selEsp = el("select", {});
+    function opcoesDaMarca() {
+      const daMarca = base0.filter(b => b.marca === selMarca.value);
+      const uniq = f => [...new Set(daMarca.map(f).filter(Boolean))];
+      selLinha.replaceChildren(el("option", { value: "", text: "Todas as linhas" }), ...uniq(b => b.linha).map(m => el("option", { value: m, text: m })));
+      selTipo.replaceChildren(el("option", { value: "", text: "Todos os tipos" }), ...uniq(b => b.tipo).map(m => el("option", { value: m, text: m })));
+      selEsp.replaceChildren(el("option", { value: "", text: "Cães e gatos" }), ...uniq(b => b.especie).filter(e => e !== "Cães e Gatos").map(m => el("option", { value: m, text: m })));
+    }
+    opcoesDaMarca();
     const busca = el("input", { type: "text", placeholder: "Procurar (ex.: fresh meat, filhote)" });
     const grade = el("div", { class: "banco-grade" });
     const contador = el("strong", { class: "banco-contador" });
@@ -727,7 +765,8 @@
       }));
       if (!lista.length) grade.replaceChildren(el("p", { class: "hint", text: "Nada encontrado." }));
     }
-    [selMarca, selLinha, selTipo, selEsp].forEach(s => s.onchange = mostrar);
+    [selLinha, selTipo, selEsp].forEach(s => s.onchange = mostrar);
+    selMarca.onchange = () => { opcoesDaMarca(); mostrar(); };
     busca.oninput = mostrar;
     fechar.onclick = () => fundo.remove();
     fundo.onclick = ev => { if (ev.target === fundo) fundo.remove(); };
