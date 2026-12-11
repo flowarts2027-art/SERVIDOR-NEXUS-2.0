@@ -30,10 +30,9 @@ export const REELS_VOZES = Object.freeze([
   { id: "Sulafat", nome: "Feminina calorosa" },
   // Vozes da Microsoft (10/12/2026): sem limite por dia, feitas no GitHub na hora de montar o vídeo.
   // Viram a reserva automática quando o limite grátis do Gemini acaba.
-  { id: "ms:pt-BR-AntonioNeural", nome: "Masculina Microsoft (sem limite)" },
-  { id: "ms:pt-BR-MacerioMultilingualNeural", nome: "Masculina Microsoft 2 (sem limite)" },
-  { id: "ms:pt-BR-FranciscaNeural", nome: "Feminina Microsoft (sem limite)" },
-  { id: "ms:pt-BR-ThalitaMultilingualNeural", nome: "Feminina Microsoft 2 (sem limite)" }
+  // A "Antonio" saiu (10/12/2026: o Rodrigo achou robótica); ficam as Multilingual, mais naturais.
+  { id: "ms:pt-BR-MacerioMultilingualNeural", nome: "Masculina Microsoft (sem limite)" },
+  { id: "ms:pt-BR-ThalitaMultilingualNeural", nome: "Feminina Microsoft (sem limite)" }
 ]);
 export const VOZES_MS = Object.freeze(REELS_VOZES.filter(v => v.id.startsWith("ms:")).map(v => v.id.slice(3)));
 export const MAX_NARRACAO = 1200;
@@ -71,11 +70,15 @@ async function gerarVoz(request, env) {
   const voz = REELS_VOZES.find(v => v.id === body?.voz && !v.id.startsWith("ms:"))?.id || "Algieba";
   const jeito = JEITOS[body?.jeito] || JEITOS.normal;
   if (!texto) return json({ error: "texto_obrigatorio", message: "Escreva o texto da narração." }, 400);
-  const key = String(env.GEMINI_API_KEY || "").trim();
-  if (!key) return json({ error: "gemini_key_missing", message: "O Nexus está sem a chave do Gemini." }, 500);
+  const chaves = chavesGemini(env);
+  if (!chaves.length) return json({ error: "gemini_key_missing", message: "O Nexus está sem a chave do Gemini." }, 500);
   if (!env.MEDIA) return json({ error: "r2_unavailable" }, 503);
   const modelos = env.REELS_TTS_MODEL ? [String(env.REELS_TTS_MODEL)] : TTS_MODELOS;
   let ultimo = "";
+  // Várias chaves grátis (uma por conta Google): quando o limite de uma acaba (429), usa a próxima.
+  for (const key of chaves) {
+  if (ultimo && ultimo !== "429") break;
+  ultimo = "";
   for (const modelo of modelos) {
     let r;
     try {
@@ -100,9 +103,35 @@ async function gerarVoz(request, env) {
     await env.MEDIA.put(k, wav, { httpMetadata: { contentType: "audio/wav", cacheControl: "public, max-age=31536000, immutable" } });
     return json({ ok: true, url: publicBase(env) + "/media/" + k, segundos: Math.round(pcm.length / 2 / rate * 10) / 10 }, 201);
   }
+  }
   console.error("reels_editor_tts_failed", { ultimo });
   const msg = ultimo === "429" ? "O limite grátis da voz do Gemini acabou por hoje. O vídeo vai com a voz da Microsoft (sem limite)." : "Não consegui gerar a voz agora (" + ultimo + "). Tente de novo.";
   return json({ error: ultimo === "429" ? "limite_gemini" : "tts_failed", message: msg }, 502);
+}
+
+// Chaves do Gemini para a voz: GEMINI_TTS_KEYS (várias, separadas por vírgula ou linha) e depois a GEMINI_API_KEY.
+export function chavesGemini(env) {
+  const lista = String(env.GEMINI_TTS_KEYS || "").split(/[\s,;]+/).map(k => k.trim()).filter(Boolean);
+  const principal = String(env.GEMINI_API_KEY || "").trim();
+  if (principal) lista.push(principal);
+  return [...new Set(lista)].slice(0, 20);
+}
+
+// Excluir vídeo (Rodrigo, 10/12/2026): tira da lista e apaga o MP4 e a capa do editor.
+// A cópia que já foi para o painel do cliente não é tocada.
+async function excluirVideo(request, env) {
+  const body = await request.json().catch(() => ({}));
+  const id = String(body?.id || "");
+  if (!/^\d{8}-[0-9a-f]{8}$/.test(id)) return json({ error: "id_invalido", message: "Vídeo não encontrado." }, 400);
+  const jobs = await lerJobs(env);
+  const i = jobs.findIndex(j => j.id === id);
+  if (i < 0) return json({ error: "nao_encontrado", message: "Vídeo não encontrado." }, 404);
+  jobs.splice(i, 1);
+  await gravarJobs(env, jobs);
+  if (env.MEDIA) {
+    await env.MEDIA.delete(["posts/reels-editor/videos/" + id + ".mp4", "posts/reels-editor/videos/" + id + ".jpg"]).catch(() => {});
+  }
+  return json({ ok: true });
 }
 
 // Música: "" (sem), id da lista (biblioteca:animada) ou arquivo que subiu pelo editor.
@@ -323,6 +352,7 @@ export async function handleReelsEditorMaster(request, env, url) {
   if (rota === "/imagem" && request.method === "POST") return salvarImagem(request, env);
   if (rota === "/audio" && request.method === "POST") return salvarAudio(request, env);
   if (rota === "/gerar" && request.method === "POST") return gerar(request, env);
+  if (rota === "/excluir" && request.method === "POST") return excluirVideo(request, env);
   if (rota === "/videos" && request.method === "GET") return json({ ok: true, videos: jobsView(await lerJobs(env)) });
   return json({ error: "not_found" }, 404);
 }

@@ -50,7 +50,11 @@
     .video video { width: 100%; border-radius: 12px; display: block; margin: 8px 0; }
     .video a { font-weight: 700; color: var(--blue); }
     .som h3 { margin: 18px 0 8px; font-size: 1.15rem; }
-    .musicas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .musicas { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .musicas .musica { padding: 8px; }
+    details.detalhes > summary { font-weight: 800; cursor: pointer; padding: 12px; border: 2px dashed var(--line); border-radius: 12px; }
+    .excluir { font: inherit; font-weight: 700; background: transparent; color: #c0392b; border: 2px solid #c0392b; border-radius: 10px; padding: 8px 12px; cursor: pointer; margin-top: 8px; }
+    .excluir.armado { background: #c0392b; color: #fff; }
     .musica { font: inherit; font-weight: 700; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; text-align: left; }
     .musica[aria-pressed=true] { border-color: var(--blue); background: var(--blue-soft); }
     .musica small { display: block; font-weight: 400; color: var(--muted); }
