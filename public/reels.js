@@ -872,16 +872,21 @@
         const opcoes = clientes.filter(c => c.nexus);
         const sel = el("select", { class: "envio-cliente" }, ...opcoes.map(c => el("option", { value: c.nexus, text: c.nome })));
         if (v.cliente) sel.value = v.cliente;
+        // Dia e hora (Rodrigo, 11/12/2026): o Reels chega ao painel já com data. Padrão: amanhã às 19h.
+        const amanha = new Date(Date.now() - 3 * 3600000 + 86400000).toISOString().slice(0, 10);
+        const dia = el("input", { type: "date", class: "envio-dia", value: amanha });
+        const hora = el("input", { type: "time", class: "envio-hora", value: "19:00" });
         const enviar = el("button", { type: "button", class: "send", text: v.enviadoPara ? "✓ Enviado — enviar de novo" : "Enviar para o painel do cliente" });
-        const msg = el("p", { class: "hint", text: v.enviadoPara ? "Enviado para " + (opcoes.find(c => c.nexus === v.enviadoPara)?.nome || v.enviadoPara) + ". Espera a aprovação do cliente." : "Vai com a legenda pronta do nicho. O cliente aprova e escolhe o dia." });
+        const msg = el("p", { class: "hint", text: v.enviadoPara ? "Enviado para " + (opcoes.find(c => c.nexus === v.enviadoPara)?.nome || v.enviadoPara) + ". Espera a aprovação do cliente." : "Vai com a legenda pronta do nicho, no dia e hora escolhidos. O cliente só aprova." });
         enviar.onclick = async () => {
+          if (!dia.value || !hora.value) { msg.textContent = "Escolha o dia e a hora."; return; }
           enviar.disabled = true; msg.textContent = "Enviando…";
           try {
-            await api("/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: v.id, clientId: sel.value }) });
+            await api("/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: v.id, clientId: sel.value, dia: dia.value, hora: hora.value }) });
             msg.textContent = "✓ Enviado. Já está no painel do cliente, esperando a aprovação dele."; enviar.textContent = "✓ Enviado";
           } catch (e) { msg.textContent = e.message; enviar.disabled = false; }
         };
-        caixa.append(el("div", { class: "envio" }, el("label", {}, "Cliente", sel), enviar, msg));
+        caixa.append(el("div", { class: "envio" }, el("label", {}, "Cliente", sel), el("label", {}, "Dia", dia), el("label", {}, "Hora", hora), enviar, msg));
       } else if (v.status === "erro") {
         caixa.append(el("p", { class: "alert", text: v.erro || "Deu erro. Tente gerar de novo." }));
       } else {

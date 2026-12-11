@@ -317,3 +317,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Pedido de correção: o chamado guarda `imageUrl`; o Master mostra a arte pedida e a nova (`artesDosPedidos`, pedidos antigos leem `blockedRevisionMedia` do post). `app.js?v=64`, `styles.css?v=56`.
 - Testes 1132/1132; tempos conferidos com GSAP falso (Playwright). Falta: merge e 1 vídeo de cada modelo pelo painel.
 - (11/12, 08h30) Depois do #745: vídeo real do Produto em destaque (Quatree) com 25 s e as 3 vantagens entrando na hora da frase (cenas 0.3/5.6/8.4/11.7/15.7). O Rodrigo achou a voz clonada artificial e pediu: **Algieba original do Gemini como principal; acabou o limite do dia → voz Alex do Kaggle (Kokoro pm_alex)**, feita no GitHub (`voz_kokoro_cenas.py`, Python 3.11 + torch CPU + espeak-ng; se falhar, Macerio). Auditoria do editor (teste local com API falsa no Playwright): **o pet é escolhido pelo Rodrigo** (o editor não põe pet sozinho); na Vitrine, escolher uma embalagem enche a linha (até 8) com nomes e narração; logo do cliente entra sozinha (`/banco/marcas/`, Quatree e Flow Arts); vozTexto vai sempre (cenas com a voz do Gemini); cartões dizem "do tamanho da narração". Branch `claude/reels-voz-gemini-kokoro`. A voz Kokoro não rodou aqui (sem rede): conferir no 1º vídeo depois que o Gemini acabar.
+
+## 2026-12-11 (08h50) — Reels do editor chegavam "data a definir" (Claude)
+- Pedido do Rodrigo: o vídeo do Editor de Reels chegava ao painel do Quatree Dog sem data e sem hora.
+- Causa: `enviarAoCliente` (cloudflare/src/reels-editor.js) mandava `when=client` (o cliente escolhia o dia).
+- Branch `claude/reels-envio-com-data`: o editor (public/reels.js, `?v=20261211d`) tem campos Dia e Hora (padrão: amanhã 19:00); o servidor exige os dois e usa `noDuplicate` (horário ocupado dá aviso). Testes 1132/1132.
+- Os 2 Reels que já chegaram sem data: o Rodrigo marca o dia no próprio painel ("Salvar dia"). Demora no envio: ainda não medida.

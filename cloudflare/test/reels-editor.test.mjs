@@ -250,6 +250,11 @@ test("capa chega antes do vídeo sem gastar o token; enviar sem capa pede para g
   assert.match((await sem.json()).message, /Gere de novo/);
   const nao = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/enviar", { method: "POST", body: JSON.stringify({ id: "nao-existe" }) });
   assert.equal(nao.status, 400);
+  // com capa, mas sem dia e hora: não manda "data a definir" (Rodrigo, 11/12/2026)
+  env.MEDIA.get = async () => ({ arrayBuffer: async () => new ArrayBuffer(3) });
+  const semData = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/enviar", { method: "POST", body: JSON.stringify({ id }) });
+  assert.equal(semData.status, 400);
+  assert.equal((await semData.json()).error, "sem_data");
 });
 
 test("variações de texto dos clientes só usam campos que existem no modelo", () => {
