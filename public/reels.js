@@ -208,7 +208,7 @@
     mostrarPrevia();
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
     if (vagas >= 6 && m.campos.some(c => c.id === "nome1")) {
-      const b = el("button", { type: "button", class: "send", text: "Encher com a linha inteira (até " + vagas + " embalagens)" });
+      const b = el("button", { type: "button", class: "send", text: "Encher com a linha (até " + Math.min(vagas, MAX_VITRINE) + " embalagens)" });
       b.onclick = () => abrirBanco(null, lista => encherLinha(m, lista));
       $("campos").prepend(el("div", { class: "linha-inteira" }, b,
         el("p", { class: "hint", text: "Escolha a marca, a linha e o tipo no banco; as fotos e os nomes entram sozinhos, na ordem." })));
@@ -372,7 +372,7 @@
       if (tem("corDestaque")) campos.corDestaque = destaque;
       let resumo = "", narr = "";
       if (m.id === "vitrine-da-linha") {
-        const fila = embaralha(transparentes).slice(0, 12);
+        const fila = embaralha(transparentes).slice(0, MAX_VITRINE);
         fila.forEach((b, k) => { campos["imagem" + (k + 1)] = b.arquivo; campos["nome" + (k + 1)] = nomeCurto(b.nome);
           const pet = petPara(b, k + i); if (pet) campos["pet" + (k + 1)] = pet.arquivo; });
         for (let k = fila.length + 1; k <= 20; k++) campos["imagem" + k] = "";
@@ -384,7 +384,7 @@
         Object.assign(campos, qualidade(b));
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
         resumo = nomeCurto(b.nome);
-        narr = narracaoDe(b, paraFinal);
+        narr = narracaoProduto(b, paraFinal, [campos.vantagem1, campos.vantagem2, campos.vantagem3]);
       } else if (m.id === "ingredientes-da-racao") {
         // ração com ingredientes conhecidos; sem nenhum, cai para o Produto em destaque
         const comIng = filaProduto.filter(x => ingredientesDe(x).length);
@@ -604,6 +604,43 @@
                   : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
     return partes.join(" ").slice(0, 1200);
   }
+  // Vitrine da linha (11/12/2026): no máximo 8 embalagens. Com 20, cada uma ficava 1,3 s e a voz não acompanhava.
+  const MAX_VITRINE = 8;
+  // Produto em destaque (11/12/2026): uma frase para cada vantagem que aparece na tela, na mesma ordem
+  const FRASE_VANTAGEM = [
+    [/sem corantes/i, () => "Não tem corantes artificiais."],
+    [/antioxidante/i, () => "Tem antioxidantes naturais, que ajudam a proteger o organismo."],
+    [/articula/i, () => "Ajuda a cuidar das articulações."],
+    [/flora intestinal|intestin/i, () => "Ajuda a manter o intestino saudável."],
+    [/pele|pela?gem|pelo/i, () => "Ajuda a deixar a pele saudável e o pelo bonito."],
+    [/^vitaminas? (.+)/i, m => "Tem vitaminas " + m[1] + ", que ajudam na imunidade."],
+    [/[ôo]mega/i, () => "Tem ômega 3, que deixa a pele e o pelo bonitos."],
+    [/^(\d+(?:,\d+)?)% de prote/i, m => "São " + m[1] + " por cento de proteína, para músculos fortes."],
+    [/^com (.+)/i, m => "É feita com " + m[1].toLowerCase() + "."],
+    [/ingredientes selecionados/i, () => "É feita com ingredientes selecionados."],
+    [/sabor/i, () => "Tem um sabor que o pet adora."],
+    [/confian/i, () => "É de uma marca de confiança."]];
+  const fraseVantagem = v => {
+    const t = String(v || "").trim();
+    for (const [re, f] of FRASE_VANTAGEM) { const m = t.match(re); if (m) return f(m); }
+    return t ? t.replace(/[.!]*$/, ".") : "";
+  };
+  const VANTAGENS_PADRAO = ["Ingredientes selecionados", "Sabor que o pet ama", "Marca de confiança"];
+  function narracaoProduto(emb, paraFinal, vantagens) {
+    if (!emb) return "";
+    const gato = /Gato/.test(String(emb.especie || "")) && !/C[ãa]es/.test(String(emb.especie || ""));
+    const pet = gato ? "gato" : "cão";
+    const q = qualidade(emb);
+    const vs = [1, 2, 3].map(k => (vantagens && vantagens[k - 1]) || q["vantagem" + k] || VANTAGENS_PADRAO[k - 1]);
+    const petisco = /bifinho|petisco|biscoit|cookie|snack|osso|palito|sach[eê]|cremoso/i.test(String(emb.nome || ""));
+    return [
+      (gato ? "Procurando a ração certa para o seu gato? " : "Procurando a ração certa para o seu cachorro? ") + "Conheça a " + nomeFala(emb) + ".",
+      ...vs.map(fraseVantagem),
+      (petisco ? "É o petisco que o seu " + pet + " adora. " : "É sabor que o seu " + pet + " gosta, com nutrição completa. ")
+        + (cliente.cta ? String(cliente.cta) : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
+                                                         : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.")
+    ].join("\n").slice(0, 1200);
+  }
   // Vitrine da linha (10/12/2026): narração da linha inteira, uma frase curta por embalagem (o que tem dentro)
   function narracaoLinha(lista, paraFinal) {
     const itens = (lista || []).filter(Boolean);
@@ -612,22 +649,25 @@
     const marca = itens[0].marca || "";
     const partes = [linhas.length === 1 ? "Conheça a linha " + linhas[0] + (marca ? " da " + marca : "") + "." : "Conheça as rações " + (marca ? "da " + marca : "da linha") + "."];
     const junta = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
-    itens.slice(0, 8).forEach(b => {
+    // 11/12/2026: cada linha é uma cena. Linha 0 = abertura, uma linha por embalagem (na ordem do vídeo),
+    // depois os benefícios da linha (tela final) e o convite. O vídeo mostra cada embalagem quando ela é falada.
+    itens.slice(0, MAX_VITRINE).forEach(b => {
       const ings = ingredientesDe(b).slice(0, 2).map(g => g.nome.toLowerCase());
       const nome = nomeCurto(b.nome);
-      partes.push(ings.length ? nome + ", com " + junta(ings) + "." : nome + ".");
+      partes.push(ings.length ? nome + ", feita com " + junta(ings) + "." : nome + ".");
     });
-    if (itens.length > 8) partes.push("E mais " + (itens.length - 8) + " opções na linha.");
     const nut = new Set();
     itens.forEach(b => { const c = composicao[b.composicao] || {}; (c.nutrientes || []).forEach(n => nut.add(n)); });
     const vit = [...nut].filter(n => /^Vitamina/.test(n)).map(n => n.replace("Vitamina ", "")).slice(0, 3);
-    if ([...nut].some(n => /^[ÔO]mega/.test(n))) partes.push("Tem ômega, que ajuda a deixar a pele e o pelo bonitos.");
-    if (vit.length) partes.push((vit.length > 1 ? "Vitaminas " : "Vitamina ") + junta(vit) + ", que ajudam na imunidade.");
-    partes.push("Tem opção para cada fase e cada porte do seu pet.");
+    const fim = [];
+    if ([...nut].some(n => /^[ÔO]mega/.test(n))) fim.push("Tem ômega, que ajuda a deixar a pele e o pelo bonitos.");
+    if (vit.length) fim.push((vit.length > 1 ? "Vitaminas " : "Vitamina ") + junta(vit) + ", que ajudam na imunidade.");
+    fim.push("Tem opção para cada fase e cada porte do seu pet.");
+    partes.push(fim.join(" "));
     partes.push(cliente.cta ? String(cliente.cta)
       : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
                   : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
-    return partes.join(" ").slice(0, 1200);
+    return partes.join("\n").slice(0, 1200);
   }
   function escreverNarracaoLinha(lista) {
     const atualTxt = $("voz-texto").value.trim();
@@ -640,7 +680,9 @@
   function escreverNarracao(emb) {
     const atualTxt = $("voz-texto").value.trim();
     if (atualTxt && atualTxt !== vozAuto && atualTxt !== String(cliente.voz || "")) return;
-    const t = narracaoDe(emb, cliente.publico === "final");
+    const vant = [1, 2, 3].map(k => $("campos").querySelector(`[name="vantagem${k}"]`)?.value || "");
+    const t = atual?.id === "produto-destaque" ? narracaoProduto(emb, cliente.publico === "final", vant)
+                                             : narracaoDe(emb, cliente.publico === "final");
     if (!t) return;
     $("voz-texto").value = t; vozAuto = t;
   }
@@ -696,7 +738,7 @@
   function encherLinha(m, lista) {
     const form = $("campos");
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
-    const usar = lista.slice(0, vagas);
+    const usar = lista.slice(0, Math.min(vagas, MAX_VITRINE));  // 11/12/2026: cada embalagem com a sua frase
     for (let k = 1; k <= vagas; k++) {
       const b = usar[k - 1];
       const oculto = form.querySelector(`input[type=hidden][name="imagem${k}"]`);
@@ -715,7 +757,7 @@
       t2.value = ("Linha " + linhas[0] + (esp.length === 1 && esp[0] !== "Cães e Gatos" ? " " + esp[0] : "")).slice(0, 40);
     }
     escreverNarracaoLinha(usar);
-    aviso(usar.length + " embalagens na fila." + (lista.length > vagas ? " Ficaram de fora " + (lista.length - vagas) + ": use a busca para escolher uma parte da linha." : ""), "ok");
+    aviso(usar.length + " embalagens na fila." + (lista.length > usar.length ? " Ficaram de fora " + (lista.length - usar.length) + ": use a busca para escolher quais entram." : ""), "ok");
   }
 
   // Banco de imagens (fotos prontas por cliente e linha, em /banco/indice.json)

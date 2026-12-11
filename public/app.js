@@ -788,6 +788,15 @@ function formatSupportDate(value) {
   catch { return "—"; }
 }
 
+// Pedido de correção (11/12/2026): mostra a arte que o cliente pediu para corrigir e a nova, se já tiver.
+function supportTicketArt(ticket) {
+  const seguro = url => /^(https:\/\/|\/)/.test(String(url || "")) ? String(url) : "";
+  const pedida = seguro(ticket.imageUrl), nova = seguro(ticket.newImageUrl);
+  if (!pedida && !nova) return ticket.postId ? '<p class="support-art-missing">Esta postagem não tem imagem guardada.</p>' : "";
+  const fig = (url, legenda) => `<figure><a href="${escapeHtml(url)}" target="_blank" rel="noopener"><img src="${escapeHtml(url)}" alt="${escapeHtml(legenda)}" loading="lazy"></a><figcaption>${escapeHtml(legenda)}</figcaption></figure>`;
+  return `<div class="support-art">${pedida ? fig(pedida, "Arte que o cliente pediu para corrigir") : ""}${nova ? fig(nova, "Nova versão") : ""}</div>`;
+}
+
 function renderSupportNotifications(summary = null) {
   const tickets = state.supportTickets || [];
   const unread = summary?.unreadCount ?? tickets.filter(item => item.status === "new").length;
@@ -813,6 +822,7 @@ function renderSupportNotifications(summary = null) {
         ${badge(statusLabel, ticket.status !== "resolved")}
       </div>
       <p>${escapeHtml(ticket.message)}</p>
+      ${supportTicketArt(ticket)}
       <div class="support-ticket-actions">
         ${ticket.status === "new" ? `<button type="button" class="ghost" data-ticket-status="read" data-ticket-id="${ticket.id}">Marcar como lido</button>` : ""}
         ${ticket.status !== "resolved" ? `<button type="button" class="primary" data-ticket-status="resolved" data-ticket-id="${ticket.id}">Resolver chamado</button>` : ""}

@@ -6037,20 +6037,6 @@
    "tipo": "pet",
    "especie": "Cães",
    "raca": [
-    "bulldog-frances"
-   ],
-   "porte": "pequeno",
-   "nome": "Bulldog Francês abertura (vídeo)",
-   "arquivo": "/banco/pets/videos/bulldog-frances-abertura.mp4",
-   "origem": "Muse",
-   "video": true
-  },
-  {
-   "marca": "Pets",
-   "linha": "Raças",
-   "tipo": "pet",
-   "especie": "Cães",
-   "raca": [
     "cavalier"
    ],
    "porte": "pequeno",

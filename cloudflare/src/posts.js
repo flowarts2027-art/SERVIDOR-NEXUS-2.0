@@ -167,7 +167,10 @@ export async function requestPostRevision(env, client, postId, instructions) {
     JSON.stringify({
       category: "Postagens / correção",
       message: text,
-      postId: row.id
+      postId: row.id,
+      // 11/12/2026: o Master mostra a arte que o cliente pediu para corrigir (no post ela sai do imageUrl)
+      imageUrl: previousImageUrl,
+      scheduledFor: row.scheduled_for || ""
     })
   ).run();
 

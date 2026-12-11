@@ -68,3 +68,29 @@ test("Café Brisa (demo) não fica com Instagram: bloqueia conectar e remove a c
   const env2 = { DB: { prepare: () => ({ bind: () => ({ first: async () => ({ id: "demo-cafe", name: "Café Brisa", config_json: "{}" }) }) }) } };
   await assert.rejects(connectInstagramWithToken(env2, "demo-cafe", "token"), /instagram_blocked_client/);
 });
+
+test("Pedido de correção: o Master mostra a arte que o cliente pediu para corrigir (11/12/2026)", async () => {
+  const posts = fs.readFileSync(new URL("../src/posts.js", import.meta.url), "utf8");
+  assert.match(posts, /category: "Postagens \/ correção",[\s\S]{0,200}imageUrl: previousImageUrl/, "o pedido novo guarda a arte");
+  const { artesDosPedidos } = await import("../src/master.js");
+  const { DatabaseSync } = await import("node:sqlite");
+  const db = new DatabaseSync(":memory:");
+  db.exec(`CREATE TABLE post_ledger(id TEXT, client_id TEXT, status TEXT, image_object_key TEXT, payload_json TEXT);
+    INSERT INTO post_ledger VALUES('p1','c1','ready','','{"blockedRevisionMedia":"https://x/antiga.jpg","imageUrl":"https://x/nova.jpg"}');
+    INSERT INTO post_ledger VALUES('p2','c1','ready','','{"blockedRevisionMedia":"https://x/b.jpg","imageUrl":""}');`);
+  const DB = { prepare: sql => ({ bind: (...a) => ({ first: async () => db.prepare(sql).get(...a) || null }) }) };
+  const rows = [
+    { id: "t1", client_id: "c1", payload_json: '{"postId":"p1"}' },                              // pedido antigo, sem imagem
+    { id: "t2", client_id: "c1", payload_json: '{"postId":"p2","imageUrl":"https://x/b.jpg"}' },  // pedido novo
+    { id: "t3", client_id: "c1", payload_json: '{"message":"suporte comum"}' },
+    { id: "t4", client_id: "c2", payload_json: '{"postId":"p1"}' }                               // outro cliente: não vê
+  ];
+  const m = await artesDosPedidos({ DB }, rows);
+  assert.deepEqual(m.get("t1"), { imageUrl: "https://x/antiga.jpg", newImageUrl: "https://x/nova.jpg", postStatus: "ready" });
+  assert.deepEqual(m.get("t2"), { imageUrl: "https://x/b.jpg", newImageUrl: "", postStatus: "ready" });
+  assert.equal(m.get("t3"), undefined);
+  assert.equal(m.get("t4").imageUrl, "");
+  const app = read("app.js");
+  assert.match(app, /\$\{supportTicketArt\(ticket\)\}/);
+  assert.match(app, /Arte que o cliente pediu para corrigir/);
+});
