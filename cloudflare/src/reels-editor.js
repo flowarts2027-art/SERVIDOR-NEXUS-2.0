@@ -320,7 +320,7 @@ async function marcar(env, id, patch) {
 }
 
 // Manda o Reels pronto para o painel do cliente: mesmo caminho do envio do Master (espera a aprovação do
-// cliente, que escolhe o dia) e legenda pronta do nicho, com a chamada do vídeo na primeira linha.
+// cliente, já com o dia e a hora escolhidos no editor) e legenda pronta do nicho, com a chamada do vídeo na primeira linha.
 async function enviarAoCliente(request, env) {
   const body = await request.json().catch(() => ({}));
   const jobs = await lerJobs(env);
@@ -332,10 +332,16 @@ async function enviarAoCliente(request, env) {
   const video = await env.MEDIA.get("posts/reels-editor/videos/" + job.id + ".mp4");
   const capa = await env.MEDIA.get("posts/reels-editor/videos/" + job.id + ".jpg");
   if (!video || !capa) return json({ error: "sem_capa", message: "Este vídeo é de antes da capa automática. Gere de novo para enviar." }, 400);
+  // Dia e hora (Rodrigo, 11/12/2026): o Reels chegava "data a definir". Agora o Master escolhe o dia e a hora
+  // no editor e o vídeo chega com data, esperando a aprovação do cliente.
+  const dia = String(body?.dia || "").trim(), hora = String(body?.hora || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || !/^\d{2}:\d{2}$/.test(hora)) return json({ error: "sem_data", message: "Escolha o dia e a hora do Reels." }, 400);
   const form = new FormData();
   form.set("clientId", clientId);
   form.set("type", "reel");
-  form.set("when", "client");
+  form.set("date", dia);
+  form.set("time", hora);
+  form.set("noDuplicate", "1");
   form.set("approval", "cliente");
   form.set("video", new File([await video.arrayBuffer()], "reel.mp4", { type: "video/mp4" }));
   form.set("cover", new File([await capa.arrayBuffer()], "capa.jpg", { type: "image/jpeg" }));
@@ -352,7 +358,9 @@ async function enviarAoCliente(request, env) {
     await gravarJobs(env, jobs);
     return json({ ok: true, enviado: r?.id || r?.post?.id || true });
   } catch (e) {
-    const msg = { client_invalid: "Esse cliente não existe no Nexus.", client_inactive: "Esse cliente está pausado." }[e?.message] || "Não deu para enviar (" + (e?.message || "erro") + ").";
+    const msg = { client_invalid: "Esse cliente não existe no Nexus.", client_inactive: "Esse cliente está pausado.",
+      slot_taken: "Já tem um post nesse horário. Escolha outra hora.", schedule_too_soon: "Escolha um horário pelo menos 10 minutos à frente.",
+      schedule_invalid: "Escolha o dia e a hora do Reels." }[e?.message] || "Não deu para enviar (" + (e?.message || "erro") + ").";
     return json({ error: "envio_falhou", message: msg }, 400);
   }
 }
