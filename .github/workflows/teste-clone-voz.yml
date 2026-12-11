@@ -1,0 +1,35 @@
+name: Teste clonagem de voz (temporário)
+on:
+  push:
+    branches: [teste/clone-voz]
+permissions:
+  contents: read
+jobs:
+  clonar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q chatterbox-tts
+      - name: Voz de referência (Algieba do Gemini, 18 s)
+        run: |
+          curl -fsS -A "Mozilla/5.0 NexusReels/1.0" -o /tmp/gemini.wav "https://servidor-nexus.diamantehinode2015.workers.dev/media/posts/reels-editor/audio/voz-aeb62957-e0b1-4f28-911d-fda54bbf2adc.wav"
+          ffmpeg -v error -y -i /tmp/gemini.wav -t 18 -ac 1 -ar 24000 /tmp/ref.wav
+          mkdir -p saida && cp /tmp/gemini.wav saida/1-gemini-original.wav
+      - name: Clonar
+        run: python scripts/video/teste-clone/clonar.py /tmp/ref.wav scripts/video/teste-clone/texto.txt saida/2-voz-clonada.wav
+      - name: MP3 para ouvir no celular
+        run: |
+          cd saida
+          ffmpeg -v error -y -i 1-gemini-original.wav -b:a 128k 1-gemini-original.mp3
+          ffmpeg -v error -y -i 2-voz-clonada.wav -b:a 128k 2-voz-clonada.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teste-clone-voz
+          path: saida/*.mp3
