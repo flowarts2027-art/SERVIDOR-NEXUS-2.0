@@ -304,7 +304,10 @@ test("voz da Microsoft (sem limite): o texto vai ao GitHub; voz de fora da lista
   assert.deepEqual(narracaoMs("", "ms:pt-BR-MacerioMultilingualNeural"), { texto: "", voz: "" });
   assert.equal(narracaoMs("x".repeat(5000), "ms:pt-BR-ThalitaMultilingualNeural").texto.length, 1200);
   assert.ok(REELS_VOZES.some(v => v.id === "ms:pt-BR-MacerioMultilingualNeural"));
-  assert.equal(REELS_VOZES[0].id, "clone:algieba", "a voz clonada é a principal");
+  // 11/12/2026: a principal é a Algieba original do Gemini; a reserva sem limite é a Alex do Kaggle (Kokoro)
+  assert.equal(REELS_VOZES[0].id, "Algieba", "a Algieba do Gemini é a principal");
+  assert.equal(REELS_VOZES[1].id, "clone:alex", "a Alex do Kaggle vem logo depois");
+  assert.deepEqual(narracaoMs("Olá", "clone:alex"), { texto: "Olá", voz: "clone-alex" });
   assert.deepEqual(narracaoMs("Olá", "clone:algieba"), { texto: "Olá", voz: "clone-algieba" });
   const env = fakeEnv();
   let enviado = null;

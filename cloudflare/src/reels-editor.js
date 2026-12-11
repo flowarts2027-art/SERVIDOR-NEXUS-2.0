@@ -22,10 +22,10 @@ export const REELS_MUSICAS = Object.freeze([
 
 // Vozes do Gemini (mesma chave GEMINI_API_KEY da Alice). Algieba foi a aprovada pelo Rodrigo em 25/11/2026.
 export const REELS_VOZES = Object.freeze([
-  // Voz Algieba clonada (Rodrigo aprovou em 10/12/2026): é a voz principal, sem limite por dia.
-  // Feita no GitHub na hora de montar o vídeo (Chatterbox + 18 s da Algieba em scripts/video/vozes/).
-  { id: "clone:algieba", nome: "Masculina Algieba (sem limite, a que você aprovou)" },
-  { id: "Algieba", nome: "Masculina suave (a que você aprovou)" },
+  // 11/12/2026 (Rodrigo): a principal é a Algieba ORIGINAL do Gemini. Quando o limite do dia acaba,
+  // o editor passa sozinho para a Alex do Kaggle (Kokoro), feita no GitHub, sem limite.
+  { id: "Algieba", nome: "Masculina Algieba (Gemini, a principal)" },
+  { id: "clone:alex", nome: "Masculina Alex (Kaggle, sem limite: reserva do Gemini)" },
   { id: "Charon", nome: "Masculina séria" },
   { id: "Puck", nome: "Masculina animada" },
   { id: "Kore", nome: "Feminina firme" },
@@ -35,7 +35,9 @@ export const REELS_VOZES = Object.freeze([
   // Viram a reserva automática quando o limite grátis do Gemini acaba.
   // A "Antonio" saiu (10/12/2026: o Rodrigo achou robótica); ficam as Multilingual, mais naturais.
   { id: "ms:pt-BR-MacerioMultilingualNeural", nome: "Masculina Microsoft (sem limite)" },
-  { id: "ms:pt-BR-ThalitaMultilingualNeural", nome: "Feminina Microsoft (sem limite)" }
+  { id: "ms:pt-BR-ThalitaMultilingualNeural", nome: "Feminina Microsoft (sem limite)" },
+  // A Algieba clonada (Chatterbox) ficou artificial e lenta para o Rodrigo (11/12/2026): só como opção.
+  { id: "clone:algieba", nome: "Masculina Algieba clonada (lenta)" }
 ]);
 // vozes feitas no GitHub (não gastam o Gemini): Microsoft ("ms:") e clonada ("clone:")
 export const VOZES_MS = Object.freeze(REELS_VOZES.filter(v => /^(ms|clone):/.test(v.id)).map(v => v.id.startsWith("clone:") ? "clone-" + v.id.slice(6) : v.id.slice(3)));

@@ -69,12 +69,18 @@
   // modelos liberados para o cliente (Rodrigo, 10/12/2026): a Adimax começa só com "Ingredientes da ração";
   // cliente sem a lista vê todos. Para liberar mais, acrescente o id em "modelosLiberados" no reels-clientes.json.
   const liberado = m => !cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id);
+  // 11/12/2026: estes modelos crescem até o tamanho da narração; o tempo do exemplo (11 s, 13 s) confundia
+  const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "vitrine-da-linha"]);
+  function duracaoTexto(m) {
+    if (SEGUE_VOZ.has(m.id)) return "do tamanho da narração (uns 20 a 45 segundos)";
+    return (m.duracaoVariavel ? "até " : "") + Math.round(m.duracao) + " segundos";
+  }
   function mostrarGaleria() {
     $("galeria").replaceChildren(...modelos.filter(liberado).map(m => {
       const v = el("video", { src: previa(m.id), poster: "/reels-modelos/" + m.id + ".jpg", muted: "", loop: "", playsinline: "", preload: "metadata" });
       v.muted = true;
       const b = el("button", { type: "button", class: "modelo", title: m.descricao }, v,
-        el("span", {}, m.titulo, el("small", { text: (m.duracaoVariavel ? "até " : "") + Math.round(m.duracao) + " segundos" })));
+        el("span", {}, m.titulo, el("small", { text: duracaoTexto(m) })));
       const tocar = () => v.play().catch(() => {});
       const parar = () => { v.pause(); v.currentTime = 0; };
       b.onmouseenter = tocar; b.onfocus = tocar; b.onmouseleave = parar; b.onblur = parar;
@@ -183,16 +189,15 @@
           const q = qualidade(item);
           for (const [k, v] of Object.entries(q)) { const inp = $("campos").querySelector(`[name="${k}"]`); if (inp && v) inp.value = v; }
           const tit = $("campos").querySelector('[name="titulo"]'); if (tit) tit.value = nomeCurto(item.nome);
-          if (atual?.id === "ingredientes-da-racao") {
-            const d = duplaDoPet(item, sorte()); porFoto("fotoPet", d.pet); porFoto("fotoComendo", d.comendo);
-          }
+          // 11/12/2026: o pet (foto e vídeo) quem escolhe é o Rodrigo; a embalagem só preenche textos e narração
           escreverNarracao(item);  // narração dos benefícios desta ração (Rodrigo, 10/12/2026)
         }
-        const alvo = c.id === "imagem" ? "fotoPet" : (c.id.match(/^imagem(\d+)$/) ? "pet" + c.id.slice(6) : "");
-        if (alvo && item && !ehPet && !(c.id === "imagem" && atual?.id === "ingredientes-da-racao")) porFoto(alvo, petPara(item, sorte()));
-        // trocou o pet da abertura à mão: o pet comendo passa a ser da mesma raça (ou sai, se não tiver vídeo dela)
-        if (c.id === "fotoPet" && item) porFoto("fotoComendo", (banco || []).find(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && racaDe(b) === racaDe(item)) || null);
-        if (c.id === "fotoComendo" && item) { const ab = aberturaDaRaca(racaDe(item), sorte()); if (ab) porFoto("fotoPet", ab); }
+        // Vitrine (11/12/2026): escolheu uma embalagem, a linha dela entra inteira (até 8), com nomes e narração
+        if (/^imagem\d+$/.test(c.id) && item && atual?.id === "vitrine-da-linha" && /^embalagem/.test(item.tipo || "")) encherLinha(atual, linhaDe(item));
+        // escolheu o pet da abertura: o vídeo comendo, se ainda estiver vazio, sai da mesma raça (nunca dois cães diferentes)
+        const vazio = n => !$("campos").querySelector(`input[type=hidden][name="${n}"]`)?.value;
+        if (c.id === "fotoPet" && item && atual?.id === "ingredientes-da-racao" && vazio("fotoComendo"))
+          porFoto("fotoComendo", (banco || []).find(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && racaDe(b) === racaDe(item)) || null);
         mostrarPrevia();
       }, null, ehPet || c.id === "fotoComendo" ? { marca: "Pets", ...(c.id === "fotoComendo" ? { filtro: b => /comendo/.test(b.arquivo) } : { filtro: b => !/comendo/.test(b.arquivo) }) }
         : ehEmbalagem(c.id) ? { filtro: b => /^embalagem/.test(b.tipo), ordem: b => (ehOficial(b) ? 0 : 1) } : {}); };
@@ -203,6 +208,8 @@
     for (const [k, v] of Object.entries(preset)) {
       const campo = $("campos").querySelector(`input[name="${k}"]:not([type=hidden])`);
       if (campo) campo.value = v;
+      // foto fixa do cliente (ex.: logo em /banco/marcas/) entra já escolhida (11/12/2026)
+      else if (/^\/banco\//.test(String(v))) porFoto(k, { arquivo: v });
     }
     if (cliente.voz) { $("voz-texto").value = cliente.voz; vozAuto = cliente.voz; }
     mostrarPrevia();
@@ -248,7 +255,8 @@
   // troca a voz do Gemini pela da Microsoft do mesmo jeito (homem/mulher) quando o limite do dia acaba
   function trocarParaMs() {
     const fem = /Kore|Aoede|Sulafat/.test($("voz-nome").value);
-    $("voz-nome").value = fem ? "ms:pt-BR-ThalitaMultilingualNeural" : "clone:algieba";
+    // 11/12/2026: acabou o Gemini, homem vai para a Alex do Kaggle (Kokoro)
+    $("voz-nome").value = fem ? "ms:pt-BR-ThalitaMultilingualNeural" : "clone:alex";
   }
   // devolve { url } (voz pronta do Gemini) ou { texto, ms } (a voz da Microsoft é feita no GitHub)
   async function prepararVoz() {
@@ -278,7 +286,7 @@
       const u = await prepararVoz();
       if (!u.url && !u.texto) aviso("Escreva o texto da narração primeiro.", "bad");
       else if (u.url) $("voz-player").querySelector("audio")?.play();
-      else $("voz-player").replaceChildren(el("p", { class: "hint", text: "Esta voz é feita na hora de montar o vídeo (não tem prévia aqui) e não tem limite por dia. A Algieba clonada deixa o vídeo uns 4 minutos mais demorado." }));
+      else $("voz-player").replaceChildren(el("p", { class: "hint", text: "Esta voz é feita na hora de montar o vídeo (não tem prévia aqui) e não tem limite por dia." }));
     }
     catch (e) { aviso(e.message, "bad"); }
     $("voz-gerar").disabled = false;
@@ -312,7 +320,8 @@
       const v = await prepararVoz();
       avisoGerar("Mandando para montar…");
       await api("/gerar", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ modelo: atual.id, campos, musica, voz: v.url || "", vozTexto: v.texto || "", vozMs: v.ms || "", cliente: cliente.nexus || "" }) });
+        // vozTexto vai sempre (11/12/2026): com a voz do Gemini, o GitHub usa o texto para saber onde começa cada cena
+        body: JSON.stringify({ modelo: atual.id, campos, musica, voz: v.url || "", vozTexto: v.texto || (v.url ? $("voz-texto").value.trim() : ""), vozMs: v.ms || "", cliente: cliente.nexus || "" }) });
       enviadoChave = chave;
       avisoGerar("✓ Pedido enviado (1 vídeo). Fica pronto em uns 4 a 6 minutos na aba 3. Meus vídeos.", "ok");
     } catch (e) { avisoGerar(e.message, "bad"); }
@@ -445,16 +454,17 @@
       try {
         let voz = "", vozTexto = "", vozMs = "";
         if (comVoz && p.vozTexto) {
-          const vozes = ["Algieba", "Charon", "Puck", "Kore", "Aoede", "Sulafat"];
-          const ms = ["clone:algieba"];
-          if (false) {  // 10/12/2026: o gerador automático usa só a voz clonada, sem gastar o limite do Gemini
+          // 11/12/2026 (Rodrigo): primeiro a Algieba original do Gemini; acabou o limite do dia, a Alex do Kaggle
+          if (!semGemini) {
             marca.textContent = "· " + p.resumo + " · gerando a voz…";
             try {
               voz = (await apiCru("/voz", { method: "POST", headers: { "content-type": "application/json" },
-                body: JSON.stringify({ texto: p.vozTexto, voz: vozes[i % vozes.length], jeito: i % 2 ? "animado" : "normal" }) })).url;
+                body: JSON.stringify({ texto: p.vozTexto, voz: "Algieba", jeito: "normal" }) })).url;
             } catch (e) { if (e.codigo !== "limite_gemini") throw e; semGemini = true; }
           }
-          if (!voz) { vozTexto = p.vozTexto; vozMs = ms[i % ms.length]; }  // limite do Gemini: voz da Microsoft
+          // com a voz do Gemini o texto também vai: o GitHub usa para saber onde começa cada cena
+          vozTexto = p.vozTexto;
+          if (!voz) vozMs = "clone:alex";
         }
         marca.textContent = "· " + p.resumo + " · mandando…";
         await api("/gerar", { method: "POST", headers: { "content-type": "application/json" },
@@ -463,7 +473,7 @@
       } catch (e) { marca.textContent = "· " + p.resumo + " · erro: " + e.message; }
       await new Promise(r => setTimeout(r, 1200));
     }
-    aviso2(ok + " vídeos mandados para montar. Eles aparecem em \"3. Meus vídeos\" em uns 4 a 8 minutos." + (semGemini ? " O limite do Gemini acabou: os outros foram com a voz da Microsoft." : ""), ok ? "ok" : "bad");
+    aviso2(ok + " vídeos mandados para montar. Eles aparecem em \"3. Meus vídeos\" em uns 4 a 8 minutos." + (semGemini ? " O limite do Gemini acabou: os outros foram com a voz Alex do Kaggle." : ""), ok ? "ok" : "bad");
     $("auto-gerar").disabled = false;
   };
 
@@ -609,6 +619,7 @@
   // Produto em destaque (11/12/2026): uma frase para cada vantagem que aparece na tela, na mesma ordem
   const FRASE_VANTAGEM = [
     [/sem corantes/i, () => "Não tem corantes artificiais."],
+    [/t[áa]rtaro/i, () => "Ajuda a reduzir o tártaro dos dentes."],
     [/antioxidante/i, () => "Tem antioxidantes naturais, que ajudam a proteger o organismo."],
     [/articula/i, () => "Ajuda a cuidar das articulações."],
     [/flora intestinal|intestin/i, () => "Ajuda a manter o intestino saudável."],
@@ -651,10 +662,13 @@
     const junta = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
     // 11/12/2026: cada linha é uma cena. Linha 0 = abertura, uma linha por embalagem (na ordem do vídeo),
     // depois os benefícios da linha (tela final) e o convite. O vídeo mostra cada embalagem quando ela é falada.
+    let antes = "";
     itens.slice(0, MAX_VITRINE).forEach(b => {
       const ings = ingredientesDe(b).slice(0, 2).map(g => g.nome.toLowerCase());
-      const nome = nomeCurto(b.nome);
-      partes.push(ings.length ? nome + ", feita com " + junta(ings) + "." : nome + ".");
+      const nome = nomeCurto(b.nome), com = junta(ings);
+      // mesma receita da anterior: fala "também com" para não soar repetido
+      partes.push(!ings.length ? nome + "." : com === antes ? nome + ", também com " + com + "." : nome + ", feita com " + com + ".");
+      antes = ings.length ? com : antes;
     });
     const nut = new Set();
     itens.forEach(b => { const c = composicao[b.composicao] || {}; (c.nutrientes || []).forEach(n => nut.add(n)); });
@@ -735,6 +749,15 @@
     if (item && caixa) caixa.append(miniatura(item.arquivo));
   }
 
+  function linhaDe(emb) {
+    const mesma = b => b !== emb && b.marca === emb.marca && b.linha === emb.linha && /^embalagem/.test(b.tipo || "")
+      && (b.especie || "") === (emb.especie || "");
+    // uma foto por produto: a oficial (sem fundo) antes da do Muse, sem repetir o mesmo nome
+    const vistos = new Set([nomeCurto(emb.nome)]);
+    const resto = (banco || []).filter(mesma).sort((a, b) => (ehOficial(a) ? 0 : 1) - (ehOficial(b) ? 0 : 1))
+      .filter(b => { const n = nomeCurto(b.nome); if (vistos.has(n)) return false; vistos.add(n); return true; });
+    return [emb, ...resto];
+  }
   function encherLinha(m, lista) {
     const form = $("campos");
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
@@ -748,7 +771,7 @@
       if (oculto) oculto.value = b ? b.arquivo : "";
       if (nome) nome.value = b ? nomeCurto(b.nome) : "";
       if (b && caixa) caixa.append(miniatura(b.arquivo));
-      porFoto("pet" + k, b ? petPara(b, k) : null);
+      porFoto("pet" + k, null);  // 11/12/2026: pet só se o Rodrigo escolher
     }
     const linhas = [...new Set(usar.map(b => b.linha))];
     const t2 = form.querySelector('input[name="titulo2"]');

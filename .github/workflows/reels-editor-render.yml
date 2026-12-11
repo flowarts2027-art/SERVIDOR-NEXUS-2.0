@@ -37,7 +37,7 @@ jobs:
           A=https://servidor-nexus.diamantehinode2015.workers.dev/media/posts/reels-editor/audio/
           case "$MUSICA" in ""|biblioteca:animada|biblioteca:calma|biblioteca:corporativa|biblioteca:urgente|$A*) ;; *) exit 1 ;; esac
           case "$VOZ_URL" in ""|$A*) ;; *) exit 1 ;; esac
-          case "$VOZ_MS" in ""|clone-algieba|pt-BR-AntonioNeural|pt-BR-FranciscaNeural|pt-BR-ThalitaMultilingualNeural|pt-BR-MacerioMultilingualNeural) ;; *) exit 1 ;; esac
+          case "$VOZ_MS" in ""|clone-alex|clone-algieba|pt-BR-AntonioNeural|pt-BR-FranciscaNeural|pt-BR-ThalitaMultilingualNeural|pt-BR-MacerioMultilingualNeural) ;; *) exit 1 ;; esac
           test "${#VOZ_TEXTO}" -le 1500
           case "$CALLBACK_URL" in https://servidor-nexus.diamantehinode2015.workers.dev/api/internal/reels-editor/upload|https://painel.flowarts.com.br/api/internal/reels-editor/upload) ;; *) exit 1 ;; esac
           echo "::add-mask::$CALLBACK_TOKEN"
@@ -82,6 +82,18 @@ jobs:
           elif [ -n "$VOZ_TEXTO" ] && [ -n "$VOZ_MS" ]; then
             printf '%s' "$VOZ_TEXTO" > /tmp/voz.txt
             MS="$VOZ_MS"
+            if [ "$VOZ_MS" = "clone-alex" ]; then
+              # voz Alex do Kaggle (Kokoro, pm_alex): reserva quando o limite diário do Gemini acaba (Rodrigo, 11/12/2026)
+              PY311="${{ steps.py311.outputs.python-path }}"
+              sudo apt-get install -y -qq espeak-ng || true
+              if "$PY311" -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu \
+                 && "$PY311" -m pip install -q kokoro soundfile \
+                 && "$PY311" scripts/video/modelos-hyperframes/voz_kokoro_cenas.py /tmp/voz.txt /tmp/voz.wav pm_alex; then
+                mv /tmp/voz.wav /tmp/voz.bin
+              else
+                echo "a voz Alex (Kokoro) falhou: vai a voz da Microsoft"; MS=pt-BR-MacerioMultilingualNeural; rm -f /tmp/voz.wav.tempos.json
+              fi
+            fi
             if [ "$VOZ_MS" = "clone-algieba" ]; then
               # voz Algieba clonada (Rodrigo aprovou em 10/12/2026): sem limite por dia; leva uns 3 a 5 minutos
               ffmpeg -v error -y -i scripts/video/vozes/algieba-ref.mp3 -ac 1 -ar 24000 /tmp/ref.wav
