@@ -358,3 +358,7 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 ## 2026-12-11 (20h45) — Voz: o editor nunca troca sozinho (Claude)
 - Rodrigo: a voz saía robotizada e não mudava quando ele escolhia outra. Logs do GitHub: os 3 últimos vídeos usaram `clone-alex` (Kokoro) porque o limite diário do Gemini acabou e o editor trocava a voz sozinho para a Alex.
 - Branch `claude/voz-sem-troca`: acabou o limite do Gemini, o editor PARA e avisa em vermelho (o vídeo não é feito); o gerador automático ganhou a lista "Voz" (a mesma do editor) e para o lote no limite. A Alex deixou de ser reserva automática (fica só como opção). `reels.js?v=20261211i`. Testes 1134/1134; teste no navegador com o limite simulado: 0 vídeos mandados, aviso certo, botão volta.
+
+## 2026-12-11 (20h50) — Composições que faltavam (Claude)
+- O Muse trouxe as composições oficiais (sites Adimax/Quatree e catálogo Adimax 2026). As 8 dos sachês Origens JÁ estavam no `composicao.json` (o site chama sachê de "Origens Premium Especial ..."): só faltava ligar as fotos. Entraram 10 novas (2 Magnus Dental Clean, 2 Quatree Nuggets gatos, 6 Quatree Supreme Sachê). 20 fotos ligadas; nenhuma embalagem do banco fica sem composição.
+- `composicaoReal()` agora também ignora plasma/sangue e "fibra de X" (o sachê de peixe saía com "Carne bovina" por causa do plasma bovino). Conferido nas 262 composições: saíram só esses falsos.

@@ -232,7 +232,8 @@
    "arquivo": "/banco/adimax/magnus/muse/dental-clean.jpg",
    "origem": "Muse",
    "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Magnus Dental Clean Cães Adultos Pequeno Porte"
   },
   {
    "marca": "Adimax",
@@ -352,7 +353,8 @@
    "arquivo": "/banco/adimax/origens/muse/sache.jpg",
    "origem": "Muse",
    "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Gatos Adultos Castrados Sabor Frango e Carne"
   },
   {
    "marca": "Adimax",
@@ -4158,7 +4160,8 @@
    "nome": "Magnus Dental Clean Cães Adultos Pequeno Porte",
    "arquivo": "/banco/adimax/magnus/muse-produtos/magnus-dental-clean-caes-adultos-pequeno-porte.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Magnus Dental Clean Cães Adultos Pequeno Porte"
   },
   {
    "marca": "Adimax",
@@ -4169,7 +4172,8 @@
    "nome": "Magnus Dental Clean Cães Adultos",
    "arquivo": "/banco/adimax/magnus/muse-produtos/magnus-dental-clean-caes-adultos.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Magnus Dental Clean Cães Adultos"
   },
   {
    "marca": "Adimax",
@@ -4846,7 +4850,8 @@
    "nome": "Origens Sachê Cães Adultos Carne Abóbora",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-caes-adultos-carne-abobora.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Cães Adultos Carne Com Abóbora"
   },
   {
    "marca": "Adimax",
@@ -4857,7 +4862,8 @@
    "nome": "Origens Sachê Cães Adultos Cordeiro Batata-doce",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-caes-adultos-cordeiro-batata-doce.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Cães Adultos Sabor Cordeiro e Batata-Doce"
   },
   {
    "marca": "Adimax",
@@ -4868,7 +4874,8 @@
    "nome": "Origens Sachê Cães Adultos Pequeno Porte Frango Cenoura",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-caes-adultos-pequeno-porte-frango-cenoura.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Cães Adultos Pequeno Porte Sabor Frango com Cenoura"
   },
   {
    "marca": "Adimax",
@@ -4879,7 +4886,8 @@
    "nome": "Origens Sachê Cães Filhotes Carne Frango Batata-doce",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-caes-filhotes-carne-frango-batata-doce.webp",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Origens Premium Especial Cães Filhotes Sabor Carne e Frango com Batata-doce"
   },
   {
    "marca": "Adimax",
@@ -4890,7 +4898,8 @@
    "nome": "Origens Sachê Gatos Adultos Filhotes Carne Molho",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-gatos-adultos-filhotes-carne-molho.webp",
    "origem": "Muse",
-   "fase": "filhote"
+   "fase": "filhote",
+   "composicao": "Origens Premium Especial Gatos Adultos e Filhotes Sabor Carne ao Molho"
   },
   {
    "marca": "Adimax",
@@ -4901,7 +4910,8 @@
    "nome": "Origens Sachê Gatos Castrados Atum",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-gatos-castrados-atum.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Gatos Adultos Castrados Sabor Atum"
   },
   {
    "marca": "Adimax",
@@ -4912,7 +4922,8 @@
    "nome": "Origens Sachê Gatos Castrados Frango Carne",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-gatos-castrados-frango-carne.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Gatos Adultos Castrados Sabor Frango e Carne"
   },
   {
    "marca": "Adimax",
@@ -4923,7 +4934,8 @@
    "nome": "Origens Sachê Gatos Castrados Salmão",
    "arquivo": "/banco/adimax/origens/muse-produtos/origens-sache-gatos-castrados-salmao.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Gatos Adultos Castrados Sabor Salmão"
   },
   {
    "marca": "Adimax",
@@ -6556,7 +6568,8 @@
    "nome": "Quatree Nuggets Gatos Bola de Pelo",
    "arquivo": "/banco/quatree/produtos/nuggets-bola-de-pelo.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree Snacks Nuggets Gatos Bola de Pelo Carne"
   },
   {
    "marca": "Quatree",
@@ -6567,7 +6580,8 @@
    "nome": "Quatree Nuggets Gatos Pele e Pelos",
    "arquivo": "/banco/quatree/produtos/nuggets-pele-e-pelos.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree Snacks Nuggets Gatos Pele e Pelos Frango"
   },
   {
    "marca": "Quatree",
@@ -6839,7 +6853,8 @@
    "nome": "Quatree Supreme Sachê Carne Cães",
    "arquivo": "/banco/quatree/produtos/supreme-sache-carne-caes.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree Supreme Sachê Cães Adultos Carne ao Molho"
   },
   {
    "marca": "Quatree",
@@ -6850,7 +6865,8 @@
    "nome": "Quatree Supreme Sachê Carne Gatos",
    "arquivo": "/banco/quatree/produtos/supreme-sache-carne-gatos.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree Supreme Sachê Gatos Castrados Carne ao Molho"
   },
   {
    "marca": "Quatree",
@@ -6864,7 +6880,8 @@
    "fase": "adulto",
    "raca": [
     "bull-terrier"
-   ]
+   ],
+   "composicao": "Quatree Supreme Sachê Cães Adultos Cordeiro ao Molho"
   },
   {
    "marca": "Quatree",
@@ -6878,7 +6895,8 @@
    "fase": "adulto",
    "raca": [
     "shih-tzu"
-   ]
+   ],
+   "composicao": "Quatree Supreme Sachê Cães Adultos Frango ao Molho"
   },
   {
    "marca": "Quatree",
@@ -6889,7 +6907,8 @@
    "nome": "Quatree Supreme Sachê Frango Gatos",
    "arquivo": "/banco/quatree/produtos/supreme-sache-frango-gatos.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree Supreme Sachê Gatos Castrados Frango ao Molho"
   },
   {
    "marca": "Quatree",
@@ -6900,7 +6919,8 @@
    "nome": "Quatree Supreme Sachê Peixe Gatos",
    "arquivo": "/banco/quatree/produtos/supreme-sache-peixe-gatos.webp",
    "origem": "Muse",
-   "fase": "adulto"
+   "fase": "adulto",
+   "composicao": "Quatree Supreme Sachê Gatos Adultos Peixe ao Molho"
   },
   {
    "marca": "Quatree",
