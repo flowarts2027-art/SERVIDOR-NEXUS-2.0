@@ -369,3 +369,17 @@ test("excluir vídeo: tira da lista e apaga o MP4 e a capa", async (t) => {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: "../x" }) });
   assert.equal(ruim.status, 400);
 });
+
+test("voz do Gemini: chave recusada (403) passa para a próxima chave", async (t) => {
+  const env = Object.assign(fakeEnv(), { GEMINI_TTS_KEYS: "nova", GEMINI_API_KEY: "antiga" });
+  const usadas = [];
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    usadas.push(init.headers["x-goog-api-key"]);
+    if (init.headers["x-goog-api-key"] === "nova") return new Response("{}", { status: 403 });
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/L16;rate=24000", data: btoa("\u0000\u0000".repeat(240)) } }] } }] }), { status: 200 });
+  });
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/voz", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ texto: "Olá", voz: "Algieba" }) });
+  assert.equal(r.status, 201);
+  assert.deepEqual([usadas[0], usadas.at(-1)], ["nova", "antiga"]);
+});
