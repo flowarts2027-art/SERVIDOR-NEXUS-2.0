@@ -77,7 +77,8 @@ async function gerarVoz(request, env) {
   let ultimo = "";
   // Várias chaves grátis (uma por conta Google): quando o limite de uma acaba (429), usa a próxima.
   for (const key of chaves) {
-  if (ultimo && ultimo !== "429") break;
+  // chave no limite (429), recusada (401/403) ou inválida (400): tenta a próxima; outro erro: para
+  if (ultimo && !["429", "403", "401", "400"].includes(ultimo)) break;
   ultimo = "";
   for (const modelo of modelos) {
     let r;
@@ -92,7 +93,7 @@ async function gerarVoz(request, env) {
         signal: AbortSignal.timeout(60000)
       });
     } catch { ultimo = "rede"; continue; }
-    if (!r.ok) { ultimo = String(r.status); if (r.status === 404 || r.status === 400) continue; break; }
+    if (!r.ok) { ultimo = String(r.status); if (r.status === 404) continue; break; }
     const data = await r.json().catch(() => null);
     const part = data?.candidates?.[0]?.content?.parts?.find(p => p?.inlineData?.data);
     if (!part) { ultimo = "sem_audio"; continue; }
@@ -105,8 +106,10 @@ async function gerarVoz(request, env) {
   }
   }
   console.error("reels_editor_tts_failed", { ultimo });
-  const msg = ultimo === "429" ? "O limite grátis da voz do Gemini acabou por hoje. O vídeo vai com a voz da Microsoft (sem limite)." : "Não consegui gerar a voz agora (" + ultimo + "). Tente de novo.";
-  return json({ error: ultimo === "429" ? "limite_gemini" : "tts_failed", message: msg }, 502);
+  // sem nenhuma chave que funcione (limite ou recusada): o editor troca sozinho para a voz da Microsoft
+  const semGemini = ["429", "403", "401", "400"].includes(ultimo);
+  const msg = semGemini ? "A voz do Gemini não está disponível agora (" + ultimo + "). O vídeo vai com a voz da Microsoft (sem limite)." : "Não consegui gerar a voz agora (" + ultimo + "). Tente de novo.";
+  return json({ error: semGemini ? "limite_gemini" : "tts_failed", message: msg }, 502);
 }
 
 // Chaves do Gemini para a voz: GEMINI_TTS_KEYS (várias, separadas por vírgula ou linha) e depois a GEMINI_API_KEY.
