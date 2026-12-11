@@ -197,7 +197,7 @@
         // escolheu o pet da abertura: o vídeo comendo, se ainda estiver vazio, sai da mesma raça (nunca dois cães diferentes)
         const vazio = n => !$("campos").querySelector(`input[type=hidden][name="${n}"]`)?.value;
         if (c.id === "fotoPet" && item && atual?.id === "ingredientes-da-racao" && vazio("fotoComendo"))
-          porFoto("fotoComendo", (banco || []).find(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && racaDe(b) === racaDe(item)) || null);
+          porFoto("fotoComendo", (banco || []).find(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && racaDe(b) === racaDe(item) && faseDe(b) === faseDe(item)) || null);
         mostrarPrevia();
       }, null, ehPet || c.id === "fotoComendo" ? { marca: "Pets", ...(c.id === "fotoComendo" ? { filtro: b => /comendo/.test(b.arquivo) } : { filtro: b => !/comendo/.test(b.arquivo) }) }
         : ehEmbalagem(c.id) ? { filtro: b => /^embalagem/.test(b.tipo), ordem: b => (ehOficial(b) ? 0 : 1) } : {}); };
@@ -577,6 +577,9 @@
   };
 
   // pet da raça da embalagem: mesma raça > mesma fase > mesma espécie (fotos tipo "pet" do banco)
+  // Idade do pet = idade da ração (Rodrigo, 11/12/2026): filhote com filhote, idoso com idoso, adulto com adulto.
+  // Pet antigo do banco, sem "fase", é adulto. Os vídeos (abertura e comendo) por enquanto são só de adultos.
+  const faseDe = b => (b?.fase === "filhote" || b?.fase === "senior") ? b.fase : "adulto";
   let petsEvitar = null;  // pets usados nos últimos vídeos (só durante o sorteio do gerador automático)
   function escolhePet(cand, k) {
     if (!cand.length) return null;
@@ -588,7 +591,7 @@
   }
   function petPara(emb, k) {
     // vídeo "comendo" não vai de fundo: o cão mexe a cabeça e a embalagem acabaria tampando a cara (10/12/2026)
-    const pets = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo));
+    const pets = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo) && faseDe(b) === faseDe(emb));
     if (!pets.length || !emb) return null;
     const especie = String(emb.especie || "");
     const mesmaEspecie = p => !especie || !p.especie || especie.includes(p.especie);
@@ -620,7 +623,7 @@
   const sorte = () => Math.floor(Math.random() * 1000);
   // pet comendo na vasilha (vídeo do Muse): mesma espécie e porte da ração; varia a cada vídeo
   function comendoPara(emb, k) {
-    const todos = (banco || []).filter(b => b.tipo === "pet" && /comendo/.test(b.arquivo));
+    const todos = (banco || []).filter(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && faseDe(b) === faseDe(emb));
     if (!todos.length || !emb) return null;
     const especie = String(emb.especie || "");
     let cand = todos.filter(p => !especie || !p.especie || especie.includes(p.especie));
@@ -628,7 +631,7 @@
     const daRaca = cand.filter(p => (p.raca || []).some(r => racas.includes(r)));
     if (daRaca.length) cand = daRaca;
     // tem foto dessa raça, mas não comendo: o vídeo sai sem a cena de comer (nunca outra raça no lugar)
-    else if (racas.length && (banco || []).some(b => b.tipo === "pet" && (b.raca || []).some(r => racas.includes(r)))) return null;
+    else if (racas.length && (banco || []).some(b => b.tipo === "pet" && faseDe(b) === faseDe(emb) && (b.raca || []).some(r => racas.includes(r)))) return null;
     else {
       const nome = String(emb.nome || "").toLowerCase();
       const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio|grande|gigante/.test(nome) ? "grande" : "";
@@ -642,15 +645,15 @@
   // Escolhe primeiro o vídeo "comendo" (são poucas raças) e a abertura usa a MESMA raça; sem vídeo comendo
   // dessa raça, o vídeo sai sem a cena de comer (nunca com dois cães diferentes).
   const racaDe = p => (p?.raca || [])[0] || "";
-  function aberturaDaRaca(raca, k) {
-    const da = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo) && racaDe(b) === raca);
+  function aberturaDaRaca(raca, k, fase = "adulto") {
+    const da = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo) && racaDe(b) === raca && faseDe(b) === fase);
     const vid = da.filter(b => b.video);
     return escolhePet(vid.length ? vid : da, k);
   }
   function duplaDoPet(emb, k) {
     const com = comendoPara(emb, k);
     if (com) {
-      const ab = aberturaDaRaca(racaDe(com), k);
+      const ab = aberturaDaRaca(racaDe(com), k, faseDe(emb));
       if (ab) return { pet: ab, comendo: com };
     }
     return { pet: petPara(emb, k), comendo: null };
