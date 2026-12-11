@@ -14,11 +14,12 @@
    "marca": "Adimax",
    "linha": "Fórmula Natural",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Dog biscuits",
+   "nome": "Fórmula Natural Dog Biscuits Batata Doce, Banana e Linhaça Cães Adultos",
    "arquivo": "/banco/adimax/formula-natural/muse/dog-biscuits.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Fórmula Natural Dog Biscuits Batata Doce, Banana e Linhaça Cães Adultos"
   },
   {
    "marca": "Adimax",
@@ -33,21 +34,23 @@
    "marca": "Adimax",
    "linha": "Fórmula Natural",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Fresh meat cookies",
+   "nome": "Fórmula Natural Super Premium Fresh Meat Cookies Gatos Adultos Frango",
    "arquivo": "/banco/adimax/formula-natural/muse/fresh-meat-cookies.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Gatos",
+   "fase": "adulto",
+   "composicao": "Fórmula Natural Super Premium Fresh Meat Cookies Gatos Adultos Frango"
   },
   {
    "marca": "Adimax",
    "linha": "Fórmula Natural",
-   "tipo": "embalagem (fundo branco)",
+   "tipo": "fora de uso (rótulo inventado)",
    "nome": "Fresh meat",
    "arquivo": "/banco/adimax/formula-natural/muse/fresh-meat.jpg",
    "origem": "Muse",
    "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "fase": "adulto",
+   "nota": "Rótulo inventado pela IA; não existe esse produto (11/12/2026)"
   },
   {
    "marca": "Adimax",
@@ -62,31 +65,34 @@
    "marca": "Adimax",
    "linha": "Fórmula Natural",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Gourmet",
+   "nome": "Fórmula Natural Super Premium Gourmet Cães Adultos Sabor Carne, Abóbora e Chia",
    "arquivo": "/banco/adimax/formula-natural/muse/gourmet.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Fórmula Natural Super Premium Gourmet Cães Adultos Sabor Carne, Abóbora e Chia"
   },
   {
    "marca": "Adimax",
    "linha": "Fórmula Natural",
-   "tipo": "embalagem (fundo branco)",
+   "tipo": "fora de uso (rótulo inventado)",
    "nome": "Life",
    "arquivo": "/banco/adimax/formula-natural/muse/life.jpg",
    "origem": "Muse",
    "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "fase": "adulto",
+   "nota": "Rótulo inventado pela IA; não existe esse produto (11/12/2026)"
   },
   {
    "marca": "Adimax",
    "linha": "Fórmula Natural",
-   "tipo": "embalagem (fundo branco)",
+   "tipo": "fora de uso (rótulo inventado)",
    "nome": "Organic",
    "arquivo": "/banco/adimax/formula-natural/muse/organic.jpg",
    "origem": "Muse",
    "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "fase": "adulto",
+   "nota": "Rótulo inventado pela IA; não existe esse produto (11/12/2026)"
   },
   {
    "marca": "Adimax",
@@ -100,32 +106,35 @@
   {
    "marca": "Adimax",
    "linha": "Fórmula Natural",
-   "tipo": "embalagem (fundo branco)",
+   "tipo": "fora de uso (rótulo inventado)",
    "nome": "Pro",
    "arquivo": "/banco/adimax/formula-natural/muse/pro.jpg",
    "origem": "Muse",
    "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "fase": "adulto",
+   "nota": "Rótulo inventado pela IA; não existe esse produto (11/12/2026)"
   },
   {
    "marca": "Adimax",
    "linha": "Fórmula Natural",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Receitas caseiras",
+   "nome": "Fórmula Natural Receitas Caseiras Cães Adultos Picadinho de Carne com Abóbora e Mandioquinha",
    "arquivo": "/banco/adimax/formula-natural/muse/receitas-caseiras.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Fórmula Natural Receitas Caseiras Cães Adultos Picadinho de Carne com Abóbora e Mandioquinha"
   },
   {
    "marca": "Adimax",
    "linha": "Fórmula Natural",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Snacks",
+   "nome": "Fórmula Natural Snacks Pele e Pelagem Cães Adultos Portes Médio e Grande",
    "arquivo": "/banco/adimax/formula-natural/muse/snacks.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Fórmula Natural Snacks Pele e Pelagem Cães Adultos Portes Médio e Grande"
   },
   {
    "marca": "Adimax",
@@ -142,11 +151,12 @@
    "marca": "Adimax",
    "linha": "Fórmula Natural",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Vet care gastrointestinal cozinha",
+   "nome": "Fórmula Natural Vet Care Gastrointestinal Cães",
    "arquivo": "/banco/adimax/formula-natural/muse/vet-care-gastrointestinal-cozinha.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Fórmula Natural Vet Care Gastrointestinal Cães"
   },
   {
    "marca": "Adimax",
@@ -163,11 +173,12 @@
    "marca": "Adimax",
    "linha": "Fórmula Natural",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Vet care obesidade",
+   "nome": "Fórmula Natural Vet Care Obesidade Cães Portes Mini e Pequeno",
    "arquivo": "/banco/adimax/formula-natural/muse/vet-care-obesidade.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Fórmula Natural Vet Care Obesidade Cães Portes Mini e Pequeno"
   },
   {
    "marca": "Adimax",
@@ -227,31 +238,34 @@
    "marca": "Adimax",
    "linha": "Magnus",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Premium",
+   "nome": "Magnus Premium Cães Adultos Chips",
    "arquivo": "/banco/adimax/magnus/muse/premium.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Magnus Premium Cães Adultos Chips"
   },
   {
    "marca": "Adimax",
    "linha": "Origens",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Biscoito",
+   "nome": "Origens Premium Especial Biscoito Cães Adultos Sabor Frutas Vermelhas, Linhaça e Cereais",
    "arquivo": "/banco/adimax/origens/muse/biscoito.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Biscoito Cães Adultos Sabor Frutas Vermelhas, Linhaça e Cereais"
   },
   {
    "marca": "Adimax",
    "linha": "Origens",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Class",
+   "nome": "Origens Premium Especial Class Cães Adultos Sabor Carne e Frango",
    "arquivo": "/banco/adimax/origens/muse/class.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Class Cães Adultos Sabor Carne e Frango"
   },
   {
    "marca": "Adimax",
@@ -279,21 +293,23 @@
    "marca": "Adimax",
    "linha": "Origens",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Energy",
+   "nome": "Origens Premium Especial Energy Power Cães Filhotes Sabor Frango e Batata-Doce",
    "arquivo": "/banco/adimax/origens/muse/energy.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "filhote",
+   "composicao": "Origens Premium Especial Energy Power Cães Filhotes Sabor Frango e Batata-Doce"
   },
   {
    "marca": "Adimax",
    "linha": "Origens",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Natural",
+   "nome": "Origens Premium Especial Natural Cão Sênior Portes Médio e Grande Sabor Frango e Arroz",
    "arquivo": "/banco/adimax/origens/muse/natural.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "senior",
+   "composicao": "Origens Premium Especial Natural Cão Sênior Portes Médio e Grande Sabor Frango e Arroz"
   },
   {
    "marca": "Adimax",
@@ -321,11 +337,12 @@
    "marca": "Adimax",
    "linha": "Origens",
    "tipo": "embalagem (fundo branco)",
-   "nome": "Racas especificas",
+   "nome": "Origens Premium Especial Raças Específicas Cães Adultos Shih Tzu e Lhasa Apso",
    "arquivo": "/banco/adimax/origens/muse/racas-especificas.jpg",
    "origem": "Muse",
-   "especie": "Cães e Gatos",
-   "fase": "adulto"
+   "especie": "Cães",
+   "fase": "adulto",
+   "composicao": "Origens Premium Especial Raças Específicas Cães Adultos Shih Tzu e Lhasa Apso"
   },
   {
    "marca": "Adimax",
