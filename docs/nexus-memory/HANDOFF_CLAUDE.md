@@ -343,5 +343,5 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 
 ## 2026-12-11 (18h) — Embalagens sem fundo do Muse no banco (Claude)
 - O Muse tirou o fundo das embalagens (fundo branco) num servidor do Google e mandou 243 PNG 1152x2048. Conferido: 226 limpas trocadas no banco como `.webp` (tipo "embalagem (sem fundo)", mesmo nome/pasta, a .jpg saiu); o `tirar_fundo.py` do workflow só corta a sobra delas (o rembg fica só para as .jpg).
-- 15 com parte da embalagem transparente (Pallitus carne/cordeiro, Supreme Sênior RP, Origens Natural ovelha, Fresh Meat gato sênior etc.) continuam .jpg; pedido de refazer mandado ao Muse. 2 novas sem par no banco (select-castrados-frango, select-adultos-salmao) não entraram.
+- 15 com parte da embalagem transparente (Pallitus carne/cordeiro, Supreme Sênior RP, Origens Natural ovelha, Fresh Meat gato sênior etc.) foram refeitas pelo Muse (fill holes) às 18h40, conferidas (0% de furo) e trocadas também. 2 novas sem par no banco (select-castrados-frango, select-adultos-salmao) não entraram.
 - Teste no navegador: Quatree 20 vídeos, 0 arquivo faltando. Testes 1134/1134.
