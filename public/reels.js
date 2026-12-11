@@ -668,6 +668,8 @@
     "Cordeiro": ["Proteína nobre e saborosa", "O cordeiro é uma proteína nobre e muito saborosa."],
     "Ovelha": ["Proteína nobre e saborosa", "A carne de ovelha é uma proteína nobre e saborosa."],
     "Carne de cordeiro": ["Proteína nobre e saborosa", "A carne de cordeiro é uma proteína nobre e saborosa."],
+    "Óleo de salmão": ["Ômega 3 para pele e pelo", "O óleo de salmão traz ômega 3, que ajuda a deixar a pele e o pelo bonitos."],
+    "Óleo de peixe": ["Ômega 3 para pele e pelo", "O óleo de peixe traz ômega 3, que ajuda a deixar a pele e o pelo bonitos."],
     "Salmão": ["Ômega 3 para pele e pelo", "O salmão traz ômega 3, que ajuda a deixar a pele e o pelo bonitos."],
     "Peixe": ["Proteína leve e saborosa", "O peixe é uma proteína leve e saborosa."],
     "Arroz": ["Energia de fácil digestão", "O arroz dá energia e é fácil de digerir."],
@@ -698,7 +700,7 @@
       ings.forEach(g => { const f = (BENEFICIOS[g.nome] || [])[1]; if (f) partes.push(f); });
     } else partes.push("A " + nome + " foi pensada para a nutrição completa do seu " + pet + ".");
     // todos os nutrientes da composição (sem o corte de 4 da molécula), para a fala bater com a molécula do vídeo
-    const txtComp = String(c.composicao || "").toLowerCase();
+    const txtComp = composicaoReal(c);
     const extrasComp = [["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]].filter(([, re]) => re.test(txtComp)).map(([n]) => n);
     const nut = [...new Set([...(c.nutrientes || []), ...extrasComp])];
     const junta = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : (l[0] || "");
@@ -1042,7 +1044,22 @@
   }
 
   // Ingredientes de verdade: só entra o que está escrito na composição oficial, na ordem dela (o principal primeiro)
+  // Composição de verdade (Rodrigo, 11/12/2026: o Bifinho de frango saiu com "Frango" e "Carne bovina", mas ele só
+  // tem AROMA de frango, e o bovino estava nos "eventuais substitutivos"). Corta os substitutos, tira aroma e sabor e,
+  // para as carnes, tira óleo/gordura animal (gordura não é carne). Troca por espaços para manter a ordem do rótulo.
+  const ANIMAL_RE = "(?:aves|frango|su[ií]nos?|bovinos?|peixes?|salm[aã]o|ovinos?|cordeiro|ovelha)";
+  const apaga = (t, re) => t.replace(re, m => " ".repeat(m.length));
+  function composicaoReal(c) {
+    let t = String(c?.composicao || "").toLowerCase();
+    t = t.split(/eventuais substitu/)[0];
+    t = apaga(t, /\b(?:aromatizantes?|aromas?|sabor)\b[^,;.]*/g);
+    return t;
+  }
+  const semGorduraAnimal = t => apaga(t, new RegExp("(?<![a-zà-ú])(?:[oó]leos?|gorduras?|sebo|extratos?|caldos?)\\s+(?:refinad[oa]s?\\s+)?de\\s+" + ANIMAL_RE, "g"));
   const INGREDIENTES = [
+    // óleo de salmão/peixe é ingrediente de verdade e traz ômega 3: entra com o nome certo, nunca como "Salmão"
+    ["salmao", /[oó]leos?\s+(?:refinad[oa]s?\s+)?de\s+salm[aã]o/, "Óleo de salmão", "oleo"],
+    ["peixe", /[oó]leos?\s+(?:refinad[oa]s?\s+)?de\s+peixes?/, "Óleo de peixe", "oleo"],
     ["frango", /\bfrango\b/, "Frango"], ["frango", /\baves\b/, "Aves"], ["carne-bovina", /bovin/, "Carne bovina"],
     ["cordeiro", /cordeiro/, "Cordeiro"], ["cordeiro", /ovelha/, "Ovelha"], ["cordeiro", /\bovin/, "Carne de cordeiro"]  /* "carne ovina" no rótulo: o cliente entende melhor "cordeiro" (Rodrigo, 10/12/2026) */,
     ["salmao", /salm[aã]o/, "Salmão"], ["peixe", /\bpeixe/, "Peixe"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
@@ -1051,12 +1068,14 @@
     ["linhaca", /linha[cç]a/, "Linhaça"], ["quinoa", /quinoa/, "Quinoa"]];
   function ingredientesDe(emb) {
     const c = emb && composicao[emb.composicao];
-    const txt = String(c?.composicao || "").toLowerCase();
-    if (!txt) return [];
+    const real = composicaoReal(c);
+    if (!real.trim()) return [];
+    const carnes = semGorduraAnimal(real);
     const vistos = new Set(), achados = [];
-    for (const [id, re, nome] of INGREDIENTES) {
-      const m = txt.match(re);
+    for (const [id, re, nome, tipo] of INGREDIENTES) {
+      const m = (tipo === "oleo" ? real : carnes).match(re);
       if (!m || vistos.has(id)) continue;
+      if (tipo === "oleo" && INGREDIENTES.some(([i2, r2, , t2]) => i2 === id && !t2 && r2.test(carnes))) continue;
       // vídeo do próprio cliente primeiro (ex.: ingredientes da Quatree), senão o geral
       const opcoes = (banco || []).filter(b => b.tipo === "ingrediente" && b.ingrediente === id);
       const video = opcoes.find(b => b.dona && b.dona === emb.marca) || opcoes.find(b => !b.dona);
@@ -1067,7 +1086,7 @@
   }
   function nutrientesDe(emb) {
     const c = emb && composicao[emb.composicao];
-    const txt = String(c?.composicao || "").toLowerCase();
+    const txt = composicaoReal(c);
     const extras = [["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]]
       .filter(([, re]) => re.test(txt)).map(([n]) => n);
     const n = [...(c?.nutrientes || []), ...extras];
@@ -1078,7 +1097,7 @@
   const nomeMol = b => String(b?.nome || "").replace(/\s*\(ilustrativa\)\s*$/, "");
   function moleculasDe(emb) {
     const c = emb && composicao[emb.composicao];
-    const txt = String(c?.composicao || "").toLowerCase();
+    const txt = composicaoReal(c);
     const todos = [...(c?.nutrientes || []), ...[["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]]
       .filter(([, re]) => re.test(txt)).map(([n]) => n)];
     const slugs = todos.map(slugNut);
