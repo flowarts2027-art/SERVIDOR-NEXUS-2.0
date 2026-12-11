@@ -94,7 +94,18 @@
     $("editar-dur").textContent = (m.duracaoVariavel ? "até " : "") + String(Math.round(m.duracao));
     $("previa").src = previa(m.id);
     const campoPet = c => /^pet\d+$/.test(c.id);
-    $("campos").replaceChildren(...m.campos.filter(c => !campoPet(c)).map(c => montarCampo(c)));
+    // Página curta (Rodrigo, 10/12/2026): em cima só o essencial (embalagem, nome, pet). O que o editor
+    // preenche sozinho fica fechado em "Ver detalhes"; continua indo junto no vídeo.
+    const AVANCADO = /^(etiqueta|selo|pergunta|tituloIngredientes|ingrediente\d|nomeIngrediente\d|beneficio\d|molecula\d|nomeMolecula\d|nutriente\d|fotoComendo|fraseComendo|vantagem\d|botao|rodape|logo|brandLogo|corFundo|corDestaque|nome\d+|final\d|imagem([5-9]|1\d|20))$/;
+    const essenciais = m.campos.filter(c => !campoPet(c) && !AVANCADO.test(c.id));
+    const avancados = m.campos.filter(c => !campoPet(c) && AVANCADO.test(c.id));
+    $("campos").replaceChildren(...essenciais.map(c => montarCampo(c)));
+    if (avancados.length) {
+      const det = el("details", { class: "pets-bloco detalhes" },
+        el("summary", { text: "Ver detalhes (o editor preenche sozinho: ingredientes, benefícios, vantagens, botão e cores)" }));
+      avancados.forEach(c => det.append(montarCampo(c)));
+      $("campos").append(det);
+    }
     const pets = m.campos.filter(campoPet);
     if (pets.length) {
       const det = el("details", { class: "pets-bloco" }, el("summary", { text: "Fotos dos pets de cada embalagem (o editor escolhe pela raça)" }));
@@ -237,7 +248,7 @@
   // troca a voz do Gemini pela da Microsoft do mesmo jeito (homem/mulher) quando o limite do dia acaba
   function trocarParaMs() {
     const fem = /Kore|Aoede|Sulafat/.test($("voz-nome").value);
-    $("voz-nome").value = fem ? "ms:pt-BR-FranciscaNeural" : "ms:pt-BR-AntonioNeural";
+    $("voz-nome").value = fem ? "ms:pt-BR-ThalitaMultilingualNeural" : "ms:pt-BR-MacerioMultilingualNeural";
   }
   // devolve { url } (voz pronta do Gemini) ou { texto, ms } (a voz da Microsoft é feita no GitHub)
   async function prepararVoz() {
@@ -427,7 +438,7 @@
         let voz = "", vozTexto = "", vozMs = "";
         if (comVoz && p.vozTexto) {
           const vozes = ["Algieba", "Charon", "Puck", "Kore", "Aoede", "Sulafat"];
-          const ms = ["ms:pt-BR-AntonioNeural", "ms:pt-BR-AntonioNeural", "ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-FranciscaNeural", "ms:pt-BR-ThalitaMultilingualNeural", "ms:pt-BR-FranciscaNeural"];
+          const ms = ["ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-ThalitaMultilingualNeural", "ms:pt-BR-ThalitaMultilingualNeural", "ms:pt-BR-ThalitaMultilingualNeural"];
           if (!semGemini) {
             marca.textContent = "· " + p.resumo + " · gerando a voz…";
             try {
@@ -532,7 +543,7 @@
     "Carne bovina": ["Proteína e energia para o dia", "A carne bovina traz proteína e energia para o dia a dia."],
     "Cordeiro": ["Proteína nobre e saborosa", "O cordeiro é uma proteína nobre e muito saborosa."],
     "Ovelha": ["Proteína nobre e saborosa", "A carne de ovelha é uma proteína nobre e saborosa."],
-    "Carne ovina": ["Proteína nobre e saborosa", "A carne ovina é uma proteína nobre e saborosa."],
+    "Carne de cordeiro": ["Proteína nobre e saborosa", "A carne de cordeiro é uma proteína nobre e saborosa."],
     "Salmão": ["Ômega 3 para pele e pelo", "O salmão traz ômega 3, que ajuda a deixar a pele e o pelo bonitos."],
     "Peixe": ["Proteína leve e saborosa", "O peixe é uma proteína leve e saborosa."],
     "Arroz": ["Energia de fácil digestão", "O arroz dá energia e é fácil de digerir."],
@@ -765,6 +776,22 @@
       } else {
         caixa.append(el("p", { class: "hint", text: "Montando no GitHub…" }));
       }
+      // Excluir (Rodrigo, 10/12/2026): 1º clique pede confirmação no próprio botão; o 2º apaga.
+      // O que já foi enviado ao painel do cliente continua lá (é uma cópia).
+      const excluir = el("button", { type: "button", class: "excluir", text: "Excluir vídeo" });
+      let armado = null;
+      excluir.onclick = async () => {
+        if (!armado) {
+          excluir.textContent = "Clique de novo para excluir"; excluir.classList.add("armado");
+          armado = setTimeout(() => { armado = null; excluir.textContent = "Excluir vídeo"; excluir.classList.remove("armado"); }, 4000);
+          return;
+        }
+        clearTimeout(armado); excluir.disabled = true; excluir.textContent = "Excluindo…";
+        try { await api("/excluir", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: v.id }) }); caixa.remove(); }
+        catch (e) { excluir.disabled = false; excluir.textContent = "Excluir vídeo"; caixa.append(el("p", { class: "alert", text: e.message })); }
+        armado = null;
+      };
+      caixa.append(excluir);
       return caixa;
     }));
     if (videos.some(v => v.status === "gerando") && !$("tela-videos").hidden) espera = setTimeout(carregarVideos, 20000);
@@ -795,7 +822,7 @@
   // Ingredientes de verdade: só entra o que está escrito na composição oficial, na ordem dela (o principal primeiro)
   const INGREDIENTES = [
     ["frango", /\bfrango\b/, "Frango"], ["frango", /\baves\b/, "Aves"], ["carne-bovina", /bovin/, "Carne bovina"],
-    ["cordeiro", /cordeiro/, "Cordeiro"], ["cordeiro", /ovelha/, "Ovelha"], ["cordeiro", /\bovin/, "Carne ovina"],
+    ["cordeiro", /cordeiro/, "Cordeiro"], ["cordeiro", /ovelha/, "Ovelha"], ["cordeiro", /\bovin/, "Carne de cordeiro"]  /* "carne ovina" no rótulo: o cliente entende melhor "cordeiro" (Rodrigo, 10/12/2026) */,
     ["salmao", /salm[aã]o/, "Salmão"], ["peixe", /\bpeixe/, "Peixe"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
     ["abobora", /ab[oó]bora/, "Abóbora"], ["aveia", /aveia/, "Aveia"], ["banana", /banana/, "Banana"],
     ["cenoura", /cenoura/, "Cenoura"], ["ervilha", /ervilha/, "Ervilha"], ["maca", /\bma[cç][aã]\b/, "Maçã"],

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView, musicaValida, REELS_VOZES, narracaoMs } from "../src/reels-editor.js";
+import { handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView, musicaValida, REELS_VOZES, narracaoMs, chavesGemini } from "../src/reels-editor.js";
 import { REELS_MODELOS } from "../src/reels-catalog.js";
 
 const BASE = "https://nexus.test";
@@ -297,24 +297,24 @@ test("moléculas em vídeo: banco com nutriente marcado e vídeo aceito pelo ser
 });
 
 test("voz da Microsoft (sem limite): o texto vai ao GitHub; voz de fora da lista e voz junto com a do Gemini não vão", async (t) => {
-  assert.deepEqual(narracaoMs("  Olá\n mundo  ", "ms:pt-BR-AntonioNeural"), { texto: "Olá mundo", voz: "pt-BR-AntonioNeural" });
+  assert.deepEqual(narracaoMs("  Olá\n mundo  ", "ms:pt-BR-MacerioMultilingualNeural"), { texto: "Olá mundo", voz: "pt-BR-MacerioMultilingualNeural" });
   assert.deepEqual(narracaoMs("Olá", "ms:en-US-GuyNeural"), { texto: "", voz: "" });
-  assert.deepEqual(narracaoMs("", "ms:pt-BR-AntonioNeural"), { texto: "", voz: "" });
-  assert.equal(narracaoMs("x".repeat(5000), "ms:pt-BR-FranciscaNeural").texto.length, 1200);
-  assert.ok(REELS_VOZES.some(v => v.id === "ms:pt-BR-AntonioNeural"));
+  assert.deepEqual(narracaoMs("", "ms:pt-BR-MacerioMultilingualNeural"), { texto: "", voz: "" });
+  assert.equal(narracaoMs("x".repeat(5000), "ms:pt-BR-ThalitaMultilingualNeural").texto.length, 1200);
+  assert.ok(REELS_VOZES.some(v => v.id === "ms:pt-BR-MacerioMultilingualNeural"));
   const env = fakeEnv();
   let enviado = null;
   t.mock.method(globalThis, "fetch", async (url, init) => { enviado = JSON.parse(init.body); return new Response(null, { status: 204 }); });
   const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ modelo: "ingredientes-da-racao", campos: {}, vozTexto: "Narração longa dos benefícios.", vozMs: "ms:pt-BR-AntonioNeural" }) });
+    body: JSON.stringify({ modelo: "ingredientes-da-racao", campos: {}, vozTexto: "Narração longa dos benefícios.", vozMs: "ms:pt-BR-MacerioMultilingualNeural" }) });
   assert.equal(r.status, 202);
   assert.equal(enviado.client_payload.voz_texto, "Narração longa dos benefícios.");
-  assert.equal(enviado.client_payload.voz_ms, "pt-BR-AntonioNeural");
+  assert.equal(enviado.client_payload.voz_ms, "pt-BR-MacerioMultilingualNeural");
   assert.ok(Object.keys(enviado.client_payload).length <= 10, "o GitHub aceita no máximo 10 campos");
   const r2 = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ modelo: "ingredientes-da-racao", campos: {}, voz: BASE + "/media/posts/reels-editor/audio/voz-1.wav", vozTexto: "outra", vozMs: "ms:pt-BR-AntonioNeural" }) });
+    body: JSON.stringify({ modelo: "ingredientes-da-racao", campos: {}, voz: BASE + "/media/posts/reels-editor/audio/voz-1.wav", vozTexto: "outra", vozMs: "ms:pt-BR-MacerioMultilingualNeural" }) });
   assert.equal(r2.status, 202);
   assert.equal(enviado.client_payload.voz_texto, "", "com a voz do Gemini pronta, a da Microsoft não vai");
 });
@@ -330,4 +330,42 @@ test("ingredientes da ração: benefício de cada ingrediente, pet comendo e ví
   assert.match(wf, /duracaoAlvo/, "o GitHub mede a voz antes de montar o vídeo");
   assert.match(wf, /edge-tts/, "voz da Microsoft como reserva");
   assert.match(wf, /tirar_fundo\.py/, "embalagem sem margem branca");
+});
+
+test("voz do Gemini: várias chaves; quando uma chega no limite (429), usa a próxima", async (t) => {
+  assert.deepEqual(chavesGemini({ GEMINI_TTS_KEYS: "a1, b2\nc3", GEMINI_API_KEY: "b2" }), ["a1", "b2", "c3"]);
+  assert.deepEqual(chavesGemini({}), []);
+  const env = Object.assign(fakeEnv(), { GEMINI_TTS_KEYS: "k1,k2" });
+  const usadas = [];
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    usadas.push(init.headers["x-goog-api-key"]);
+    if (init.headers["x-goog-api-key"] === "k1") return new Response("{}", { status: 429 });
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/L16;rate=24000", data: btoa("\u0000\u0000".repeat(240)) } }] } }] }), { status: 200 });
+  });
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/voz", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ texto: "Olá", voz: "Algieba" }) });
+  assert.equal(r.status, 201);
+  assert.equal(usadas[0], "k1");
+  assert.equal(usadas.at(-1), "k2");
+});
+
+test("excluir vídeo: tira da lista e apaga o MP4 e a capa", async (t) => {
+  const env = fakeEnv();
+  const apagados = [];
+  env.MEDIA.delete = async (k) => { apagados.push(...[].concat(k)); };
+  t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 204 }));
+  const g = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ modelo: "produto-destaque", campos: {} }) });
+  assert.equal(g.status, 202);
+  const { videos } = await (await call(handleReelsEditorMaster, env, "/api/master/reels-editor/videos")).json();
+  const id = videos[0].id;
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/excluir", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id }) });
+  assert.equal(r.status, 200);
+  assert.deepEqual(apagados, ["posts/reels-editor/videos/" + id + ".mp4", "posts/reels-editor/videos/" + id + ".jpg"]);
+  const depois = await (await call(handleReelsEditorMaster, env, "/api/master/reels-editor/videos")).json();
+  assert.equal(depois.videos.length, 0);
+  const ruim = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/excluir", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: "../x" }) });
+  assert.equal(ruim.status, 400);
 });
