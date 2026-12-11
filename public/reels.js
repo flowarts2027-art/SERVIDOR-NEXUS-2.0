@@ -1055,6 +1055,8 @@
     let t = String(c?.composicao || "").toLowerCase();
     t = t.split(/eventuais substitu/)[0];
     t = apaga(t, /\b(?:aromatizantes?|aromas?|sabor)\b[^,;.]*/g);
+    // plasma/sangue não é carne e "fibra de ervilha" não é ervilha (11/12/2026: sachê de peixe saía com "Carne bovina")
+    t = apaga(t, /\b(?:plasma|sangue|fibras?\s+de)\b[^,;.]*/g);
     return t;
   }
   const semGorduraAnimal = t => apaga(t, new RegExp("(?<![a-zà-ú])(?:[oó]leos?|gorduras?|sebo|extratos?|caldos?)\\s+(?:refinad[oa]s?\\s+)?de\\s+" + ANIMAL_RE, "g"));
