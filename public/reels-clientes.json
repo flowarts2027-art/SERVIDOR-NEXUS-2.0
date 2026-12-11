@@ -351,6 +351,7 @@
       "banco": "Quatree",
       "voz": "Ração Quatree com preço que cabe no bolso e qualidade que o seu pet merece. Comenta QUERO que eu te mando o preço.",
       "todos": {
+        "logo": "/banco/marcas/quatree-logo.png",
         "corFundo": "#e8590c",
         "corDestaque": "#ffd43b",
         "botao": "Comenta QUERO",
@@ -450,6 +451,7 @@
       "banco": "",
       "voz": "Seu Instagram postando sozinho todo dia, e o cliente chamando no direct. Comenta QUERO.",
       "todos": {
+        "logo": "/banco/marcas/flowarts-logo.webp",
         "corFundo": "#0b1934",
         "corDestaque": "#4dabf7",
         "botao": "Comenta QUERO",
