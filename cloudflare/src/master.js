@@ -224,11 +224,14 @@ async function allSupportTickets(env) {
        LIMIT 40`
     ).bind(client.id).all()
   ));
-  return chunks.flatMap(result => result?.results || [])
+  const rows = chunks.flatMap(result => result?.results || [])
     .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))
-    .slice(0, 200)
+    .slice(0, 200);
+  const artes = await artesDosPedidos(env, rows);
+  return rows
     .map(row => ({
       ...parseJson(row.payload_json, {}),
+      ...artes.get(row.id),
       costUsd: Math.max(Number(row.cost_usd || 0), Number(parseJson(row.payload_json, {}).mediaGeneration?.costUsd || 0)),
       id: row.id,
       clientId: row.client_id,
@@ -239,6 +242,30 @@ async function allSupportTickets(env) {
       createdAt: row.created_at || null,
       updatedAt: row.updated_at || null
     }));
+}
+
+// Pedido de correção (11/12/2026): o Master mostra a arte que o cliente pediu para corrigir e a nova, se já tiver.
+// Os pedidos antigos não guardavam a imagem: ela é lida do post (blockedRevisionMedia = arte reprovada).
+export async function artesDosPedidos(env, rows) {
+  const mapa = new Map();
+  const comPost = rows.map(row => ({ row, p: parseJson(row.payload_json, {}) })).filter(({ p }) => p.postId);
+  await Promise.all(comPost.map(async ({ row, p }) => {
+    let post = null;
+    try {
+      post = await env.DB.prepare(
+        "SELECT payload_json, image_object_key, status FROM post_ledger WHERE id = ?1 AND client_id = ?2 LIMIT 1"
+      ).bind(String(p.postId), row.client_id).first();
+    } catch { post = null; }
+    const pp = parseJson(post?.payload_json, {});
+    const atual = String(pp.imageUrl || pp.publicImageUrl || "");
+    const pedida = String(p.imageUrl || pp.blockedRevisionMedia || "");
+    mapa.set(row.id, {
+      imageUrl: pedida,
+      newImageUrl: atual && atual !== pedida ? atual : "",
+      postStatus: post?.status || ""
+    });
+  }));
+  return mapa;
 }
 
 // Marcar chamado como lido ou resolvido (botões da tela Notificações).

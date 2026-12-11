@@ -42,8 +42,13 @@ export const VOZES_MS = Object.freeze(REELS_VOZES.filter(v => /^(ms|clone):/.tes
 export const MAX_NARRACAO = 1200;
 
 // Narração com voz da Microsoft: o texto vai ao GitHub, que faz a voz antes de montar o vídeo.
+// Cada linha da narração é uma cena do vídeo (11/12/2026): as quebras de linha ficam, o resto do espaço é limpo.
+export function textoCenas(texto) {
+  return String(texto || "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ")
+    .split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n").slice(0, MAX_NARRACAO).trim();
+}
 export function narracaoMs(texto, voz) {
-  const t = String(texto || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_NARRACAO);
+  const t = textoCenas(texto);
   const v = String(voz || "").replace(/^ms:/, "").replace(/^clone:/, "clone-");
   if (!t || !VOZES_MS.includes(v)) return { texto: "", voz: "" };
   return { texto: t, voz: v };
@@ -268,7 +273,8 @@ async function gerar(request, env) {
   try { musica = musicaValida(body?.musica, base); voz = audioValido(body?.voz, base); }
   catch { return json({ error: "audio_invalido", message: "Escolha a música e a voz pelo editor." }, 400); }
   // voz da Microsoft: só vale sem a voz pronta do Gemini (uma ou outra)
-  const ms = voz ? { texto: "", voz: "" } : narracaoMs(body?.vozTexto, body?.vozMs);
+  // com a voz pronta do Gemini, o texto vai só para o GitHub saber onde começa cada cena
+  const ms = voz ? { texto: textoCenas(body?.vozTexto), voz: "" } : narracaoMs(body?.vozTexto, body?.vozMs);
   const ghToken = String(env.GITHUB_ACTIONS_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!ghToken) return json({ error: "github_token_missing", message: "O Nexus está sem a chave do GitHub." }, 500);
 
@@ -278,7 +284,7 @@ async function gerar(request, env) {
   const cliente = /^[a-z0-9:-]{2,60}$/.test(String(body?.cliente || "")) ? String(body.cliente) : "";
   const chamada = String(campos.titulo2 || campos.titulo || campos.headlineTop || campos.titleL1 || "").slice(0, 80);
   jobs.push({ id, modelo: modelo.id, titulo: modelo.titulo, criadoEm: new Date().toISOString(), status: "gerando",
-    comMusica: Boolean(musica), comVoz: Boolean(voz || ms.texto), vozMs: ms.voz, cliente, chamada, token });
+    comMusica: Boolean(musica), comVoz: Boolean(voz || (ms.texto && ms.voz)), vozMs: ms.voz, cliente, chamada, token });
   await gravarJobs(env, jobs);
 
   const [owner, name] = String(env.GITHUB_INGEST_REPOSITORY || "flowarts2027-art/SERVIDOR-NEXUS-2.0").trim().split("/");

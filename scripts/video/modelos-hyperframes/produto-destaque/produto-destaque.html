@@ -111,8 +111,14 @@
       // vantagens (uma de cada vez, mais devagar) e com o final; nada corta a voz.
       const alvo = Math.min(90, Math.max(0, parseFloat(V.duracaoAlvo) || 0));
       const EXTRA = Math.max(0, alvo - 11), TOT = 11 + EXTRA;
-      const PASSO_V = 0.7 + Math.min(3, EXTRA * 0.6 / 3);   // espaço entre uma vantagem e outra
-      const FIM = 7.6 + EXTRA * 0.7;                          // quando as vantagens saem e entra o botão
+      let PASSO_V = 0.7 + Math.min(3, EXTRA * 0.6 / 3);   // espaço entre uma vantagem e outra
+      let FIM = 7.6 + EXTRA * 0.7;                          // quando as vantagens saem e entra o botão
+      // temposCenas (11/12/2026): linha 0 = abertura, linhas 1 a 3 = uma vantagem cada, linha 4 = final com o botão.
+      // Cada vantagem entra quando a frase dela começa a ser falada.
+      const CENAS = String(V.temposCenas || "").split(",").map(parseFloat).filter(x => isFinite(x) && x >= 0);
+      const sincronizado = CENAS.length >= 5 && alvo > 0;
+      const entraV = k => sincronizado ? Math.max(2.2 + k * 0.5, CENAS[k + 1] - 0.3) : 3.0 + k * PASSO_V;
+      if (sincronizado) FIM = Math.max(entraV(2) + 1.2, CENAS[4] - 0.2);
       window.__duracaoReal = Math.round(TOT * 100) / 100;
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(pet, { scale: 1.12 }, { scale: 1.0, duration: TOT, ease: "none" }, 0);
@@ -125,7 +131,9 @@
         .from("#pd-t2", { y: 40, opacity: 0, duration: 0.6, ease: "power3.out" }, 1.1)
         .from("#pd-selo", { scale: 0, rotation: -200, duration: 0.8, ease: "back.out(1.8)" }, 1.8)
         .to("#pd-selo", { rotation: 12, duration: 3, yoyo: true, repeat: Math.max(2, Math.ceil((TOT - 2.6) / 3)), ease: "sine.inOut" }, 2.6)
-        .from(".pd-v", { x: -900, opacity: 0, duration: 0.6, ease: "power3.out", stagger: PASSO_V }, 3.0)
+        .from(".pd-v:nth-child(1)", { x: -900, opacity: 0, duration: 0.6, ease: "power3.out" }, entraV(0))
+        .from(".pd-v:nth-child(2)", { x: -900, opacity: 0, duration: 0.6, ease: "power3.out" }, entraV(1))
+        .from(".pd-v:nth-child(3)", { x: -900, opacity: 0, duration: 0.6, ease: "power3.out" }, entraV(2))
         .to("#pd-vantagens", { opacity: 0, y: 40, duration: 0.5 }, FIM)
         .to("#pd-fim", { opacity: 1, duration: 0.4 }, FIM + 0.3)
         .from("#pd-botao", { scale: 0.5, duration: 0.6, ease: "back.out(2.2)" }, FIM + 0.3)

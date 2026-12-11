@@ -754,3 +754,5 @@ table.client-sheet td.client-brand-cell,.group-edit-row.client-brand-row{box-sha
   .brand-logo,.brand-initials{width:64px;height:64px}
   .client-sheet .client-open strong,.group-id strong{font-size:19px}
 }
+/* pedido de correção com a arte (11/12/2026) */
+.support-art{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px}.support-art figure{margin:0;width:220px}.support-art img{width:100%;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid #c7d2e1;background:#f3f6fa}.support-art figcaption{font-size:13px;color:#52765f;margin-top:6px}.support-art-missing{color:#a15c00!important;font-size:14px}

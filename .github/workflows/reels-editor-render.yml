@@ -93,8 +93,13 @@ jobs:
               fi
             fi
             if [ ! -f /tmp/voz.bin ]; then
-              for i in 1 2 3; do edge-tts --voice "$MS" --rate=+6% -f /tmp/voz.txt --write-media /tmp/voz.mp3 && break; sleep 5; done
-              mv /tmp/voz.mp3 /tmp/voz.bin
+              # cena por cena (11/12/2026): grava o segundo em que cada linha começa
+              if python scripts/video/modelos-hyperframes/voz_ms_cenas.py "$MS" /tmp/voz.txt /tmp/voz.wav; then
+                mv /tmp/voz.wav /tmp/voz.bin
+              else
+                for i in 1 2 3; do edge-tts --voice "$MS" --rate=+6% -f /tmp/voz.txt --write-media /tmp/voz.mp3 && break; sleep 5; done
+                mv /tmp/voz.mp3 /tmp/voz.bin; rm -f /tmp/voz.wav.tempos.json
+              fi
             fi
           fi
           if [ -f /tmp/voz.bin ]; then
@@ -102,6 +107,10 @@ jobs:
             echo "voz: ${DV}s"
             # vídeo = voz + 0,3 s de entrada + 1,8 s de final (a voz nunca é cortada)
             DV="$DV" python -c 'import json,os; c=json.load(open("/tmp/campos.json")); c["duracaoAlvo"]=str(round(float(os.environ["DV"])+2.1,2)); json.dump(c,open("/tmp/campos.json","w"),ensure_ascii=False)'
+            # tempos das cenas (11/12/2026): cada linha da narração é uma cena; o modelo mostra a embalagem ou a
+            # vantagem na hora em que ela é falada. Sem os tempos exatos (voz do Gemini), conta pelas letras.
+            printf '%s' "${VOZ_TEXTO:-}" > /tmp/voz-cenas.txt
+            DV="$DV" python scripts/video/modelos-hyperframes/tempos_cenas.py /tmp/campos.json /tmp/voz-cenas.txt /tmp/voz.wav.tempos.json
           fi
       - name: Renderizar
         run: |

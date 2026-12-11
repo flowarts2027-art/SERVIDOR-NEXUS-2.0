@@ -297,7 +297,9 @@ test("moléculas em vídeo: banco com nutriente marcado e vídeo aceito pelo ser
 });
 
 test("voz da Microsoft (sem limite): o texto vai ao GitHub; voz de fora da lista e voz junto com a do Gemini não vão", async (t) => {
-  assert.deepEqual(narracaoMs("  Olá\n mundo  ", "ms:pt-BR-MacerioMultilingualNeural"), { texto: "Olá mundo", voz: "pt-BR-MacerioMultilingualNeural" });
+  // cada linha é uma cena (11/12/2026): a quebra de linha fica, os espaços sobrando saem
+  assert.deepEqual(narracaoMs("  Olá\n mundo  ", "ms:pt-BR-MacerioMultilingualNeural"), { texto: "Olá\nmundo", voz: "pt-BR-MacerioMultilingualNeural" });
+  assert.deepEqual(narracaoMs("Um  dois\r\n\n\ttrês\u0007", "clone:algieba"), { texto: "Um dois\ntrês", voz: "clone-algieba" });
   assert.deepEqual(narracaoMs("Olá", "ms:en-US-GuyNeural"), { texto: "", voz: "" });
   assert.deepEqual(narracaoMs("", "ms:pt-BR-MacerioMultilingualNeural"), { texto: "", voz: "" });
   assert.equal(narracaoMs("x".repeat(5000), "ms:pt-BR-ThalitaMultilingualNeural").texto.length, 1200);
@@ -318,7 +320,8 @@ test("voz da Microsoft (sem limite): o texto vai ao GitHub; voz de fora da lista
     method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ modelo: "ingredientes-da-racao", campos: {}, voz: BASE + "/media/posts/reels-editor/audio/voz-1.wav", vozTexto: "outra", vozMs: "ms:pt-BR-MacerioMultilingualNeural" }) });
   assert.equal(r2.status, 202);
-  assert.equal(enviado.client_payload.voz_texto, "", "com a voz do Gemini pronta, a da Microsoft não vai");
+  assert.equal(enviado.client_payload.voz_ms, "", "com a voz do Gemini pronta, a da Microsoft não vai");
+  assert.equal(enviado.client_payload.voz_texto, "outra", "o texto vai só para marcar onde começa cada cena");
 });
 
 test("ingredientes da ração: benefício de cada ingrediente, pet comendo e vídeo do tamanho da narração", () => {
