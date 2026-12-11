@@ -22,6 +22,9 @@ export const REELS_MUSICAS = Object.freeze([
 
 // Vozes do Gemini (mesma chave GEMINI_API_KEY da Alice). Algieba foi a aprovada pelo Rodrigo em 25/11/2026.
 export const REELS_VOZES = Object.freeze([
+  // Voz Algieba clonada (Rodrigo aprovou em 10/12/2026): é a voz principal, sem limite por dia.
+  // Feita no GitHub na hora de montar o vídeo (Chatterbox + 18 s da Algieba em scripts/video/vozes/).
+  { id: "clone:algieba", nome: "Masculina Algieba (sem limite, a que você aprovou)" },
   { id: "Algieba", nome: "Masculina suave (a que você aprovou)" },
   { id: "Charon", nome: "Masculina séria" },
   { id: "Puck", nome: "Masculina animada" },
@@ -34,13 +37,14 @@ export const REELS_VOZES = Object.freeze([
   { id: "ms:pt-BR-MacerioMultilingualNeural", nome: "Masculina Microsoft (sem limite)" },
   { id: "ms:pt-BR-ThalitaMultilingualNeural", nome: "Feminina Microsoft (sem limite)" }
 ]);
-export const VOZES_MS = Object.freeze(REELS_VOZES.filter(v => v.id.startsWith("ms:")).map(v => v.id.slice(3)));
+// vozes feitas no GitHub (não gastam o Gemini): Microsoft ("ms:") e clonada ("clone:")
+export const VOZES_MS = Object.freeze(REELS_VOZES.filter(v => /^(ms|clone):/.test(v.id)).map(v => v.id.startsWith("clone:") ? "clone-" + v.id.slice(6) : v.id.slice(3)));
 export const MAX_NARRACAO = 1200;
 
 // Narração com voz da Microsoft: o texto vai ao GitHub, que faz a voz antes de montar o vídeo.
 export function narracaoMs(texto, voz) {
   const t = String(texto || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_NARRACAO);
-  const v = String(voz || "").replace(/^ms:/, "");
+  const v = String(voz || "").replace(/^ms:/, "").replace(/^clone:/, "clone-");
   if (!t || !VOZES_MS.includes(v)) return { texto: "", voz: "" };
   return { texto: t, voz: v };
 }
@@ -67,7 +71,7 @@ function wavDePcm(pcm, rate = 24000) {
 async function gerarVoz(request, env) {
   const body = await request.json().catch(() => ({}));
   const texto = String(body?.texto || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, MAX_NARRACAO);
-  const voz = REELS_VOZES.find(v => v.id === body?.voz && !v.id.startsWith("ms:"))?.id || "Algieba";
+  const voz = REELS_VOZES.find(v => v.id === body?.voz && !/^(ms|clone):/.test(v.id))?.id || "Algieba";
   const jeito = JEITOS[body?.jeito] || JEITOS.normal;
   if (!texto) return json({ error: "texto_obrigatorio", message: "Escreva o texto da narração." }, 400);
   const chaves = chavesGemini(env);
