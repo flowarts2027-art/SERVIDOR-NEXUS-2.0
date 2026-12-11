@@ -27,17 +27,16 @@ export const REELS_MUSICAS = Object.freeze([
 
 // Vozes do Gemini (mesma chave GEMINI_API_KEY da Alice). Algieba foi a aprovada pelo Rodrigo em 25/11/2026.
 export const REELS_VOZES = Object.freeze([
-  // 11/12/2026 (Rodrigo): a principal é a Algieba ORIGINAL do Gemini. Quando o limite do dia acaba,
-  // o editor passa sozinho para a Alex do Kaggle (Kokoro), feita no GitHub, sem limite.
+  // 11/12/2026 (Rodrigo): a principal é a Algieba ORIGINAL do Gemini. Quando o limite do dia acaba, o editor
+  // PARA e avisa; nunca troca a voz sozinho (a Alex saía robotizada sem ele escolher).
   { id: "Algieba", nome: "Masculina Algieba (Gemini, a principal)" },
-  { id: "clone:alex", nome: "Masculina Alex (Kaggle, sem limite: reserva do Gemini)" },
+  { id: "clone:alex", nome: "Masculina Alex (Kaggle, sem limite)" },
   { id: "Charon", nome: "Masculina séria" },
   { id: "Puck", nome: "Masculina animada" },
   { id: "Kore", nome: "Feminina firme" },
   { id: "Aoede", nome: "Feminina leve" },
   { id: "Sulafat", nome: "Feminina calorosa" },
   // Vozes da Microsoft (10/12/2026): sem limite por dia, feitas no GitHub na hora de montar o vídeo.
-  // Viram a reserva automática quando o limite grátis do Gemini acaba.
   // A "Antonio" saiu (10/12/2026: o Rodrigo achou robótica); ficam as Multilingual, mais naturais.
   { id: "ms:pt-BR-MacerioMultilingualNeural", nome: "Masculina Microsoft (sem limite)" },
   { id: "ms:pt-BR-ThalitaMultilingualNeural", nome: "Feminina Microsoft (sem limite)" },
