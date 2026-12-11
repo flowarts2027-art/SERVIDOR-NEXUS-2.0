@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10",
+ "atualizado": "2026-12-11",
  "imagens": [
   {
    "marca": "Adimax",
@@ -7052,6 +7052,376 @@
    "arquivo": "/banco/moleculas/vitamina-e.mp4",
    "origem": "Muse",
    "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "beagle"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Beagle em pé",
+   "arquivo": "/banco/pets/fases/beagle-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "boiadeiro-bernes"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Boiadeiro Bernês em pé",
+   "arquivo": "/banco/pets/fases/boiadeiro-bernes-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "boxer"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Boxer idoso em pé",
+   "arquivo": "/banco/pets/fases/boxer-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "bulldog-frances"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Bulldog Francês em pé",
+   "arquivo": "/banco/pets/fases/bulldog-frances-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "bulldog-frances"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Bulldog Francês idoso em pé",
+   "arquivo": "/banco/pets/fases/bulldog-frances-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [],
+   "porte": "",
+   "fase": "filhote",
+   "nome": "Filhote vira-lata em pé",
+   "arquivo": "/banco/pets/fases/cao-srd-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [],
+   "porte": "",
+   "fase": "senior",
+   "nome": "Cão idoso vira-lata em pé",
+   "arquivo": "/banco/pets/fases/cao-srd-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "cavalier"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Cavalier King Charles em pé",
+   "arquivo": "/banco/pets/fases/cavalier-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "chihuahua"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Chihuahua idoso em pé",
+   "arquivo": "/banco/pets/fases/chihuahua-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "corgi"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Corgi idoso em pé",
+   "arquivo": "/banco/pets/fases/corgi-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "dachshund"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Dachshund em pé",
+   "arquivo": "/banco/pets/fases/dachshund-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "dachshund"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Dachshund idoso em pé",
+   "arquivo": "/banco/pets/fases/dachshund-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Gatos",
+   "raca": [],
+   "porte": "",
+   "fase": "filhote",
+   "nome": "Gatinho em pé",
+   "arquivo": "/banco/pets/fases/gato-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Gatos",
+   "raca": [],
+   "porte": "",
+   "fase": "senior",
+   "nome": "Gato idoso em pé",
+   "arquivo": "/banco/pets/fases/gato-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "golden"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Golden Retriever em pé",
+   "arquivo": "/banco/pets/fases/golden-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "golden"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Golden Retriever idoso em pé",
+   "arquivo": "/banco/pets/fases/golden-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "labrador"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Labrador em pé",
+   "arquivo": "/banco/pets/fases/labrador-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "lhasa-apso"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Lhasa Apso em pé",
+   "arquivo": "/banco/pets/fases/lhasa-apso-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "maltes"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Maltês em pé",
+   "arquivo": "/banco/pets/fases/maltes-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pastor-alemao"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Pastor Alemão idoso em pé",
+   "arquivo": "/banco/pets/fases/pastor-alemao-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pit-bull"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Pit Bull em pé",
+   "arquivo": "/banco/pets/fases/pit-bull-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pug"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Pug em pé",
+   "arquivo": "/banco/pets/fases/pug-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "rottweiler"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Rottweiler em pé",
+   "arquivo": "/banco/pets/fases/rottweiler-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "schnauzer"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Schnauzer idoso em pé",
+   "arquivo": "/banco/pets/fases/schnauzer-idoso-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "shih-tzu"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Shih Tzu em pé",
+   "arquivo": "/banco/pets/fases/shih-tzu-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "spitz"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Spitz Alemão em pé",
+   "arquivo": "/banco/pets/fases/spitz-filhote-em-pe.jpg",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "yorkshire"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Yorkshire em pé",
+   "arquivo": "/banco/pets/fases/yorkshire-filhote-em-pe.jpg",
+   "origem": "Muse"
   }
  ],
  "racas": {
