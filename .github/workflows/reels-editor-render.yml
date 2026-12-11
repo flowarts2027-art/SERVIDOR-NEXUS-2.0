@@ -76,6 +76,11 @@ jobs:
         with:
           path: ~/.u2net
           key: rembg-isnet-general-use-v1
+      - name: Guardar o Whisper (ouve a voz para sincronizar as cenas)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: faster-whisper-base-v1
       - name: Narração (antes do vídeo, para ele ter o tamanho da voz)
         run: |
           set -euo pipefail
@@ -132,8 +137,14 @@ jobs:
             # vídeo = voz + 0,3 s de entrada + 1,8 s de final (a voz nunca é cortada)
             DV="$DV" python -c 'import json,os; c=json.load(open("/tmp/campos.json")); c["duracaoAlvo"]=str(round(float(os.environ["DV"])+2.1,2)); json.dump(c,open("/tmp/campos.json","w"),ensure_ascii=False)'
             # tempos das cenas (11/12/2026): cada linha da narração é uma cena; o modelo mostra a embalagem ou a
-            # vantagem na hora em que ela é falada. Sem os tempos exatos (voz do Gemini), conta pelas letras.
+            # vantagem na hora em que ela é falada. Sem os tempos exatos (voz do Gemini, feita inteira), o Whisper
+            # ouve a voz e marca onde cada linha começa; se ele falhar, conta pelas letras.
             printf '%s' "${VOZ_TEXTO:-}" > /tmp/voz-cenas.txt
+            if [ ! -f /tmp/voz.wav.tempos.json ] && [ "$(grep -c . /tmp/voz-cenas.txt || true)" -gt 1 ]; then
+              pip install -q faster-whisper==1.1.1 \
+                && timeout 300 python scripts/video/modelos-hyperframes/alinhar_fala.py /tmp/voz.bin /tmp/voz-cenas.txt /tmp/voz.wav.tempos.json \
+                || echo "o Whisper não conseguiu: os tempos ficam pela conta das letras"
+            fi
             DV="$DV" python scripts/video/modelos-hyperframes/tempos_cenas.py /tmp/campos.json /tmp/voz-cenas.txt /tmp/voz.wav.tempos.json
           fi
       - name: Renderizar
