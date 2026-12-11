@@ -244,11 +244,11 @@
 
   const chaveVoz = () => [$("voz-texto").value.trim(), $("voz-nome").value, $("voz-jeito").value].join("|");
 
-  const ehMs = v => String(v || "").startsWith("ms:");
+  const ehMs = v => /^(ms|clone):/.test(String(v || ""));  // voz feita no GitHub (não gasta o Gemini)
   // troca a voz do Gemini pela da Microsoft do mesmo jeito (homem/mulher) quando o limite do dia acaba
   function trocarParaMs() {
     const fem = /Kore|Aoede|Sulafat/.test($("voz-nome").value);
-    $("voz-nome").value = fem ? "ms:pt-BR-ThalitaMultilingualNeural" : "ms:pt-BR-MacerioMultilingualNeural";
+    $("voz-nome").value = fem ? "ms:pt-BR-ThalitaMultilingualNeural" : "clone:algieba";
   }
   // devolve { url } (voz pronta do Gemini) ou { texto, ms } (a voz da Microsoft é feita no GitHub)
   async function prepararVoz() {
@@ -278,7 +278,7 @@
       const u = await prepararVoz();
       if (!u.url && !u.texto) aviso("Escreva o texto da narração primeiro.", "bad");
       else if (u.url) $("voz-player").querySelector("audio")?.play();
-      else $("voz-player").replaceChildren(el("p", { class: "hint", text: "A voz da Microsoft é feita na hora de montar o vídeo (não tem prévia aqui). Ela não tem limite por dia." }));
+      else $("voz-player").replaceChildren(el("p", { class: "hint", text: "Esta voz é feita na hora de montar o vídeo (não tem prévia aqui) e não tem limite por dia. A Algieba clonada deixa o vídeo uns 4 minutos mais demorado." }));
     }
     catch (e) { aviso(e.message, "bad"); }
     $("voz-gerar").disabled = false;
@@ -438,8 +438,8 @@
         let voz = "", vozTexto = "", vozMs = "";
         if (comVoz && p.vozTexto) {
           const vozes = ["Algieba", "Charon", "Puck", "Kore", "Aoede", "Sulafat"];
-          const ms = ["ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-MacerioMultilingualNeural", "ms:pt-BR-ThalitaMultilingualNeural", "ms:pt-BR-ThalitaMultilingualNeural", "ms:pt-BR-ThalitaMultilingualNeural"];
-          if (!semGemini) {
+          const ms = ["clone:algieba"];
+          if (false) {  // 10/12/2026: o gerador automático usa só a voz clonada, sem gastar o limite do Gemini
             marca.textContent = "· " + p.resumo + " · gerando a voz…";
             try {
               voz = (await apiCru("/voz", { method: "POST", headers: { "content-type": "application/json" },

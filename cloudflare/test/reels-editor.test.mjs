@@ -146,7 +146,7 @@ test("voz: Gemini devolve PCM e o editor guarda um WAV; voz padrão é a Algieba
   const wav = env._media.get(key);
   assert.equal(String.fromCharCode(...wav.slice(0, 4)), "RIFF");
   assert.equal(wav.length, 44 + 48000);
-  assert.equal(REELS_VOZES[0].id, "Algieba");
+  assert.equal(REELS_VOZES.find(v => !/^(ms|clone):/.test(v.id)).id, "Algieba");
 });
 
 test("voz: limite do Gemini vira aviso claro", async (t) => {
@@ -302,6 +302,8 @@ test("voz da Microsoft (sem limite): o texto vai ao GitHub; voz de fora da lista
   assert.deepEqual(narracaoMs("", "ms:pt-BR-MacerioMultilingualNeural"), { texto: "", voz: "" });
   assert.equal(narracaoMs("x".repeat(5000), "ms:pt-BR-ThalitaMultilingualNeural").texto.length, 1200);
   assert.ok(REELS_VOZES.some(v => v.id === "ms:pt-BR-MacerioMultilingualNeural"));
+  assert.equal(REELS_VOZES[0].id, "clone:algieba", "a voz clonada é a principal");
+  assert.deepEqual(narracaoMs("Olá", "clone:algieba"), { texto: "Olá", voz: "clone-algieba" });
   const env = fakeEnv();
   let enviado = null;
   t.mock.method(globalThis, "fetch", async (url, init) => { enviado = JSON.parse(init.body); return new Response(null, { status: 204 }); });
