@@ -3,7 +3,7 @@ on:
   push:
     branches: [teste/clone-voz]
 permissions:
-  contents: read
+  contents: write
 jobs:
   clonar:
     runs-on: ubuntu-latest
@@ -29,7 +29,8 @@ jobs:
           cd saida
           ffmpeg -v error -y -i 1-gemini-original.wav -b:a 128k 1-gemini-original.mp3
           ffmpeg -v error -y -i 2-voz-clonada.wav -b:a 128k 2-voz-clonada.mp3
-      - uses: actions/upload-artifact@v4
-        with:
-          name: teste-clone-voz
-          path: saida/*.mp3
+      - name: Guardar os áudios no ramo de teste
+        run: |
+          mkdir -p scripts/video/teste-clone/audios && cp saida/*.mp3 scripts/video/teste-clone/audios/
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add scripts/video/teste-clone/audios && git commit -m "Áudios do teste de clonagem [skip ci]" && git push
