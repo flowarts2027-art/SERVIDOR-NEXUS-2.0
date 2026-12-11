@@ -1,0 +1,11 @@
+Reels Nexus CRM — tema: nexus-criativo (criativo: dor de quem vende por mensalidade e perde cliente porque esquece de cobrar; tem um jeito de resolver sozinho, sem dizer o nome do produto)
+Voz: masculina pt-BR, velocidade 120, pausa de 0,4s entre blocos. Duração total: 27,2s. NUNCA fala "Nexus" nem "Nexus CRM" na voz. Sem logo.
+
+Bloco 1 — 0,0s (4,4s): "Você trabalha o mês inteiro… e no dia de receber, nada cai na conta."
+Bloco 2 — 4,8s (4,1s): "O cliente esqueceu de pagar. E você fica sem graça de cobrar no WhatsApp."
+Bloco 3 — 9,3s (3,7s): "A mensalidade atrasa, o cliente some… e o prejuízo é seu."
+Bloco 4 — 13,5s (5,3s): "Mas tem um jeito de resolver sozinho: a cobrança sai automática no WhatsApp, com Pix."
+Bloco 5 — 19,2s (3,7s): "O lembrete vai antes de vencer e você não precisa cobrar ninguém."
+Bloco 6 — 23,2s (3,9s): "Comenta QUERO que eu te mando o teste grátis de três dias."
+
+ATENÇÃO: os 3 clipes (clip1.mp4, clip2.mp4, clip3.mp4) NÃO foram gerados — o limite diário de vídeos (24h) estava esgotado em 10 dez 2026 às 21h (erro 429 video_daily_budget_exhausted). Gerar os 3 clipes (5s cada, 9:16, 1080x1920, sem rosto/texto/logo) quando o limite renovar, e só então rodar a fábrica.
