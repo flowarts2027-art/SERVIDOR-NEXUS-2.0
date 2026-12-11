@@ -354,3 +354,7 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 ## 2026-12-11 (20h30) — Embalagens sem composição (Claude)
 - O Rodrigo viu a Origens Energy sem composição no editor. Eram 37 embalagens sem composição ligada. Branch `claude/composicoes`: 13 fotos antigas do Muse (`*/muse/*.jpg`) ligadas à ração oficial certa (conferido pela foto; Energy = Energy Power Cães Filhotes). 4 com rótulo inventado pela IA (fresh-meat, life, organic, pro) viraram tipo "fora de uso (rótulo inventado)" e saem do sorteio (arquivos ficam).
 - Faltam 20 sem composição oficial no banco: 3 Magnus Dental Clean, 9 sachês Origens (inclui sache.jpg), 2 Quatree Nuggets gatos, 6 sachês Quatree Supreme. O site da Quatree não lista os sachês; pedir ao Muse a composição oficial (rótulo) de cada um. Até lá o editor avisa e o vídeo sai sem a cena de ingredientes.
+
+## 2026-12-11 (20h45) — Voz: o editor nunca troca sozinho (Claude)
+- Rodrigo: a voz saía robotizada e não mudava quando ele escolhia outra. Logs do GitHub: os 3 últimos vídeos usaram `clone-alex` (Kokoro) porque o limite diário do Gemini acabou e o editor trocava a voz sozinho para a Alex.
+- Branch `claude/voz-sem-troca`: acabou o limite do Gemini, o editor PARA e avisa em vermelho (o vídeo não é feito); o gerador automático ganhou a lista "Voz" (a mesma do editor) e para o lote no limite. A Alex deixou de ser reserva automática (fica só como opção). `reels.js?v=20261211i`. Testes 1134/1134; teste no navegador com o limite simulado: 0 vídeos mandados, aviso certo, botão volta.

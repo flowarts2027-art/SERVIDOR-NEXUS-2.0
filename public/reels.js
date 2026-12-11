@@ -253,11 +253,7 @@
 
   const ehMs = v => /^(ms|clone):/.test(String(v || ""));  // voz feita no GitHub (não gasta o Gemini)
   // troca a voz do Gemini pela da Microsoft do mesmo jeito (homem/mulher) quando o limite do dia acaba
-  function trocarParaMs() {
-    const fem = /Kore|Aoede|Sulafat/.test($("voz-nome").value);
-    // 11/12/2026: acabou o Gemini, homem vai para a Alex do Kaggle (Kokoro)
-    $("voz-nome").value = fem ? "ms:pt-BR-ThalitaMultilingualNeural" : "clone:alex";
-  }
+  const AVISO_LIMITE = "Acabou o limite de hoje da voz do Gemini (volta amanhã de manhã). O vídeo não foi feito. Escolha na lista uma voz \"sem limite\" e gere de novo, ou espere até amanhã.";
   // devolve { url } (voz pronta do Gemini) ou { texto, ms } (a voz da Microsoft é feita no GitHub)
   async function prepararVoz() {
     const texto = $("voz-texto").value.trim();
@@ -270,7 +266,8 @@
       r = await apiCru("/voz", { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ texto, voz: $("voz-nome").value, jeito: $("voz-jeito").value }) });
     } catch (e) {
-      if (e.codigo === "limite_gemini") { trocarParaMs(); aviso(e.message, "ok"); return { texto, ms: $("voz-nome").value }; }
+      // 11/12/2026 (Rodrigo): nunca trocar a voz sozinho (a Alex saía robotizada sem ele escolher)
+      if (e.codigo === "limite_gemini") { const x = new Error(AVISO_LIMITE); x.codigo = "limite_gemini"; throw x; }
       throw e;
     }
     voz = { url: r.url, chave: chaveVoz() };
@@ -366,6 +363,7 @@
     $("auto-linha").replaceChildren(el("option", { value: "", text: "Todas as linhas (sorteio)" }),
       ...linhas.map(l => el("option", { value: l, text: l })));
     mostrarCores();
+    if (!$("auto-voz-nome").options.length) $("auto-voz-nome").replaceChildren(...[...$("voz-nome").options].map(o => el("option", { value: o.value, text: o.textContent })));
     if (!cliente.banco) { aviso2("Escolha um cliente lá em cima (ex.: Adimax).", "bad"); return; }
     if (!linhas.length) { aviso2("Ainda não tem embalagens deste cliente no banco.", "bad"); return; }
     aviso2("");
@@ -536,17 +534,19 @@
       try {
         let voz = "", vozTexto = "", vozMs = "";
         if (comVoz && p.vozTexto) {
-          // 11/12/2026 (Rodrigo): primeiro a Algieba original do Gemini; acabou o limite do dia, a Alex do Kaggle
-          if (!semGemini) {
+          // 11/12/2026 (Rodrigo): a voz é a que ele escolheu. Acabou o limite do Gemini: para o lote e avisa
+          // (nunca troca sozinho para outra voz).
+          const escolhida = $("auto-voz-nome").value || "Algieba";
+          if (ehMs(escolhida)) vozMs = escolhida;
+          else {
             marca.textContent = "· " + p.resumo + " · gerando a voz…";
             try {
               voz = (await apiCru("/voz", { method: "POST", headers: { "content-type": "application/json" },
-                body: JSON.stringify({ texto: p.vozTexto, voz: "Algieba", jeito: "normal" }) })).url;
-            } catch (e) { if (e.codigo !== "limite_gemini") throw e; semGemini = true; }
+                body: JSON.stringify({ texto: p.vozTexto, voz: escolhida, jeito: "normal" }) })).url;
+            } catch (e) { if (e.codigo !== "limite_gemini") throw e; semGemini = true; marca.textContent = "· " + p.resumo + " · não feito"; break; }
           }
           // com a voz do Gemini o texto também vai: o GitHub usa para saber onde começa cada cena
           vozTexto = p.vozTexto;
-          if (!voz) vozMs = "clone:alex";
         }
         marca.textContent = "· " + p.resumo + " · mandando…";
         await api("/gerar", { method: "POST", headers: { "content-type": "application/json" },
@@ -562,6 +562,7 @@
       } catch (e) { marca.textContent = "· " + p.resumo + " · erro: " + e.message; }
       await new Promise(r => setTimeout(r, 1200));
     }
+    if (semGemini) { $("auto-gerar").disabled = false; aviso2(ok + " vídeos mandados. " + AVISO_LIMITE.replace("O vídeo não foi feito.", "Os outros não foram feitos."), "bad"); return; }
     aviso2((plano[0].zerar ? "Todas as rações já tinham virado vídeo: começou uma rodada nova. " : "") + ok + " vídeos mandados para montar. Eles aparecem em \"3. Meus vídeos\" em uns 4 a 8 minutos." + (semGemini ? " O limite do Gemini acabou: os outros foram com a voz Alex do Kaggle." : ""), ok ? "ok" : "bad");
     $("auto-gerar").disabled = false;
   };
