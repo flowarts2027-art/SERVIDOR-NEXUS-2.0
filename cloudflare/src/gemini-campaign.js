@@ -533,11 +533,11 @@ export async function runGeminiCampaign(env, clientId, date, deps = {}) {
         result.skipped.push(piece.key + ":ja_tinha_post");
       }
       done.add(piece.key);
-      await writeState(env, "gemini-daily", stateKey, clientId, { done: [...done], updatedAt: now.toISOString() });
+      await writeState(env, "gemini-daily", stateKey, clientId, { done: [...done], updatedAt: now.toISOString() }); if (deps.onePiece) break;
     } catch (error) {
       const code = String(error?.message || error).slice(0, 80);
       result.failed.push(piece.key + ":" + code);
-      if (code === "limite_mensal" || code === "gemini_key_missing" || code.startsWith("gemini_http_429") || code.startsWith("cf_image_failed:") && code.includes("4006") || code.startsWith(QUOTA_ERROR)) break;
+      if (code === "limite_mensal" || code === "gemini_key_missing" || code.startsWith("gemini_http_429") || code.startsWith("cf_image_failed:") && code.includes("4006") || code.startsWith(QUOTA_ERROR) || deps.onePiece) break;
     }
   }
   return result;
@@ -562,7 +562,7 @@ export async function runGeminiDaily(env, at = new Date(), deps = {}) {
   if (hour >= 21) date = new Date(Date.parse(parts.date + "T12:00:00Z") + DAY_MS).toISOString().slice(0, 10);
   else if (hour < 6 || hour >= 8) return { ran: false, reason: "fora_do_horario" };
   const results = [];
-  for (const clientId of clients) {
+  if (String(env?.NEXUS_ONE_PIECE || "0") === "1" && !deps.onePiece) return { ran: false, reason: "minuto_proprio" }; const startAt = deps.onePiece ? at.getUTCMinutes() % clients.length : 0; for (const clientId of clients.slice(startAt).concat(clients.slice(0, startAt))) {
     const state = await readState(env, "gemini-daily", date, clientId);
     if ((state.done || []).length >= dailyPlan(clientId, date).length) continue;
     // Trava simples: não roda duas vezes ao mesmo tempo (a rodada anterior pode durar alguns minutos).
@@ -572,7 +572,7 @@ export async function runGeminiDaily(env, at = new Date(), deps = {}) {
     const r = await runGeminiCampaign(env, clientId, date, { ...deps, now: at });
     const after = await readState(env, "gemini-daily", date, clientId);
     await writeState(env, "gemini-daily", date, clientId, { ...after, runningAt: "", last: r });
-    results.push(r);
+    results.push(r); if (deps.onePiece && ((r?.sent || []).length || (r?.failed || []).length)) break;
   }
   return { ran: true, results };
 }
