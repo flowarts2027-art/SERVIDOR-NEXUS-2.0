@@ -88,7 +88,7 @@
     .cab { height: 170px; padding: 86px 34px 0; background: linear-gradient(135deg, #10131a, #1f2531); color: #fff; font-size: 30px; font-weight: 800; }
     .cab small { font-size: 22px; opacity: .75; font-weight: 600; margin-left: 10px; }
     .post-img { margin: 26px 28px 0; height: 470px; border-radius: 30px; position: relative; overflow: hidden;
-      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,.55), transparent 35%), linear-gradient(140deg, var(--destaque, #4dabf7), #6c5ce7 55%, #0b1934); }
+      background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.72)), url(assets/post-1.jpg) 50% 55%/cover; }
     .post-img b { position: absolute; left: 30px; right: 30px; bottom: 34px; font-size: 46px; line-height: 1.05; font-weight: 900; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
     .post-img i { position: absolute; left: 30px; top: 28px; font-style: normal; font-size: 22px; font-weight: 800; letter-spacing: .12em;
       background: rgba(255,255,255,.92); color: #10192b; padding: 8px 16px; border-radius: 999px; }
@@ -110,7 +110,7 @@
     #c2-print, #c3-print { left: 0; top: 0; height: 100%; z-index: 4; }
     /* ---------- cena 3: QUERO vira conversa ---------- */
     .com { display: flex; gap: 18px; align-items: flex-start; padding: 0 30px; margin-top: 24px; }
-    .av { flex: 0 0 66px; height: 66px; border-radius: 50%; }
+    .av { flex: 0 0 66px; height: 66px; border-radius: 50%; background-size: cover; background-position: 50% 30%; }
     .com p { margin: 0; font-size: 27px; font-weight: 600; line-height: 1.25; color: #3d4659; }
     .com p b { color: #10192b; margin-right: 8px; }
     #c3-quero p { font-size: 34px; }
@@ -123,7 +123,9 @@
     .bolha.eu { margin-left: auto; background: var(--destaque, #4dabf7); color: #08111f; border-bottom-right-radius: 10px; }
     #c3-digitando { margin: 0 28px 0 auto; width: 130px; height: 70px; border-radius: 35px; background: var(--destaque, #4dabf7); display: flex; align-items: center; justify-content: center; gap: 12px; }
     #c3-digitando i { width: 16px; height: 16px; border-radius: 50%; background: #08111f; display: block; }
-    #c3-lead { right: 40px; top: 1500px; width: 470px; border-radius: 30px; background: rgba(255,255,255,.97); color: #10192b; padding: 26px 30px;
+    #c3-lead { display: flex; align-items: center; gap: 22px; }
+    .lead-av { flex: 0 0 96px; height: 96px; border-radius: 50%; background-size: cover; background-position: 50% 30%; border: 4px solid #1fbf63; }
+    #c3-lead { right: 40px; top: 1500px; width: 520px; border-radius: 30px; background: rgba(255,255,255,.97); color: #10192b; padding: 26px 30px;
       box-shadow: 0 30px 60px rgba(0,0,0,.5); font-size: 32px; font-weight: 900; }
     #c3-lead small { display: block; font-size: 25px; font-weight: 600; color: #5b6475; margin-top: 6px; }
     #c3-lead i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1fbf63; margin-right: 12px; }
@@ -166,10 +168,10 @@
         <div class="topo-painel"><img data-var-src="logo" src="assets/nexus-marca.png" alt="" /><div><b>Agenda da semana</b><small>Tudo pronto, esperando você</small></div></div>
         <div id="c1-semana"><div>SEG<b>15</b></div><div>TER<b>16</b></div><div>QUA<b>17</b></div><div>QUI<b>18</b></div><div>SEX<b>19</b></div><div>SÁB<b>20</b></div></div>
         <div id="c1-lista">
-          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#ffb86b,#ff6b6b)"></div><div class="txt"><b>Post · Promoção</b><small>Hoje · 09:10</small></div><span class="chip">Agendado</span></div>
-          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#7ee8fa,#4dabf7)"></div><div class="txt"><b>Story · Bastidores</b><small>Hoje · 12:15</small></div><span class="chip">Agendado</span></div>
-          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#c3a6ff,#6c5ce7)"></div><div class="txt"><b>Carrossel · Dicas</b><small>Hoje · 19:10</small></div><span class="chip">Agendado</span></div>
-          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#9be15d,#00b09b)"></div><div class="txt"><b>Post · Depoimento</b><small>Amanhã · 09:10</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:url(assets/post-1.jpg) 50% 60%/cover"></div><div class="txt"><b>Post · Bolo do dia</b><small>Hoje · 09:10</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:url(assets/post-2.jpg) 50% 40%/cover"></div><div class="txt"><b>Story · Vitrine nova</b><small>Hoje · 12:15</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:url(assets/post-1.jpg) 20% 30%/cover"></div><div class="txt"><b>Carrossel · Dicas</b><small>Hoje · 19:10</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:url(assets/contato-1.jpg) 50% 50%/cover"></div><div class="txt"><b>Post · Depoimento</b><small>Amanhã · 09:10</small></div><span class="chip">Agendado</span></div>
         </div>
         <img id="c1-print" class="print" data-var-src="tela1" src="" alt="" />
       </div>
@@ -201,11 +203,12 @@
       <div id="c3-cel" class="abs cel"><div class="tela" style="background:#fff">
         <div class="abs ilha"></div>
         <div class="cab" style="background:#fff;color:#10192b;border-bottom:2px solid #edf0f5">Comentários</div>
-        <div class="com"><div class="av" style="background:linear-gradient(140deg,#ffb86b,#ff6b6b)"></div><p><b>bia.doces</b>Que lindo! Vocês entregam?</p></div>
-        <div class="com"><div class="av" style="background:linear-gradient(140deg,#7ee8fa,#4dabf7)"></div><p><b>joao.m</b>Top demais</p></div>
-        <div id="c3-quero" class="com"><div class="av" style="background:linear-gradient(140deg,#c3a6ff,#6c5ce7)"></div><p><b>carla.r</b><span>QUERO</span></p></div>
+        <div class="com"><div class="av" style="background-image:url(assets/contato-1.jpg)"></div><p><b>bia.doces</b>Que lindo! Vocês entregam?</p></div>
+        <div class="com"><div class="av" style="background-image:url(assets/contato-2.jpg)"></div><p><b>joao.m</b>Top demais</p></div>
+        <div class="com"><div class="av" style="background-image:url(assets/contato-4.jpg)"></div><p><b>seu.toninho</b>Quanto custa?</p></div>
+        <div id="c3-quero" class="com"><div class="av" style="background-image:url(assets/contato-3.jpg)"></div><p><b>carla.r</b><span>QUERO</span></p></div>
         <div id="c3-dm" class="abs">
-          <div class="cab"><div class="av" style="background:linear-gradient(140deg,#c3a6ff,#6c5ce7)"></div>carla.r</div>
+          <div class="cab"><div class="av" style="background-image:url(assets/contato-3.jpg)"></div>carla.r</div>
           <div style="height:40px"></div>
           <div id="c3-b1" class="bolha ela">QUERO</div>
           <div style="height:26px"></div>
@@ -214,7 +217,7 @@
         </div>
         <img id="c3-print" class="print" data-var-src="tela3" src="" alt="" />
       </div></div>
-      <div id="c3-lead" class="abs"><i></i>Contato novo<small>Já está no seu painel</small></div>
+      <div id="c3-lead" class="abs"><div class="lead-av" style="background-image:url(assets/contato-3.jpg)"></div><div><i></i>Contato novo<small>carla.r · já está no seu painel</small></div></div>
     </div>
 
     <!-- cena 4: chamada -->
