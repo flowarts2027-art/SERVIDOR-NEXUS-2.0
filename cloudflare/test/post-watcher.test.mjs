@@ -104,7 +104,7 @@ test("a) remonta com a imagem original, no mesmo horário, sem gerar nada", asyn
   const post = read(db);
   assert.equal(post.scheduled_for, AT);
   assert.equal(post.status, "scheduled");
-  assert.equal(post.approval_status, "approved");
+  assert.equal(post.approval_status, "pending");  // 12/12/2026: substituta espera o cliente aprovar
   assert.equal(post.error, "");
   assert.equal(post.payload.creativeFeatures.requestedFormat, "post");
   assert.equal(post.payload.autoReplaced.source, "imagem-original");
@@ -282,7 +282,7 @@ test("um post por rodada", async () => {
   assert.equal(calls.image, 1);
 });
 
-test("WhatsApp: desligado não manda; ligado manda um aviso e publica do mesmo jeito", async () => {
+test("WhatsApp: desligado não manda; ligado manda um aviso e espera a aprovação do cliente", async () => {
   const run = async flag => {
     const { db, env } = setup();
     db.prepare("INSERT INTO clients VALUES('maskara-assessoria','g','','@x','online',?,'','')").run(JSON.stringify({ contact: { whatsapp: "5521900000000" }, agentCore: { aiImages: true } }));
@@ -295,7 +295,7 @@ test("WhatsApp: desligado não manda; ligado manda um aviso e publica do mesmo j
   assert.deepEqual((await run(false)).sent, []);
   const on = await run(true);
   assert.deepEqual(on.sent, ["5521900000000"]);
-  assert.equal(on.post.approval_status, "approved");
+  assert.equal(on.post.approval_status, "pending");  // 12/12/2026: substituta espera o cliente aprovar
   assert.ok(on.post.payload.autoReplaced.noticeAt);
 });
 

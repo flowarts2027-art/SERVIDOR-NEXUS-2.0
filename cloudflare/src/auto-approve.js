@@ -14,6 +14,8 @@
 
 import { ensurePostLedgerIndexes } from "./post-ledger-indexes.js";
 
+// DESLIGADO (Rodrigo, 12/12/2026): nada sai sem o cliente aprovar. O cron não chama mais approveSilentPosts.
+export const SILENT_APPROVAL_ENABLED = false;
 export const REVIEW_WINDOW_MINUTES = 60;
 // Post que passou do horário há mais que isto não é aprovado (o Publisher já não publica atrasado).
 const LATE_LIMIT_HOURS = 6;

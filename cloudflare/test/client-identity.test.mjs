@@ -199,7 +199,7 @@ test("cliente novo com marca recebe imagem do vigia, sem depender da lista do de
   const row = db.prepare("SELECT * FROM post_ledger").get();
   const payload = JSON.parse(row.payload_json);
   assert.equal(row.status, "scheduled");
-  assert.equal(row.approval_status, "approved");
+  assert.equal(row.approval_status, "pending");  // 12/12/2026: substituta espera o cliente aprovar
   assert.equal(payload.autoReplaced.source, "cloudflare-workers-ai");
   assert.equal(payload.autoReplacePending, undefined);
   assert.equal((await finishComposedArt(env, "p", token, jpeg(1080, 1350), NOW, watcherDeps())).status, 403);
