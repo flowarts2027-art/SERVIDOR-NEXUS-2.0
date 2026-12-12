@@ -928,7 +928,7 @@ export const REELS_MODELOS = Object.freeze([
     "id": "nicho1",
     "tipo": "texto",
     "rotulo": "Nicho do exemplo 1",
-    "padrao": "Pet shop",
+    "padrao": "Loja de ração",
     "max": 40
    },
    {
@@ -941,7 +941,7 @@ export const REELS_MODELOS = Object.freeze([
     "id": "nicho2",
     "tipo": "texto",
     "rotulo": "Nicho do exemplo 2",
-    "padrao": "Loja de ração",
+    "padrao": "Pet shop",
     "max": 40
    },
    {
@@ -954,7 +954,7 @@ export const REELS_MODELOS = Object.freeze([
     "id": "nicho3",
     "tipo": "texto",
     "rotulo": "Nicho do exemplo 3",
-    "padrao": "Serviços",
+    "padrao": "Cafeteria",
     "max": 40
    },
    {

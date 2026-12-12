@@ -12,7 +12,7 @@
   },
   "nicho1": {
    "rotulo": "Nicho do exemplo 1",
-   "padrao": "Pet shop"
+   "padrao": "Loja de ração"
   },
   "demo2": {
    "rotulo": "Reels de exemplo 2 (vídeo)",
@@ -20,7 +20,7 @@
   },
   "nicho2": {
    "rotulo": "Nicho do exemplo 2",
-   "padrao": "Loja de ração"
+   "padrao": "Pet shop"
   },
   "demo3": {
    "rotulo": "Reels de exemplo 3 (vídeo)",
@@ -28,7 +28,7 @@
   },
   "nicho3": {
    "rotulo": "Nicho do exemplo 3",
-   "padrao": "Serviços"
+   "padrao": "Cafeteria"
   },
   "titulo1": {
    "rotulo": "Cena 2",

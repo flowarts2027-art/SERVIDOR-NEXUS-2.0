@@ -81,9 +81,9 @@
     <div id="rt-topo" class="abs"><img data-var-src="logo" src="assets/nexus-marca.png" alt="" /><span id="rt-nome">NEXUS</span></div>
 
     <!-- os 3 celulares ficam por cima de todas as cenas e mudam de lugar -->
-    <div id="cel1" class="abs cel"><div class="tela"><div class="abs ilha"></div><img data-var-src="demo1" src="assets/demo-1.mp4" alt="" /><div class="abs etq"><i></i><span id="e1">Pet shop</span></div></div></div>
-    <div id="cel2" class="abs cel"><div class="tela"><div class="abs ilha"></div><img data-var-src="demo2" src="assets/demo-2.mp4" alt="" /><div class="abs etq"><i></i><span id="e2">Loja de ração</span></div></div></div>
-    <div id="cel3" class="abs cel"><div class="tela"><div class="abs ilha"></div><img data-var-src="demo3" src="assets/demo-3.mp4" alt="" /><div class="abs etq"><i></i><span id="e3">Serviços</span></div></div></div>
+    <div id="cel1" class="abs cel"><div class="tela"><div class="abs ilha"></div><img data-var-src="demo1" src="assets/demo-1.mp4" alt="" /><div class="abs etq"><i></i><span id="e1">Loja de ração</span></div></div></div>
+    <div id="cel2" class="abs cel"><div class="tela"><div class="abs ilha"></div><img data-var-src="demo2" src="assets/demo-2.mp4" alt="" /><div class="abs etq"><i></i><span id="e2">Pet shop</span></div></div></div>
+    <div id="cel3" class="abs cel"><div class="tela"><div class="abs ilha"></div><img data-var-src="demo3" src="assets/demo-3.mp4" alt="" /><div class="abs etq"><i></i><span id="e3">Cafeteria</span></div></div></div>
 
     <div id="c0" class="abs cena"><div id="c0-t" class="abs grande" style="top:230px;font-size:96px">Você quer um Reels assim no seu Instagram?</div></div>
     <div id="c1" class="abs cena">
@@ -135,7 +135,7 @@
       por("c4-botao", "botao", "Comenta QUERO");
       por("c4-rodape", "rodape", "CHAMA NO DIRECT");
       por("rt-nome", "nome", "NEXUS");
-      por("e1", "nicho1", "Pet shop"); por("e2", "nicho2", "Loja de ração"); por("e3", "nicho3", "Serviços");
+      por("e1", "nicho1", "Loja de ração"); por("e2", "nicho2", "Pet shop"); por("e3", "nicho3", "Cafeteria");
       const caber = (el, max, alt, min) => { for (let t = max; t > min && el.scrollHeight > alt; t -= 4) el.style.fontSize = t + "px"; };
       caber($("c0-t"), 96, 420, 56); caber($("c1-t"), 110, 260, 60); caber($("c2-t"), 96, 260, 56); caber($("c3-t"), 84, 300, 50); caber($("c4-frase"), 70, 160, 44);
       const quebrar = el => { const ws = el.textContent.split(/\s+/).filter(Boolean); el.replaceChildren(...ws.map((w, i) => {
