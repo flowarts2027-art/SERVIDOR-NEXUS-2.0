@@ -25,7 +25,14 @@ if len(linhas) < 2:
 from faster_whisper import WhisperModel  # noqa: E402
 
 modelo = WhisperModel("base", device="cpu", compute_type="int8")
-segs, _ = modelo.transcribe(voz, language="pt", word_timestamps=True, vad_filter=False, beam_size=1)
+# 12/12/2026: o Whisper quebrava ao abrir o arquivo (versão nova do PyAV: "metadata_errors"), e os tempos
+# caíam na conta das letras. Agora o ffmpeg lê a voz e o Whisper recebe o som pronto, sem abrir arquivo.
+import subprocess  # noqa: E402
+import numpy as np  # noqa: E402
+bruto = subprocess.run(["ffmpeg", "-v", "error", "-i", voz, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                       capture_output=True, check=True).stdout
+som = np.frombuffer(bruto, np.int16).astype(np.float32) / 32768.0
+segs, _ = modelo.transcribe(som, language="pt", word_timestamps=True, vad_filter=False, beam_size=1)
 palavras = [(w.start, norm(w.word)) for s in segs for w in (s.words or []) if norm(w.word)]
 if not palavras:
     sys.exit(0)
