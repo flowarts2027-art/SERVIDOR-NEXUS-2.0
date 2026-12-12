@@ -358,3 +358,7 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 ## 2026-12-11 (20h45) — Voz: o editor nunca troca sozinho (Claude)
 - Rodrigo: a voz saía robotizada e não mudava quando ele escolhia outra. Logs do GitHub: os 3 últimos vídeos usaram `clone-alex` (Kokoro) porque o limite diário do Gemini acabou e o editor trocava a voz sozinho para a Alex.
 - Branch `claude/voz-sem-troca`: acabou o limite do Gemini, o editor PARA e avisa em vermelho (o vídeo não é feito); o gerador automático ganhou a lista "Voz" (a mesma do editor) e para o lote no limite. A Alex deixou de ser reserva automática (fica só como opção). `reels.js?v=20261211i`. Testes 1134/1134; teste no navegador com o limite simulado: 0 vídeos mandados, aviso certo, botão volta.
+
+## 2026-12-12 (06h50) — Cordeiro da Quatree sem sangue (Claude)
+- Pedido do Rodrigo: trocar o vídeo de ingrediente do cordeiro da Quatree (`public/banco/ingredientes/quatree/cordeiro.mp4`) pela versão nova do Muse, sem respingo de sangue (só água). Mesma cena, 4,5 s, convertida para 720×1280 / 24 fps como o resto do banco. O `indice.json` não muda (mesmo nome de arquivo).
+- O cordeiro da Adimax (`ingredientes/cordeiro.mp4`) continua com respingos vermelhos; não foi trocado (aguardando o Rodrigo).
