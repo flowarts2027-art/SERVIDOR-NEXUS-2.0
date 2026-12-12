@@ -374,3 +374,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 ## 2026-12-12 (08h00) — Nada sai sem o cliente aprovar (Claude)
 - Rodrigo: a Daniela postou foto com dedos de mão no pé e a Maskara gerava fotos erradas sozinha; pediu tirar a regra de postar sem aprovação em 1 hora.
 - Desligado: aprovação por silêncio (`SILENT_APPROVAL_ENABLED = false`, o cron não chama mais `approveSilentPosts`); a arte substituta do vigia de erros (`post-watcher.js`, também usada pelo "Criar com agente") agora fica `pending`, esperando o cliente. Daniela e Maskara saíram de `GEMINI_DAILY_CLIENTS` (ficam Flow Arts, Adimax e Quatree). Testes ajustados, 1134/1134. AGENTS.md atualizado.
+- 12/12 (08h): Rodrigo mandou desligar a geração automática de fotos para TODOS. `GEMINI_DAILY_CLIENTS` ficou vazio (nenhum cliente recebe foto da IA grátis às 21h).
