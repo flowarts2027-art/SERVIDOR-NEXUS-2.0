@@ -1,0 +1,387 @@
+<!doctype html>
+<!-- Nexus em movimento (Nexus, 12/12/2026). Modelo próprio no estilo "motion" de produto (ideia vista no SPOT Motion):
+     sem ator e sem filmagem; as telas do Nexus se mexem com textos curtos.
+     5 cenas, uma por linha da narração: gancho → agenda pronta → você só aprova → QUERO vira conversa no direct → chamada.
+     As telas são desenhadas aqui (nenhum dado de cliente). Quem quiser, troca cada tela por um print real (tela1..tela3).
+     A animação é feita por este próprio arquivo (sem GSAP): window.__timelines["nexus-em-movimento"].seek(t). -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <style>
+    @font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    * { box-sizing: border-box; }
+    #nm-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif;
+      color: #fff; background: var(--fundo, #000000); }
+    .abs { position: absolute; }
+    /* fundo: brilhos que andam devagar e uma grade fininha */
+    #nm-bg { inset: 0; background:
+      radial-gradient(ellipse 110% 55% at 50% 0%, color-mix(in srgb, var(--destaque, #4dabf7) 10%, transparent), transparent 60%),
+      var(--fundo, #000000); }
+    .brilho { width: 900px; height: 900px; border-radius: 50%; filter: blur(90px); opacity: .13;
+      background: radial-gradient(circle, var(--destaque, #4dabf7), transparent 65%); }
+    #nm-grade { inset: -120px; opacity: .06;
+      background-image: linear-gradient(rgba(255,255,255,.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.9) 1px, transparent 1px);
+      background-size: 120px 120px; -webkit-mask: radial-gradient(ellipse 70% 60% at 50% 45%, #000, transparent 75%); mask: radial-gradient(ellipse 70% 60% at 50% 45%, #000, transparent 75%); }
+    /* marca no alto (cenas 1 a 3) */
+    #nm-topo { left: 60px; top: 80px; display: flex; align-items: center; gap: 18px; }
+    #nm-topo img { width: 84px; height: 84px; object-fit: contain; }
+    #nm-topo span { font-size: 40px; font-weight: 900; letter-spacing: .16em; }
+    /* passos 1-2-3 no alto à direita */
+    #nm-passos { right: 60px; top: 102px; display: flex; gap: 14px; }
+    #nm-passos i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
+    #nm-passos i.on { background: var(--destaque, #4dabf7); box-shadow: 0 0 18px var(--destaque, #4dabf7); }
+    .cena { inset: 0; opacity: 0; }
+    /* título de cada cena */
+    .titulo { left: 70px; right: 70px; top: 230px; text-align: center; }
+    .titulo b { display: inline-block; font-size: 34px; font-weight: 800; letter-spacing: .16em; color: #08111f;
+      background: var(--destaque, #4dabf7); padding: 10px 26px; border-radius: 999px; }
+    .titulo h2 { margin: 22px 0 0; font-size: 84px; line-height: 1.04; font-weight: 900; text-shadow: 0 8px 30px rgba(0,0,0,.45); }
+    .palavra { display: inline-block; white-space: pre; }
+    /* ---------- cena 0: gancho ---------- */
+    #c0-etq { left: 0; right: 0; top: 520px; text-align: center; }
+    #c0-etq span { display: inline-block; font-size: 38px; font-weight: 800; letter-spacing: .18em; color: var(--destaque, #4dabf7);
+      border: 3px solid var(--destaque, #4dabf7); padding: 12px 30px; border-radius: 999px; }
+    #c0-gancho { left: 60px; right: 60px; top: 650px; text-align: center; font-size: 118px; line-height: 1.02; font-weight: 900;
+      text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+    #c0-gancho .palavra:last-child { color: var(--destaque, #4dabf7); }
+    .aviso { left: 140px; right: 140px; height: 120px; border-radius: 28px; background: rgba(255,255,255,.96); color: #10192b;
+      display: flex; align-items: center; gap: 24px; padding: 0 30px; font-size: 36px; font-weight: 800; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .aviso i { flex: 0 0 64px; height: 64px; border-radius: 18px; background: #ff5a5f; display: grid; place-items: center; }
+    .aviso i svg { width: 36px; height: 36px; }
+    .aviso small { display: block; font-size: 27px; font-weight: 600; color: #5b6475; }
+    /* ---------- cena 1: agenda no navegador ---------- */
+    #c1-card { left: 70px; top: 560px; width: 940px; height: 1000px; border-radius: 36px; background: #f4f7fc; color: #10192b;
+      overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.15); }
+    .barra { height: 76px; background: #e3e9f3; display: flex; align-items: center; gap: 14px; padding: 0 30px; }
+    .barra i { width: 20px; height: 20px; border-radius: 50%; background: #c5cedd; display: block; }
+    .barra span { margin-left: 18px; flex: 1; height: 44px; border-radius: 22px; background: #fff; font-size: 24px; font-weight: 600;
+      color: #6b7486; display: flex; align-items: center; padding: 0 24px; }
+    .topo-painel { height: 130px; background: linear-gradient(135deg, #10131a, #1f2531); color: #fff; display: flex; align-items: center; padding: 0 40px; gap: 20px; }
+    .topo-painel img { width: 64px; height: 64px; object-fit: contain; }
+    .topo-painel b { font-size: 36px; font-weight: 800; }
+    .topo-painel small { display: block; font-size: 24px; opacity: .75; font-weight: 600; }
+    #c1-semana { display: flex; gap: 12px; padding: 30px 40px 10px; }
+    #c1-semana div { flex: 1; height: 96px; border-radius: 20px; background: #fff; text-align: center; font-size: 22px; font-weight: 700; color: #6b7486;
+      padding-top: 14px; box-shadow: 0 4px 12px rgba(16,25,43,.06); }
+    #c1-semana div b { display: block; font-size: 34px; color: #10192b; margin-top: 4px; }
+    #c1-semana div.on { background: var(--destaque, #4dabf7); color: #08111f; }
+    #c1-semana div.on b { color: #08111f; }
+    #c1-lista { padding: 20px 40px; display: grid; gap: 20px; }
+    .linha { height: 150px; border-radius: 26px; background: #fff; display: flex; align-items: center; gap: 26px; padding: 0 26px;
+      box-shadow: 0 8px 22px rgba(16,25,43,.08); }
+    .thumb { flex: 0 0 104px; height: 104px; border-radius: 20px; }
+    .linha .txt { flex: 1; }
+    .linha .txt b { display: block; font-size: 32px; font-weight: 800; }
+    .linha .txt small { font-size: 25px; font-weight: 600; color: #6b7486; }
+    .chip { font-size: 24px; font-weight: 800; padding: 12px 20px; border-radius: 999px; background: #dff6e7; color: #128a43; white-space: nowrap; }
+    #c1-selo { right: 30px; top: 1450px; background: var(--destaque, #4dabf7); color: #08111f; font-weight: 900; font-size: 40px;
+      padding: 26px 36px; border-radius: 26px; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+    .print { position: absolute; width: 100%; object-fit: cover; object-position: 50% 0%; }
+    #c1-print { left: 0; top: 76px; height: calc(100% - 76px); }
+    /* ---------- celular (cenas 2 e 3) ---------- */
+    .cel { left: 250px; top: 540px; width: 580px; height: 1180px; border-radius: 76px; background: #05080f; padding: 20px;
+      box-shadow: 0 60px 120px rgba(0,0,0,.6), 0 0 0 3px rgba(255,255,255,.18); }
+    .tela { position: relative; width: 100%; height: 100%; border-radius: 58px; overflow: hidden; background: #f4f7fc; color: #10192b; }
+    .ilha { left: 50%; top: 18px; width: 170px; height: 46px; margin-left: -85px; border-radius: 24px; background: #05080f; z-index: 5; }
+    .cab { height: 170px; padding: 86px 34px 0; background: linear-gradient(135deg, #10131a, #1f2531); color: #fff; font-size: 30px; font-weight: 800; }
+    .cab small { font-size: 22px; opacity: .75; font-weight: 600; margin-left: 10px; }
+    .post-img { margin: 26px 28px 0; height: 470px; border-radius: 30px; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 70% 25%, rgba(255,255,255,.55), transparent 35%), linear-gradient(140deg, var(--destaque, #4dabf7), #6c5ce7 55%, #0b1934); }
+    .post-img b { position: absolute; left: 30px; right: 30px; bottom: 34px; font-size: 46px; line-height: 1.05; font-weight: 900; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
+    .post-img i { position: absolute; left: 30px; top: 28px; font-style: normal; font-size: 22px; font-weight: 800; letter-spacing: .12em;
+      background: rgba(255,255,255,.92); color: #10192b; padding: 8px 16px; border-radius: 999px; }
+    .barras { margin: 26px 34px 0; display: grid; gap: 14px; }
+    .barras span { display: block; height: 20px; border-radius: 10px; background: #dde3ee; }
+    .botoes { margin: 34px 28px 0; display: grid; gap: 18px; }
+    .bt { height: 104px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; }
+    #c2-aprovar { background: var(--destaque, #4dabf7); color: #08111f; position: relative; }
+    #c2-ok { position: absolute; inset: 0; border-radius: 30px; background: #1fbf63; color: #fff; display: flex; align-items: center; justify-content: center; gap: 14px; opacity: 0; }
+    #c2-ajuste { background: #e6ebf3; color: #4b5568; }
+    #c2-dedo { width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.85); border: 6px solid rgba(255,255,255,.95);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    #c2-onda { width: 120px; height: 120px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }
+    .toast { left: 150px; right: 150px; top: 640px; height: 130px; border-radius: 30px; background: rgba(255,255,255,.97); color: #10192b;
+      display: flex; align-items: center; gap: 24px; padding: 0 28px; font-size: 34px; font-weight: 800; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .toast i { flex: 0 0 72px; height: 72px; border-radius: 20px; background: #1fbf63; display: grid; place-items: center; }
+    .toast i svg { width: 40px; height: 40px; }
+    .toast small { display: block; font-size: 26px; font-weight: 600; color: #5b6475; }
+    #c2-print, #c3-print { left: 0; top: 0; height: 100%; z-index: 4; }
+    /* ---------- cena 3: QUERO vira conversa ---------- */
+    .com { display: flex; gap: 18px; align-items: flex-start; padding: 0 30px; margin-top: 24px; }
+    .av { flex: 0 0 66px; height: 66px; border-radius: 50%; }
+    .com p { margin: 0; font-size: 27px; font-weight: 600; line-height: 1.25; color: #3d4659; }
+    .com p b { color: #10192b; margin-right: 8px; }
+    #c3-quero p { font-size: 34px; }
+    #c3-quero p span { color: #10192b; font-weight: 900; background: color-mix(in srgb, var(--destaque, #4dabf7) 30%, #fff); padding: 2px 12px; border-radius: 10px; }
+    #c3-dm { inset: 0; background: #fff; transform: translateX(100%); }
+    #c3-dm .cab { background: #fff; color: #10192b; border-bottom: 2px solid #edf0f5; display: flex; align-items: center; gap: 18px; padding-top: 80px; height: 180px; }
+    #c3-dm .cab .av { flex-basis: 62px; height: 62px; }
+    .bolha { margin: 0 28px; max-width: 420px; padding: 22px 28px; border-radius: 34px; font-size: 29px; font-weight: 600; line-height: 1.3; }
+    .bolha.ela { background: #eef1f6; color: #10192b; border-bottom-left-radius: 10px; }
+    .bolha.eu { margin-left: auto; background: var(--destaque, #4dabf7); color: #08111f; border-bottom-right-radius: 10px; }
+    #c3-digitando { margin: 0 28px 0 auto; width: 130px; height: 70px; border-radius: 35px; background: var(--destaque, #4dabf7); display: flex; align-items: center; justify-content: center; gap: 12px; }
+    #c3-digitando i { width: 16px; height: 16px; border-radius: 50%; background: #08111f; display: block; }
+    #c3-lead { right: 40px; top: 1500px; width: 470px; border-radius: 30px; background: rgba(255,255,255,.97); color: #10192b; padding: 26px 30px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.5); font-size: 32px; font-weight: 900; }
+    #c3-lead small { display: block; font-size: 25px; font-weight: 600; color: #5b6475; margin-top: 6px; }
+    #c3-lead i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1fbf63; margin-right: 12px; }
+    /* ---------- cena 4: chamada ---------- */
+    #c4-anel { left: 540px; top: 760px; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%;
+      border: 4px solid var(--destaque, #4dabf7); box-shadow: 0 0 60px var(--destaque, #4dabf7), inset 0 0 60px color-mix(in srgb, var(--destaque, #4dabf7) 40%, transparent); }
+    #c4-marca { left: 540px; top: 760px; width: 470px; height: 470px; margin: -235px 0 0 -235px; object-fit: contain;
+      filter: drop-shadow(0 0 40px color-mix(in srgb, var(--destaque, #4dabf7) 70%, transparent)); }
+    #c4-orbita { left: 540px; top: 760px; width: 0; height: 0; }
+    #c4-orbita i { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 24px 8px var(--destaque, #4dabf7), 0 0 60px 20px color-mix(in srgb, var(--destaque, #4dabf7) 50%, transparent); }
+    #c4-frase { left: 70px; right: 70px; top: 1130px; text-align: center; font-size: 70px; line-height: 1.08; font-weight: 900; }
+    #c4-fim { left: 0; right: 0; top: 1440px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+    #c4-botao { padding: 36px 80px; border-radius: 999px; background: var(--destaque, #4dabf7); color: #08111f; font-size: 68px; font-weight: 900;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 0 40px color-mix(in srgb, var(--destaque, #4dabf7) 60%, transparent); }
+    #c4-rodape { font-size: 38px; font-weight: 800; letter-spacing: .1em; opacity: .9; }
+  </style>
+</head>
+<body>
+  <div id="nm-root" data-composition-id="nexus-em-movimento" data-width="1080" data-height="1920" data-duration="20">
+    <div id="nm-bg" class="abs"></div>
+    <div id="nm-b1" class="abs brilho"></div>
+    <div id="nm-b2" class="abs brilho"></div>
+    <div id="nm-grade" class="abs"></div>
+
+    <!-- cena 0: gancho -->
+    <div id="c0" class="abs cena">
+      <div id="c0-etq" class="abs"><span id="c0-etq-t">PARA DONO DE NEGÓCIO</span></div>
+      <div id="c0-gancho" class="abs">Ainda posta no Instagram na mão?</div>
+      <div id="c0-a1" class="abs aviso" style="top:1240px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></i><div>Post de hoje: pendente<small>Ninguém postou ainda</small></div></div>
+      <div id="c0-a2" class="abs aviso" style="top:1390px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></i><div>12 comentários sem resposta<small>Cliente esperando no direct</small></div></div>
+      <div id="c0-a3" class="abs aviso" style="top:1540px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></i><div>Sem ideia para o story<small>De novo</small></div></div>
+    </div>
+
+    <!-- cena 1: agenda pronta -->
+    <div id="c1" class="abs cena">
+      <div class="abs titulo"><b>PASSO 1</b><h2 id="c1-t">Posts prontos todo dia</h2></div>
+      <div id="c1-card" class="abs">
+        <div class="barra"><i></i><i></i><i></i><span>painel.flowarts.com.br</span></div>
+        <div class="topo-painel"><img data-var-src="logo" src="assets/nexus-marca.png" alt="" /><div><b>Agenda da semana</b><small>Tudo pronto, esperando você</small></div></div>
+        <div id="c1-semana"><div>SEG<b>15</b></div><div>TER<b>16</b></div><div>QUA<b>17</b></div><div>QUI<b>18</b></div><div>SEX<b>19</b></div><div>SÁB<b>20</b></div></div>
+        <div id="c1-lista">
+          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#ffb86b,#ff6b6b)"></div><div class="txt"><b>Post · Promoção</b><small>Hoje · 09:10</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#7ee8fa,#4dabf7)"></div><div class="txt"><b>Story · Bastidores</b><small>Hoje · 12:15</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#c3a6ff,#6c5ce7)"></div><div class="txt"><b>Carrossel · Dicas</b><small>Hoje · 19:10</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:linear-gradient(140deg,#9be15d,#00b09b)"></div><div class="txt"><b>Post · Depoimento</b><small>Amanhã · 09:10</small></div><span class="chip">Agendado</span></div>
+        </div>
+        <img id="c1-print" class="print" data-var-src="tela1" src="" alt="" />
+      </div>
+      <div id="c1-selo" class="abs">+ 7 dias prontos</div>
+    </div>
+
+    <!-- cena 2: você só aprova -->
+    <div id="c2" class="abs cena">
+      <div class="abs titulo"><b>PASSO 2</b><h2 id="c2-t">Você só aprova</h2></div>
+      <div id="c2-cel" class="abs cel"><div class="tela">
+        <div class="abs ilha"></div>
+        <div class="cab">Esperando aprovação<small>· hoje 19:10</small></div>
+        <div class="post-img"><i>POST</i><b>Promoção da semana: só até sexta</b></div>
+        <div class="barras"><span style="width:92%"></span><span style="width:78%"></span><span style="width:55%"></span></div>
+        <div class="botoes">
+          <div id="c2-aprovar" class="bt">Aprovar<div id="c2-ok"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Aprovado</div></div>
+          <div id="c2-ajuste" class="bt">Pedir ajuste</div>
+        </div>
+        <img id="c2-print" class="print" data-var-src="tela2" src="" alt="" />
+      </div></div>
+      <div id="c2-onda" class="abs"></div>
+      <div id="c2-dedo" class="abs"></div>
+      <div id="c2-toast" class="abs toast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><div>Publica sozinho<small>Hoje às 19:10, no horário certo</small></div></div>
+    </div>
+
+    <!-- cena 3: QUERO vira conversa no direct -->
+    <div id="c3" class="abs cena">
+      <div class="abs titulo"><b>PASSO 3</b><h2 id="c3-t">Responde o QUERO sozinho</h2></div>
+      <div id="c3-cel" class="abs cel"><div class="tela" style="background:#fff">
+        <div class="abs ilha"></div>
+        <div class="cab" style="background:#fff;color:#10192b;border-bottom:2px solid #edf0f5">Comentários</div>
+        <div class="com"><div class="av" style="background:linear-gradient(140deg,#ffb86b,#ff6b6b)"></div><p><b>bia.doces</b>Que lindo! Vocês entregam?</p></div>
+        <div class="com"><div class="av" style="background:linear-gradient(140deg,#7ee8fa,#4dabf7)"></div><p><b>joao.m</b>Top demais</p></div>
+        <div id="c3-quero" class="com"><div class="av" style="background:linear-gradient(140deg,#c3a6ff,#6c5ce7)"></div><p><b>carla.r</b><span>QUERO</span></p></div>
+        <div id="c3-dm" class="abs">
+          <div class="cab"><div class="av" style="background:linear-gradient(140deg,#c3a6ff,#6c5ce7)"></div>carla.r</div>
+          <div style="height:40px"></div>
+          <div id="c3-b1" class="bolha ela">QUERO</div>
+          <div style="height:26px"></div>
+          <div id="c3-digitando"><i></i><i></i><i></i></div>
+          <div id="c3-b2" class="bolha eu">Oi, Carla! Vi seu comentário. Te mandei aqui os detalhes e o preço.</div>
+        </div>
+        <img id="c3-print" class="print" data-var-src="tela3" src="" alt="" />
+      </div></div>
+      <div id="c3-lead" class="abs"><i></i>Contato novo<small>Já está no seu painel</small></div>
+    </div>
+
+    <!-- cena 4: chamada -->
+    <div id="c4" class="abs cena">
+      <div id="c4-anel" class="abs"></div>
+      <div id="c4-orbita" class="abs"><i></i><i></i></div>
+      <img id="c4-marca" class="abs" data-var-src="logo" src="assets/nexus-marca.png" alt="" />
+      <div id="c4-frase" class="abs">Seu Instagram no automático</div>
+      <div id="c4-fim" class="abs"><div id="c4-botao">Comenta QUERO</div><div id="c4-rodape">CHAMA NO DIRECT</div></div>
+    </div>
+
+    <!-- marca e passos (cenas 1 a 3) -->
+    <div id="nm-topo" class="abs"><img data-var-src="logo" src="assets/nexus-marca.png" alt="" /><span id="nm-nome">NEXUS</span></div>
+    <div id="nm-passos" class="abs"><i></i><i></i><i></i></div>
+  </div>
+  <script>
+    (function () {
+      const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const txt = (k, d) => (typeof V[k] === "string" && V[k].trim()) ? V[k].trim() : d;
+      const cor = (k, d) => (/^#[0-9a-f]{6}$/i.test(V[k] || "") ? V[k] : d);
+      const $ = id => document.getElementById(id);
+      const root = $("nm-root");
+      root.style.setProperty("--fundo", cor("corFundo", "#000000"));
+      root.style.setProperty("--destaque", cor("corDestaque", "#4dabf7"));
+      const por = (id, k, d) => { $(id).textContent = txt(k, d); };
+      por("c0-etq-t", "etiqueta", "PARA DONO DE NEGÓCIO");
+      por("c0-gancho", "gancho", "Ainda posta no Instagram na mão?");
+      por("c1-t", "titulo1", "Posts prontos todo dia");
+      por("c2-t", "titulo2", "Você só aprova");
+      por("c3-t", "titulo3", "Responde o QUERO sozinho");
+      por("c4-frase", "frase", "Seu Instagram no automático");
+      por("c4-botao", "botao", "Comenta QUERO");
+      por("c4-rodape", "rodape", "CHAMA NO DIRECT");
+      por("nm-nome", "nome", "NEXUS");
+      // palavras entram uma a uma
+      const quebrar = el => { const ws = el.textContent.split(/\s+/).filter(Boolean); el.replaceChildren(...ws.map((w, i) => {
+        const s = document.createElement("span"); s.className = "palavra"; s.textContent = w + (i < ws.length - 1 ? " " : ""); return s; })); return [...el.children]; };
+      // texto grande demais: diminui a letra até caber
+      const caber = (el, max, alt, min) => { for (let t = max; t > min && el.scrollHeight > alt; t -= 4) el.style.fontSize = t + "px"; };
+      caber($("c0-gancho"), 118, 520, 70);
+      ["c1-t", "c2-t", "c3-t"].forEach(id => caber($(id), 84, 190, 52));
+      caber($("c4-frase"), 70, 160, 44);
+      const W0 = quebrar($("c0-gancho")), WT = ["c1-t", "c2-t", "c3-t"].map(id => quebrar($(id)));
+
+      // tempos: 5 cenas. Com a narração (temposCenas), cada cena entra quando a frase dela começa.
+      const alvo = Math.min(90, Math.max(0, parseFloat(V.duracaoAlvo) || 0));
+      const CENAS = String(V.temposCenas || "").split(",").map(parseFloat).filter(x => isFinite(x) && x >= 0);
+      let S = [0, 3.4, 7.4, 11.6, 16.4], TOT = 20;
+      if (CENAS.length >= 5 && alvo > 0) {
+        S = [0, CENAS[1] - 0.15, CENAS[2] - 0.15, CENAS[3] - 0.15, CENAS[4] - 0.15];
+        for (let k = 1; k < 5; k++) S[k] = Math.max(S[k], S[k - 1] + 2.2);
+        TOT = Math.max(alvo, S[4] + 3.2);
+      } else if (alvo > TOT) {
+        const f = alvo / TOT; S = S.map(x => x * f); TOT = alvo;
+      }
+      window.__duracaoReal = Math.round(TOT * 100) / 100;
+      const FIM = k => (k < 4 ? S[k + 1] : TOT + 1);
+
+      const cl = x => Math.max(0, Math.min(1, x));
+      const seg = (t, a, d) => cl((t - a) / d);
+      const eOut = x => 1 - Math.pow(1 - x, 3);
+      const eBack = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+      const eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const pos = (el, o, x, y, s, r) => { el.style.opacity = String(o); el.style.transform = `translate(${x || 0}px, ${y || 0}px) scale(${s == null ? 1 : s}) rotate(${r || 0}deg)`; };
+      const temImg = el => el && el.style.display !== "none" && el.getAttribute("src");
+      const palavras = (ws, t, a, passo) => ws.forEach((w, i) => { const p = eBack(seg(t, a + i * passo, 0.45)); pos(w, cl(p * 1.4), 0, 60 * (1 - p), 0.7 + 0.3 * p); });
+      // entrada e saída de uma cena inteira
+      const cena = (k, t) => { const e = eOut(seg(t, S[k], 0.5)), s = eIO(seg(t, FIM(k) - 0.35, 0.45));
+        const el = $("c" + k); el.style.opacity = String(e * (1 - s)); el.style.visibility = (e * (1 - s)) > 0.001 ? "visible" : "hidden";
+        el.style.transform = `translateY(${-80 * s}px) scale(${1 - 0.04 * s})`; return t - S[k]; };
+
+      let pronto = false;
+      function preparar() {
+        if (pronto) return; pronto = true;
+        // print real no lugar da tela desenhada
+        if (temImg($("c1-print"))) { $("c1-semana").style.display = "none"; $("c1-lista").style.display = "none"; }
+        ["c2-print", "c3-print"].forEach(id => { if (!temImg($(id))) $(id).style.display = "none"; });
+        if (!temImg($("c1-print"))) $("c1-print").style.display = "none";
+      }
+
+      function render(t) {
+        preparar();
+        // fundo vivo
+        pos($("nm-b1"), 1, -300 + 160 * Math.sin(t * 0.35), -200 + 120 * Math.cos(t * 0.28), 1);
+        pos($("nm-b2"), 0.8, 500 + 140 * Math.cos(t * 0.3), 1300 + 160 * Math.sin(t * 0.25), 1);
+        pos($("nm-grade"), 1, 0, (t * 18) % 120, 1);
+        // marca e passos: só nas cenas 1 a 3
+        const vis = seg(t, S[1], 0.5) * (1 - seg(t, S[4] - 0.2, 0.4));
+        pos($("nm-topo"), vis, -40 * (1 - vis), 0); pos($("nm-passos"), vis, 40 * (1 - vis), 0);
+        $("nm-topo").querySelector("img").style.transform = `perspective(600px) rotateY(${(t * 90) % 360}deg)`;
+        [...$("nm-passos").children].forEach((p, i) => p.classList.toggle("on", t >= S[i + 1] - 0.1));
+
+        // ---- cena 0
+        let l = cena(0, t);
+        pos($("c0-etq"), eOut(seg(l, 0.1, 0.5)), 0, -40 * (1 - eOut(seg(l, 0.1, 0.5))));
+        palavras(W0, l, 0.35, 0.13);
+        ["c0-a1", "c0-a2", "c0-a3"].forEach((id, i) => { const p = eBack(seg(l, 1.3 + i * 0.35, 0.5));
+          pos($(id), cl(p * 1.3), 0, 160 * (1 - p), 0.85 + 0.15 * p, (i - 1) * 1.5 * p + Math.sin(l * 2 + i) * 0.6); });
+
+        // ---- cena 1: o navegador sobe girando de leve, os dias passam, as linhas entram e o selo aparece
+        l = cena(1, t);
+        palavras(WT[0], l, 0.1, 0.1);
+        const c1 = eOut(seg(l, 0.15, 0.8));
+        $("c1-card").style.opacity = String(c1);
+        $("c1-card").style.transform = `perspective(2200px) translateY(${300 * (1 - c1)}px) rotateX(${18 * (1 - c1)}deg) scale(${0.9 + 0.1 * c1 + 0.015 * seg(l, 1, 6)})`;
+        const dias = [...$("c1-semana").children], dur1 = Math.max(2.4, FIM(1) - S[1]);
+        const dia = Math.min(dias.length - 1, Math.floor(seg(l, 0.8, dur1 * 0.75) * dias.length));
+        dias.forEach((d, i) => d.classList.toggle("on", i === dia));
+        [...$("c1-lista").children].forEach((r, i) => { const p = eOut(seg(l, 0.7 + i * 0.32, 0.5)); pos(r, p, 120 * (1 - p), 0);
+          const ch = r.querySelector(".chip"), q = eBack(seg(l, 1.0 + i * 0.32, 0.4)); pos(ch, cl(q * 1.3), 0, 0, 0.5 + 0.5 * q); });
+        if (temImg($("c1-print"))) $("c1-print").style.objectPosition = `50% ${100 * seg(l, 0.8, dur1)}%`;
+        const s1 = eBack(seg(l, Math.min(2.3, dur1 - 0.8), 0.5)); pos($("c1-selo"), cl(s1 * 1.3), 0, 0, 0.4 + 0.6 * s1 + 0.03 * Math.sin(l * 5), -4 * s1);
+
+        // ---- cena 2: celular entra, o dedo toca em Aprovar, vira "Aprovado" e chega o aviso
+        l = cena(2, t);
+        palavras(WT[1], l, 0.1, 0.1);
+        const dur2 = Math.max(2.6, FIM(2) - S[2]);
+        const c2 = eOut(seg(l, 0.1, 0.8));
+        pos($("c2-cel"), c2, 0, 500 * (1 - c2), 0.92 + 0.08 * c2, -6 * (1 - c2));
+        const toque = Math.min(1.7, dur2 * 0.45);
+        const bt = $("c2-aprovar").getBoundingClientRect(), rr = root.getBoundingClientRect();
+        const alvoX = bt.left - rr.left + bt.width / 2 - 60, alvoY = bt.top - rr.top + bt.height / 2 - 60;
+        const md = eIO(seg(l, toque - 0.9, 0.8)), aperta = seg(l, toque - 0.08, 0.16) * (1 - seg(l, toque + 0.1, 0.2));
+        const someDedo = seg(l, toque + 0.6, 0.4);
+        pos($("c2-dedo"), cl(seg(l, toque - 1.0, 0.3)) * (1 - someDedo), 820 + (alvoX - 820) * md, 1900 + (alvoY - 1900) * md, 1 - 0.18 * aperta);
+        const onda = seg(l, toque, 0.6); pos($("c2-onda"), (1 - onda) * (onda > 0 ? 1 : 0), alvoX, alvoY, 1 + 1.6 * onda);
+        $("c2-ok").style.opacity = String(seg(l, toque + 0.05, 0.2));
+        $("c2-aprovar").style.transform = `scale(${1 - 0.05 * aperta})`;
+        const tt = eBack(seg(l, toque + 0.5, 0.5)); pos($("c2-toast"), cl(tt * 1.3), 0, -120 * (1 - tt), 0.9 + 0.1 * tt);
+
+        // ---- cena 3: aparece o QUERO, a tela desliza para o direct, a resposta chega e o contato cai no painel
+        l = cena(3, t);
+        palavras(WT[2], l, 0.1, 0.1);
+        const dur3 = Math.max(2.8, FIM(3) - S[3]);
+        const c3 = eOut(seg(l, 0.1, 0.8));
+        pos($("c3-cel"), c3, 0, 500 * (1 - c3), 0.92 + 0.08 * c3, 6 * (1 - c3));
+        const q = eBack(seg(l, 0.6, 0.45)); pos($("c3-quero"), cl(q * 1.3), 0, 40 * (1 - q), 0.9 + 0.1 * q + 0.04 * Math.sin(seg(l, 1.05, 0.5) * Math.PI));
+        const vai = Math.min(1.2, dur3 * 0.28), dm = eIO(seg(l, vai, 0.5));
+        $("c3-dm").style.transform = `translateX(${100 * (1 - dm)}%)`;
+        pos($("c3-b1"), seg(l, vai + 0.25, 0.25), 0, 0);
+        const dig = seg(l, vai + 0.45, 0.15) * (1 - seg(l, vai + 1.0, 0.15));
+        $("c3-digitando").style.display = dig > 0 ? "flex" : "none"; $("c3-digitando").style.opacity = String(dig);
+        [...$("c3-digitando").children].forEach((d, i) => { d.style.transform = `translateY(${-8 * Math.max(0, Math.sin(l * 9 - i * 0.9))}px)`; });
+        const b2 = eBack(seg(l, vai + 1.05, 0.45)); $("c3-b2").style.display = b2 > 0 ? "block" : "none"; pos($("c3-b2"), cl(b2 * 1.3), 0, 30 * (1 - b2), 0.85 + 0.15 * b2);
+        const ld = eBack(seg(l, vai + 1.6, 0.5)); pos($("c3-lead"), cl(ld * 1.3), 200 * (1 - ld), 0, 0.9 + 0.1 * ld);
+
+        // ---- cena 4: marca, anel pulsando, frase e botão
+        l = cena(4, t);
+        const m = eBack(seg(l, 0.1, 0.9)), giro = eOut(seg(l, 0.1, 1.4));
+        const mc = $("c4-marca"); mc.style.opacity = String(cl(m * 1.2));
+        mc.style.transform = `perspective(1400px) scale(${0.5 + 0.5 * m + 0.03 * Math.sin(l * 2.4)}) rotateY(${720 * (1 - giro) + 22 * Math.sin(l * 1.6) * giro}deg) rotateZ(${4 * Math.sin(l * 1.1) * giro}deg)`;
+        mc.style.filter = `drop-shadow(0 0 ${40 + 25 * Math.sin(l * 3)}px color-mix(in srgb, var(--destaque, #4dabf7) 75%, transparent)) brightness(${1 + 0.18 * Math.max(0, Math.sin(l * 3))})`;
+        [...$("c4-orbita").children].forEach((o, i) => { const a = l * 2.2 + i * Math.PI, vis = seg(l, 0.6, 0.4);
+          o.style.opacity = String(vis * (0.55 + 0.45 * Math.sin(a))); o.style.transform = `translate(${300 * Math.cos(a)}px, ${110 * Math.sin(a)}px) scale(${0.7 + 0.4 * Math.sin(a)})`;
+          o.style.zIndex = Math.sin(a) > 0 ? "3" : "0"; });
+        const an = eOut(seg(l, 0.2, 0.9)); pos($("c4-anel"), an * (0.7 + 0.3 * Math.sin(l * 3)), 0, 0, 0.6 + 0.4 * an + 0.04 * Math.sin(l * 3));
+        const fr = eOut(seg(l, 0.7, 0.5)); pos($("c4-frase"), fr, 0, 50 * (1 - fr));
+        const bo = eBack(seg(l, 1.1, 0.6)); pos($("c4-botao"), cl(bo * 1.3), 0, 0, (0.5 + 0.5 * bo) * (1 + 0.05 * Math.max(0, Math.sin((l - 1.7) * 6)) * (l > 1.7 ? 1 : 0)));
+        pos($("c4-rodape"), eOut(seg(l, 1.5, 0.5)), 0, 20 * (1 - eOut(seg(l, 1.5, 0.5))));
+      }
+
+      const tl = { _t: 0, seek(t) { this._t = Math.max(0, Math.min(TOT, t)); render(this._t); return this; },
+                   duration() { return TOT; }, progress() { return this._t / TOT; }, pause() { return this; } };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["nexus-em-movimento"] = tl;
+      render(0);
+    })();
+  </script>
+</body>
+</html>

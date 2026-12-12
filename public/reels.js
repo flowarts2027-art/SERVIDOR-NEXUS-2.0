@@ -70,7 +70,7 @@
   // cliente sem a lista vê todos. Para liberar mais, acrescente o id em "modelosLiberados" no reels-clientes.json.
   const liberado = m => !cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id);
   // 11/12/2026: estes modelos crescem até o tamanho da narração; o tempo do exemplo (11 s, 13 s) confundia
-  const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "vitrine-da-linha"]);
+  const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "vitrine-da-linha", "nexus-em-movimento"]);
   function duracaoTexto(m) {
     if (SEGUE_VOZ.has(m.id)) return "do tamanho da narração (uns 20 a 45 segundos)";
     return (m.duracaoVariavel ? "até " : "") + Math.round(m.duracao) + " segundos";
@@ -212,6 +212,8 @@
       else if (/^\/banco\//.test(String(v))) porFoto(k, { arquivo: v });
     }
     if (cliente.voz) { $("voz-texto").value = cliente.voz; vozAuto = cliente.voz; }
+    // Nexus em movimento (12/12/2026): uma frase por cena (gancho, agenda, aprovar, QUERO, chamada)
+    if (m.id === "nexus-em-movimento") { const t = narracaoMotion(); $("voz-texto").value = t; vozAuto = t; }
     mostrarPrevia();
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
     if (vagas >= 6 && m.campos.some(c => c.id === "nome1")) {
@@ -747,6 +749,13 @@
     return t ? t.replace(/[.!]*$/, ".") : "";
   };
   const VANTAGENS_PADRAO = ["Ingredientes selecionados", "Sabor que o pet ama", "Marca de confiança"];
+  function narracaoMotion() {
+    return ["Você ainda posta no Instagram na mão, todo dia?",
+      "Com o Nexus, os posts do seu negócio ficam prontos e agendados para a semana toda.",
+      "Você só abre o painel e aprova. Ele publica sozinho, no horário certo.",
+      "E quando alguém comenta QUERO, ele responde no direct na hora, e o contato cai no seu painel.",
+      "Quer o seu Instagram no automático? Comenta QUERO."].join("\n");
+  }
   function narracaoProduto(emb, paraFinal, vantagens) {
     if (!emb) return "";
     const gato = /Gato/.test(String(emb.especie || "")) && !/C[ãa]es/.test(String(emb.especie || ""));
