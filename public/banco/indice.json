@@ -8435,6 +8435,76 @@
    "nutriente": "carboidrato",
    "arquivo": "/banco/moleculas/carboidrato.webp",
    "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "corgi"
+   ],
+   "porte": "grande",
+   "nome": "Corgi comendo (vídeo)",
+   "arquivo": "/banco/pets/videos/corgi-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "border-collie"
+   ],
+   "porte": "grande",
+   "nome": "Border Collie comendo (vídeo)",
+   "arquivo": "/banco/pets/videos/border-collie-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "husky"
+   ],
+   "porte": "grande",
+   "nome": "Husky Siberiano comendo (vídeo)",
+   "arquivo": "/banco/pets/videos/husky-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "rottweiler"
+   ],
+   "porte": "grande",
+   "nome": "Rottweiler comendo (vídeo)",
+   "arquivo": "/banco/pets/videos/rottweiler-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pit-bull"
+   ],
+   "porte": "grande",
+   "nome": "Pit Bull comendo (vídeo)",
+   "arquivo": "/banco/pets/videos/pit-bull-comendo.mp4",
+   "origem": "Muse",
+   "video": true
   }
  ],
  "racas": {
