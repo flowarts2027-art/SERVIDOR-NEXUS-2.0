@@ -604,7 +604,14 @@
     // embalagem sem raça: qualquer raça bonita da mesma espécie, de preferência do mesmo porte (10/12/2026)
     const racas = emb.raca || [];
     let cand = racas.length ? pets.filter(p => (p.raca || []).some(r => racas.includes(r))) : [];
-    // 12/12/2026: a raça da capa vem antes da fase (ex.: cocker na Select Sênior, sem cocker idoso no banco: usa o cocker adulto)
+    // 12/12/2026 (Rodrigo: "o cão sênior entrou cão normal"): ração de filhote ou de idoso sempre mostra filhote ou
+    // idoso. Sem essa raça na fase certa, vai uma raça parecida da mesma fase (cocker idoso → golden idoso).
+    // Só a ração de adulto usa a raça da capa em qualquer idade.
+    if (racas.length && !cand.length && faseDe(emb) !== "adulto") {
+      const parecidas = racas.flatMap(r => RACA_PARECIDA[r] || []);
+      cand = pets.filter(p => (p.raca || []).some(r => parecidas.includes(r)));
+      if (!cand.length) cand = pets.filter(p => mesmaEspecie(p) && (p.especie || "") !== "");
+    }
     if (racas.length && !cand.length) cand = (banco || []).filter(p => p.tipo === "pet" && !/comendo/.test(p.arquivo) && (p.raca || []).some(r => racas.includes(r)));
     // sem foto dessa raça no banco (ex.: Beagle): um pet da mesma espécie e do mesmo porte (11/12/2026)
     if (!cand.length) cand = pets.filter(p => mesmaEspecie(p) && (p.especie || "") !== "");
@@ -626,6 +633,11 @@
     return escolhePet(cand, k);  // varia o cão quando a mesma raça aparece várias vezes
   }
 
+  // raça parecida para quando a raça da capa não tem filhote ou idoso no banco
+  const RACA_PARECIDA = { "cocker": ["golden"], "labrador": ["golden"], "golden": ["labrador"], "spitz": ["chihuahua", "shih-tzu"],
+    "pug": ["bulldog-frances"], "bulldog-frances": ["pug", "boxer"], "pit-bull": ["boxer"], "rottweiler": ["boxer"],
+    "boiadeiro-bernes": ["pastor-alemao", "golden"], "yorkshire": ["chihuahua", "shih-tzu"], "lhasa-apso": ["shih-tzu"],
+    "maltes": ["shih-tzu"], "cavalier": ["golden"], "beagle": ["dachshund", "corgi"] };
   const RACAS_MEDIAS = ["border-collie", "cocker", "corgi", "pit-bull", "beagle", "schnauzer", "bull-terrier", "bulldog-ingles", "dalmata", "boxer", "shiba"];
   const sorte = () => Math.floor(Math.random() * 1000);
   // pet comendo na vasilha (vídeo do Muse): mesma espécie e porte da ração; varia a cada vídeo
@@ -644,6 +656,10 @@
       const porte = /mini|pequen/.test(nome) ? "pequeno" : /m[eé]dio|grande|gigante/.test(nome) ? "grande" : "";
       const noPorte = porte ? cand.filter(p => p.porte === porte) : [];
       if (noPorte.length) cand = noPorte;
+      // raça parecida primeiro (12/12/2026: Sênior com cocker na capa → golden idoso)
+      const parecidas = racas.flatMap(r => RACA_PARECIDA[r] || []);
+      const parecido = cand.filter(p => (p.raca || []).some(r => parecidas.includes(r)));
+      if (parecido.length) cand = parecido;
     }
     return escolhePet(cand, k);
   }
