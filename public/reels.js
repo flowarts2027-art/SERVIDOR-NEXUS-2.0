@@ -604,6 +604,8 @@
     // embalagem sem raça: qualquer raça bonita da mesma espécie, de preferência do mesmo porte (10/12/2026)
     const racas = emb.raca || [];
     let cand = racas.length ? pets.filter(p => (p.raca || []).some(r => racas.includes(r))) : [];
+    // 12/12/2026: a raça da capa vem antes da fase (ex.: cocker na Select Sênior, sem cocker idoso no banco: usa o cocker adulto)
+    if (racas.length && !cand.length) cand = (banco || []).filter(p => p.tipo === "pet" && !/comendo/.test(p.arquivo) && (p.raca || []).some(r => racas.includes(r)));
     // sem foto dessa raça no banco (ex.: Beagle): um pet da mesma espécie e do mesmo porte (11/12/2026)
     if (!cand.length) cand = pets.filter(p => mesmaEspecie(p) && (p.especie || "") !== "");
     if (!cand.length) return null;
