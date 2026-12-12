@@ -1,0 +1,75 @@
+{
+ "titulo": "Reels todo dia",
+ "descricao": "Propaganda do serviço: 3 celulares tocando Reels de exemplo, todo dia, sem postar na mão, direto no Instagram e chamada.",
+ "campos": {
+  "pergunta": {
+   "rotulo": "Pergunta do começo",
+   "padrao": "Você quer um Reels assim no seu Instagram?"
+  },
+  "demo1": {
+   "rotulo": "Reels de exemplo 1 (vídeo; vazio: exemplo do modelo)",
+   "padrao": null
+  },
+  "nicho1": {
+   "rotulo": "Nicho do exemplo 1",
+   "padrao": "Pet shop"
+  },
+  "demo2": {
+   "rotulo": "Reels de exemplo 2 (vídeo)",
+   "padrao": null
+  },
+  "nicho2": {
+   "rotulo": "Nicho do exemplo 2",
+   "padrao": "Loja de ração"
+  },
+  "demo3": {
+   "rotulo": "Reels de exemplo 3 (vídeo)",
+   "padrao": null
+  },
+  "nicho3": {
+   "rotulo": "Nicho do exemplo 3",
+   "padrao": "Serviços"
+  },
+  "titulo1": {
+   "rotulo": "Cena 2",
+   "padrao": "Todo dia"
+  },
+  "titulo2": {
+   "rotulo": "Cena 3",
+   "padrao": "Sem postar na mão"
+  },
+  "titulo3": {
+   "rotulo": "Cena 4",
+   "padrao": "Direto no seu Instagram, sem passar senha"
+  },
+  "frase": {
+   "rotulo": "Frase do final",
+   "padrao": "Seu Reels todo dia, no automático"
+  },
+  "botao": {
+   "rotulo": "Botão",
+   "padrao": "Comenta QUERO"
+  },
+  "rodape": {
+   "rotulo": "Frase embaixo do botão",
+   "padrao": "CHAMA NO DIRECT"
+  },
+  "nome": {
+   "rotulo": "Nome no alto",
+   "padrao": "NEXUS"
+  },
+  "logo": {
+   "rotulo": "Logo (vazio: símbolo do Nexus)",
+   "padrao": null
+  },
+  "corFundo": {
+   "rotulo": "Cor do fundo",
+   "padrao": "#000000"
+  },
+  "corDestaque": {
+   "rotulo": "Cor de destaque",
+   "padrao": "#4dabf7"
+  }
+ },
+ "duracaoVariavel": true
+}

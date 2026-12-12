@@ -77,6 +77,24 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
                     continue
                 videos[chave] = [q.resolve().as_uri() for q in qs]
                 textos[chave] = videos[chave][0]
+        # vídeo que já vem no modelo (12/12/2026, ex.: celulares mostrando Reels no "Reels todo dia"): campo de
+        # imagem sem valor cujo src padrão é um .mp4 da pasta do modelo também vira quadros, igual ao vídeo do campo.
+        for chave in imagens - set(videos) - {k for k in textos if textos[k] not in (None,)}:
+            src = await page.evaluate("""(k) => { const el = document.querySelector(`[data-var-src="${k}"]`);
+                return el ? el.getAttribute('src') || '' : ''; }""", chave)
+            if not re.search(r"\.(mp4|webm|mov)$", src or "", re.I) or "://" in src:
+                continue
+            arq = (pasta / src).resolve()
+            if not arq.exists():
+                continue
+            pasta_q = pathlib.Path(tempfile.mkdtemp(prefix="vidm-" + chave + "-"))
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "30", "-i", str(arq), "-vf", f"fps={fps}",
+                                "-q:v", "4", str(pasta_q / "f%04d.jpg")])
+            qs = sorted(pasta_q.glob("f*.jpg"))
+            if r.returncode or not qs:
+                continue
+            videos[chave] = [q.resolve().as_uri() for q in qs]
+            textos[chave] = videos[chave][0]
         # imagens dos campos: valor "" esconde; caminho relativo vale a partir da pasta do modelo
         for chave in imagens & set(textos):
             val = textos[chave]

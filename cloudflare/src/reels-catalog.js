@@ -904,6 +904,130 @@ export const REELS_MODELOS = Object.freeze([
   "duracaoVariavel": true
  },
  {
+  "id": "reels-todo-dia",
+  "titulo": "Reels todo dia",
+  "descricao": "Propaganda do serviço: 3 celulares tocando Reels de exemplo, todo dia, sem postar na mão, direto no Instagram e chamada.",
+  "duracao": 20.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "pergunta",
+    "tipo": "texto",
+    "rotulo": "Pergunta do começo",
+    "padrao": "Você quer um Reels assim no seu Instagram?",
+    "max": 84
+   },
+   {
+    "id": "demo1",
+    "tipo": "imagem",
+    "rotulo": "Reels de exemplo 1 (vídeo; vazio: exemplo do modelo)",
+    "padrao": null
+   },
+   {
+    "id": "nicho1",
+    "tipo": "texto",
+    "rotulo": "Nicho do exemplo 1",
+    "padrao": "Pet shop",
+    "max": 40
+   },
+   {
+    "id": "demo2",
+    "tipo": "imagem",
+    "rotulo": "Reels de exemplo 2 (vídeo)",
+    "padrao": null
+   },
+   {
+    "id": "nicho2",
+    "tipo": "texto",
+    "rotulo": "Nicho do exemplo 2",
+    "padrao": "Loja de ração",
+    "max": 40
+   },
+   {
+    "id": "demo3",
+    "tipo": "imagem",
+    "rotulo": "Reels de exemplo 3 (vídeo)",
+    "padrao": null
+   },
+   {
+    "id": "nicho3",
+    "tipo": "texto",
+    "rotulo": "Nicho do exemplo 3",
+    "padrao": "Serviços",
+    "max": 40
+   },
+   {
+    "id": "titulo1",
+    "tipo": "texto",
+    "rotulo": "Cena 2",
+    "padrao": "Todo dia",
+    "max": 40
+   },
+   {
+    "id": "titulo2",
+    "tipo": "texto",
+    "rotulo": "Cena 3",
+    "padrao": "Sem postar na mão",
+    "max": 40
+   },
+   {
+    "id": "titulo3",
+    "tipo": "texto",
+    "rotulo": "Cena 4",
+    "padrao": "Direto no seu Instagram, sem passar senha",
+    "max": 82
+   },
+   {
+    "id": "frase",
+    "tipo": "texto",
+    "rotulo": "Frase do final",
+    "padrao": "Seu Reels todo dia, no automático",
+    "max": 66
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "rodape",
+    "tipo": "texto",
+    "rotulo": "Frase embaixo do botão",
+    "padrao": "CHAMA NO DIRECT",
+    "max": 40
+   },
+   {
+    "id": "nome",
+    "tipo": "texto",
+    "rotulo": "Nome no alto",
+    "padrao": "NEXUS",
+    "max": 40
+   },
+   {
+    "id": "logo",
+    "tipo": "imagem",
+    "rotulo": "Logo (vazio: símbolo do Nexus)",
+    "padrao": null
+   },
+   {
+    "id": "corFundo",
+    "tipo": "cor",
+    "rotulo": "Cor do fundo",
+    "padrao": "#000000"
+   },
+   {
+    "id": "corDestaque",
+    "tipo": "cor",
+    "rotulo": "Cor de destaque",
+    "padrao": "#4dabf7"
+   }
+  ],
+  "duracaoVariavel": true
+ },
+ {
   "id": "share-sheet-carousel",
   "titulo": "Compartilhar com fotos",
   "descricao": "Uma janela de compartilhar sobe no celular e passa 4 fotos. Bom para mostrar produtos ou trabalhos.",
