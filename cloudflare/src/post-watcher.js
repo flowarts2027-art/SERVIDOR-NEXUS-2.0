@@ -149,7 +149,8 @@ async function saveReplacement(env, client, row, payload, found, target, reason,
   delete next.autoReplacePending;
   if (!agent && await notifyClient(env, client, row, next, deps.send).catch(() => false)) next.autoReplaced.noticeAt = now.toISOString();
   const saved = await env.DB.prepare(
-    `UPDATE post_ledger SET status='scheduled',approval_status='approved',error='',caption=?2,payload_json=?3,updated_at=CURRENT_TIMESTAMP
+    // 12/12/2026 (Rodrigo): a arte substituta volta a esperar a aprovação do cliente; nunca sai sozinha.
+    `UPDATE post_ledger SET status='scheduled',approval_status='pending',error='',caption=?2,payload_json=?3,updated_at=CURRENT_TIMESTAMP
      WHERE id=?1 AND status IN ('ready','scheduled','failed')`
   ).bind(row.id, caption, JSON.stringify(next)).run();
   return Number(saved?.meta?.changes || 0) > 0;

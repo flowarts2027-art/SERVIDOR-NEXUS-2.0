@@ -110,7 +110,7 @@ test("horário: hoje só vale o que ainda vem, e sem hora livre não inventa", (
   assert.equal(agentSlot("2026-11-06", 0, false, new Set(), new Date("2026-11-06T23:50:00.000Z")), "", "falta menos de 30 minutos");
 });
 
-test("cria 1 post e 1 story, aprovados, no tamanho certo e com o selo do agente", async () => {
+test("cria 1 post e 1 story, esperando aprovação, no tamanho certo e com o selo do agente", async () => {
   const { db, env, stored } = fakeEnv();
   const { calls, overrides } = deps();
   const first = await createAgentArt(env, "primeiro-teste", DAY, NOW, overrides);
@@ -122,7 +122,7 @@ test("cria 1 post e 1 story, aprovados, no tamanho certo e com o selo do agente"
   assert.equal(story.scheduled_for, "2026-11-07T12:05:00.000Z");
   for (const row of [post, story]) {
     assert.equal(row.status, "scheduled");
-    assert.equal(row.approval_status, "approved");
+    assert.equal(row.approval_status, "pending");  // 12/12/2026: substituta espera o cliente aprovar
     assert.equal(row.error, "");
     assert.ok(row.payload.createdByAgent.at);
     assert.equal(row.payload.createdByAgent.source, "cloudflare-workers-ai");
@@ -207,7 +207,7 @@ test("marca salva: monta no GitHub, conta como no caminho e volta com o selo do 
   assert.equal(done.status, 200);
   const [final] = rows(db);
   assert.equal(final.status, "scheduled");
-  assert.equal(final.approval_status, "approved");
+  assert.equal(final.approval_status, "pending");  // 12/12/2026: substituta espera o cliente aprovar
   assert.ok(final.payload.createdByAgent.at);
   assert.equal(final.payload.autoReplaced, undefined);
 });

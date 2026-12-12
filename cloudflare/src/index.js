@@ -43,7 +43,7 @@ import { handleGiftRequest } from "./gift.js";
 import { runGiftInbox } from "./gift-dm.js";
 import { fixGiftCtaInOpenPosts } from "./gift-cta-fix.js";
 import { fixArtTextInOpenPosts } from "./art-text-fix.js";
-import { approveSilentPosts } from "./auto-approve.js";
+import { approveSilentPosts, SILENT_APPROVAL_ENABLED } from "./auto-approve.js";
 import { ensureDemoClient } from "./demo-client.js";
 import { handleSiteHit, siteStats } from "./site-analytics.js";
 import { handleProspectsRoute } from "./prospects.js";
@@ -622,8 +622,8 @@ export default {
       ctx.waitUntil(runFacebookCrosspostQueue(env).catch(error =>
         console.warn("facebook_crosspost_failed", String(error?.message || error).slice(0, 140))
       ));
-      // Aprovação por silêncio (03/11): post mandado pelo Rodrigo sai no horário se o cliente não pedir reajuste até 1 hora antes.
-      ctx.waitUntil(approveSilentPosts(env, { now: at }).then(out => {
+      // Aprovação por silêncio (03/11): DESLIGADA em 12/12/2026 a pedido do Rodrigo (nada sai sem o cliente aprovar).
+      if (SILENT_APPROVAL_ENABLED) ctx.waitUntil(approveSilentPosts(env, { now: at }).then(out => {
         if (out.approved.length || out.noWindow.length) console.log("silent_approval", JSON.stringify(out));
       }).catch(error =>
         console.warn("silent_approval_failed", String(error?.message || error).slice(0, 140))
