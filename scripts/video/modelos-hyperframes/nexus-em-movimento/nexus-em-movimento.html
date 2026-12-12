@@ -168,8 +168,8 @@
         <div class="topo-painel"><img data-var-src="logo" src="assets/nexus-marca.png" alt="" /><div><b>Agenda da semana</b><small>Tudo pronto, esperando você</small></div></div>
         <div id="c1-semana"><div>SEG<b>15</b></div><div>TER<b>16</b></div><div>QUA<b>17</b></div><div>QUI<b>18</b></div><div>SEX<b>19</b></div><div>SÁB<b>20</b></div></div>
         <div id="c1-lista">
-          <div class="linha"><div class="thumb" style="background:url(assets/post-1.jpg) 50% 60%/cover"></div><div class="txt"><b>Post · Bolo do dia</b><small>Hoje · 09:10</small></div><span class="chip">Agendado</span></div>
-          <div class="linha"><div class="thumb" style="background:url(assets/post-2.jpg) 50% 40%/cover"></div><div class="txt"><b>Story · Vitrine nova</b><small>Hoje · 12:15</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:url(assets/post-1.jpg) 50% 60%/cover"></div><div class="txt"><b>Post · Promoção</b><small>Hoje · 09:10</small></div><span class="chip">Agendado</span></div>
+          <div class="linha"><div class="thumb" style="background:url(assets/post-2.jpg) 50% 40%/cover"></div><div class="txt"><b>Story · Novidade</b><small>Hoje · 12:15</small></div><span class="chip">Agendado</span></div>
           <div class="linha"><div class="thumb" style="background:url(assets/post-1.jpg) 20% 30%/cover"></div><div class="txt"><b>Carrossel · Dicas</b><small>Hoje · 19:10</small></div><span class="chip">Agendado</span></div>
           <div class="linha"><div class="thumb" style="background:url(assets/contato-1.jpg) 50% 50%/cover"></div><div class="txt"><b>Post · Depoimento</b><small>Amanhã · 09:10</small></div><span class="chip">Agendado</span></div>
         </div>
@@ -203,21 +203,21 @@
       <div id="c3-cel" class="abs cel"><div class="tela" style="background:#fff">
         <div class="abs ilha"></div>
         <div class="cab" style="background:#fff;color:#10192b;border-bottom:2px solid #edf0f5">Comentários</div>
-        <div class="com"><div class="av" style="background-image:url(assets/contato-1.jpg)"></div><p><b>bia.doces</b>Que lindo! Vocês entregam?</p></div>
-        <div class="com"><div class="av" style="background-image:url(assets/contato-2.jpg)"></div><p><b>joao.m</b>Top demais</p></div>
-        <div class="com"><div class="av" style="background-image:url(assets/contato-4.jpg)"></div><p><b>seu.toninho</b>Quanto custa?</p></div>
-        <div id="c3-quero" class="com"><div class="av" style="background-image:url(assets/contato-3.jpg)"></div><p><b>carla.r</b><span>QUERO</span></p></div>
+        <div class="com"><div class="av" style="background-image:url(assets/contato-1.jpg)"></div><p><b class="nm" data-g="f"></b>Que lindo! Vocês entregam?</p></div>
+        <div class="com"><div class="av" style="background-image:url(assets/contato-2.jpg)"></div><p><b class="nm" data-g="m"></b>Top demais</p></div>
+        <div class="com"><div class="av" style="background-image:url(assets/contato-4.jpg)"></div><p><b class="nm" data-g="m"></b>Quanto custa?</p></div>
+        <div id="c3-quero" class="com"><div class="av" style="background-image:url(assets/contato-3.jpg)"></div><p><b class="nm-q"></b><span>QUERO</span></p></div>
         <div id="c3-dm" class="abs">
-          <div class="cab"><div class="av" style="background-image:url(assets/contato-3.jpg)"></div>carla.r</div>
+          <div class="cab"><div class="av" style="background-image:url(assets/contato-3.jpg)"></div><span class="nm-q"></span></div>
           <div style="height:40px"></div>
           <div id="c3-b1" class="bolha ela">QUERO</div>
           <div style="height:26px"></div>
           <div id="c3-digitando"><i></i><i></i><i></i></div>
-          <div id="c3-b2" class="bolha eu">Oi, Carla! Vi seu comentário. Te mandei aqui os detalhes e o preço.</div>
+          <div id="c3-b2" class="bolha eu">Oi, <span id="c3-nome1"></span>! Vi seu comentário. Te mandei aqui os detalhes e o preço.</div>
         </div>
         <img id="c3-print" class="print" data-var-src="tela3" src="" alt="" />
       </div></div>
-      <div id="c3-lead" class="abs"><div class="lead-av" style="background-image:url(assets/contato-3.jpg)"></div><div><i></i>Contato novo<small>carla.r · já está no seu painel</small></div></div>
+      <div id="c3-lead" class="abs"><div class="lead-av" style="background-image:url(assets/contato-3.jpg)"></div><div><i></i>Contato novo<small><span class="nm-q"></span> · já está no seu painel</small></div></div>
     </div>
 
     <!-- cena 4: chamada -->
@@ -252,6 +252,31 @@
       por("c4-botao", "botao", "Comenta QUERO");
       por("c4-rodape", "rodape", "CHAMA NO DIRECT");
       por("nm-nome", "nome", "NEXUS");
+      // Banco de fotos (Muse, 12/12/2026): cada vídeo sorteia rostos e posts diferentes (16 + 16 em assets/banco).
+      // rosto-01..08 são mulheres e 09..16 são homens. V.semente (opcional) repete o mesmo sorteio.
+      (function sortear() {
+        let x = parseInt(V.semente, 10); if (!isFinite(x)) x = Math.floor(Math.random() * 1e9);
+        const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+        const tirar = (lista, n) => { const a = lista.slice(), r = []; while (r.length < n && a.length) r.push(a.splice(Math.floor(rnd() * a.length), 1)[0]); return r; };
+        const num = n => String(n).padStart(2, "0");
+        const mul = tirar([1, 2, 3, 4, 5, 6, 7, 8], 3).map(n => "assets/banco/rosto-" + num(n) + ".jpg");
+        const hom = tirar([9, 10, 11, 12, 13, 14, 15, 16], 2).map(n => "assets/banco/rosto-" + num(n) + ".jpg");
+        const posts = tirar([...Array(16)].map((_, i) => i + 1), 3).map(n => "assets/banco/post-" + num(n) + ".jpg");
+        const NF = ["ana", "bia", "carla", "duda", "fernanda", "julia", "lari", "mari", "paula", "renata"], NM = ["joao", "pedro", "rafa", "lucas", "marcos", "andre", "beto", "diego", "caio", "thiago"];
+        const SUF = [".santos", ".silva", ".m", ".r", "_oficial", ".costa", ".lima", "22"];
+        const nome = l => tirar(l, 1)[0] + tirar(SUF, 1)[0];
+        const url = u => `url(${u})`;
+        const th = [...document.querySelectorAll("#c1-lista .thumb")];
+        [posts[0], posts[1], posts[2], mul[0]].forEach((u, i) => { if (th[i]) { th[i].style.backgroundImage = url(u); th[i].style.backgroundSize = "cover"; th[i].style.backgroundPosition = "50% 50%"; } });
+        document.querySelector("#c2-cel .post-img").style.background = `linear-gradient(180deg, transparent 45%, rgba(0,0,0,.72)), ${url(posts[0])} 50% 55%/cover`;
+        const avs = [...document.querySelectorAll("#c3-cel .com .av")];
+        [mul[1], hom[0], hom[1], mul[2]].forEach((u, i) => { if (avs[i]) avs[i].style.backgroundImage = url(u); });
+        document.querySelector("#c3-dm .cab .av").style.backgroundImage = url(mul[2]);
+        document.querySelector("#c3-lead .lead-av").style.backgroundImage = url(mul[2]);
+        document.querySelectorAll(".nm").forEach(b => { b.textContent = nome(b.dataset.g === "f" ? NF : NM); });
+        const q = nome(NF); document.querySelectorAll(".nm-q").forEach(b => { b.textContent = q; });
+        const pri = q.split(/[._0-9]/)[0]; $("c3-nome1").textContent = pri.charAt(0).toUpperCase() + pri.slice(1);
+      })();
       // palavras entram uma a uma
       const quebrar = el => { const ws = el.textContent.split(/\s+/).filter(Boolean); el.replaceChildren(...ws.map((w, i) => {
         const s = document.createElement("span"); s.className = "palavra"; s.textContent = w + (i < ws.length - 1 ? " " : ""); return s; })); return [...el.children]; };
