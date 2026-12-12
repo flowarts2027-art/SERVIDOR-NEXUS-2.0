@@ -219,7 +219,7 @@
     mostrarPrevia();
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
     if (vagas >= 6 && m.campos.some(c => c.id === "nome1")) {
-      const b = el("button", { type: "button", class: "send", text: "Encher com a linha (até " + Math.min(vagas, MAX_VITRINE) + " embalagens)" });
+      const b = el("button", { type: "button", class: "send", text: "Encher com a linha inteira" });
       b.onclick = () => abrirBanco(null, lista => encherLinha(m, lista));
       $("campos").prepend(el("div", { class: "linha-inteira" }, b,
         el("p", { class: "hint", text: "Escolha a marca, a linha e o tipo no banco; as fotos e os nomes entram sozinhos, na ordem." })));
@@ -736,7 +736,7 @@
     return linhas.join("\n").slice(0, 1200);
   }
   // Vitrine da linha (11/12/2026): no máximo 8 embalagens. Com 20, cada uma ficava 1,3 s e a voz não acompanhava.
-  const MAX_VITRINE = 8;
+  const MAX_VITRINE = 20;  // 12/12/2026: a linha inteira (o modelo tem 20 lugares)
   // Produto em destaque (11/12/2026): uma frase para cada vantagem que aparece na tela, na mesma ordem
   const FRASE_VANTAGEM = [
     [/sem corantes/i, () => "Não tem corantes artificiais."],
@@ -906,7 +906,8 @@
       if (oculto) oculto.value = b ? b.arquivo : "";
       if (nome) nome.value = b ? nomeCurto(b.nome) : "";
       if (b && caixa) caixa.append(miniatura(b.arquivo));
-      porFoto("pet" + k, null);  // 11/12/2026: pet só se o Rodrigo escolher
+      // 12/12/2026: o cão da capa entra sozinho (vídeo primeiro); dá para trocar no campo do pet
+      porFoto("pet" + k, b ? petPara(b, k) : null);
     }
     const linhas = [...new Set(usar.map(b => b.linha))];
     const t2 = form.querySelector('input[name="titulo2"]');
