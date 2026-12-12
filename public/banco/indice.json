@@ -7453,6 +7453,658 @@
    "nome": "Filhote de Yorkshire em pé",
    "arquivo": "/banco/pets/fases/yorkshire-filhote-em-pe.jpg",
    "origem": "Muse"
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "beagle"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Beagle abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/beagle-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "beagle"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Beagle comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/beagle-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "boiadeiro-bernes"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Boiadeiro Bernês abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/boiadeiro-bernes-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "boiadeiro-bernes"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Boiadeiro Bernês comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/boiadeiro-bernes-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "boxer"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Boxer idoso abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/boxer-idoso-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "boxer"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Boxer idoso comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/boxer-idoso-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "bulldog-frances"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Bulldog Francês abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/bulldog-frances-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "bulldog-frances"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Bulldog Francês comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/bulldog-frances-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "bulldog-frances"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Bulldog Francês idoso abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/bulldog-frances-idoso-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "bulldog-frances"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Bulldog Francês idoso comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/bulldog-frances-idoso-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [],
+   "porte": "",
+   "fase": "filhote",
+   "nome": "Filhote vira-lata abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/cao-srd-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [],
+   "porte": "",
+   "fase": "filhote",
+   "nome": "Filhote vira-lata comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/cao-srd-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "cavalier"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Cavalier King Charles abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/cavalier-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "cavalier"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Cavalier King Charles comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/cavalier-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "chihuahua"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Chihuahua idoso abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/chihuahua-idoso-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "chihuahua"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Chihuahua idoso comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/chihuahua-idoso-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "corgi"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Corgi idoso abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/corgi-idoso-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "corgi"
+   ],
+   "porte": "grande",
+   "fase": "senior",
+   "nome": "Corgi idoso comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/corgi-idoso-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "dachshund"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Dachshund abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/dachshund-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "dachshund"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Dachshund comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/dachshund-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "dachshund"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Dachshund idoso abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/dachshund-idoso-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "dachshund"
+   ],
+   "porte": "pequeno",
+   "fase": "senior",
+   "nome": "Dachshund idoso comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/dachshund-idoso-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Gatos",
+   "raca": [],
+   "porte": "",
+   "fase": "filhote",
+   "nome": "Gatinho abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/gato-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Gatos",
+   "raca": [],
+   "porte": "",
+   "fase": "filhote",
+   "nome": "Gatinho comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/gato-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "golden"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Golden Retriever abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/golden-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "golden"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Golden Retriever comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/golden-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "labrador"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Labrador abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/labrador-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "labrador"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Labrador comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/labrador-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "lhasa-apso"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Lhasa Apso abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/lhasa-apso-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "lhasa-apso"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Lhasa Apso comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/lhasa-apso-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "maltes"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Maltês abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/maltes-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "maltes"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Maltês comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/maltes-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pit-bull"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Pit Bull abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/pit-bull-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pit-bull"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Pit Bull comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/pit-bull-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pug"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Pug abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/pug-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "pug"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Pug comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/pug-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "rottweiler"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Rottweiler abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/rottweiler-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "rottweiler"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "nome": "Filhote de Rottweiler comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/rottweiler-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "shih-tzu"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Shih Tzu abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/shih-tzu-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "shih-tzu"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Shih Tzu comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/shih-tzu-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "spitz"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Spitz Alemão abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/spitz-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "spitz"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Spitz Alemão comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/spitz-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "yorkshire"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Yorkshire abertura (vídeo)",
+   "arquivo": "/banco/pets/fases/yorkshire-filhote-abertura.mp4",
+   "origem": "Muse",
+   "video": true
+  },
+  {
+   "marca": "Pets",
+   "linha": "Raças",
+   "tipo": "pet",
+   "especie": "Cães",
+   "raca": [
+    "yorkshire"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "nome": "Filhote de Yorkshire comendo (vídeo)",
+   "arquivo": "/banco/pets/fases/yorkshire-filhote-comendo.mp4",
+   "origem": "Muse",
+   "video": true
   }
  ],
  "racas": {
