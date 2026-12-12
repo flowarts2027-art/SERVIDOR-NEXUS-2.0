@@ -1662,17 +1662,6 @@
    "linha": "Magnus",
    "tipo": "embalagem oficial (fundo transparente)",
    "especie": "Gatos",
-   "nome": "Magnus Premium Todo Dia Gatos Adultos Sabor Peixe",
-   "arquivo": "/banco/adimax/magnus/oficial-gatos/magnus-premium-todo-dia-gatos-adultos-sabor-peixe-d85d82.webp",
-   "origem": "site adimax.com.br",
-   "fase": "adulto",
-   "composicao": "Magnus Premium Todo Dia Gatos Adultos Sabor Peixe"
-  },
-  {
-   "marca": "Adimax",
-   "linha": "Magnus",
-   "tipo": "embalagem oficial (fundo transparente)",
-   "especie": "Gatos",
    "nome": "Magnus Premium Todo Dia Gatos Adultos Sabor Salmão",
    "arquivo": "/banco/adimax/magnus/oficial-gatos/magnus-premium-todo-dia-gatos-adultos-sabor-salmao-83ce0f.webp",
    "origem": "site adimax.com.br",
@@ -4234,18 +4223,6 @@
    "origem": "Muse",
    "fase": "adulto",
    "composicao": "Magnus Premium Todo Dia Gatos Adultos Sabor Mix Carne e Frango"
-  },
-  {
-   "marca": "Adimax",
-   "linha": "Magnus",
-   "sublinha": "Todo Dia",
-   "tipo": "embalagem (sem fundo)",
-   "especie": "Gatos",
-   "nome": "Magnus Premium Todo Dia Gatos Adultos Peixe",
-   "arquivo": "/banco/adimax/magnus/muse-produtos/magnus-premium-todo-dia-gatos-adultos-peixe.webp",
-   "origem": "Muse",
-   "fase": "adulto",
-   "composicao": "Magnus Premium Todo Dia Gatos Adultos Sabor Peixe"
   },
   {
    "marca": "Adimax",
