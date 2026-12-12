@@ -7031,9 +7031,8 @@
    "especie": "",
    "nome": "Glicosamina (ilustrativa)",
    "nutriente": "glicosamina",
-   "arquivo": "/banco/moleculas/glicosamina.mp4",
-   "origem": "Muse",
-   "video": true
+   "arquivo": "/banco/moleculas/glicosamina.webp",
+   "origem": "Muse"
   },
   {
    "marca": "Moléculas",
@@ -7042,9 +7041,8 @@
    "especie": "",
    "nome": "L-carnitina (ilustrativa)",
    "nutriente": "l-carnitina",
-   "arquivo": "/banco/moleculas/l-carnitina.mp4",
-   "origem": "Muse",
-   "video": true
+   "arquivo": "/banco/moleculas/l-carnitina.webp",
+   "origem": "Muse"
   },
   {
    "marca": "Moléculas",
@@ -7053,9 +7051,8 @@
    "especie": "",
    "nome": "Ômega 3 (ilustrativa)",
    "nutriente": "omega-3",
-   "arquivo": "/banco/moleculas/omega-3.mp4",
-   "origem": "Muse",
-   "video": true
+   "arquivo": "/banco/moleculas/omega-3.webp",
+   "origem": "Muse"
   },
   {
    "marca": "Moléculas",
@@ -7064,9 +7061,8 @@
    "especie": "",
    "nome": "Vitamina A (ilustrativa)",
    "nutriente": "vitamina-a",
-   "arquivo": "/banco/moleculas/vitamina-a.mp4",
-   "origem": "Muse",
-   "video": true
+   "arquivo": "/banco/moleculas/vitamina-a.webp",
+   "origem": "Muse"
   },
   {
    "marca": "Moléculas",
@@ -7075,9 +7071,8 @@
    "especie": "",
    "nome": "Vitamina D3 (ilustrativa)",
    "nutriente": "vitamina-d3",
-   "arquivo": "/banco/moleculas/vitamina-d3.mp4",
-   "origem": "Muse",
-   "video": true
+   "arquivo": "/banco/moleculas/vitamina-d3.webp",
+   "origem": "Muse"
   },
   {
    "marca": "Moléculas",
@@ -7086,9 +7081,8 @@
    "especie": "",
    "nome": "Vitamina E (ilustrativa)",
    "nutriente": "vitamina-e",
-   "arquivo": "/banco/moleculas/vitamina-e.mp4",
-   "origem": "Muse",
-   "video": true
+   "arquivo": "/banco/moleculas/vitamina-e.webp",
+   "origem": "Muse"
   },
   {
    "marca": "Pets",
