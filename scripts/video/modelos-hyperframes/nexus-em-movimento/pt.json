@@ -1,0 +1,67 @@
+{
+ "titulo": "Nexus em movimento",
+ "descricao": "Estilo motion: as telas do Nexus se mexem. Gancho, agenda pronta, você só aprova, QUERO vira conversa no direct e chamada.",
+ "campos": {
+  "etiqueta": {
+   "rotulo": "Etiqueta de cima (cena 1)",
+   "padrao": "PARA DONO DE NEGÓCIO"
+  },
+  "gancho": {
+   "rotulo": "Gancho (frase grande do começo)",
+   "padrao": "Ainda posta no Instagram na mão?"
+  },
+  "titulo1": {
+   "rotulo": "Passo 1 (agenda)",
+   "padrao": "Posts prontos todo dia"
+  },
+  "tela1": {
+   "rotulo": "Print da agenda (opcional; vazio: tela desenhada)",
+   "padrao": ""
+  },
+  "titulo2": {
+   "rotulo": "Passo 2 (aprovar)",
+   "padrao": "Você só aprova"
+  },
+  "tela2": {
+   "rotulo": "Print do celular aprovando (opcional)",
+   "padrao": ""
+  },
+  "titulo3": {
+   "rotulo": "Passo 3 (QUERO no direct)",
+   "padrao": "Responde o QUERO sozinho"
+  },
+  "tela3": {
+   "rotulo": "Print do direct (opcional)",
+   "padrao": ""
+  },
+  "frase": {
+   "rotulo": "Frase do final",
+   "padrao": "Seu Instagram no automático"
+  },
+  "botao": {
+   "rotulo": "Botão",
+   "padrao": "Comenta QUERO"
+  },
+  "rodape": {
+   "rotulo": "Frase embaixo do botão",
+   "padrao": "CHAMA NO DIRECT"
+  },
+  "nome": {
+   "rotulo": "Nome no alto",
+   "padrao": "NEXUS"
+  },
+  "logo": {
+   "rotulo": "Logo (vazio: símbolo do Nexus)",
+   "padrao": null
+  },
+  "corFundo": {
+   "rotulo": "Cor do fundo",
+   "padrao": "#000000"
+  },
+  "corDestaque": {
+   "rotulo": "Cor de destaque",
+   "padrao": "#4dabf7"
+  }
+ },
+ "duracaoVariavel": true
+}

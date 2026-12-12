@@ -457,7 +457,14 @@
         "botao": "Comenta QUERO",
         "rodape": "CHAMA NO DIRECT"
       },
-      "modelos": {},
+      "modelos": {
+        "nexus-em-movimento": {
+          "logo": "/banco/marcas/nexus-marca.png",
+          "corFundo": "#000000",
+          "corDestaque": "#4dabf7",
+          "rodape": "CHAMA NO DIRECT"
+        }
+      },
       "nexus": "primeiro-teste"
     }
   ]

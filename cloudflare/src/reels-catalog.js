@@ -457,6 +457,116 @@ export const REELS_MODELOS = Object.freeze([
   ]
  },
  {
+  "id": "nexus-em-movimento",
+  "titulo": "Nexus em movimento",
+  "descricao": "Estilo motion: as telas do Nexus se mexem. Gancho, agenda pronta, você só aprova, QUERO vira conversa no direct e chamada.",
+  "duracao": 20.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "etiqueta",
+    "tipo": "texto",
+    "rotulo": "Etiqueta de cima (cena 1)",
+    "padrao": "PARA DONO DE NEGÓCIO",
+    "max": 40
+   },
+   {
+    "id": "gancho",
+    "tipo": "texto",
+    "rotulo": "Gancho (frase grande do começo)",
+    "padrao": "Ainda posta no Instagram na mão?",
+    "max": 64
+   },
+   {
+    "id": "titulo1",
+    "tipo": "texto",
+    "rotulo": "Passo 1 (agenda)",
+    "padrao": "Posts prontos todo dia",
+    "max": 44
+   },
+   {
+    "id": "tela1",
+    "tipo": "imagem",
+    "rotulo": "Print da agenda (opcional; vazio: tela desenhada)",
+    "padrao": ""
+   },
+   {
+    "id": "titulo2",
+    "tipo": "texto",
+    "rotulo": "Passo 2 (aprovar)",
+    "padrao": "Você só aprova",
+    "max": 40
+   },
+   {
+    "id": "tela2",
+    "tipo": "imagem",
+    "rotulo": "Print do celular aprovando (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "titulo3",
+    "tipo": "texto",
+    "rotulo": "Passo 3 (QUERO no direct)",
+    "padrao": "Responde o QUERO sozinho",
+    "max": 48
+   },
+   {
+    "id": "tela3",
+    "tipo": "imagem",
+    "rotulo": "Print do direct (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "frase",
+    "tipo": "texto",
+    "rotulo": "Frase do final",
+    "padrao": "Seu Instagram no automático",
+    "max": 54
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "rodape",
+    "tipo": "texto",
+    "rotulo": "Frase embaixo do botão",
+    "padrao": "CHAMA NO DIRECT",
+    "max": 40
+   },
+   {
+    "id": "nome",
+    "tipo": "texto",
+    "rotulo": "Nome no alto",
+    "padrao": "NEXUS",
+    "max": 40
+   },
+   {
+    "id": "logo",
+    "tipo": "imagem",
+    "rotulo": "Logo (vazio: símbolo do Nexus)",
+    "padrao": null
+   },
+   {
+    "id": "corFundo",
+    "tipo": "cor",
+    "rotulo": "Cor do fundo",
+    "padrao": "#000000"
+   },
+   {
+    "id": "corDestaque",
+    "tipo": "cor",
+    "rotulo": "Cor de destaque",
+    "padrao": "#4dabf7"
+   }
+  ],
+  "duracaoVariavel": true
+ },
+ {
   "id": "notes-reveal",
   "titulo": "Bloco de notas",
   "descricao": "Uma nota é digitada letra por letra no celular. No fim, um cartão escrito à mão com 3 itens marcados.",

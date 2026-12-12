@@ -1,0 +1,78 @@
+{
+  "name": "nexus-em-movimento",
+  "type": "hyperframes:block",
+  "description": "Motion de produto do Nexus: telas animadas em 5 cenas.",
+  "duration": 20,
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "files": [
+    {
+      "path": "nexus-em-movimento.html"
+    }
+  ],
+  "variables": [
+    {
+      "id": "etiqueta",
+      "type": "string"
+    },
+    {
+      "id": "gancho",
+      "type": "string"
+    },
+    {
+      "id": "titulo1",
+      "type": "string"
+    },
+    {
+      "id": "tela1",
+      "type": "image"
+    },
+    {
+      "id": "titulo2",
+      "type": "string"
+    },
+    {
+      "id": "tela2",
+      "type": "image"
+    },
+    {
+      "id": "titulo3",
+      "type": "string"
+    },
+    {
+      "id": "tela3",
+      "type": "image"
+    },
+    {
+      "id": "frase",
+      "type": "string"
+    },
+    {
+      "id": "botao",
+      "type": "string"
+    },
+    {
+      "id": "rodape",
+      "type": "string"
+    },
+    {
+      "id": "nome",
+      "type": "string"
+    },
+    {
+      "id": "logo",
+      "type": "image"
+    },
+    {
+      "id": "corFundo",
+      "type": "color"
+    },
+    {
+      "id": "corDestaque",
+      "type": "color"
+    }
+  ],
+  "license": "Modelo próprio do Nexus (Flow Arts). Fonte Montserrat: OFL (assets/OFL-Montserrat.txt)."
+}
