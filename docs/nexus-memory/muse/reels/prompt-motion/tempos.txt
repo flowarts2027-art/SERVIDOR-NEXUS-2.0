@@ -1,0 +1,14 @@
+REELS PROMPT MOTION — tempos da voz (voz.mp3, total 25,63s)
+Blocos com pausa de 0,4s entre eles. Voz masculina pt-BR rápida, sem falar o nome do produto.
+
+Bloco 1: 0,00–2,92s — "Você ainda cobra cliente um por um no WhatsApp?"
+Bloco 2: 3,32–8,13s — "O cliente esquece de pagar, você fica sem graça de cobrar… e o prejuízo é seu."
+Bloco 3: 8,53–12,48s — "Imagina a cobrança saindo sozinha, com Pix, direto pra sua conta."
+Bloco 4: 12,88–16,56s — "O lembrete vai antes de vencer. E sem taxa por cobrança."
+Bloco 5: 16,96–21,38s — "Todo mundo organizado: a pagar, vence hoje, atrasado e pago."
+Bloco 6: 21,78–25,63s — "Comenta QUERO que eu te mando o teste grátis de três dias."
+
+Clipes: clip1.mp4, clip2.mp4, clip3.mp4 (1080x1920, 10s cada — cortar pelos dur do cenas.json).
+Música: musica.wav (30s, 120 BPM, livre de direitos).
+Modelo de referência: Prompt Motion "Matra caption app promo" (Apple-style app promo vertical).
+Montagem: Claude. Nada sobe no Nexus sem o "pode enviar" do Rodrigo.
