@@ -682,6 +682,13 @@
     "Abóbora": ["Fibras que ajudam a digestão", "A abóbora tem fibras, que ajudam na digestão."],
     "Aveia": ["Fibras para o intestino", "A aveia traz fibras, que ajudam o intestino."],
     "Banana": ["Potássio e energia natural", "A banana traz potássio e energia natural."],
+    "Brócolis": ["Vitaminas e antioxidantes", "O brócolis traz vitaminas e antioxidantes."],
+    "Blueberry": ["Antioxidantes naturais", "O blueberry tem antioxidantes naturais."],
+    "Framboesa": ["Antioxidantes e sabor", "A framboesa traz antioxidantes e um sabor que eles adoram."],
+    "Morango": ["Vitamina C e sabor", "O morango traz vitamina C e muito sabor."],
+    "Amora": ["Antioxidantes naturais", "A amora tem antioxidantes naturais."],
+    "Leite": ["Cálcio e sabor", "O leite traz cálcio e um sabor que eles adoram."],
+    "Hortelã": ["Hálito mais fresco", "A hortelã ajuda a deixar o hálito mais fresco."],
     "Cenoura": ["Betacaroteno para a visão", "A cenoura tem betacaroteno, que ajuda a cuidar da visão."],
     "Ervilha": ["Fibras e proteína vegetal", "A ervilha traz fibras e proteína vegetal."],
     "Maçã": ["Fibras e antioxidantes", "A maçã traz fibras e antioxidantes."],
@@ -1107,7 +1114,10 @@
     ["salmao", /salm[aã]o/, "Salmão"], ["peixe", /\bpeixe/, "Peixe"], ["arroz", /arroz/, "Arroz"], ["batata-doce", /batata[- ]doce/, "Batata-doce"],
     ["abobora", /ab[oó]bora/, "Abóbora"], ["aveia", /aveia/, "Aveia"], ["banana", /banana/, "Banana"],
     ["cenoura", /cenoura/, "Cenoura"], ["ervilha", /ervilha/, "Ervilha"], ["maca", /\bma[cç][aã]\b/, "Maçã"],
-    ["linhaca", /linha[cç]a/, "Linhaça"], ["quinoa", /quinoa/, "Quinoa"]];
+    ["linhaca", /linha[cç]a/, "Linhaça"], ["quinoa", /quinoa/, "Quinoa"],
+    // 12/12/2026: vídeos novos do Rodrigo
+    ["brocolis", /br[oó]colis/, "Brócolis"], ["blueberry", /blueberry|mirtilo/, "Blueberry"], ["framboesa", /framboesa/, "Framboesa"],
+    ["morango", /morango/, "Morango"], ["amora", /\bamoras?\b/, "Amora"], ["leite", /\bleite\b/, "Leite"], ["hortela", /hortel[aã]/, "Hortelã"]];
   function ingredientesDe(emb) {
     const c = emb && composicao[emb.composicao];
     const real = composicaoReal(c);
