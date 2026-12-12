@@ -1,0 +1,86 @@
+{
+  "name": "reels-todo-dia",
+  "type": "hyperframes:block",
+  "description": "Propaganda do Reels diário: 3 celulares com exemplos.",
+  "duration": 20,
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "files": [
+    {
+      "path": "reels-todo-dia.html"
+    }
+  ],
+  "variables": [
+    {
+      "id": "pergunta",
+      "type": "string"
+    },
+    {
+      "id": "demo1",
+      "type": "image"
+    },
+    {
+      "id": "nicho1",
+      "type": "string"
+    },
+    {
+      "id": "demo2",
+      "type": "image"
+    },
+    {
+      "id": "nicho2",
+      "type": "string"
+    },
+    {
+      "id": "demo3",
+      "type": "image"
+    },
+    {
+      "id": "nicho3",
+      "type": "string"
+    },
+    {
+      "id": "titulo1",
+      "type": "string"
+    },
+    {
+      "id": "titulo2",
+      "type": "string"
+    },
+    {
+      "id": "titulo3",
+      "type": "string"
+    },
+    {
+      "id": "frase",
+      "type": "string"
+    },
+    {
+      "id": "botao",
+      "type": "string"
+    },
+    {
+      "id": "rodape",
+      "type": "string"
+    },
+    {
+      "id": "nome",
+      "type": "string"
+    },
+    {
+      "id": "logo",
+      "type": "image"
+    },
+    {
+      "id": "corFundo",
+      "type": "color"
+    },
+    {
+      "id": "corDestaque",
+      "type": "color"
+    }
+  ],
+  "license": "Modelo próprio do Nexus (Flow Arts). Fonte Montserrat: OFL (assets/OFL-Montserrat.txt)."
+}
