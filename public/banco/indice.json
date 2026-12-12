@@ -8415,6 +8415,26 @@
    "porte": "pequeno",
    "fase": "filhote",
    "composicao": "Quatree select-filhotes-rp"
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "Proteína (ilustrativa)",
+   "nutriente": "proteina",
+   "arquivo": "/banco/moleculas/proteina.webp",
+   "origem": "Muse"
+  },
+  {
+   "marca": "Moléculas",
+   "linha": "Moléculas",
+   "tipo": "molecula",
+   "especie": "",
+   "nome": "Carboidrato (ilustrativa)",
+   "nutriente": "carboidrato",
+   "arquivo": "/banco/moleculas/carboidrato.webp",
+   "origem": "Muse"
   }
  ],
  "racas": {
