@@ -159,6 +159,10 @@
           TOTAL = Math.max(alvo, T3 + 3.2);
         }
         window.__duracaoReal = Math.round(TOTAL * 100) / 100;
+        // cena de cada vídeo (12/12/2026, Rodrigo: "cenas repetindo"): o render começa o vídeo junto com a cena dele,
+        // em câmera lenta até 2x para caber, em vez de um loop que recomeça no meio da cena.
+        window.__cenasVideo = { fotoPet: [0, T1], fotoComendo: [T2, T3] };
+        ings.forEach((it, i) => { window.__cenasVideo["ingrediente" + (it.i + 1)] = [INI[i], i + 1 < ings.length ? INI[i + 1] : (temCom ? T2 : T3)]; });
         tl.clear(); tl.set({}, {}, TOTAL);
       }
       const cl = (x) => Math.max(0, Math.min(1, x));

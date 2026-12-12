@@ -1154,7 +1154,12 @@
   // cordeiro). Só aparece quando o ingrediente é fonte daquele nutriente E a ração tem esse nutriente; carne e grão
   // ficam sem molécula.
   const MOLECULA_DO_INGREDIENTE = { "Linhaça": "omega-3", "Óleo de salmão": "omega-3", "Óleo de peixe": "omega-3",
-    "Salmão": "omega-3", "Peixe": "omega-3", "Cenoura": "vitamina-a", "Abóbora": "vitamina-a", "Batata-doce": "vitamina-a" };
+    "Salmão": "omega-3", "Peixe": "omega-3", "Cenoura": "vitamina-a", "Abóbora": "vitamina-a", "Batata-doce": "vitamina-a",
+    // 12/12/2026 (Rodrigo: "as moléculas não aparecem"): carne ganha a molécula de proteína (aminoácido) e grão a de
+    // carboidrato (glicose). Toda ração tem proteína e carboidrato, então essas duas não dependem da lista de nutrientes.
+    "Frango": "proteina", "Carne bovina": "proteina", "Cordeiro": "proteina",
+    "Arroz": "carboidrato", "Aveia": "carboidrato", "Quinoa": "carboidrato" };
+  const MOLECULA_DE_TODA_RACAO = ["proteina", "carboidrato"];
   function moleculasDosIngredientes(emb, ings) {
     const mols = moleculasDe(emb), usadas = new Set();
     return ings.map(g => {
@@ -1170,7 +1175,7 @@
     const todos = [...(c?.nutrientes || []), ...[["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]]
       .filter(([, re]) => re.test(txt)).map(([n]) => n)];
     const slugs = todos.map(slugNut);
-    return (banco || []).filter(b => b.tipo === "molecula" && slugs.includes(b.nutriente));
+    return (banco || []).filter(b => b.tipo === "molecula" && (slugs.includes(b.nutriente) || MOLECULA_DE_TODA_RACAO.includes(b.nutriente)));
   }
 
   fetch("/banco/indice.json", { cache: "no-store" }).then(r => r.json()).then(d => { if (!banco) banco = d.imagens || []; racasNomes = d.racas || {}; }).catch(() => {});
