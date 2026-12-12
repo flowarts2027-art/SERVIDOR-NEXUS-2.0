@@ -997,22 +997,42 @@
       if (v.status === "pronto") {
         caixa.append(el("video", { src: v.videoUrl, controls: "", playsinline: "", preload: "metadata" }),
           el("a", { href: v.videoUrl, download: "reel-" + v.id + ".mp4", text: "Baixar vídeo" }));
-        const opcoes = clientes.filter(c => c.nexus);
+        // Painéis juntos (Rodrigo, 12/12/2026): "Flow Arts / Nexus" vai para os DOIS painéis (Flow Arts e Nexus AI).
+        // O valor da opção pode ter vários ids separados por vírgula; dá para mandar só para um também.
+        const opcoes = [];
+        clientes.filter(c => c.nexus).forEach(c => {
+          const extra = Array.isArray(c.enviarTambem) ? c.enviarTambem.filter(x => x && x.id) : [];
+          if (!extra.length) { opcoes.push({ nexus: c.nexus, nome: c.nome }); return; }
+          const nomes = [c.nome.split("/")[0].trim(), ...extra.map(x => x.nome || x.id)];
+          opcoes.push({ nexus: [c.nexus, ...extra.map(x => x.id)].join(","), nome: nomes.join(" + ") + " (os dois)" });
+          opcoes.push({ nexus: c.nexus, nome: "Só " + nomes[0] });
+          extra.forEach(x => opcoes.push({ nexus: x.id, nome: "Só " + (x.nome || x.id) }));
+        });
+        const nomeDe = id => (opcoes.find(o => o.nexus === id)?.nome || id);
         const sel = el("select", { class: "envio-cliente" }, ...opcoes.map(c => el("option", { value: c.nexus, text: c.nome })));
-        if (v.cliente) sel.value = v.cliente;
+        if (v.cliente) { const o = opcoes.find(o => o.nexus.split(",")[0] === v.cliente); if (o) sel.value = o.nexus; }
         // Dia e hora (Rodrigo, 11/12/2026): o Reels chega ao painel já com data. Padrão: amanhã às 19h.
         const amanha = new Date(Date.now() - 3 * 3600000 + 86400000).toISOString().slice(0, 10);
         const dia = el("input", { type: "date", class: "envio-dia", value: amanha });
         const hora = el("input", { type: "time", class: "envio-hora", value: "19:00" });
         const enviar = el("button", { type: "button", class: "send", text: v.enviadoPara ? "✓ Enviado — enviar de novo" : "Enviar para o painel do cliente" });
-        const msg = el("p", { class: "hint", text: v.enviadoPara ? "Enviado para " + (opcoes.find(c => c.nexus === v.enviadoPara)?.nome || v.enviadoPara) + ". Espera a aprovação do cliente." : "Vai com a legenda pronta do nicho, no dia e hora escolhidos. O cliente só aprova." });
+        const msg = el("p", { class: "hint", text: v.enviadoPara ? "Enviado para " + String(v.enviadoPara).split(",").map(nomeDe).join(" e ") + ". Espera a aprovação do cliente." : "Vai com a legenda pronta do nicho, no dia e hora escolhidos. O cliente só aprova." });
         enviar.onclick = async () => {
           if (!dia.value || !hora.value) { msg.textContent = "Escolha o dia e a hora."; return; }
           enviar.disabled = true; msg.textContent = "Enviando…";
-          try {
-            await api("/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: v.id, clientId: sel.value, dia: dia.value, hora: hora.value }) });
-            msg.textContent = "✓ Enviado. Já está no painel do cliente, esperando a aprovação dele."; enviar.textContent = "✓ Enviado";
-          } catch (e) { msg.textContent = e.message; enviar.disabled = false; }
+          // Dois painéis: o segundo sai 10 minutos depois (clientes nunca publicam no mesmo minuto).
+          const ids = sel.value.split(",").filter(Boolean), feitos = [], erros = [];
+          for (let i = 0; i < ids.length; i++) {
+            const [hh, mm] = hora.value.split(":").map(Number), tot = hh * 60 + mm + i * 10;
+            const h = String(Math.floor(tot / 60) % 24).padStart(2, "0") + ":" + String(tot % 60).padStart(2, "0");
+            try {
+              await api("/enviar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: v.id, clientId: ids[i], dia: dia.value, hora: h }) });
+              feitos.push(nomeDe(ids[i]).replace(/^Só /, "") + " às " + h);
+            } catch (e) { erros.push(nomeDe(ids[i]).replace(/^Só /, "") + ": " + e.message); }
+          }
+          if (feitos.length) { enviar.textContent = "✓ Enviado"; }
+          msg.textContent = (feitos.length ? "✓ Enviado para " + feitos.join(" e ") + ". Espera a aprovação. " : "") + erros.join(" ");
+          if (erros.length) enviar.disabled = false;
         };
         caixa.append(el("div", { class: "envio" }, el("label", {}, "Cliente", sel), el("label", {}, "Dia", dia), el("label", {}, "Hora", hora), enviar, msg));
       } else if (v.status === "erro") {
