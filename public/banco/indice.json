@@ -6613,54 +6613,6 @@
   },
   {
    "marca": "Quatree",
-   "linha": "Select",
-   "sublinha": "Select",
-   "tipo": "embalagem (sem fundo)",
-   "especie": "Cães",
-   "nome": "Quatree Select Cães Adultos Raças Médias e Grandes",
-   "arquivo": "/banco/quatree/produtos/select-adultos-rmg.webp",
-   "origem": "Muse",
-   "fase": "adulto",
-   "composicao": "Quatree select-adultos-rmg"
-  },
-  {
-   "marca": "Quatree",
-   "linha": "Select",
-   "sublinha": "Select",
-   "tipo": "embalagem (sem fundo)",
-   "especie": "Cães",
-   "nome": "Quatree Select Cães Adultos Raças Pequenas",
-   "arquivo": "/banco/quatree/produtos/select-adultos-rp.webp",
-   "origem": "Muse",
-   "fase": "adulto",
-   "composicao": "Quatree select-adultos-rp"
-  },
-  {
-   "marca": "Quatree",
-   "linha": "Select",
-   "sublinha": "Select",
-   "tipo": "embalagem (sem fundo)",
-   "especie": "Cães",
-   "nome": "Quatree Select Cães Filhotes Raças Médias e Grandes",
-   "arquivo": "/banco/quatree/produtos/select-filhotes-rmg.webp",
-   "origem": "Muse",
-   "fase": "filhote",
-   "composicao": "Quatree select-filhotes-rmg"
-  },
-  {
-   "marca": "Quatree",
-   "linha": "Select",
-   "sublinha": "Select",
-   "tipo": "embalagem (sem fundo)",
-   "especie": "Cães",
-   "nome": "Quatree Select Cães Filhotes Raças Pequenas",
-   "arquivo": "/banco/quatree/produtos/select-filhotes-rp.webp",
-   "origem": "Muse",
-   "fase": "filhote",
-   "composicao": "Quatree select-filhotes-rp"
-  },
-  {
-   "marca": "Quatree",
    "linha": "Snacks",
    "sublinha": "Sticks",
    "tipo": "embalagem (sem fundo)",
@@ -8337,6 +8289,132 @@
    "arquivo": "/banco/ingredientes/quatree/ervilha.mp4",
    "origem": "Rodrigo",
    "video": true
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Power Cães Adultos Todas as Raças Frango",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-power-adultos.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "pit-bull"
+   ],
+   "porte": "grande",
+   "composicao": "Quatree select-adultos-rmg"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Sênior +7 Raças Médias e Grandes Frango",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-senior-rmg.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "cocker"
+   ],
+   "porte": "grande",
+   "fase": "senior"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Sênior +7 Raças Pequenas Frango",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-senior-rp.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "dachshund"
+   ],
+   "porte": "pequeno",
+   "fase": "senior"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Adultos Raças Médias e Grandes Carne",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-adultos-rmg-carne.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "pastor-alemao"
+   ],
+   "porte": "grande"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Adultos Raças Médias e Grandes Frango",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-adultos-rmg-frango.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "golden"
+   ],
+   "porte": "grande",
+   "composicao": "Quatree select-adultos-rmg"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Adultos Raças Pequenas Frango",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-adultos-rp-frango.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "pug"
+   ],
+   "porte": "pequeno",
+   "composicao": "Quatree select-adultos-rp"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Adultos Raças Pequenas Carne",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-adultos-rp-carne.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "spitz"
+   ],
+   "porte": "pequeno"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Filhotes Raças Médias e Grandes Frango",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-filhotes-rmg.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "boiadeiro-bernes"
+   ],
+   "porte": "grande",
+   "fase": "filhote",
+   "composicao": "Quatree select-filhotes-rmg"
+  },
+  {
+   "marca": "Quatree",
+   "linha": "Select",
+   "tipo": "embalagem oficial (fundo transparente)",
+   "especie": "Cães",
+   "nome": "Quatree Select Cães Filhotes Raças Pequenas Frango",
+   "arquivo": "/banco/quatree/produtos/catalogo-2026/select-filhotes-rp.webp",
+   "origem": "catálogo Quatree 2026",
+   "raca": [
+    "shih-tzu"
+   ],
+   "porte": "pequeno",
+   "fase": "filhote",
+   "composicao": "Quatree select-filhotes-rp"
   }
  ],
  "racas": {
