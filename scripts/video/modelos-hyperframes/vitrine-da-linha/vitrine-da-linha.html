@@ -167,6 +167,7 @@
       // Linha 0 = abertura, linha k = embalagem k, a linha seguinte à última embalagem abre a tela final.
       const CENAS = String(V.temposCenas || "").split(",").map(parseFloat).filter(x => isFinite(x) && x >= 0);
       let PASSO = 1.3;
+      const DUR_GIRO_FIXO = 0.75;
       const tl = gsap.timeline({ paused: true, onUpdate: desenhar });
       function montar() {
         tl.clear();
@@ -194,13 +195,23 @@
           // a embalagem k+1 termina de chegar 0,1 s antes de a frase dela começar
           giroEm = k => Math.max(0.9 + (k - 1) * 0.8, CENAS[k + 1] - DUR_GIRO - 0.1);
           fimFila = Math.max(giroEm(n - 1) + DUR_GIRO + 0.8, CENAS[n + 1] - 0.4);
+          // 12/12/2026 (Rodrigo: "ficou muito tempo falando e já tinha aparecido a imagem final"): a linha dos
+          // benefícios (ômega, vitaminas, fases) passa com a vitrine ainda girando; a tela final só entra no convite.
+          if (CENAS.length >= n + 3 && CENAS[n + 2] - 0.4 > fimFila + 1) fimFila = CENAS[n + 2] - 0.4;
           total = Math.max(alvo, fimFila + 3.2);
+        }
+        // giros extras enquanto fala dos benefícios: a vitrine continua passando as embalagens, sem ficar parada
+        const extras = [];
+        if (sincronizado && n > 1) {
+          const ultimo = giroEm(n - 1) + DUR_GIRO_FIXO + 1.2;
+          for (let t = ultimo, g = n; t + DUR_GIRO_FIXO < fimFila - 0.3; t += 1.8, g++) extras.push([t, g]);
         }
         window.__duracaoReal = Math.round(total * 100) / 100;
         tl.from("#vl-t1", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.1)
           .from("#vl-t2", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3)
           .fromTo(estado, { alfa: 0 }, { alfa: 1, duration: 0.8, ease: "power2.out", onUpdate: desenhar }, 0.5);
         for (let k = 1; k < n; k++) tl.fromTo(estado, { giro: k - 1 }, { giro: k, duration: 0.75, ease: "power2.inOut", onUpdate: desenhar, immediateRender: false }, giroEm(k));
+        extras.forEach(([t, g]) => tl.fromTo(estado, { giro: g - 1 }, { giro: g, duration: DUR_GIRO_FIXO, ease: "power2.inOut", onUpdate: desenhar, immediateRender: false }, t));
         tl.to(estado, { alfa: 0, duration: 0.5, onUpdate: desenhar }, fimFila)
           .to(["#vl-topo", "#vl-chao", "#vl-pet-sombra"], { opacity: 0, duration: 0.5 }, fimFila)
           .to("#vl-fim", { opacity: 1, duration: 0.6 }, fimFila + 0.2)

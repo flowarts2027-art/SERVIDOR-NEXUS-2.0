@@ -121,6 +121,25 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
             lento = min(2.0, alvo / dur)
             dur = dur * lento
         total = int(round(dur * fps))
+        # cena de cada vídeo (12/12/2026): o modelo que avisa onde cada vídeo aparece faz o vídeo começar com a cena
+        cenas = await page.evaluate("window.__cenasVideo || {}") or {}
+
+        def quadro_video(chave, n, t, i):
+            c = cenas.get(chave)
+            if not c or n < 2:
+                return i % n  # modelo antigo: loop como antes
+            ini, fim = float(c[0]), float(c[1])
+            local = max(0.0, t - ini) * lento * fps  # quadros desde o começo da cena
+            cena = max(1.0, (fim - ini) * lento * fps)
+            vel = min(1.0, max(0.5, n / cena))  # câmera lenta até 2x para o vídeo caber na cena
+            p = int(local * vel)
+            if p < n:
+                return p
+            if chave.startswith("ingrediente"):
+                return n - 1  # ingrediente caindo: para no último quadro, nunca cai de novo
+            ciclo = 2 * (n - 1)  # pet: vai e volta, sem pulo
+            m = p % ciclo
+            return m if m < n else ciclo - m
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps),
                                "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                                "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", str(saida)],
@@ -131,7 +150,7 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
             t = i / fps / lento
             await page.evaluate(SEEK_JS, t)
             if videos:
-                await page.evaluate(TROCA_QUADRO_JS, [[k, q[i % len(q)]] for k, q in videos.items()])
+                await page.evaluate(TROCA_QUADRO_JS, [[k, q[quadro_video(k, len(q), t, i)]] for k, q in videos.items()])
             img = await page.screenshot(type="jpeg", quality=92)
             ff.stdin.write(img)
             if quadros and i % fps == 0:  # 1 quadro por segundo para conferir
