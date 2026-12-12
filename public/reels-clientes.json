@@ -471,7 +471,13 @@
           "rodape": "CHAMA NO DIRECT"
         }
       },
-      "nexus": "primeiro-teste"
+      "nexus": "primeiro-teste",
+      "enviarTambem": [
+        {
+          "id": "nexus-ai",
+          "nome": "Nexus AI"
+        }
+      ]
     }
   ]
 }

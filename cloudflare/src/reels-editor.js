@@ -406,7 +406,8 @@ async function enviarAoCliente(request, env) {
       if (client) form.set("caption", job.chamada + "\n\n" + await nextCaption(env, client, "reel"));
     }
     const r = await masterUpload(env, form);
-    job.enviadoPara = clientId; job.enviadoEm = new Date().toISOString();
+    // vários painéis (12/12/2026): guarda todos para onde já foi, separados por vírgula
+    job.enviadoPara = [...new Set(String(job.enviadoPara || "").split(",").filter(Boolean).concat(clientId))].join(","); job.enviadoEm = new Date().toISOString();
     await gravarJobs(env, jobs);
     return json({ ok: true, enviado: r?.id || r?.post?.id || true });
   } catch (e) {
