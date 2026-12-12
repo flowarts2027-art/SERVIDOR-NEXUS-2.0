@@ -20,6 +20,17 @@ const MAX_FILES_PER_UPLOAD = 30;
 const MAX_BYTES = 8 * 1024 * 1024;
 const TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 export const SLOT_TIMES = Object.freeze(["09:00", "12:00", "19:00"]);
+// Plano por dia de cada cliente (Rodrigo, 12/12/2026): Adimax e Quatree Dog têm 1 Reels + 1 post + 1 story por dia.
+// Post às 9h, story às 12h; o Reels sai às 19h pelo Editor de Reels e não ocupa o dia do post.
+export const PLANO_DIARIO = Object.freeze({
+  "adimax-eduardo-soares": Object.freeze({ feed: ["09:00"], story: ["12:00"] }),
+  "quatree-dog": Object.freeze({ feed: ["09:00"], story: ["12:00"] })
+});
+export function planoDoCliente(clientId) {
+  const p = PLANO_DIARIO[String(clientId || "")];
+  return p ? { feed: p.feed, story: p.story, porDia: { feed: p.feed.length, story: p.story.length } }
+           : { feed: SLOT_TIMES, story: SLOT_TIMES, porDia: { feed: 2, story: 2 } };
+}
 const VISION_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
 
 // ---------- tamanho da imagem (sem decodificar) ----------
@@ -193,6 +204,8 @@ async function takenSlots(env, clientId, fromIso, ownIds = new Set()) {
     if (Number.isNaN(when.getTime())) continue;
     const isStory = String(r.fmt) === "story";
     (isStory ? story : feed).add(when.toISOString());
+    // Reels (plano por dia, 12/12/2026) ocupa só o horário dele, nunca o dia do post.
+    if (PLANO_DIARIO[String(clientId)] && /reel/i.test(String(r.fmt))) continue;
     // Post que a própria Biblioteca programou não fecha o dia: ela continua enchendo os outros horários.
     if (!ownIds.has(String(r.id))) (isStory ? storyDays : feedDays).add(brasiliaDay(when));
   }
@@ -204,14 +217,14 @@ async function takenSlots(env, clientId, fromIso, ownIds = new Set()) {
 export async function freeSlots(env, clientId, now = new Date(), days = 14, ownIds = new Set()) {
   const start = brasiliaDay(now);
   const taken = await takenSlots(env, clientId, new Date(`${start}T00:00:00-03:00`).toISOString(), ownIds);
-  const feed = [], story = [];
+  const feed = [], story = [], plano = planoDoCliente(clientId);
   for (let d = 0; d < days; d++) {
     const day = addDays(start, d);
     for (const time of SLOT_TIMES) {
       const iso = new Date(`${day}T${time}:00-03:00`).toISOString();
       if (Date.parse(iso) < now.getTime() + 15 * 60000) continue;
-      if (!taken.feedDays.has(day) && !taken.feed.has(iso)) feed.push({ day, time, iso });
-      if (!taken.storyDays.has(day) && !taken.story.has(iso)) story.push({ day, time, iso });
+      if (plano.feed.includes(time) && !taken.feedDays.has(day) && !taken.feed.has(iso)) feed.push({ day, time, iso });
+      if (plano.story.includes(time) && !taken.storyDays.has(day) && !taken.story.has(iso)) story.push({ day, time, iso });
     }
   }
   return { feed, story };
@@ -229,12 +242,13 @@ export async function fillSlots(env, clientId, until, now = new Date()) {
      AND COALESCE(approval_status,'')<>'rejected' AND COALESCE(status,'') NOT LIKE 'cancel%'`
   ).bind(String(clientId), new Date(`${start}T00:00:00-03:00`).toISOString()).all().catch(() => ({ results: [] }));
   const takenAt = { feed: new Set(), story: new Set() };
-  const perDay = { feed: {}, story: {} };
+  const perDay = { feed: {}, story: {} }, plano = planoDoCliente(clientId);
   for (const r of rows?.results || []) {
     const when = new Date(r.scheduled_for);
     if (Number.isNaN(when.getTime())) continue;
     const kind = String(r.fmt) === "story" ? "story" : "feed";
     takenAt[kind].add(when.toISOString());
+    if (PLANO_DIARIO[String(clientId)] && /reel/i.test(String(r.fmt))) continue;  // Reels não conta no plano do post
     const day = brasiliaDay(when);
     perDay[kind][day] = (perDay[kind][day] || 0) + 1;
   }
@@ -244,8 +258,8 @@ export async function fillSlots(env, clientId, until, now = new Date()) {
     if (day > until) break;
     for (const kind of ["feed", "story"]) {
       let count = perDay[kind][day] || 0;
-      for (const time of SLOT_TIMES) {
-        if (count >= FILL_PER_DAY[kind]) break;
+      for (const time of plano[kind]) {
+        if (count >= plano.porDia[kind]) break;
         const iso = new Date(`${day}T${time}:00-03:00`).toISOString();
         if (Date.parse(iso) < now.getTime() + 15 * 60000) continue;
         if (takenAt.feed.has(iso) || takenAt.story.has(iso)) continue;
