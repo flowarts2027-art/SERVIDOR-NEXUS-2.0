@@ -8505,7 +8505,17 @@
    "arquivo": "/banco/pets/videos/pit-bull-comendo.mp4",
    "origem": "Muse",
    "video": true
-  }
+  },
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["boiadeiro-bernes"],"porte":"grande","nome":"Boiadeiro Bernês comendo (vídeo)","arquivo":"/banco/pets/videos/boiadeiro-bernes-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["cavalier"],"porte":"pequeno","nome":"Cavalier King Charles comendo (vídeo)","arquivo":"/banco/pets/videos/cavalier-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["chihuahua"],"porte":"pequeno","nome":"Chihuahua comendo (vídeo)","arquivo":"/banco/pets/videos/chihuahua-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["cocker"],"porte":"grande","nome":"Cocker Spaniel comendo (vídeo)","arquivo":"/banco/pets/videos/cocker-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["dachshund"],"porte":"pequeno","nome":"Dachshund comendo (vídeo)","arquivo":"/banco/pets/videos/dachshund-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["lhasa-apso"],"porte":"pequeno","nome":"Lhasa Apso comendo (vídeo)","arquivo":"/banco/pets/videos/lhasa-apso-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Gatos","raca":["maine-coon"],"porte":"grande","nome":"Maine Coon comendo (vídeo)","arquivo":"/banco/pets/videos/maine-coon-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["maltes"],"porte":"pequeno","nome":"Maltês comendo (vídeo)","arquivo":"/banco/pets/videos/maltes-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["spitz"],"porte":"pequeno","nome":"Spitz Alemão comendo (vídeo)","arquivo":"/banco/pets/videos/spitz-comendo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["weimaraner"],"porte":"grande","nome":"Weimaraner comendo (vídeo)","arquivo":"/banco/pets/videos/weimaraner-comendo.mp4","origem":"Muse","video":true}
  ],
  "racas": {
   "golden": "Golden Retriever",
