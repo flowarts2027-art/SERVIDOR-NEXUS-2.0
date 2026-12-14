@@ -140,10 +140,13 @@ jobs:
             # vantagem na hora em que ela é falada. Sem os tempos exatos (voz do Gemini, feita inteira), o Whisper
             # ouve a voz e marca onde cada linha começa; se ele falhar, conta pelas letras.
             printf '%s' "${VOZ_TEXTO:-}" > /tmp/voz-cenas.txt
-            if [ ! -f /tmp/voz.wav.tempos.json ] && [ "$(grep -c . /tmp/voz-cenas.txt || true)" -gt 1 ]; then
+            # Whisper sempre que há voz: legenda palavra por palavra + cenas na palavra falada (tempos exatos são restaurados depois)
+          if [ -s /tmp/voz.bin ] && [ "$(grep -c . /tmp/voz-cenas.txt || true)" -gt 0 ]; then
+            cp /tmp/voz.wav.tempos.json /tmp/tempos-exatos.json 2>/dev/null || true
               pip install -q faster-whisper==1.1.1 \
                 && timeout 300 python scripts/video/modelos-hyperframes/alinhar_fala.py /tmp/voz.bin /tmp/voz-cenas.txt /tmp/voz.wav.tempos.json \
                 || echo "o Whisper não conseguiu: os tempos ficam pela conta das letras"
+            [ -f /tmp/tempos-exatos.json ] && cp /tmp/tempos-exatos.json /tmp/voz.wav.tempos.json || true
             fi
             DV="$DV" python scripts/video/modelos-hyperframes/tempos_cenas.py /tmp/campos.json /tmp/voz-cenas.txt /tmp/voz.wav.tempos.json
           fi

@@ -79,4 +79,15 @@ if any(b <= a for a, b in zip(tempos, tempos[1:])):
     print("tempos fora de ordem, fica a conta pelas letras:", tempos)
     sys.exit(0)
 json.dump(tempos, open(saida, "w"))
+# Legenda palavra por palavra (grande, sincronizada) + entrada das cenas de articulações/musculatura na palavra falada
+legenda = [{"palavra": orig, "inicio": round(ini, 3), "fim": round(fim, 3)} for _p, ini, fim, orig in palavras if orig]
+def primeira(termos):
+    for p, ini, _fim, _orig in palavras:
+        if any(t in p for t in termos):
+            return round(ini, 3)
+    return None
+chave = {"articulacoes": primeira(["glicosamina", "condroitina", "articulac", "estrutura"]), "musculatura": primeira(["whey", "bcaa", "forca", "muscular"])}
+if chave["articulacoes"] is not None and chave["musculatura"] is not None and chave["musculatura"] <= chave["articulacoes"]:
+    chave["musculatura"] = None  # glicosamina uma vez só, antes do whey
+open(saida + ".palavras.json", "w").write(json.dumps({"legendaPalavras": legenda, "temposPalavrasChave": chave}, ensure_ascii=False))
 print("whisper:", " | ".join(f"{t:.2f}s {l[:30]}" for t, l in zip(tempos, linhas)))
