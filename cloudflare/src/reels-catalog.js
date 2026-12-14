@@ -257,8 +257,7 @@ export const REELS_MODELOS = Object.freeze([
     "id": "fotoComendo",
     "tipo": "imagem",
     "rotulo": "Vídeo do pet comendo na vasilha (antes da embalagem)",
-    "padrao": "/banco/pets/videos/pit-bull-musculoso-comendo-branco.mp4",
-    "padrao": ""
+    "padrao": "/banco/pets/videos/pit-bull-musculoso-comendo-branco.mp4"
    },
    {
     "id": "videoArticulacoes",
