@@ -123,7 +123,15 @@
    "type": "color"
   },
   {
-   "id": "corDestaque",
+   "id": "videoArticulacoes",
+      "type": "image"
+    },
+    {
+      "id": "videoMusculatura",
+      "type": "image"
+    },
+    {
+      "id": "corDestaque",
    "type": "color"
   }
  ]
