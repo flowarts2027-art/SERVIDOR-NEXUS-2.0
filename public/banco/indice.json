@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11",
+ "atualizado": "2026-12-14",
  "imagens": [
   {
    "marca": "Adimax",
@@ -8531,7 +8531,26 @@
   {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["shih-tzu"],"porte":"pequeno","nome":"Shih Tzu abertura (vídeo)","arquivo":"/banco/pets/videos/shih-tzu-abertura.mp4","origem":"Muse","video":true},
   {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["spitz"],"porte":"pequeno","nome":"Spitz Alemão abertura (vídeo)","arquivo":"/banco/pets/videos/spitz-abertura.mp4","origem":"Muse","video":true},
   {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["weimaraner"],"porte":"grande","nome":"Weimaraner abertura (vídeo)","arquivo":"/banco/pets/videos/weimaraner-abertura.mp4","origem":"Muse","video":true},
-  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["yorkshire"],"porte":"pequeno","nome":"Yorkshire abertura (vídeo)","arquivo":"/banco/pets/videos/yorkshire-abertura.mp4","origem":"Muse","video":true}
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["yorkshire"],"porte":"pequeno","nome":"Yorkshire abertura (vídeo)","arquivo":"/banco/pets/videos/yorkshire-abertura.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Gatos","raca":["bengal"],"porte":"medio","nome":"Bengal abertura (vídeo)","arquivo":"/banco/pets/videos/bengal-abertura.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Gatos","raca":["british-shorthair"],"porte":"medio","nome":"British Shorthair comendo (vídeo)","arquivo":"/banco/pets/videos/british-shorthair-comendo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Gatos","raca":["ragdoll"],"porte":"grande","nome":"Ragdoll comendo (vídeo)","arquivo":"/banco/pets/videos/ragdoll-comendo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Gatos","raca":["sphynx"],"porte":"pequeno","nome":"Sphynx comendo (vídeo)","arquivo":"/banco/pets/videos/sphynx-comendo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["golden"],"porte":"grande","nome":"Golden Retriever fundo (vídeo)","arquivo":"/banco/pets/videos/golden-retriever-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["labrador"],"porte":"grande","nome":"Labrador fundo (vídeo)","arquivo":"/banco/pets/videos/labrador-retriever-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["husky"],"porte":"grande","nome":"Husky Siberiano fundo (vídeo)","arquivo":"/banco/pets/videos/husky-siberiano-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["rottweiler"],"porte":"grande","nome":"Rottweiler fundo (vídeo)","arquivo":"/banco/pets/videos/rottweiler-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["pit-bull"],"porte":"grande","nome":"Pit Bull fundo (vídeo)","arquivo":"/banco/pets/videos/pit-bull-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["shih-tzu"],"porte":"pequeno","nome":"Shih Tzu fundo (vídeo)","arquivo":"/banco/pets/videos/shih-tzu-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["corgi"],"porte":"grande","nome":"Corgi fundo (vídeo)","arquivo":"/banco/pets/videos/corgi-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["dachshund"],"porte":"pequeno","nome":"Dachshund fundo (vídeo)","arquivo":"/banco/pets/videos/dachshund-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["lhasa-apso"],"porte":"pequeno","nome":"Lhasa Apso fundo (vídeo)","arquivo":"/banco/pets/videos/lhasa-apso-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Gatos","raca":["maine-coon"],"porte":"grande","nome":"Maine Coon fundo (vídeo)","arquivo":"/banco/pets/videos/maine-coon-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["maltes"],"porte":"pequeno","nome":"Maltês fundo (vídeo)","arquivo":"/banco/pets/videos/maltes-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["pug"],"porte":"pequeno","nome":"Pug fundo (vídeo)","arquivo":"/banco/pets/videos/pug-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["spitz"],"porte":"pequeno","nome":"Spitz Alemão fundo (vídeo)","arquivo":"/banco/pets/videos/spitz-alemao-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["yorkshire"],"porte":"pequeno","nome":"Yorkshire Terrier fundo (vídeo)","arquivo":"/banco/pets/videos/yorkshire-terrier-fundo.mp4","origem":"Muse","video":true},
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["bulldog-ingles"],"porte":"grande","nome":"Bulldog Inglês fundo (vídeo)","arquivo":"/banco/pets/videos/bulldog-ingles-fundo.mp4","origem":"Muse","video":true}
  ],
  "racas": {
   "golden": "Golden Retriever",
@@ -8562,6 +8581,10 @@
   "shiba": "Shiba Inu",
   "bulldog-ingles": "Bulldog Inglês",
   "bull-terrier": "Bull Terrier",
-  "schnauzer": "Schnauzer"
+  "schnauzer": "Schnauzer",
+    "bengal": "Bengal",
+    "british-shorthair": "British Shorthair",
+    "ragdoll": "Ragdoll",
+    "sphynx": "Sphynx"
  }
 }
