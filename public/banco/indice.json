@@ -1,6 +1,8 @@
 {
  "atualizado": "2026-12-14",
  "imagens": [
+  {"marca":"Adimax","tipo":"logo","nome":"Logo Adimax","arquivo":"/banco/marcas/Logo_ADIMAX_com_Arcos_Orbitais.png"},
+  {"marca":"Quatree","tipo":"logo","nome":"Logo Quatree","arquivo":"/banco/marcas/quatreedog.jpg"},
   {
    "marca": "Adimax",
    "linha": "Fórmula Natural",
