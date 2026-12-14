@@ -87,13 +87,13 @@
       <div id="ir-produto"><img data-var-src="imagem" src="assets/exemplo.png" alt="" /></div>
       <div id="ir-selo">Qualidade</div>
       <div id="ir-fim"><div id="ir-botao">Comenta QUERO</div><div id="ir-rodape">PEÇA PELO DIRECT</div></div>
-      <img id="ir-logo" data-var-src="logo" src="" alt="" />
-    </div>
+      </div><div id="ir-logo-wrap"><img id="ir-logo" data-var-src="logo" src="" alt="" /></div><div id="ir-legenda"></div>
+  
   </div>
   <script>
     (function () {
       const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
-      const txt = (k, d) => (typeof V[k] === "string" && V[k].trim()) ? V[k].trim() : d;
+    
       const $ = id => document.getElementById(id);
       const root = $("ir-root");
       const cor = (k, d) => /^#[0-9a-f]{6}$/i.test(V[k] || "") ? V[k] : d;
