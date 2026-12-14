@@ -8550,7 +8550,11 @@
     {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["pug"],"porte":"pequeno","nome":"Pug fundo (vídeo)","arquivo":"/banco/pets/videos/pug-fundo.mp4","origem":"Muse","video":true},
     {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["spitz"],"porte":"pequeno","nome":"Spitz Alemão fundo (vídeo)","arquivo":"/banco/pets/videos/spitz-alemao-fundo.mp4","origem":"Muse","video":true},
     {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["yorkshire"],"porte":"pequeno","nome":"Yorkshire Terrier fundo (vídeo)","arquivo":"/banco/pets/videos/yorkshire-terrier-fundo.mp4","origem":"Muse","video":true},
-    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["bulldog-ingles"],"porte":"grande","nome":"Bulldog Inglês fundo (vídeo)","arquivo":"/banco/pets/videos/bulldog-ingles-fundo.mp4","origem":"Muse","video":true}
+    {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["bulldog-ingles"],"porte":"grande","nome":"Bulldog Inglês fundo (vídeo)","arquivo":"/banco/pets/videos/bulldog-ingles-fundo.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["pit-bull"],"porte":"grande","nome":"Pit Bull musculoso abertura fundo branco (vídeo)","arquivo":"/banco/pets/videos/pit-bull-musculoso-abertura-branco.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["pit-bull"],"porte":"grande","nome":"Pit Bull musculoso comendo fundo branco (vídeo)","arquivo":"/banco/pets/videos/pit-bull-musculoso-comendo-branco.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["pit-bull"],"porte":"grande","nome":"Pit Bull musculoso articulações (vídeo)","arquivo":"/banco/pets/videos/pit-bull-musculoso-articulacoes.mp4","origem":"Muse","video":true},
+  {"marca":"Pets","linha":"Raças","tipo":"pet","especie":"Cães","raca":["pit-bull"],"porte":"grande","nome":"Pit Bull musculoso musculatura (vídeo)","arquivo":"/banco/pets/videos/pit-bull-musculoso-musculatura.mp4","origem":"Muse","video":true}
  ],
  "racas": {
   "golden": "Golden Retriever",
