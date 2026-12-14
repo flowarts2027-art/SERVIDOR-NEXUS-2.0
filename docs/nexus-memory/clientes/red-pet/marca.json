@@ -1,14 +1,14 @@
 {
-  "logo": "https://servidor-nexus.diamantehinode2015.workers.dev/media/branding/red-pet/logo-9eddaedb-8485-485f-a72a-92c776062ecf.png",
+  "logo": "https://servidor-nexus.diamantehinode2015.workers.dev/media/branding/red-pet/logo-5db09094-5157-47a8-99fe-d3745594fa32.png",
   "cores": {
-    "primary": "#1c283a",
-    "accent": "#ffc20e",
-    "text": "#1c283a",
-    "menu": "#1c283a",
+    "primary": "#ff0000",
+    "accent": "#190202",
+    "text": "#000000",
+    "menu": "#000000",
     "onMenu": "#ffffff",
-    "onPrimary": "#ffffff",
-    "onAccent": "#000000"
+    "onPrimary": "#000000",
+    "onAccent": "#ffffff"
   },
   "palavraBotao": "",
-  "atualizadoEm": "2026-12-14T15:53:36.450Z"
+  "atualizadoEm": "2026-12-14T15:56:26.897Z"
 }
