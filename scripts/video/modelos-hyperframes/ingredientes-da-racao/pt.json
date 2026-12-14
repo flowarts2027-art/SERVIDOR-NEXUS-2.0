@@ -17,7 +17,7 @@
   },
   "pergunta": {
    "rotulo": "Frase de abertura (em cima do pet)",
-   "padrao": "O que vai na tigela do seu pet?"
+   "padrao": "Sabe de que é feita a ração do seu pet?"
   },
   "fotoPet": {
    "rotulo": "Foto ou vídeo do pet (abertura)",
@@ -109,9 +109,17 @@
   },
   "fotoComendo": {
    "rotulo": "Vídeo do pet comendo na vasilha (antes da embalagem)",
-   "padrao": ""
+   "padrao": "/banco/pets/videos/pit-bull-musculoso-comendo-branco.mp4"
   },
-  "fraseComendo": {
+  "videoArticulacoes": {
+      "rotulo": "Vídeo das articulações (raio-X)",
+      "padrao": "/banco/pets/videos/pit-bull-musculoso-articulacoes.mp4"
+    },
+    "videoMusculatura": {
+      "rotulo": "Vídeo da musculatura",
+      "padrao": "/banco/pets/videos/pit-bull-musculoso-musculatura.mp4"
+    },
+    "fraseComendo": {
    "rotulo": "Frase em cima do pet comendo",
    "padrao": "Sabor que ele aprova"
   }

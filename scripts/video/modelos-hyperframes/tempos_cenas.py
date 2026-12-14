@@ -32,6 +32,17 @@ if not tempos and len(linhas) > 1 and dv > 0:
         acum += len(l)
 
 c = json.load(open(campos_arq))
+# Whisper (faster-whisper, gratuito): legenda palavra por palavra e palavras-chave das cenas extras, com o mesmo atraso da voz
+palavras_arq = (tempos_arq + ".palavras.json") if tempos_arq else ""
+if palavras_arq and os.path.exists(palavras_arq):
+    try:
+        dados = json.load(open(palavras_arq, encoding="utf-8"))
+        legenda = [{"palavra": p["palavra"], "inicio": round(p["inicio"] + ATRASO, 3), "fim": round(p["fim"] + ATRASO, 3)} for p in dados.get("legendaPalavras", [])]
+        chave = {k: (round(v + ATRASO, 3) if isinstance(v, (int, float)) else None) for k, v in dados.get("temposPalavrasChave", {}).items()}
+        c["legendaPalavras"] = json.dumps(legenda, ensure_ascii=False)
+        c["temposPalavrasChave"] = json.dumps(chave, ensure_ascii=False)
+    except (ValueError, TypeError, KeyError):
+        pass
 c["temposCenas"] = ",".join(str(round(t + ATRASO, 2)) for t in tempos) if len(tempos) > 1 else ""
 json.dump(c, open(campos_arq, "w"), ensure_ascii=False)
 print("cenas:", len(tempos), c["temposCenas"])

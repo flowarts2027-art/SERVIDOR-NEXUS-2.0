@@ -196,10 +196,11 @@
         if (/^imagem\d+$/.test(c.id) && item && atual?.id === "vitrine-da-linha" && /^embalagem/.test(item.tipo || "")) encherLinha(atual, linhaDe(item));
         // escolheu o pet da abertura: o vídeo comendo, se ainda estiver vazio, sai da mesma raça (nunca dois cães diferentes)
         const vazio = n => !$("campos").querySelector(`input[type=hidden][name="${n}"]`)?.value;
-        if (c.id === "fotoPet" && item && atual?.id === "ingredientes-da-racao" && vazio("fotoComendo"))
+        // fotoComendo é escolha manual do Rodrigo (qualquer vídeo do banco): não preencher/sobrescrever pelo automático por raça/composição
+        if (false)
           porFoto("fotoComendo", (banco || []).find(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && racaDe(b) === racaDe(item) && faseDe(b) === faseDe(item)) || null);
         mostrarPrevia();
-      }, null, ehPet || c.id === "fotoComendo" ? { marca: "Pets", ...(c.id === "fotoComendo" ? { filtro: b => /comendo/.test(b.arquivo) } : { filtro: b => !/comendo/.test(b.arquivo) }) }
+      }, null, ehPet || c.id === "fotoComendo" || c.id === "videoArticulacoes" || c.id === "videoMusculatura" ? { marca: "Pets" }
         : ehEmbalagem(c.id) ? { filtro: b => /^embalagem/.test(b.tipo), ordem: b => (ehOficial(b) ? 0 : 1) } : {}); };
       caixa.append(input, doBanco, oculto);
       return caixa;

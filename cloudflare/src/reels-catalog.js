@@ -138,7 +138,7 @@ export const REELS_MODELOS = Object.freeze([
     "id": "pergunta",
     "tipo": "texto",
     "rotulo": "Frase de abertura (em cima do pet)",
-    "padrao": "O que vai na tigela do seu pet?",
+    "padrao": "Sabe de que é feita a ração do seu pet?",
     "max": 62
    },
    {
@@ -257,9 +257,21 @@ export const REELS_MODELOS = Object.freeze([
     "id": "fotoComendo",
     "tipo": "imagem",
     "rotulo": "Vídeo do pet comendo na vasilha (antes da embalagem)",
-    "padrao": ""
+    "padrao": "/banco/pets/videos/pit-bull-musculoso-comendo-branco.mp4"
    },
    {
+    "id": "videoArticulacoes",
+    "tipo": "imagem",
+    "rotulo": "Vídeo das articulações (raio-X)",
+    "padrao": "/banco/pets/videos/pit-bull-musculoso-articulacoes.mp4"
+  },
+  {
+    "id": "videoMusculatura",
+    "tipo": "imagem",
+    "rotulo": "Vídeo da musculatura",
+    "padrao": "/banco/pets/videos/pit-bull-musculoso-musculatura.mp4"
+  },
+  {
     "id": "fraseComendo",
     "tipo": "texto",
     "rotulo": "Frase em cima do pet comendo",
