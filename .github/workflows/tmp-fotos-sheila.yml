@@ -1,0 +1,15 @@
+name: tmp fotos Sheila (temporário, apagar)
+on:
+  push:
+    branches: [claude/tmp-fotos-sheila]
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p fotos
+          while read p; do n=$(echo "$p" | tr '/' '_'); curl -sfL -A "Mozilla/5.0 NexusReels" "https://servidor-nexus.diamantehinode2015.workers.dev/media/posts/giltec-locacoes/upload-$p" -o "fotos/$n" || echo "falhou $p"; done < .github/lista-sheila.txt
+          ls fotos | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: fotos-sheila, path: fotos, retention-days: 1 }
