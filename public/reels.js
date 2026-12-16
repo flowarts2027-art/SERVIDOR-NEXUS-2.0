@@ -167,16 +167,21 @@
       if (/^ingrediente\d$/.test(c.id)) {
         doBanco.onclick = (ev) => {
           ev.preventDefault();
-          if (!embAtual) { aviso("Escolha primeiro a embalagem da ração. Os ingredientes saem da composição dela.", "bad"); return; }
-          const ings = ingredientesDe(embAtual);
-          if (!ings.length) { aviso("A composição desta ração não tem ingrediente com vídeo no banco.", "bad"); return; }
-          abrirBanco((url) => {
-            const g = ings.find(x => x.arquivo === url); if (!g) return;
+          abrirBanco((url, item) => {
+            const k = c.id.slice(11);
+            const def = INGREDIENTES.find(x => x[0] === item?.ingrediente);
+            const nome = def ? def[2] : String(item?.nome || "").replace(/\s*\(.*\)\s*$/, "");
             porFoto(c.id, { arquivo: url });
-            const nome = $("campos").querySelector(`[name="nomeIngrediente${c.id.slice(11)}"]`); if (nome) nome.value = g.nome;
-          }, null, { marca: "Ingredientes", somente: ings.map(g => g.arquivo) });
+            const n = $("campos").querySelector(`[name="nomeIngrediente${k}"]`); if (n) n.value = nome;
+            const b = $("campos").querySelector(`[name="beneficio${k}"]`); if (b) b.value = beneficioDe({ nome });
+            atualizarIngredientes();
+          }, null, { marca: "Ingredientes" });
         };
-        caixa.append(el("small", { class: "hint", text: "Só aparecem os ingredientes que estão na composição da ração escolhida." }), doBanco, oculto);
+        const tirar = el("button", { type: "button", class: "send secundario", text: "Tirar" });
+        tirar.onclick = (ev) => { ev.preventDefault(); const k = c.id.slice(11); porFoto(c.id, null);
+          for (const n of ["nomeIngrediente", "beneficio"]) { const i = $("campos").querySelector(`[name="${n}${k}"]`); if (i) i.value = ""; }
+          atualizarIngredientes(); };
+        caixa.append(el("small", { class: "hint", text: "Escolha o vídeo do ingrediente. O nome, o benefício e a narração entram sozinhos." }), doBanco, tirar, oculto);
         return caixa;
       }
       doBanco.onclick = (ev) => { ev.preventDefault(); abrirBanco((url, item) => {
@@ -184,6 +189,13 @@
         caixa.querySelector("img, video")?.remove();
         caixa.append(miniatura(url));
         if (c.id === "imagem" && item) embAtual = item;
+        // Equipamentos da obra (GILTEC, 16/12/2026): o equipamento escolhido traz nome e vantagem, e a narração acompanha
+        if (/^equipamento\d$/.test(c.id) && item && item.tipo === "equipamento") {
+          const k = c.id.slice(11);
+          const n = $("campos").querySelector(`[name="nomeEquipamento${k}"]`); if (n) n.value = item.equipamento || item.nome;
+          const v = $("campos").querySelector(`[name="vantagem${k}"]`); if (v) v.value = item.vantagem || "";
+          escreverNarracaoEquip();
+        }
         if (c.id === "imagem" && item && atual?.id === "ingredientes-da-racao") preencherIngredientes(item);
         if (c.id === "imagem" && item) {  // Produto em destaque: tópicos e selo com os dados oficiais da ração
           const q = qualidade(item);
@@ -474,10 +486,10 @@
         const q = qualidade(b); if (q.selo) campos.selo = q.selo;
         ings.forEach((g, k) => { campos["ingrediente" + (k + 1)] = g.arquivo; campos["nomeIngrediente" + (k + 1)] = g.nome;
           campos["beneficio" + (k + 1)] = beneficioDe(g); });
-        for (let k = ings.length + 1; k <= 3; k++) campos["ingrediente" + k] = "";
+        for (let k = ings.length + 1; k <= 4; k++) campos["ingrediente" + k] = "";
         const dupla = duplaDoPet(b, i); campos.fotoComendo = dupla.comendo ? dupla.comendo.arquivo : "";
         const molsIng = moleculasDosIngredientes(b, ings);
-        for (let k = 1; k <= 3; k++) {
+        for (let k = 1; k <= 4; k++) {
           const mo = molsIng[k - 1] || null;
           campos["molecula" + k] = mo ? mo.arquivo : ""; campos["nomeMolecula" + k] = mo ? nomeMol(mo) : "";
         }
@@ -701,9 +713,9 @@
   const beneficioDe = g => (BENEFICIOS[g.nome] || [""])[0];
   // nome para falar: marca e linha, sem o resto (ex.: "Fórmula Natural Fresh Meat")
   const nomeFala = emb => String(emb?.nome || "").split(",")[0].split(/\s+(?:C[ãa]es|Gatos|Filhotes?|Adultos?|para)\b/i)[0].trim() || "esta ração";
-  function narracaoDe(emb, paraFinal) {
+  function narracaoDe(emb, paraFinal, escolhidos) {
     if (!emb) return "";
-    const ings = ingredientesDe(emb);
+    const ings = escolhidos || ingredientesDe(emb);
     const c = composicao[emb.composicao] || {};
     const gato = /Gato/.test(String(emb.especie || "")) && !/C[ãa]es/.test(String(emb.especie || ""));
     const pet = gato ? "gato" : "cão";
@@ -713,7 +725,7 @@
     // embalagem com o botão. O modelo troca a cena no segundo em que a linha começa a ser falada.
     const linhas = [(gato ? "Você sabe o que vai no pote do seu gato?" : "Você sabe o que vai na tigela do seu cachorro?")
       + (ings.length ? " Olha o que tem na " + nome + "." : " A " + nome + " foi pensada para a nutrição completa do seu " + pet + ".")];
-    ings.slice(0, 3).forEach(g => linhas.push((BENEFICIOS[g.nome] || [])[1] || g.nome + "."));
+    ings.slice(0, 4).forEach(g => linhas.push((BENEFICIOS[g.nome] || [])[1] || g.nome + "."));
     // todos os nutrientes da composição (sem o corte de 4 da molécula), para a fala bater com a molécula do vídeo
     const txtComp = composicaoReal(c);
     const extrasComp = [["Colágeno", /col[aá]geno/], ["Glicosamina", /glicosamina/], ["Condroitina", /condroitina/]].filter(([, re]) => re.test(txtComp)).map(([n]) => n);
@@ -761,6 +773,21 @@
     return t ? t.replace(/[.!]*$/, ".") : "";
   };
   const VANTAGENS_PADRAO = ["Ingredientes selecionados", "Sabor que o pet ama", "Marca de confiança"];
+  // Equipamentos da obra: uma linha por cena (abertura, um equipamento por linha, final)
+  function escreverNarracaoEquip() {
+    const atualTxt = $("voz-texto").value.trim();
+    if (atualTxt && atualTxt !== vozAuto && atualTxt !== String(cliente.voz || "")) return;
+    const f = $("campos"); const val = n => (f.querySelector(`[name="${n}"]`)?.value || "").trim();
+    const base = String(cliente.voz || "").split("\n").map(x => x.trim()).filter(Boolean);
+    const linhas = [base[0] || "Sua obra precisa de equipamento? A gente aluga para você."];
+    for (let k = 1; k <= 4; k++) {
+      if (!f.querySelector(`input[type=hidden][name="equipamento${k}"]`)?.value) continue;
+      const nome = val("nomeEquipamento" + k), van = val("vantagem" + k);
+      if (nome) linhas.push(nome + (van ? ": " + van.charAt(0).toLowerCase() + van.slice(1) : "") + ".");
+    }
+    linhas.push(base[base.length - 1] && base.length > 1 ? base[base.length - 1] : "Chama no WhatsApp e peça o seu orçamento.");
+    const t = linhas.join("\n"); $("voz-texto").value = t; vozAuto = t;
+  }
   function narracaoTodoDia() {
     return ["Você quer um Reels assim no seu Instagram?",
       "Todo dia, um vídeo novo, feito para o seu negócio.",
@@ -834,7 +861,7 @@
     if (atualTxt && atualTxt !== vozAuto && atualTxt !== String(cliente.voz || "")) return;
     const vant = [1, 2, 3].map(k => $("campos").querySelector(`[name="vantagem${k}"]`)?.value || "");
     const t = atual?.id === "produto-destaque" ? narracaoProduto(emb, cliente.publico === "final", vant)
-                                             : narracaoDe(emb, cliente.publico === "final");
+                                             : narracaoDe(emb, cliente.publico === "final", atual?.id === "ingredientes-da-racao" ? ingsEscolhidos() : undefined);
     if (!t) return;
     $("voz-texto").value = t; vozAuto = t;
   }
@@ -855,27 +882,41 @@
 
   // embalagem escolhida no editor manual: os ingredientes e vitaminas saem só da composição dela
   let embAtual = null;
-  function preencherIngredientes(emb) {
-    const form = $("campos");
-    const ings = ingredientesDe(emb);
-    for (let k = 1; k <= 3; k++) {
-      const g = ings[k - 1];
-      porFoto("ingrediente" + k, g ? { arquivo: g.arquivo } : null);
-      const nome = form.querySelector(`[name="nomeIngrediente${k}"]`); if (nome) nome.value = g ? g.nome : "";
-      const ben = form.querySelector(`[name="beneficio${k}"]`); if (ben) ben.value = g ? beneficioDe(g) : "";
+  // Ingredientes à mão (Rodrigo, 16/12/2026: "o sistema erra muito", faltou a batata-doce no Select Power).
+  // A embalagem só limpa os 4 lugares; o Rodrigo escolhe cada ingrediente do banco e o nome, o benefício,
+  // a molécula e a narração acompanham o que ele escolheu.
+  function ingsEscolhidos() {
+    const f = $("campos"); if (!f) return [];
+    const r = [];
+    for (let k = 1; k <= 4; k++) {
+      const arq = f.querySelector(`input[type=hidden][name="ingrediente${k}"]`)?.value || "";
+      const nome = f.querySelector(`[name="nomeIngrediente${k}"]`)?.value || "";
+      if (arq && nome) r.push({ nome, arquivo: arq, k });
     }
-    // uma molécula por ingrediente (diferentes entre si), com o nome embaixo dela
-    const molsIng = moleculasDosIngredientes(emb, ings);
-    for (let k = 1; k <= 3; k++) {
-      const mo = molsIng[k - 1] || null;
+    return r;
+  }
+  function atualizarIngredientes() {
+    const form = $("campos"); if (!form || !embAtual) return;
+    const ings = ingsEscolhidos();
+    const mols = moleculasDosIngredientes(embAtual, ings);
+    for (let k = 1; k <= 4; k++) {
+      const i = ings.findIndex(g => g.k === k), mo = i >= 0 ? mols[i] : null;
       porFoto("molecula" + k, mo ? { arquivo: mo.arquivo } : null);
       const nm = form.querySelector(`[name="nomeMolecula${k}"]`); if (nm) nm.value = mo ? nomeMol(mo) : "";
     }
+    escreverNarracao(embAtual);
+  }
+  function preencherIngredientes(emb) {
+    const form = $("campos");
+    for (let k = 1; k <= 4; k++) {
+      porFoto("ingrediente" + k, null); porFoto("molecula" + k, null);
+      for (const n of ["nomeIngrediente", "beneficio", "nomeMolecula"]) { const i = form.querySelector(`[name="${n}${k}"]`); if (i) i.value = ""; }
+    }
+    const sugestao = ingredientesDe(emb).map(g => g.nome);
     const q = qualidade(emb);
     const selo = form.querySelector('[name="selo"]'); if (selo && q.selo) selo.value = q.selo;
     const tit = form.querySelector('[name="titulo"]'); if (tit) tit.value = nomeCurto(emb.nome);
-    aviso(ings.length ? "Ingredientes da composição oficial: " + ings.map(g => g.nome).join(", ") + "."
-                      : "Esta ração não tem composição no banco: o vídeo sai sem a parte dos ingredientes.", ings.length ? "ok" : "bad");
+    aviso("Agora escolha os ingredientes do banco (até 4)." + (sugestao.length ? " Na composição aparecem: " + sugestao.join(", ") + "." : ""), "ok");
   }
 
   function porFoto(nomeCampo, item) {

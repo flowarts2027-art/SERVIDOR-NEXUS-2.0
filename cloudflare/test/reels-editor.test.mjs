@@ -25,15 +25,15 @@ function fakeEnv() {
 
 const call = (fn, env, path, init = {}) => fn(new Request(BASE + path, init), env, new URL(BASE + path));
 
-test("catálogo: 10 modelos em pé, todos com rótulos e padrões em português", () => {
-  assert.equal(REELS_MODELOS.length, 10);
+test("catálogo: 11 modelos em pé, todos com rótulos e padrões em português", () => {
+  assert.equal(REELS_MODELOS.length, 11);
   for (const m of REELS_MODELOS) {
     assert.equal(m.altura, 1920);
     assert.ok(m.campos.length > 0);
     for (const c of m.campos) {
       assert.ok(c.rotulo);
       // ingrediente e vitamina vêm vazios de propósito: sem dado oficial, nada aparece (nunca um texto inventado)
-      const opcional = /^(nutriente|nomeIngrediente|nomeMolecula|beneficio)\d$/.test(c.id);
+      const opcional = /^(nutriente|nomeIngrediente|nomeMolecula|beneficio|nomeEquipamento|vantagem)\d$/.test(c.id);
       if (c.tipo === "texto") assert.ok((c.padrao || opcional) && c.max >= 40, m.id + "." + c.id);
     }
   }
@@ -198,6 +198,8 @@ test("banco de imagens: índice aponta só para arquivos que existem, sem Qualid
   const idx = JSON.parse(fs.readFileSync(new URL("../../public/banco/indice.json", import.meta.url), "utf8"));
   assert.ok(idx.imagens.length >= 200);
   for (const b of idx.imagens) {
+    // arte pronta do painel de um cliente (GILTEC, 16/12/2026): fica no servidor, não no repositório
+    if (/^\/media\/posts\/[a-z0-9-]+\/upload-(?:feed|story)-[0-9a-f-]{36}\/(?:imagem|story)\.jpg$/.test(b.arquivo)) continue;
     assert.ok(fs.existsSync(new URL("../../public" + b.arquivo, import.meta.url)), b.arquivo);
     assert.ok(!/qualidy/i.test(b.nome + b.arquivo), b.nome);
     assert.match(b.arquivo, /^\/banco\/[a-z0-9][a-z0-9/_.-]*\.(?:jpg|jpeg|png|webp|mp4|webm)$/);
@@ -425,4 +427,13 @@ test("gerar: velocidade da voz vai ao GitHub e valor estranho vira normal", asyn
   await gerar("9; rm -rf");
   await gerar(undefined);
   assert.deepEqual(enviados.map(e => e.client_payload.voz_velocidade), ["1.2", "1", "1"]);
+});
+
+test("equipamentos da obra: aceita arte pronta do painel do cliente e recusa caminho estranho", () => {
+  const m = modeloPorId("equipamentos-da-obra");
+  assert.ok(m);
+  const ok = montarCampos(m, { equipamento1: "/media/posts/giltec-locacoes/upload-feed-cbe7747a-e9ef-46d7-bb0e-6ff1333002d6/imagem.jpg" }, BASE);
+  assert.equal(ok.equipamento1, BASE + "/media/posts/giltec-locacoes/upload-feed-cbe7747a-e9ef-46d7-bb0e-6ff1333002d6/imagem.jpg");
+  assert.throws(() => montarCampos(m, { equipamento1: "/media/posts/giltec-locacoes/../segredo.jpg" }, BASE));
+  assert.throws(() => montarCampos(m, { equipamento1: "/media/clients/x/logo.png" }, BASE));
 });

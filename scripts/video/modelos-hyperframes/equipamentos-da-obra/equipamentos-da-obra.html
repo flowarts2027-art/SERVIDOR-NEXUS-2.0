@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <!-- Modelo próprio do Nexus (Flow Arts, 16/12/2026), feito para a GILTEC Locações: uma pergunta abre e cada
+       equipamento entra na hora em que a voz fala dele, usando a ARTE PRONTA do painel do cliente (Rodrigo: poucos
+       movimentos, sem IA, igual aos de ração). Arte de story ocupa a tela toda; arte de post entra num quadro com a
+       mesma arte desfocada no fundo. A arte já traz o nome do equipamento, então o modelo não escreve por cima. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    #eq-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff;
+      background: var(--fundo, #0b1a45); }
+    .cena { position: absolute; inset: 0; opacity: 0; }
+    .tela { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .borrado { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover; filter: blur(34px) brightness(.55) saturate(1.1); }
+    .escuro { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 50%, rgba(0,0,0,.8) 100%); }
+    /* abertura */
+    #eq-pergunta { position: absolute; left: 60px; right: 60px; top: 1250px; text-align: center; font-size: 100px; font-weight: 900; line-height: 1.04;
+      text-shadow: 0 8px 30px rgba(0,0,0,.7); }
+    /* as fotos vêm do recorte das artes (baixa altura): sempre num quadro, nunca esticadas na tela toda */
+    #eq-abre-q { top: 380px; }
+    #eq-pergunta b { color: var(--destaque, #ffc93c); }
+    /* um equipamento por cena: quadro grande no meio */
+    .eq-cheia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+    .eq .eq-quadro { top: 250px; height: 1250px; left: 40px; right: 40px; }
+    .eq .eq-quadro img { object-fit: contain; background: #0b1a45; }
+    .eq-quadro { position: absolute; left: 40px; right: 40px; top: 560px; height: 640px; border-radius: 34px; overflow: hidden;
+      border: 8px solid var(--destaque, #ffc93c); box-shadow: 0 30px 70px rgba(0,0,0,.6); background: #111; }
+    .eq-quadro img { width: 100%; height: 100%; object-fit: cover; }
+    .eq-nome { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+    .eq-nome span { display: inline-block; max-width: 940px; font-size: 84px; font-weight: 900; line-height: 1.02; padding: 18px 50px; border-radius: 999px;
+      background: var(--destaque, #ffc93c); color: #111; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+    .eq-van { position: absolute; left: 60px; right: 60px; top: 1260px; text-align: center; font-size: 62px; font-weight: 800; line-height: 1.12;
+      text-shadow: 0 4px 20px rgba(0,0,0,.85); }
+    /* final */
+    #eq-fim-fundo-cor { position: absolute; inset: 0; background: linear-gradient(180deg,
+      color-mix(in srgb, var(--fundo, #0b1a45) 80%, transparent) 0%, color-mix(in srgb, var(--fundo, #0b1a45) 55%, transparent) 45%, color-mix(in srgb, var(--fundo, #0b1a45) 92%, #000) 100%); }
+    #eq-logo-grande { position: absolute; left: 50%; top: 360px; width: 420px; height: 420px; margin-left: -210px; object-fit: contain; border-radius: 40px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+    #eq-titulo { position: absolute; left: 60px; right: 60px; top: 860px; text-align: center; font-size: 80px; font-weight: 900; line-height: 1.05;
+      text-shadow: 0 6px 24px rgba(0,0,0,.45); }
+    #eq-fim { position: absolute; left: 0; right: 0; top: 1240px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    #eq-botao { padding: 34px 70px; border-radius: 999px; background: var(--destaque, #ffc93c); color: #111; font-size: 64px; font-weight: 900; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+    #eq-rodape { font-size: 40px; font-weight: 700; letter-spacing: .05em; opacity: .92; text-align: center; padding: 0 60px; }
+    /* logo pequena fixa no canto (some no final, onde a logo aparece grande) */
+    #eq-logo-wrap { position: absolute; left: 36px; top: 36px; z-index: 40; padding: 10px; border-radius: 22px; background: rgba(0,0,0,.4); opacity: 0; }
+    #eq-logo { display: block; max-width: 150px; max-height: 150px; object-fit: contain; border-radius: 14px; }
+    /* legenda do narrador palavra por palavra */
+    #eq-legenda { position: absolute; left: 70px; right: 70px; bottom: 70px; z-index: 35; text-align: center; font-size: 74px; font-weight: 900; line-height: 1.08;
+      text-shadow: 0 6px 26px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.9); }
+    #eq-legenda .atual { color: var(--destaque, #ffc93c); }
+  </style>
+</head>
+<body>
+  <div id="eq-root" data-composition-id="equipamentos-da-obra" data-width="1080" data-height="1920" data-duration="18">
+    <div class="cena" id="eq-c1">
+      <img class="borrado" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" />
+      <div class="eq-quadro" id="eq-abre-q"><img id="eq-abre" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" /></div>
+      <div id="eq-pergunta">Sua obra precisa de equipamento?</div>
+    </div>
+    <div class="cena eq" data-k="1"><img class="borrado" data-var-src="equipamento1" src="" alt="" />
+      <div class="eq-quadro"><img data-var-src="equipamento1" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento1" src="" alt="" /></div>
+    <div class="cena eq" data-k="2"><img class="borrado" data-var-src="equipamento2" src="" alt="" />
+      <div class="eq-quadro"><img data-var-src="equipamento2" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento2" src="" alt="" /></div>
+    <div class="cena eq" data-k="3"><img class="borrado" data-var-src="equipamento3" src="" alt="" />
+      <div class="eq-quadro"><img data-var-src="equipamento3" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento3" src="" alt="" /></div>
+    <div class="cena eq" data-k="4"><img class="borrado" data-var-src="equipamento4" src="" alt="" />
+      <div class="eq-quadro"><img data-var-src="equipamento4" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento4" src="" alt="" /></div>
+    <div class="cena" id="eq-c3">
+      <img class="borrado" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" />
+      <div id="eq-fim-fundo-cor"></div>
+      <img id="eq-logo-grande" data-var-src="logo" src="" alt="" />
+      <div id="eq-titulo">Locação de equipamentos para a sua obra</div>
+      <div id="eq-fim"><div id="eq-botao">Chama no WhatsApp</div><div id="eq-rodape">ORÇAMENTO SEM COMPROMISSO</div></div>
+    </div>
+    <div id="eq-logo-wrap"><img id="eq-logo" data-var-src="logo" src="" alt="" /></div>
+    <div id="eq-legenda"></div>
+  </div>
+  <script>
+    (function () {
+      const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const txt = (k, d) => (typeof V[k] === "string" && V[k].trim()) ? V[k].trim() : d;
+      const $ = id => document.getElementById(id);
+      const root = $("eq-root");
+      const cor = (k, d) => /^#[0-9a-f]{6}$/i.test(V[k] || "") ? V[k] : d;
+      root.style.setProperty("--fundo", cor("corFundo", "#0b1a45"));
+      root.style.setProperty("--destaque", cor("corDestaque", "#ffc93c"));
+      // a última palavra da pergunta fica na cor de destaque
+      const perg = txt("pergunta", "Sua obra precisa de equipamento?");
+      const pp = perg.split(" ");
+      $("eq-pergunta").innerHTML = "";
+      $("eq-pergunta").append(document.createTextNode(pp.slice(0, -1).join(" ") + (pp.length > 1 ? " " : "")));
+      const b = document.createElement("b"); b.textContent = pp[pp.length - 1]; $("eq-pergunta").append(b);
+      $("eq-titulo").textContent = txt("titulo", "Locação de equipamentos para a sua obra");
+      $("eq-botao").textContent = txt("botao", "Chama no WhatsApp");
+      $("eq-rodape").textContent = txt("rodape", "ORÇAMENTO SEM COMPROMISSO");
+      for (let tam = 100; tam > 60 && $("eq-pergunta").scrollHeight > 460; tam -= 6) $("eq-pergunta").style.fontSize = tam + "px";
+      for (let tam = 80; tam > 52 && $("eq-titulo").scrollHeight > 300; tam -= 6) $("eq-titulo").style.fontSize = tam + "px";
+
+      const temFoto = im => im && im.style.display !== "none" && im.getAttribute("src");
+      const alvo = Math.min(90, Math.max(0, parseFloat(V.duracaoAlvo) || 0));
+      let eqs = [], T1 = 2.8, T3 = 2.8, TOTAL = 7, INI = [], pronto = false, LEG = [];
+      const jsonCampo = (v, d) => { try { return typeof v === "string" ? JSON.parse(v) : (v || d); } catch (e) { return d; } };
+      function montar() {
+        pronto = true;
+        eqs = [...document.querySelectorAll(".eq")].map(el => ({ el, k: el.dataset.k, img: el.querySelector(".eq-quadro img") }))
+          .filter(it => { const ok = temFoto(it.img); if (!ok) it.el.style.display = "none"; return ok; });
+        // arte de story (em pé, 9:16) ocupa a tela toda; arte de post (4:5) fica no quadro com o fundo desfocado
+        eqs.forEach(it => {
+          it.cheia = it.img.naturalWidth > 0 && it.img.naturalHeight / it.img.naturalWidth > 1.6;
+          if (it.cheia) { it.el.querySelector(".eq-quadro").style.display = "none"; it.el.querySelector(".borrado").style.display = "none";
+            it.zoom = it.el.querySelector(".eq-cheia"); it.zoom.style.display = "block"; }
+          else it.zoom = it.img;
+        });
+        // sem foto de abertura: usa a arte do primeiro equipamento
+        if (!temFoto($("eq-abre")) && eqs[0]) document.querySelectorAll("#eq-c1 img").forEach(im => { im.style.display = ""; im.src = eqs[0].img.getAttribute("src"); });
+        // tempos de base: abertura 2,8 s → 3 s por equipamento → final 4,5 s; o tempo a mais da narração vai para todos
+        let tAb = 2.8, passo = 3.0, tFim = 4.5;
+        const base = tAb + eqs.length * passo + tFim;
+        let extra = Math.max(0, alvo - base);
+        if (extra > 0) {
+          const pesos = 1 + eqs.length * 2 + 1.5;
+          tAb += Math.min(2, extra / pesos); passo += eqs.length ? extra * 2 / pesos : 0; tFim += extra * 1.5 / pesos;
+        }
+        T1 = tAb; INI = eqs.map((_, i) => T1 + i * passo); T3 = T1 + eqs.length * passo; TOTAL = T3 + tFim;
+        // Sincronia com a fala: uma linha por cena (abertura, um equipamento por linha, final).
+        const CENAS = String(V.temposCenas || "").split(",").map(parseFloat).filter(x => isFinite(x) && x >= 0);
+        const n = eqs.length;
+        const crescente = CENAS.every((x, i) => i === 0 || x > CENAS[i - 1] + 0.5);
+        if (n && CENAS.length === n + 2 && crescente) {
+          INI = eqs.map((_, i) => Math.max(0.8, CENAS[i + 1] - 0.15));
+          T1 = INI[0]; T3 = Math.max(INI[n - 1] + 1, CENAS[n + 1] - 0.15);
+          TOTAL = Math.max(alvo, T3 + 3.5);
+        }
+        LEG = jsonCampo(V.legendaPalavras, []);
+        if (!Array.isArray(LEG)) LEG = [];
+        LEG = LEG.filter(p => p && isFinite(p.inicio) && p.palavra).sort((a, b) => a.inicio - b.inicio);
+        window.__duracaoReal = Math.round(TOTAL * 100) / 100;
+        tl.clear(); tl.set({}, {}, TOTAL);
+      }
+      const cl = x => Math.max(0, Math.min(1, x));
+      const ease = x => 1 - Math.pow(1 - cl(x), 3);
+      function desenhar(t) {
+        // abertura: zoom lento e a pergunta subindo
+        $("eq-c1").style.opacity = String(cl((T1 + 0.35 - t) / 0.7));
+        $("eq-abre").style.transform = `scale(${1.14 - 0.12 * cl(t / Math.max(1, T1))})`;
+        $("eq-pergunta").style.opacity = String(ease((t - 0.2) / 0.5));
+        $("eq-pergunta").style.transform = `translateY(${60 * (1 - ease((t - 0.2) / 0.6))}px)`;
+        // equipamentos: dissolve de 0,7 s entre um e outro
+        eqs.forEach((it, i) => {
+          const s = INI[i], fim = i + 1 < eqs.length ? INI[i + 1] : T3, l = t - s;
+          it.el.style.opacity = String(Math.min(cl((l + 0.35) / 0.7), cl((fim + 0.35 - t) / 0.7)));
+          const dur = Math.max(1, fim - s);
+          // poucos movimentos: só um zoom lento na arte e o quadro subindo de leve na entrada
+          it.zoom.style.transform = `scale(${1 + 0.06 * cl(l / dur)})`;
+          if (!it.cheia) { const q = it.el.querySelector(".eq-quadro");
+            q.style.transform = `translateY(${60 * (1 - ease(l / 0.6))}px) scale(${0.95 + 0.05 * ease(l / 0.6)})`; }
+        });
+        // final
+        const l3 = t - T3;
+        $("eq-c3").style.opacity = String(cl((l3 + 0.35) / 0.7));
+        $("eq-logo-grande").style.opacity = temFoto($("eq-logo-grande")) ? String(ease(l3 / 0.5)) : "0";
+        $("eq-logo-grande").style.transform = `scale(${0.7 + 0.3 * ease(l3 / 0.6)})`;
+        $("eq-titulo").style.opacity = String(ease((l3 - 0.4) / 0.5)); $("eq-titulo").style.transform = `translateY(${40 * (1 - ease((l3 - 0.4) / 0.5))}px)`;
+        $("eq-fim").style.opacity = String(cl((l3 - 1.0) / 0.4));
+        $("eq-botao").style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin((l3 - 1.6) * 5))})`;
+        $("eq-logo-wrap").style.opacity = temFoto($("eq-logo")) ? String(0.95 * cl((T1 + 0.2 - t) / 0.4)) : "0";
+        // legenda palavra por palavra (Whisper)
+        const leg = $("eq-legenda");
+        const emCheia = eqs.some((it, i) => it.cheia && t >= INI[i] - 0.2 && t < (i + 1 < eqs.length ? INI[i + 1] : T3));
+        if (LEG.length && t < T3 + 0.2 && !emCheia) {
+          let idx = LEG.findIndex(p => t >= p.inicio && t < (p.fim || p.inicio + 0.4));
+          if (idx < 0) idx = LEG.reduce((acc, p, i) => t >= p.inicio ? i : acc, -1);
+          if (idx >= 0 && t < (LEG[idx].fim || LEG[idx].inicio + 0.4) + 0.25) {
+            const ini = Math.max(0, Math.min(idx - 1, LEG.length - 4));
+            leg.replaceChildren(...LEG.slice(ini, ini + 4).flatMap((p, j) => {
+              const sp = document.createElement("span"); sp.textContent = p.palavra + " ";
+              if (ini + j === idx) sp.className = "atual"; return [sp]; }));
+            leg.style.opacity = "1";
+          } else leg.style.opacity = "0";
+        } else leg.style.opacity = "0";
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, TOTAL);
+      const seek0 = tl.seek.bind(tl);
+      tl.seek = (t, s) => { if (!pronto) montar(); desenhar(Math.max(0, t)); return seek0(t, s); };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["equipamentos-da-obra"] = tl;
+    })();
+  </script>
+</body>
+</html>

@@ -112,16 +112,36 @@
    "padrao": "/banco/pets/videos/pit-bull-musculoso-comendo-branco.mp4"
   },
   "videoArticulacoes": {
-      "rotulo": "Vídeo das articulações (raio-X)",
-      "padrao": "/banco/pets/videos/pit-bull-musculoso-articulacoes.mp4"
-    },
-    "videoMusculatura": {
-      "rotulo": "Vídeo da musculatura",
-      "padrao": "/banco/pets/videos/pit-bull-musculoso-musculatura.mp4"
-    },
-    "fraseComendo": {
+   "rotulo": "Vídeo das articulações (raio-X)",
+   "padrao": "/banco/pets/videos/pit-bull-musculoso-articulacoes.mp4"
+  },
+  "videoMusculatura": {
+   "rotulo": "Vídeo da musculatura",
+   "padrao": "/banco/pets/videos/pit-bull-musculoso-musculatura.mp4"
+  },
+  "fraseComendo": {
    "rotulo": "Frase em cima do pet comendo",
    "padrao": "Sabor que ele aprova"
+  },
+  "ingrediente4": {
+   "rotulo": "Vídeo ou foto do ingrediente 4",
+   "padrao": ""
+  },
+  "nomeIngrediente4": {
+   "rotulo": "Nome do ingrediente 4",
+   "padrao": ""
+  },
+  "beneficio4": {
+   "rotulo": "O que o ingrediente 4 faz pelo pet",
+   "padrao": ""
+  },
+  "molecula4": {
+   "rotulo": "Molécula 4 (automático: vitamina ou nutriente da ração)",
+   "padrao": ""
+  },
+  "nomeMolecula4": {
+   "rotulo": "Nome da molécula 4",
+   "padrao": ""
   }
  }
 }

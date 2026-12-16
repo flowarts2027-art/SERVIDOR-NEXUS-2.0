@@ -194,6 +194,11 @@ export function montarCampos(modelo, entrada, base) {
         campos[c.id] = base + bruto;
         continue;
       }
+      // arte que já está no painel de um cliente (16/12/2026, GILTEC: as fotos dos equipamentos são as artes da Sheila)
+      if (/^\/media\/posts\/[a-z0-9-]+\/upload-(?:feed|story)-[0-9a-f-]{36}\/(?:imagem|story)\.jpg$/.test(bruto) && base) {
+        campos[c.id] = base + bruto;
+        continue;
+      }
       if (!base || !bruto.startsWith(prefixo) || bruto.includes("..")) throw new Error("imagem_invalida:" + c.id);
       campos[c.id] = bruto;
     } else if (c.padrao === "") {

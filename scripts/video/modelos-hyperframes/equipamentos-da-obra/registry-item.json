@@ -1,0 +1,98 @@
+{
+ "name": "equipamentos-da-obra",
+ "type": "hyperframes:block",
+ "description": "Pergunta abre, cada equipamento entra num quadro grande com nome e vantagem na hora em que a voz fala dele, e fecha com a logo e o botão. O vídeo acompanha a narração.",
+ "duration": 18,
+ "dimensions": {
+  "width": 1080,
+  "height": 1920
+ },
+ "files": [
+  {
+   "path": "equipamentos-da-obra.html"
+  }
+ ],
+ "license": "Modelo próprio do Nexus (Flow Arts). Fonte Montserrat: OFL (assets/OFL-Montserrat.txt).",
+ "variables": [
+  {
+   "id": "pergunta",
+   "type": "string"
+  },
+  {
+   "id": "fotoAbertura",
+   "type": "image"
+  },
+  {
+   "id": "equipamento1",
+   "type": "image"
+  },
+  {
+   "id": "nomeEquipamento1",
+   "type": "string"
+  },
+  {
+   "id": "vantagem1",
+   "type": "string"
+  },
+  {
+   "id": "equipamento2",
+   "type": "image"
+  },
+  {
+   "id": "nomeEquipamento2",
+   "type": "string"
+  },
+  {
+   "id": "vantagem2",
+   "type": "string"
+  },
+  {
+   "id": "equipamento3",
+   "type": "image"
+  },
+  {
+   "id": "nomeEquipamento3",
+   "type": "string"
+  },
+  {
+   "id": "vantagem3",
+   "type": "string"
+  },
+  {
+   "id": "equipamento4",
+   "type": "image"
+  },
+  {
+   "id": "nomeEquipamento4",
+   "type": "string"
+  },
+  {
+   "id": "vantagem4",
+   "type": "string"
+  },
+  {
+   "id": "titulo",
+   "type": "string"
+  },
+  {
+   "id": "botao",
+   "type": "string"
+  },
+  {
+   "id": "rodape",
+   "type": "string"
+  },
+  {
+   "id": "logo",
+   "type": "image"
+  },
+  {
+   "id": "corFundo",
+   "type": "color"
+  },
+  {
+   "id": "corDestaque",
+   "type": "color"
+  }
+ ]
+}
