@@ -33,7 +33,8 @@ bruto = subprocess.run(["ffmpeg", "-v", "error", "-i", voz, "-ac", "1", "-ar", "
                        capture_output=True, check=True).stdout
 som = np.frombuffer(bruto, np.int16).astype(np.float32) / 32768.0
 segs, _ = modelo.transcribe(som, language="pt", word_timestamps=True, vad_filter=False, beam_size=1)
-palavras = [(w.start, norm(w.word)) for s in segs for w in (s.words or []) if norm(w.word)]
+completas = [(norm(w.word), w.start, w.end, w.word.strip()) for s in segs for w in (s.words or []) if norm(w.word)]
+palavras = [(ini, p) for p, ini, _fim, _orig in completas]
 if not palavras:
     sys.exit(0)
 
@@ -80,9 +81,9 @@ if any(b <= a for a, b in zip(tempos, tempos[1:])):
     sys.exit(0)
 json.dump(tempos, open(saida, "w"))
 # Legenda palavra por palavra (grande, sincronizada) + entrada das cenas de articulações/musculatura na palavra falada
-legenda = [{"palavra": orig, "inicio": round(ini, 3), "fim": round(fim, 3)} for _p, ini, fim, orig in palavras if orig]
+legenda = [{"palavra": orig, "inicio": round(ini, 3), "fim": round(fim, 3)} for _p, ini, fim, orig in completas if orig]
 def primeira(termos):
-    for p, ini, _fim, _orig in palavras:
+    for p, ini, _fim, _orig in completas:
         if any(t in p for t in termos):
             return round(ini, 3)
     return None
