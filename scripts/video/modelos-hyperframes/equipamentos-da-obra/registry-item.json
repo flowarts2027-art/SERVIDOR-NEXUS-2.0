@@ -1,7 +1,7 @@
 {
  "name": "equipamentos-da-obra",
  "type": "hyperframes:block",
- "description": "Pergunta abre, cada equipamento entra num quadro grande com nome e vantagem na hora em que a voz fala dele, e fecha com a logo e o botão. O vídeo acompanha a narração.",
+ "description": "Pergunta abre, cada equipamento entra em tela cheia (cena nova do Muse) com o nome numa faixa, a vantagem embaixo e o recorte do equipamento num cartão, na hora em que a voz fala dele. Fecha com a logo, o botão e os equipamentos enfileirados.",
  "duration": 18,
  "dimensions": {
   "width": 1080,
@@ -35,6 +35,10 @@
    "type": "string"
   },
   {
+   "id": "produto1",
+   "type": "image"
+  },
+  {
    "id": "equipamento2",
    "type": "image"
   },
@@ -45,6 +49,10 @@
   {
    "id": "vantagem2",
    "type": "string"
+  },
+  {
+   "id": "produto2",
+   "type": "image"
   },
   {
    "id": "equipamento3",
@@ -59,6 +67,10 @@
    "type": "string"
   },
   {
+   "id": "produto3",
+   "type": "image"
+  },
+  {
    "id": "equipamento4",
    "type": "image"
   },
@@ -69,6 +81,10 @@
   {
    "id": "vantagem4",
    "type": "string"
+  },
+  {
+   "id": "produto4",
+   "type": "image"
   },
   {
    "id": "titulo",

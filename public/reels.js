@@ -194,6 +194,7 @@
           const k = c.id.slice(11);
           const n = $("campos").querySelector(`[name="nomeEquipamento${k}"]`); if (n) n.value = item.equipamento || item.nome;
           const v = $("campos").querySelector(`[name="vantagem${k}"]`); if (v) v.value = item.vantagem || "";
+          porFoto("produto" + k, item.recorte ? { arquivo: item.recorte } : null);  // recorte do equipamento no cartão
           escreverNarracaoEquip();
         }
         if (c.id === "imagem" && item && atual?.id === "ingredientes-da-racao") preencherIngredientes(item);
@@ -213,7 +214,8 @@
           porFoto("fotoComendo", (banco || []).find(b => b.tipo === "pet" && /comendo/.test(b.arquivo) && racaDe(b) === racaDe(item) && faseDe(b) === faseDe(item)) || null);
         mostrarPrevia();
       }, null, ehPet || c.id === "fotoComendo" || c.id === "videoArticulacoes" || c.id === "videoMusculatura" ? { marca: "Pets" }
-        : ehEmbalagem(c.id) ? { filtro: b => /^embalagem/.test(b.tipo), ordem: b => (ehOficial(b) ? 0 : 1) } : {}); };
+        : ehEmbalagem(c.id) ? { filtro: b => /^embalagem/.test(b.tipo), ordem: b => (ehOficial(b) ? 0 : 1) }
+        : /^equipamento\d$|^fotoAbertura$/.test(c.id) && atual?.id === "equipamentos-da-obra" ? { filtro: b => b.tipo === "equipamento" } : {}); };
       caixa.append(input, doBanco, oculto);
       return caixa;
     }
@@ -227,6 +229,14 @@
     if (cliente.voz) { $("voz-texto").value = cliente.voz; vozAuto = cliente.voz; }
     // Nexus em movimento (12/12/2026): uma frase por cena (gancho, agenda, aprovar, QUERO, chamada)
     if (m.id === "nexus-em-movimento") { const t = narracaoMotion(); $("voz-texto").value = t; vozAuto = t; }
+    // Equipamentos da obra (16/12/2026): já abre com 4 equipamentos sorteados (sem repetir os últimos vídeos)
+    if (m.id === "equipamentos-da-obra") {
+      const b = el("button", { type: "button", class: "send", text: "Sortear 4 equipamentos" });
+      b.onclick = () => sortearEquipamentos();
+      $("campos").prepend(el("div", { class: "linha-inteira" }, b,
+        el("p", { class: "hint", text: "Escolhe 4 equipamentos diferentes e a cena da abertura, sem repetir os dos últimos vídeos. Dá para trocar um por um no \"Escolher do banco\"." })));
+      sortearEquipamentos();
+    }
     // Reels todo dia (12/12/2026): propaganda do serviço, uma frase por cena
     if (m.id === "reels-todo-dia") { const t = narracaoTodoDia(); $("voz-texto").value = t; vozAuto = t; }
     mostrarPrevia();
@@ -787,6 +797,36 @@
     }
     linhas.push(base[base.length - 1] && base.length > 1 ? base[base.length - 1] : "Chama no WhatsApp e peça o seu orçamento.");
     const t = linhas.join("\n"); $("voz-texto").value = t; vozAuto = t;
+  }
+  // Sorteio dos equipamentos (GILTEC, 16/12/2026): 4 cenas diferentes + 1 para a abertura, evitando as usadas nos
+  // últimos vídeos (memória neste navegador). Cada escolha traz nome, vantagem e recorte.
+  async function sortearEquipamentos() {
+    if (!banco) {
+      try { banco = (await (await fetch("/banco/indice.json", { cache: "no-store" })).json()).imagens || []; }
+      catch { aviso("Não consegui abrir o banco de imagens.", "bad"); return; }
+    }
+    const todos = banco.filter(b => b.marca === cliente.banco && b.tipo === "equipamento");
+    if (todos.length < 5) { aviso("Ainda não tem equipamentos suficientes no banco deste cliente.", "bad"); return; }
+    const chave = "nexus-reels-equip-" + (cliente.id || "");
+    let usados = [];
+    try { usados = JSON.parse(localStorage.getItem(chave) || "[]"); } catch { usados = []; }
+    if (!Array.isArray(usados)) usados = [];
+    let livres = todos.filter(b => !usados.includes(b.arquivo));
+    if (livres.length < 5) { usados = []; livres = todos.slice(); }  // já passou por todos: começa de novo
+    const embaralhar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const escolha = embaralhar(livres).slice(0, 5);
+    const f = $("campos");
+    escolha.slice(0, 4).forEach((item, i) => {
+      const k = i + 1;
+      porFoto("equipamento" + k, item);
+      porFoto("produto" + k, item.recorte ? { arquivo: item.recorte } : null);
+      const n = f.querySelector(`[name="nomeEquipamento${k}"]`); if (n) n.value = item.equipamento || item.nome;
+      const v = f.querySelector(`[name="vantagem${k}"]`); if (v) v.value = item.vantagem || "";
+    });
+    porFoto("fotoAbertura", escolha[4]);
+    try { localStorage.setItem(chave, JSON.stringify([...usados, ...escolha.map(b => b.arquivo)].slice(-60))); } catch { /* sem memória: só sorteia */ }
+    escreverNarracaoEquip();
+    mostrarPrevia();
   }
   function narracaoTodoDia() {
     return ["Você quer um Reels assim no seu Instagram?",
