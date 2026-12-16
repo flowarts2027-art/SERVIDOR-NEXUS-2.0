@@ -93,6 +93,7 @@
   <script>
     (function () {
       const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const txt = (k, d) => (typeof V[k] === "string" && V[k].trim()) ? V[k].trim() : d;
     
       const $ = id => document.getElementById(id);
       const root = $("ir-root");

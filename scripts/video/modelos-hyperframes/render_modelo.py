@@ -10,7 +10,26 @@ Uso:
   mostra/esconde cada cena pelo data-start/data-duration e avança a timeline quadro a quadro.
 Precisa: python com playwright (chromium) e ffmpeg.
 """
-import argparse, asyncio, json, pathlib, re, subprocess, sys, tempfile
+import argparse, asyncio, json, pathlib, re, subprocess, sys, tempfile, time, urllib.request
+
+
+def baixar(url, pasta):
+    """Baixa o vídeo inteiro antes do ffmpeg (16/12/2026). Vídeo com o índice (moov) no fim, como os do Muse,
+    quebrava lido direto do link ("Stream ends prematurely at 48"). Se não baixar, devolve o link."""
+    if "://" not in url:
+        return url
+    destino = pathlib.Path(pasta) / ("entrada" + (pathlib.Path(url.split("?")[0]).suffix or ".mp4"))
+    for tentativa in range(3):
+        try:
+            pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) NexusReels/1.0"})
+            with urllib.request.urlopen(pedido, timeout=60) as r:
+                destino.write_bytes(r.read())
+            if destino.stat().st_size > 1000:
+                return str(destino)
+        except Exception as e:  # noqa: BLE001
+            print("não baixou", url, e, file=sys.stderr)
+        time.sleep(2 * (tentativa + 1))
+    return url
 
 
 def ler_modelo(pasta):
@@ -69,10 +88,12 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
             if re.search(r"\.(mp4|webm|mov)(\?|$)", val, re.I):
                 nome = re.sub(r"[^a-z0-9-]", "", pathlib.Path(val.split("?")[0]).stem.lower())[:60]
                 pasta_q = pathlib.Path(tempfile.mkdtemp(prefix="vid-" + chave + "-" + nome + "-"))
-                r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "8", "-i", val, "-vf",
+                entrada = baixar(val, pasta_q)
+                r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "8", "-i", entrada, "-vf",
                                     f"fps={fps},scale=1080:-2", "-q:v", "4", str(pasta_q / "f%04d.jpg")])
                 qs = sorted(pasta_q.glob("f*.jpg"))
                 if r.returncode or not qs:
+                    print("vídeo do campo", chave, "não abriu:", val, file=sys.stderr)
                     textos[chave] = ""  # vídeo com defeito: o campo fica vazio em vez de quebrar o Reels
                     continue
                 videos[chave] = [q.resolve().as_uri() for q in qs]
