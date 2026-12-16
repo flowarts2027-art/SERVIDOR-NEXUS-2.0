@@ -1,6 +1,6 @@
 {
  "titulo": "Equipamentos da obra",
- "descricao": "Para locadora (GILTEC): uma pergunta abre e até 4 equipamentos entram em tela cheia na hora em que a voz fala de cada um, com o nome, a vantagem e o recorte do equipamento num cartão. Fecha com a logo, o botão e os equipamentos enfileirados. Imagens novas do Muse (nunca as artes dos posts). Poucos movimentos.",
+ "descricao": "Para locadora (GILTEC): uma pergunta abre e até 6 equipamentos entram em tela cheia na hora em que a voz fala de cada um, com o nome, a vantagem e o recorte do equipamento num cartão. Fecha com a logo, o botão e os equipamentos enfileirados. Imagens novas do Muse (nunca as artes dos posts). Poucos movimentos.",
  "duracaoVariavel": true,
  "campos": {
   "pergunta": {
@@ -21,7 +21,8 @@
   },
   "vantagem1": {
    "rotulo": "Vantagem do equipamento 1 (aparece na tela e na voz)",
-   "padrao": ""
+   "padrao": "",
+   "max": 70
   },
   "produto1": {
    "rotulo": "Recorte do equipamento 1 (entra sozinho com a cena)",
@@ -37,7 +38,8 @@
   },
   "vantagem2": {
    "rotulo": "Vantagem do equipamento 2 (aparece na tela e na voz)",
-   "padrao": ""
+   "padrao": "",
+   "max": 70
   },
   "produto2": {
    "rotulo": "Recorte do equipamento 2 (entra sozinho com a cena)",
@@ -53,7 +55,8 @@
   },
   "vantagem3": {
    "rotulo": "Vantagem do equipamento 3 (aparece na tela e na voz)",
-   "padrao": ""
+   "padrao": "",
+   "max": 70
   },
   "produto3": {
    "rotulo": "Recorte do equipamento 3 (entra sozinho com a cena)",
@@ -69,10 +72,45 @@
   },
   "vantagem4": {
    "rotulo": "Vantagem do equipamento 4 (aparece na tela e na voz)",
-   "padrao": ""
+   "padrao": "",
+   "max": 70
   },
   "produto4": {
    "rotulo": "Recorte do equipamento 4 (entra sozinho com a cena)",
+   "padrao": ""
+  },
+  "equipamento5": {
+   "rotulo": "Equipamento 5 (cena do banco)",
+   "padrao": ""
+  },
+  "nomeEquipamento5": {
+   "rotulo": "Nome do equipamento 5 (aparece na tela e na voz)",
+   "padrao": ""
+  },
+  "vantagem5": {
+   "rotulo": "Vantagem do equipamento 5 (aparece na tela e na voz)",
+   "padrao": "",
+   "max": 70
+  },
+  "produto5": {
+   "rotulo": "Recorte do equipamento 5 (entra sozinho com a cena)",
+   "padrao": ""
+  },
+  "equipamento6": {
+   "rotulo": "Equipamento 6 (cena do banco)",
+   "padrao": ""
+  },
+  "nomeEquipamento6": {
+   "rotulo": "Nome do equipamento 6 (aparece na tela e na voz)",
+   "padrao": ""
+  },
+  "vantagem6": {
+   "rotulo": "Vantagem do equipamento 6 (aparece na tela e na voz)",
+   "padrao": "",
+   "max": 70
+  },
+  "produto6": {
+   "rotulo": "Recorte do equipamento 6 (entra sozinho com a cena)",
    "padrao": ""
   },
   "titulo": {

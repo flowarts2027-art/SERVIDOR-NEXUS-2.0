@@ -109,7 +109,7 @@ export const REELS_MODELOS = Object.freeze([
  {
   "id": "equipamentos-da-obra",
   "titulo": "Equipamentos da obra",
-  "descricao": "Para locadora (GILTEC): uma pergunta abre e até 4 equipamentos entram em tela cheia na hora em que a voz fala de cada um, com o nome, a vantagem e o recorte do equipamento num cartão. Fecha com a logo, o botão e os equipamentos enfileirados. Imagens novas do Muse (nunca as artes dos posts). Poucos movimentos.",
+  "descricao": "Para locadora (GILTEC): uma pergunta abre e até 6 equipamentos entram em tela cheia na hora em que a voz fala de cada um, com o nome, a vantagem e o recorte do equipamento num cartão. Fecha com a logo, o botão e os equipamentos enfileirados. Imagens novas do Muse (nunca as artes dos posts). Poucos movimentos.",
   "duracao": 18.0,
   "largura": 1080,
   "altura": 1920,
@@ -145,7 +145,7 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "texto",
     "rotulo": "Vantagem do equipamento 1 (aparece na tela e na voz)",
     "padrao": "",
-    "max": 40
+    "max": 70
    },
    {
     "id": "produto1",
@@ -171,7 +171,7 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "texto",
     "rotulo": "Vantagem do equipamento 2 (aparece na tela e na voz)",
     "padrao": "",
-    "max": 40
+    "max": 70
    },
    {
     "id": "produto2",
@@ -197,7 +197,7 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "texto",
     "rotulo": "Vantagem do equipamento 3 (aparece na tela e na voz)",
     "padrao": "",
-    "max": 40
+    "max": 70
    },
    {
     "id": "produto3",
@@ -223,12 +223,64 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "texto",
     "rotulo": "Vantagem do equipamento 4 (aparece na tela e na voz)",
     "padrao": "",
-    "max": 40
+    "max": 70
    },
    {
     "id": "produto4",
     "tipo": "imagem",
     "rotulo": "Recorte do equipamento 4 (entra sozinho com a cena)",
+    "padrao": ""
+   },
+   {
+    "id": "equipamento5",
+    "tipo": "imagem",
+    "rotulo": "Equipamento 5 (cena do banco)",
+    "padrao": ""
+   },
+   {
+    "id": "nomeEquipamento5",
+    "tipo": "texto",
+    "rotulo": "Nome do equipamento 5 (aparece na tela e na voz)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "vantagem5",
+    "tipo": "texto",
+    "rotulo": "Vantagem do equipamento 5 (aparece na tela e na voz)",
+    "padrao": "",
+    "max": 70
+   },
+   {
+    "id": "produto5",
+    "tipo": "imagem",
+    "rotulo": "Recorte do equipamento 5 (entra sozinho com a cena)",
+    "padrao": ""
+   },
+   {
+    "id": "equipamento6",
+    "tipo": "imagem",
+    "rotulo": "Equipamento 6 (cena do banco)",
+    "padrao": ""
+   },
+   {
+    "id": "nomeEquipamento6",
+    "tipo": "texto",
+    "rotulo": "Nome do equipamento 6 (aparece na tela e na voz)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "vantagem6",
+    "tipo": "texto",
+    "rotulo": "Vantagem do equipamento 6 (aparece na tela e na voz)",
+    "padrao": "",
+    "max": 70
+   },
+   {
+    "id": "produto6",
+    "tipo": "imagem",
+    "rotulo": "Recorte do equipamento 6 (entra sozinho com a cena)",
     "padrao": ""
    },
    {

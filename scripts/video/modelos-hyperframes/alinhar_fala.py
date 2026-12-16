@@ -72,16 +72,73 @@ for k, pos in enumerate(comeco):
         tempos.append(0.0)
         continue
     o = no_ouvido(pos)
-    if o is None or o >= len(tempo_letra):
-        sys.exit(0)
-    tempos.append(round(max(0.0, tempo_letra[o] - 0.05), 2))
+    tempos.append(None if o is None or o >= len(tempo_letra) else round(max(0.0, tempo_letra[o] - 0.05), 2))
 
-if any(b <= a for a, b in zip(tempos, tempos[1:])):
+# 16/12/2026 (GILTEC): o casamento letra por letra às vezes errava a troca de cena em mais de 1 s (o Whisper ouve
+# "Geoteque" no lugar de GILTEC e o difflib pula para outro trecho). A voz do Gemini faz uma pausa entre uma
+# frase e outra: cada troca de cena agora encosta na pausa mais próxima (até 1,5 s de distância). Se o casamento
+# falhar, usa as maiores pausas da voz, em ordem.
+pausas = [(completas[i][2], completas[i + 1][1]) for i in range(len(completas) - 1)
+          if completas[i + 1][1] - completas[i][2] >= 0.12]
+usadas = set()
+for k in range(1, len(tempos)):
+    e = tempos[k]
+    if e is None:
+        continue
+    cand = [(abs(b - e), j) for j, (a, b) in enumerate(pausas) if j not in usadas and abs(b - e) <= 1.5
+            and (k == 1 or tempos[k - 1] is None or b > tempos[k - 1] + 0.5)]
+    if cand:
+        j = min(cand)[1]
+        usadas.add(j)
+        tempos[k] = round(max(0.0, pausas[j][1] - 0.05), 2)
+if any(t is None for t in tempos) or any(b <= a for a, b in zip(tempos, tempos[1:])):
+    maiores = sorted(sorted(range(len(pausas)), key=lambda j: pausas[j][0] - pausas[j][1])[:len(linhas) - 1])
+    if len(maiores) == len(linhas) - 1:
+        tempos = [0.0] + [round(max(0.0, pausas[j][1] - 0.05), 2) for j in maiores]
+if any(t is None for t in tempos) or any(b <= a for a, b in zip(tempos, tempos[1:])):
     print("tempos fora de ordem, fica a conta pelas letras:", tempos)
     sys.exit(0)
 json.dump(tempos, open(saida, "w"))
+
+
+def legenda_escrita():
+    """Legenda com as palavras do TEXTO (nunca o que o Whisper ouviu: ele escrevia "Geoteque" e "a luga").
+    O Whisper só dá o tempo: dentro de cada linha, a palavra escrita cai no ponto da fala proporcional às letras."""
+    fim_voz = completas[-1][2]
+    saida_leg = []
+    for k, linha in enumerate(linhas):
+        t0 = tempos[k]
+        t1 = tempos[k + 1] if k + 1 < len(tempos) else fim_voz + 0.05
+        ditas = [w for w in completas if t0 - 0.05 <= w[1] < t1]
+        escritas = [w for w in linha.split() if norm(w)]
+        if not escritas:
+            continue
+        # pontos (letra acumulada, segundo) da fala desta linha
+        pts, acc = [], 0
+        for p, a, b, _o in ditas:
+            pts.append((acc, a))
+            acc += len(p)
+            pts.append((acc, b))
+        if not pts:
+            pts, acc = [(0, t0 + 0.1), (1, max(t0 + 0.2, t1 - 0.1))], 1
+
+        def tempo(x):
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                if x <= x1:
+                    return y0 if x1 == x0 else y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            return pts[-1][1]
+        total = sum(len(norm(w)) for w in escritas)
+        c = 0
+        for w in escritas:
+            n = len(norm(w))
+            a, b = tempo(acc * c / total), tempo(acc * (c + n) / total)
+            c += n
+            saida_leg.append({"palavra": w, "inicio": round(a, 3), "fim": round(max(b, a + 0.12), 3)})
+    return saida_leg
+
+
 # Legenda palavra por palavra (grande, sincronizada) + entrada das cenas de articulações/musculatura na palavra falada
-legenda = [{"palavra": orig, "inicio": round(ini, 3), "fim": round(fim, 3)} for _p, ini, fim, orig in completas if orig]
+legenda = legenda_escrita()
 def primeira(termos):
     for p, ini, _fim, _orig in completas:
         if any(t in p for t in termos):

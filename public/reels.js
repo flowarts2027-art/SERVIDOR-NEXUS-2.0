@@ -229,12 +229,12 @@
     if (cliente.voz) { $("voz-texto").value = cliente.voz; vozAuto = cliente.voz; }
     // Nexus em movimento (12/12/2026): uma frase por cena (gancho, agenda, aprovar, QUERO, chamada)
     if (m.id === "nexus-em-movimento") { const t = narracaoMotion(); $("voz-texto").value = t; vozAuto = t; }
-    // Equipamentos da obra (16/12/2026): já abre com 4 equipamentos sorteados (sem repetir os últimos vídeos)
+    // Equipamentos da obra (16/12/2026): já abre com 6 equipamentos sorteados (sem repetir os últimos vídeos)
     if (m.id === "equipamentos-da-obra") {
-      const b = el("button", { type: "button", class: "send", text: "Sortear 4 equipamentos" });
+      const b = el("button", { type: "button", class: "send", text: "Sortear 6 equipamentos" });
       b.onclick = () => sortearEquipamentos();
       $("campos").prepend(el("div", { class: "linha-inteira" }, b,
-        el("p", { class: "hint", text: "Escolhe 4 equipamentos diferentes e a cena da abertura, sem repetir os dos últimos vídeos. Dá para trocar um por um no \"Escolher do banco\"." })));
+        el("p", { class: "hint", text: "Escolhe 6 equipamentos diferentes e a cena da abertura, sem repetir os dos últimos vídeos. Dá para trocar um por um no \"Escolher do banco\"." })));
       sortearEquipamentos();
     }
     // Reels todo dia (12/12/2026): propaganda do serviço, uma frase por cena
@@ -790,7 +790,7 @@
     const f = $("campos"); const val = n => (f.querySelector(`[name="${n}"]`)?.value || "").trim();
     const base = String(cliente.voz || "").split("\n").map(x => x.trim()).filter(Boolean);
     const linhas = [base[0] || "Sua obra precisa de equipamento? A gente aluga para você."];
-    for (let k = 1; k <= 4; k++) {
+    for (let k = 1; k <= 6; k++) {
       if (!f.querySelector(`input[type=hidden][name="equipamento${k}"]`)?.value) continue;
       const nome = val("nomeEquipamento" + k), van = val("vantagem" + k);
       if (nome) linhas.push(nome + (van ? ": " + van.charAt(0).toLowerCase() + van.slice(1) : "") + ".");
@@ -798,7 +798,7 @@
     linhas.push(base[base.length - 1] && base.length > 1 ? base[base.length - 1] : "Chama no WhatsApp e peça o seu orçamento.");
     const t = linhas.join("\n"); $("voz-texto").value = t; vozAuto = t;
   }
-  // Sorteio dos equipamentos (GILTEC, 16/12/2026): 4 cenas diferentes + 1 para a abertura, evitando as usadas nos
+  // Sorteio dos equipamentos (GILTEC, 16/12/2026; 6 desde a noite de 16/12): 6 cenas diferentes + 1 para a abertura, evitando as usadas nos
   // últimos vídeos (memória neste navegador). Cada escolha traz nome, vantagem e recorte.
   async function sortearEquipamentos() {
     if (!banco) {
@@ -806,24 +806,24 @@
       catch { aviso("Não consegui abrir o banco de imagens.", "bad"); return; }
     }
     const todos = banco.filter(b => b.marca === cliente.banco && b.tipo === "equipamento");
-    if (todos.length < 5) { aviso("Ainda não tem equipamentos suficientes no banco deste cliente.", "bad"); return; }
+    if (todos.length < 7) { aviso("Ainda não tem equipamentos suficientes no banco deste cliente.", "bad"); return; }
     const chave = "nexus-reels-equip-" + (cliente.id || "");
     let usados = [];
     try { usados = JSON.parse(localStorage.getItem(chave) || "[]"); } catch { usados = []; }
     if (!Array.isArray(usados)) usados = [];
     let livres = todos.filter(b => !usados.includes(b.arquivo));
-    if (livres.length < 5) { usados = []; livres = todos.slice(); }  // já passou por todos: começa de novo
+    if (livres.length < 7) { usados = []; livres = todos.slice(); }  // já passou por todos: começa de novo
     const embaralhar = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const escolha = embaralhar(livres).slice(0, 5);
+    const escolha = embaralhar(livres).slice(0, 7);
     const f = $("campos");
-    escolha.slice(0, 4).forEach((item, i) => {
+    escolha.slice(0, 6).forEach((item, i) => {
       const k = i + 1;
       porFoto("equipamento" + k, item);
       porFoto("produto" + k, item.recorte ? { arquivo: item.recorte } : null);
       const n = f.querySelector(`[name="nomeEquipamento${k}"]`); if (n) n.value = item.equipamento || item.nome;
       const v = f.querySelector(`[name="vantagem${k}"]`); if (v) v.value = item.vantagem || "";
     });
-    porFoto("fotoAbertura", escolha[4]);
+    porFoto("fotoAbertura", escolha[6]);
     try { localStorage.setItem(chave, JSON.stringify([...usados, ...escolha.map(b => b.arquivo)].slice(-60))); } catch { /* sem memória: só sorteia */ }
     escreverNarracaoEquip();
     mostrarPrevia();

@@ -21,7 +21,7 @@ def catalogo():
             tipo = "imagem" if v["type"] == "image" else "cor" if v["type"] == "color" else "texto"
             campo = {"id": v["id"], "tipo": tipo, "rotulo": c["rotulo"], "padrao": c["padrao"]}
             if tipo == "texto":
-                campo["max"] = min(160, max(40, len(c["padrao"] or "") * 2))
+                campo["max"] = int(c["max"]) if c.get("max") else min(160, max(40, len(c["padrao"] or "") * 2))
             campos.append(campo)
         dims = item.get("dimensions") or {"width": 1080, "height": 1920}
         modelos.append({"id": pasta.name, "titulo": pt["titulo"], "descricao": pt["descricao"],
