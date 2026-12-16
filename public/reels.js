@@ -194,6 +194,7 @@
           const k = c.id.slice(11);
           const n = $("campos").querySelector(`[name="nomeEquipamento${k}"]`); if (n) n.value = item.equipamento || item.nome;
           const v = $("campos").querySelector(`[name="vantagem${k}"]`); if (v) v.value = item.vantagem || "";
+          porFoto("cena" + k, item.cena ? { arquivo: item.cena } : null);  // a cena de obra do mesmo equipamento
           escreverNarracaoEquip();
         }
         if (c.id === "imagem" && item && atual?.id === "ingredientes-da-racao") preencherIngredientes(item);
