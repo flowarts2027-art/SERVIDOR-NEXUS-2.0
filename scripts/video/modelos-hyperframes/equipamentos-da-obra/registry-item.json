@@ -87,6 +87,38 @@
    "type": "image"
   },
   {
+   "id": "equipamento5",
+   "type": "image"
+  },
+  {
+   "id": "nomeEquipamento5",
+   "type": "string"
+  },
+  {
+   "id": "vantagem5",
+   "type": "string"
+  },
+  {
+   "id": "produto5",
+   "type": "image"
+  },
+  {
+   "id": "equipamento6",
+   "type": "image"
+  },
+  {
+   "id": "nomeEquipamento6",
+   "type": "string"
+  },
+  {
+   "id": "vantagem6",
+   "type": "string"
+  },
+  {
+   "id": "produto6",
+   "type": "image"
+  },
+  {
    "id": "titulo",
    "type": "string"
   },

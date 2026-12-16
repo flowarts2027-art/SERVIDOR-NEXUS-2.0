@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <!-- 16/12/2026 (noite): até 6 equipamentos; a legenda usa as palavras do texto da narração (alinhar_fala.py). -->
   <!-- Modelo próprio do Nexus (Flow Arts, 16/12/2026), feito para a GILTEC Locações: uma pergunta abre e cada
        equipamento entra na hora em que a voz fala dele (Rodrigo: poucos movimentos, sem IA, igual aos de ração).
        Desde 16/12 (tarde) usa as CENAS NOVAS do Muse (sem texto, sem Natal, nunca as artes que o cliente já vê nos
@@ -101,6 +102,16 @@
       <div class="eq-sombra"></div>
       <div class="eq-topo"><div class="nome" data-var-text="nomeEquipamento4"></div><div class="van" data-var-text="vantagem4"></div></div>
       <div class="eq-cartao"><img data-var-src="produto4" src="" alt="" /><div class="eq-selo">PARA ALUGAR</div></div></div>
+    <div class="cena eq" data-k="5"><img class="borrado" data-var-src="equipamento5" src="" alt="" />
+      <div class="eq-quadro"><img data-var-src="equipamento5" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento5" src="" alt="" />
+      <div class="eq-sombra"></div>
+      <div class="eq-topo"><div class="nome" data-var-text="nomeEquipamento5"></div><div class="van" data-var-text="vantagem5"></div></div>
+      <div class="eq-cartao"><img data-var-src="produto5" src="" alt="" /><div class="eq-selo">PARA ALUGAR</div></div></div>
+    <div class="cena eq" data-k="6"><img class="borrado" data-var-src="equipamento6" src="" alt="" />
+      <div class="eq-quadro"><img data-var-src="equipamento6" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento6" src="" alt="" />
+      <div class="eq-sombra"></div>
+      <div class="eq-topo"><div class="nome" data-var-text="nomeEquipamento6"></div><div class="van" data-var-text="vantagem6"></div></div>
+      <div class="eq-cartao"><img data-var-src="produto6" src="" alt="" /><div class="eq-selo">PARA ALUGAR</div></div></div>
     <div class="cena" id="eq-c3">
       <img class="borrado" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" />
       <div id="eq-fim-fundo-cor"></div>
@@ -158,7 +169,9 @@
         const recs = eqs.filter(it => temFoto(it.rec)).map(it => it.rec.getAttribute("src"));
         $("eq-fila").replaceChildren(...recs.map(src => { const d = document.createElement("div"); const im = document.createElement("img");
           im.src = src; im.alt = ""; d.append(im); return d; }));
-        if (recs.length > 3) $("eq-fila").querySelectorAll("div").forEach(d => { d.style.width = d.style.height = "220px"; });
+        const lado = recs.length > 5 ? 158 : recs.length > 4 ? 186 : recs.length > 3 ? 220 : 232;  // até 6 numa fileira só
+        $("eq-fila").style.gap = recs.length > 4 ? "14px" : "22px";
+        $("eq-fila").querySelectorAll("div").forEach(d => { d.style.width = d.style.height = lado + "px"; });
         // sem foto de abertura: usa a arte do primeiro equipamento
         if (!temFoto($("eq-abre")) && eqs[0]) document.querySelectorAll("#eq-c1 img, #eq-c3 .borrado").forEach(im => { im.style.display = ""; im.src = eqs[0].img.getAttribute("src"); });
         // foto da abertura em pé (cena 9:16): tela cheia; foto baixa: no quadro com o fundo desfocado
@@ -230,8 +243,8 @@
         $("eq-logo-wrap").style.opacity = temFoto($("eq-logo")) ? String(0.95 * cl((T3 + 0.2 - t) / 0.4)) : "0";  // logo pequena até o final
         // legenda palavra por palavra (Whisper)
         const leg = $("eq-legenda");
-        const emCheia = eqs.some((it, i) => it.cheia && t >= INI[i] - 0.2 && t < (i + 1 < eqs.length ? INI[i + 1] : T3));
-        if (LEG.length && t < T3 + 0.2 && !emCheia) {
+        // 16/12/2026: a legenda aparece também nas cenas em tela cheia (antes sumia e só a abertura tinha legenda)
+        if (LEG.length && t < T3 + 0.2) {
           let idx = LEG.findIndex(p => t >= p.inicio && t < (p.fim || p.inicio + 0.4));
           if (idx < 0) idx = LEG.reduce((acc, p, i) => t >= p.inicio ? i : acc, -1);
           if (idx >= 0 && t < (LEG[idx].fim || LEG[idx].inicio + 0.4) + 0.25) {
