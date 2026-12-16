@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <!-- Modelo próprio do Nexus (Flow Arts, 16/12/2026), feito para a GILTEC Locações: uma pergunta abre e cada
-       equipamento entra na hora em que a voz fala dele, usando a ARTE PRONTA do painel do cliente (Rodrigo: poucos
-       movimentos, sem IA, igual aos de ração). Arte de story ocupa a tela toda; arte de post entra num quadro com a
-       mesma arte desfocada no fundo. A arte já traz o nome do equipamento, então o modelo não escreve por cima. -->
+       equipamento entra na hora em que a voz fala dele (Rodrigo: poucos movimentos, sem IA, igual aos de ração).
+       Desde 16/12 (tarde) usa as CENAS NOVAS do Muse (sem texto, sem Natal, nunca as artes que o cliente já vê nos
+       posts): a cena ocupa a tela toda, o nome entra numa faixa em cima com a vantagem embaixo, e o RECORTE do
+       equipamento (fundo transparente) entra num cartão no canto. No final, os recortes do vídeo ficam enfileirados.
+       Foto mais baixa que 9:16 (ex.: arte de post) continua num quadro com a mesma foto desfocada no fundo. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
   <style>
     @font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
@@ -34,6 +36,19 @@
       background: var(--destaque, #ffc93c); color: #111; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
     .eq-van { position: absolute; left: 60px; right: 60px; top: 1260px; text-align: center; font-size: 62px; font-weight: 800; line-height: 1.12;
       text-shadow: 0 4px 20px rgba(0,0,0,.85); }
+    /* cena em tela cheia: escurece em cima (nome) e embaixo (cartão) */
+    .eq-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,0) 45%,
+      rgba(0,0,0,.1) 60%, rgba(0,0,0,.7) 100%); }
+    .eq-topo { position: absolute; left: 50px; right: 50px; top: 230px; text-align: center; z-index: 5; }
+    .eq-topo .nome { display: inline-block; max-width: 980px; white-space: normal; font-size: 78px; font-weight: 900; line-height: 1.02; padding: 20px 52px; border-radius: 999px;
+      background: var(--destaque, #ffc93c); color: #111; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+    .eq-topo .van { margin-top: 30px; font-size: 54px; font-weight: 800; line-height: 1.14; text-shadow: 0 4px 22px rgba(0,0,0,.95), 0 2px 6px rgba(0,0,0,.9); }
+    .eq-cartao { position: absolute; right: 44px; top: 1150px; width: 430px; height: 430px; z-index: 5; border-radius: 40px;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef1f6 70%, #d9dee8 100%);
+      border: 8px solid var(--destaque, #ffc93c); box-shadow: 0 26px 60px rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; }
+    .eq-cartao img { max-width: 84%; max-height: 84%; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(0,0,0,.35)); }
+    .eq-selo { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); white-space: nowrap; padding: 10px 28px; border-radius: 999px;
+      background: var(--fundo, #0b1a45); color: #fff; font-size: 30px; font-weight: 800; letter-spacing: .06em; border: 4px solid var(--destaque, #ffc93c); }
     /* final */
     #eq-fim-fundo-cor { position: absolute; inset: 0; background: linear-gradient(180deg,
       color-mix(in srgb, var(--fundo, #0b1a45) 80%, transparent) 0%, color-mix(in srgb, var(--fundo, #0b1a45) 55%, transparent) 45%, color-mix(in srgb, var(--fundo, #0b1a45) 92%, #000) 100%); }
@@ -43,6 +58,10 @@
       text-shadow: 0 6px 24px rgba(0,0,0,.45); }
     #eq-fim { position: absolute; left: 0; right: 0; top: 1240px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
     #eq-botao { padding: 34px 70px; border-radius: 999px; background: var(--destaque, #ffc93c); color: #111; font-size: 64px; font-weight: 900; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+    #eq-fila { position: absolute; left: 30px; right: 30px; top: 1560px; height: 250px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+    #eq-fila div { width: 232px; height: 232px; border-radius: 30px; background: rgba(255,255,255,.95); border: 5px solid var(--destaque, #ffc93c);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+    #eq-fila img { max-width: 84%; max-height: 84%; object-fit: contain; }
     #eq-rodape { font-size: 40px; font-weight: 700; letter-spacing: .05em; opacity: .92; text-align: center; padding: 0 60px; }
     /* logo pequena fixa no canto (some no final, onde a logo aparece grande) */
     #eq-logo-wrap { position: absolute; left: 36px; top: 36px; z-index: 40; padding: 10px; border-radius: 22px; background: rgba(0,0,0,.4); opacity: 0; }
@@ -58,22 +77,37 @@
     <div class="cena" id="eq-c1">
       <img class="borrado" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" />
       <div class="eq-quadro" id="eq-abre-q"><img id="eq-abre" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" /></div>
+      <img class="eq-cheia" id="eq-abre-cheia" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" />
+      <div class="eq-sombra"></div>
       <div id="eq-pergunta">Sua obra precisa de equipamento?</div>
     </div>
     <div class="cena eq" data-k="1"><img class="borrado" data-var-src="equipamento1" src="" alt="" />
-      <div class="eq-quadro"><img data-var-src="equipamento1" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento1" src="" alt="" /></div>
+      <div class="eq-quadro"><img data-var-src="equipamento1" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento1" src="" alt="" />
+      <div class="eq-sombra"></div>
+      <div class="eq-topo"><div class="nome" data-var-text="nomeEquipamento1"></div><div class="van" data-var-text="vantagem1"></div></div>
+      <div class="eq-cartao"><img data-var-src="produto1" src="" alt="" /><div class="eq-selo">PARA ALUGAR</div></div></div>
     <div class="cena eq" data-k="2"><img class="borrado" data-var-src="equipamento2" src="" alt="" />
-      <div class="eq-quadro"><img data-var-src="equipamento2" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento2" src="" alt="" /></div>
+      <div class="eq-quadro"><img data-var-src="equipamento2" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento2" src="" alt="" />
+      <div class="eq-sombra"></div>
+      <div class="eq-topo"><div class="nome" data-var-text="nomeEquipamento2"></div><div class="van" data-var-text="vantagem2"></div></div>
+      <div class="eq-cartao"><img data-var-src="produto2" src="" alt="" /><div class="eq-selo">PARA ALUGAR</div></div></div>
     <div class="cena eq" data-k="3"><img class="borrado" data-var-src="equipamento3" src="" alt="" />
-      <div class="eq-quadro"><img data-var-src="equipamento3" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento3" src="" alt="" /></div>
+      <div class="eq-quadro"><img data-var-src="equipamento3" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento3" src="" alt="" />
+      <div class="eq-sombra"></div>
+      <div class="eq-topo"><div class="nome" data-var-text="nomeEquipamento3"></div><div class="van" data-var-text="vantagem3"></div></div>
+      <div class="eq-cartao"><img data-var-src="produto3" src="" alt="" /><div class="eq-selo">PARA ALUGAR</div></div></div>
     <div class="cena eq" data-k="4"><img class="borrado" data-var-src="equipamento4" src="" alt="" />
-      <div class="eq-quadro"><img data-var-src="equipamento4" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento4" src="" alt="" /></div>
+      <div class="eq-quadro"><img data-var-src="equipamento4" src="" alt="" /></div><img class="eq-cheia" data-var-src="equipamento4" src="" alt="" />
+      <div class="eq-sombra"></div>
+      <div class="eq-topo"><div class="nome" data-var-text="nomeEquipamento4"></div><div class="van" data-var-text="vantagem4"></div></div>
+      <div class="eq-cartao"><img data-var-src="produto4" src="" alt="" /><div class="eq-selo">PARA ALUGAR</div></div></div>
     <div class="cena" id="eq-c3">
       <img class="borrado" data-var-src="fotoAbertura" src="assets/exemplo.jpg" alt="" />
       <div id="eq-fim-fundo-cor"></div>
       <img id="eq-logo-grande" data-var-src="logo" src="" alt="" />
       <div id="eq-titulo">Locação de equipamentos para a sua obra</div>
       <div id="eq-fim"><div id="eq-botao">Chama no WhatsApp</div><div id="eq-rodape">ORÇAMENTO SEM COMPROMISSO</div></div>
+      <div id="eq-fila"></div>
     </div>
     <div id="eq-logo-wrap"><img id="eq-logo" data-var-src="logo" src="" alt="" /></div>
     <div id="eq-legenda"></div>
@@ -96,16 +130,20 @@
       $("eq-titulo").textContent = txt("titulo", "Locação de equipamentos para a sua obra");
       $("eq-botao").textContent = txt("botao", "Chama no WhatsApp");
       $("eq-rodape").textContent = txt("rodape", "ORÇAMENTO SEM COMPROMISSO");
+      document.querySelectorAll("[data-var-text]").forEach(el => { el.textContent = txt(el.dataset.varText, ""); if (!el.textContent) el.style.display = "none"; });
       for (let tam = 100; tam > 60 && $("eq-pergunta").scrollHeight > 460; tam -= 6) $("eq-pergunta").style.fontSize = tam + "px";
       for (let tam = 80; tam > 52 && $("eq-titulo").scrollHeight > 300; tam -= 6) $("eq-titulo").style.fontSize = tam + "px";
 
       const temFoto = im => im && im.style.display !== "none" && im.getAttribute("src");
       const alvo = Math.min(90, Math.max(0, parseFloat(V.duracaoAlvo) || 0));
-      let eqs = [], T1 = 2.8, T3 = 2.8, TOTAL = 7, INI = [], pronto = false, LEG = [];
+      let abreCheia = false, eqs = [], T1 = 2.8, T3 = 2.8, TOTAL = 7, INI = [], pronto = false, LEG = [];
       const jsonCampo = (v, d) => { try { return typeof v === "string" ? JSON.parse(v) : (v || d); } catch (e) { return d; } };
       function montar() {
         pronto = true;
-        eqs = [...document.querySelectorAll(".eq")].map(el => ({ el, k: el.dataset.k, img: el.querySelector(".eq-quadro img") }))
+        // nome numa linha só (medido aqui, com a fonte já carregada): diminui a letra até caber; nome muito longo quebra em duas
+        document.querySelectorAll(".eq-topo .nome").forEach(el => { for (let tam = 78; tam > 52 && el.offsetHeight > 140; tam -= 3) el.style.fontSize = tam + "px"; });
+        eqs = [...document.querySelectorAll(".eq")].map(el => ({ el, k: el.dataset.k, img: el.querySelector(".eq-quadro img"),
+            topo: el.querySelector(".eq-topo"), cartao: el.querySelector(".eq-cartao"), rec: el.querySelector(".eq-cartao img") }))
           .filter(it => { const ok = temFoto(it.img); if (!ok) it.el.style.display = "none"; return ok; });
         // arte de story (em pé, 9:16) ocupa a tela toda; arte de post (4:5) fica no quadro com o fundo desfocado
         eqs.forEach(it => {
@@ -113,9 +151,22 @@
           if (it.cheia) { it.el.querySelector(".eq-quadro").style.display = "none"; it.el.querySelector(".borrado").style.display = "none";
             it.zoom = it.el.querySelector(".eq-cheia"); it.zoom.style.display = "block"; }
           else it.zoom = it.img;
+          // sem recorte do equipamento: sem cartão
+          if (!temFoto(it.rec)) it.cartao.style.display = "none";
         });
+        // final: os recortes dos equipamentos do vídeo enfileirados embaixo do botão
+        const recs = eqs.filter(it => temFoto(it.rec)).map(it => it.rec.getAttribute("src"));
+        $("eq-fila").replaceChildren(...recs.map(src => { const d = document.createElement("div"); const im = document.createElement("img");
+          im.src = src; im.alt = ""; d.append(im); return d; }));
+        if (recs.length > 3) $("eq-fila").querySelectorAll("div").forEach(d => { d.style.width = d.style.height = "220px"; });
         // sem foto de abertura: usa a arte do primeiro equipamento
-        if (!temFoto($("eq-abre")) && eqs[0]) document.querySelectorAll("#eq-c1 img").forEach(im => { im.style.display = ""; im.src = eqs[0].img.getAttribute("src"); });
+        if (!temFoto($("eq-abre")) && eqs[0]) document.querySelectorAll("#eq-c1 img, #eq-c3 .borrado").forEach(im => { im.style.display = ""; im.src = eqs[0].img.getAttribute("src"); });
+        // foto da abertura em pé (cena 9:16): tela cheia; foto baixa: no quadro com o fundo desfocado
+        const ab = $("eq-abre");
+        abreCheia = ab.naturalWidth > 0 && ab.naturalHeight / ab.naturalWidth > 1.6;
+        if (abreCheia) { $("eq-abre-cheia").src = ab.getAttribute("src"); $("eq-abre-cheia").style.display = "block";
+          $("eq-abre-q").style.display = "none"; $("eq-c1").querySelector(".borrado").style.display = "none"; }
+        else { $("eq-abre-cheia").style.display = "none"; $("eq-c1").querySelector(".eq-sombra").style.display = "none"; }
         // tempos de base: abertura 2,8 s → 3 s por equipamento → final 4,5 s; o tempo a mais da narração vai para todos
         let tAb = 2.8, passo = 3.0, tFim = 4.5;
         const base = tAb + eqs.length * passo + tFim;
@@ -146,6 +197,7 @@
         // abertura: zoom lento e a pergunta subindo
         $("eq-c1").style.opacity = String(cl((T1 + 0.35 - t) / 0.7));
         $("eq-abre").style.transform = `scale(${1.14 - 0.12 * cl(t / Math.max(1, T1))})`;
+        if (abreCheia) $("eq-abre-cheia").style.transform = `scale(${1.12 - 0.1 * cl(t / Math.max(1, T1))})`;
         $("eq-pergunta").style.opacity = String(ease((t - 0.2) / 0.5));
         $("eq-pergunta").style.transform = `translateY(${60 * (1 - ease((t - 0.2) / 0.6))}px)`;
         // equipamentos: dissolve de 0,7 s entre um e outro
@@ -155,6 +207,13 @@
           const dur = Math.max(1, fim - s);
           // poucos movimentos: só um zoom lento na arte e o quadro subindo de leve na entrada
           it.zoom.style.transform = `scale(${1 + 0.06 * cl(l / dur)})`;
+          // nome desce de leve, vantagem aparece logo depois, o cartão com o recorte entra pela direita
+          it.topo.style.opacity = String(ease((l - 0.15) / 0.45));
+          it.topo.style.transform = `translateY(${-40 * (1 - ease((l - 0.15) / 0.5))}px)`;
+          const van = it.topo.querySelector(".van"); if (van) van.style.opacity = String(ease((l - 0.55) / 0.45));
+          const c = ease((l - 0.6) / 0.55);
+          it.cartao.style.opacity = String(c);
+          it.cartao.style.transform = `translateX(${120 * (1 - c)}px) scale(${0.9 + 0.1 * c}) rotate(${-2 * c}deg)`;
           if (!it.cheia) { const q = it.el.querySelector(".eq-quadro");
             q.style.transform = `translateY(${60 * (1 - ease(l / 0.6))}px) scale(${0.95 + 0.05 * ease(l / 0.6)})`; }
         });
@@ -165,8 +224,10 @@
         $("eq-logo-grande").style.transform = `scale(${0.7 + 0.3 * ease(l3 / 0.6)})`;
         $("eq-titulo").style.opacity = String(ease((l3 - 0.4) / 0.5)); $("eq-titulo").style.transform = `translateY(${40 * (1 - ease((l3 - 0.4) / 0.5))}px)`;
         $("eq-fim").style.opacity = String(cl((l3 - 1.0) / 0.4));
+        [...$("eq-fila").children].forEach((d, i) => { const e = ease((l3 - 1.3 - i * 0.18) / 0.45);
+          d.style.opacity = String(e); d.style.transform = `translateY(${50 * (1 - e)}px)`; });
         $("eq-botao").style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin((l3 - 1.6) * 5))})`;
-        $("eq-logo-wrap").style.opacity = temFoto($("eq-logo")) ? String(0.95 * cl((T1 + 0.2 - t) / 0.4)) : "0";
+        $("eq-logo-wrap").style.opacity = temFoto($("eq-logo")) ? String(0.95 * cl((T3 + 0.2 - t) / 0.4)) : "0";  // logo pequena até o final
         // legenda palavra por palavra (Whisper)
         const leg = $("eq-legenda");
         const emCheia = eqs.some((it, i) => it.cheia && t >= INI[i] - 0.2 && t < (i + 1 < eqs.length ? INI[i + 1] : T3));

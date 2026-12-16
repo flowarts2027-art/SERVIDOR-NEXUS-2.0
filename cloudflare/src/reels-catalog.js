@@ -109,7 +109,7 @@ export const REELS_MODELOS = Object.freeze([
  {
   "id": "equipamentos-da-obra",
   "titulo": "Equipamentos da obra",
-  "descricao": "Para locadora (GILTEC): uma pergunta abre e até 4 artes prontas do painel do cliente entram na hora em que a voz fala de cada equipamento. Fecha com a logo e o botão. Poucos movimentos, sem IA.",
+  "descricao": "Para locadora (GILTEC): uma pergunta abre e até 4 equipamentos entram em tela cheia na hora em que a voz fala de cada um, com o nome, a vantagem e o recorte do equipamento num cartão. Fecha com a logo, o botão e os equipamentos enfileirados. Imagens novas do Muse (nunca as artes dos posts). Poucos movimentos.",
   "duracao": 18.0,
   "largura": 1080,
   "altura": 1920,
@@ -130,82 +130,106 @@ export const REELS_MODELOS = Object.freeze([
    {
     "id": "equipamento1",
     "tipo": "imagem",
-    "rotulo": "Foto do equipamento 1",
+    "rotulo": "Equipamento 1 (cena do banco)",
     "padrao": ""
    },
    {
     "id": "nomeEquipamento1",
     "tipo": "texto",
-    "rotulo": "Nome do equipamento 1 (só para a narração)",
+    "rotulo": "Nome do equipamento 1 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
    },
    {
     "id": "vantagem1",
     "tipo": "texto",
-    "rotulo": "Vantagem do equipamento 1 (só para a narração)",
+    "rotulo": "Vantagem do equipamento 1 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
    },
    {
+    "id": "produto1",
+    "tipo": "imagem",
+    "rotulo": "Recorte do equipamento 1 (entra sozinho com a cena)",
+    "padrao": ""
+   },
+   {
     "id": "equipamento2",
     "tipo": "imagem",
-    "rotulo": "Foto do equipamento 2",
+    "rotulo": "Equipamento 2 (cena do banco)",
     "padrao": ""
    },
    {
     "id": "nomeEquipamento2",
     "tipo": "texto",
-    "rotulo": "Nome do equipamento 2 (só para a narração)",
+    "rotulo": "Nome do equipamento 2 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
    },
    {
     "id": "vantagem2",
     "tipo": "texto",
-    "rotulo": "Vantagem do equipamento 2 (só para a narração)",
+    "rotulo": "Vantagem do equipamento 2 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
    },
    {
+    "id": "produto2",
+    "tipo": "imagem",
+    "rotulo": "Recorte do equipamento 2 (entra sozinho com a cena)",
+    "padrao": ""
+   },
+   {
     "id": "equipamento3",
     "tipo": "imagem",
-    "rotulo": "Foto do equipamento 3",
+    "rotulo": "Equipamento 3 (cena do banco)",
     "padrao": ""
    },
    {
     "id": "nomeEquipamento3",
     "tipo": "texto",
-    "rotulo": "Nome do equipamento 3 (só para a narração)",
+    "rotulo": "Nome do equipamento 3 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
    },
    {
     "id": "vantagem3",
     "tipo": "texto",
-    "rotulo": "Vantagem do equipamento 3 (só para a narração)",
+    "rotulo": "Vantagem do equipamento 3 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
    },
    {
+    "id": "produto3",
+    "tipo": "imagem",
+    "rotulo": "Recorte do equipamento 3 (entra sozinho com a cena)",
+    "padrao": ""
+   },
+   {
     "id": "equipamento4",
     "tipo": "imagem",
-    "rotulo": "Foto do equipamento 4",
+    "rotulo": "Equipamento 4 (cena do banco)",
     "padrao": ""
    },
    {
     "id": "nomeEquipamento4",
     "tipo": "texto",
-    "rotulo": "Nome do equipamento 4 (só para a narração)",
+    "rotulo": "Nome do equipamento 4 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
    },
    {
     "id": "vantagem4",
     "tipo": "texto",
-    "rotulo": "Vantagem do equipamento 4 (só para a narração)",
+    "rotulo": "Vantagem do equipamento 4 (aparece na tela e na voz)",
     "padrao": "",
     "max": 40
+   },
+   {
+    "id": "produto4",
+    "tipo": "imagem",
+    "rotulo": "Recorte do equipamento 4 (entra sozinho com a cena)",
+    "padrao": ""
    },
    {
     "id": "titulo",
