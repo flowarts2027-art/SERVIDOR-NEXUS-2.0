@@ -107,6 +107,149 @@ export const REELS_MODELOS = Object.freeze([
   ]
  },
  {
+  "id": "equipamentos-da-obra",
+  "titulo": "Equipamentos da obra",
+  "descricao": "Para locadora (GILTEC): uma pergunta abre e até 4 artes prontas do painel do cliente entram na hora em que a voz fala de cada equipamento. Fecha com a logo e o botão. Poucos movimentos, sem IA.",
+  "duracao": 18.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "pergunta",
+    "tipo": "texto",
+    "rotulo": "Pergunta da abertura",
+    "padrao": "Sua obra precisa de equipamento?",
+    "max": 64
+   },
+   {
+    "id": "fotoAbertura",
+    "tipo": "imagem",
+    "rotulo": "Foto da abertura (vazio: usa o equipamento 1)",
+    "padrao": ""
+   },
+   {
+    "id": "equipamento1",
+    "tipo": "imagem",
+    "rotulo": "Foto do equipamento 1",
+    "padrao": ""
+   },
+   {
+    "id": "nomeEquipamento1",
+    "tipo": "texto",
+    "rotulo": "Nome do equipamento 1 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "vantagem1",
+    "tipo": "texto",
+    "rotulo": "Vantagem do equipamento 1 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "equipamento2",
+    "tipo": "imagem",
+    "rotulo": "Foto do equipamento 2",
+    "padrao": ""
+   },
+   {
+    "id": "nomeEquipamento2",
+    "tipo": "texto",
+    "rotulo": "Nome do equipamento 2 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "vantagem2",
+    "tipo": "texto",
+    "rotulo": "Vantagem do equipamento 2 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "equipamento3",
+    "tipo": "imagem",
+    "rotulo": "Foto do equipamento 3",
+    "padrao": ""
+   },
+   {
+    "id": "nomeEquipamento3",
+    "tipo": "texto",
+    "rotulo": "Nome do equipamento 3 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "vantagem3",
+    "tipo": "texto",
+    "rotulo": "Vantagem do equipamento 3 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "equipamento4",
+    "tipo": "imagem",
+    "rotulo": "Foto do equipamento 4",
+    "padrao": ""
+   },
+   {
+    "id": "nomeEquipamento4",
+    "tipo": "texto",
+    "rotulo": "Nome do equipamento 4 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "vantagem4",
+    "tipo": "texto",
+    "rotulo": "Vantagem do equipamento 4 (só para a narração)",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "titulo",
+    "tipo": "texto",
+    "rotulo": "Frase do final",
+    "padrao": "Locação de equipamentos para a sua obra",
+    "max": 78
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão",
+    "padrao": "Chama no WhatsApp",
+    "max": 40
+   },
+   {
+    "id": "rodape",
+    "tipo": "texto",
+    "rotulo": "Texto embaixo do botão",
+    "padrao": "ORÇAMENTO SEM COMPROMISSO",
+    "max": 50
+   },
+   {
+    "id": "logo",
+    "tipo": "imagem",
+    "rotulo": "Logo",
+    "padrao": ""
+   },
+   {
+    "id": "corFundo",
+    "tipo": "cor",
+    "rotulo": "Cor de fundo",
+    "padrao": "#0b1a45"
+   },
+   {
+    "id": "corDestaque",
+    "tipo": "cor",
+    "rotulo": "Cor de destaque",
+    "padrao": "#ffc93c"
+   }
+  ],
+  "duracaoVariavel": true
+ },
+ {
   "id": "ingredientes-da-racao",
   "titulo": "Ingredientes da ração",
   "descricao": "O pet abre, os ingredientes de verdade passam com o benefício de cada um, o pet come na vasilha e fecha com a embalagem. O vídeo acompanha a narração.",
@@ -139,7 +282,7 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "texto",
     "rotulo": "Frase de abertura (em cima do pet)",
     "padrao": "Sabe de que é feita a ração do seu pet?",
-    "max": 62
+    "max": 78
    },
    {
     "id": "fotoPet",
@@ -215,6 +358,26 @@ export const REELS_MODELOS = Object.freeze([
     "max": 40
    },
    {
+    "id": "ingrediente4",
+    "tipo": "imagem",
+    "rotulo": "Vídeo ou foto do ingrediente 4",
+    "padrao": ""
+   },
+   {
+    "id": "nomeIngrediente4",
+    "tipo": "texto",
+    "rotulo": "Nome do ingrediente 4",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "beneficio4",
+    "tipo": "texto",
+    "rotulo": "O que o ingrediente 4 faz pelo pet",
+    "padrao": "",
+    "max": 40
+   },
+   {
     "id": "molecula1",
     "tipo": "imagem",
     "rotulo": "Molécula 1 (automático: vitamina ou nutriente da ração)",
@@ -247,9 +410,22 @@ export const REELS_MODELOS = Object.freeze([
     "padrao": ""
    },
    {
+    "id": "molecula4",
+    "tipo": "imagem",
+    "rotulo": "Molécula 4 (automático: vitamina ou nutriente da ração)",
+    "padrao": ""
+   },
+   {
     "id": "nomeMolecula3",
     "tipo": "texto",
     "rotulo": "Nome da molécula 3",
+    "padrao": "",
+    "max": 40
+   },
+   {
+    "id": "nomeMolecula4",
+    "tipo": "texto",
+    "rotulo": "Nome da molécula 4",
     "padrao": "",
     "max": 40
    },
@@ -260,18 +436,6 @@ export const REELS_MODELOS = Object.freeze([
     "padrao": "/banco/pets/videos/pit-bull-musculoso-comendo-branco.mp4"
    },
    {
-    "id": "videoArticulacoes",
-    "tipo": "imagem",
-    "rotulo": "Vídeo das articulações (raio-X)",
-    "padrao": "/banco/pets/videos/pit-bull-musculoso-articulacoes.mp4"
-  },
-  {
-    "id": "videoMusculatura",
-    "tipo": "imagem",
-    "rotulo": "Vídeo da musculatura",
-    "padrao": "/banco/pets/videos/pit-bull-musculoso-musculatura.mp4"
-  },
-  {
     "id": "fraseComendo",
     "tipo": "texto",
     "rotulo": "Frase em cima do pet comendo",
@@ -303,6 +467,18 @@ export const REELS_MODELOS = Object.freeze([
     "tipo": "cor",
     "rotulo": "Cor do fundo",
     "padrao": "#0a2a4a"
+   },
+   {
+    "id": "videoArticulacoes",
+    "tipo": "imagem",
+    "rotulo": "Vídeo das articulações (raio-X)",
+    "padrao": "/banco/pets/videos/pit-bull-musculoso-articulacoes.mp4"
+   },
+   {
+    "id": "videoMusculatura",
+    "tipo": "imagem",
+    "rotulo": "Vídeo da musculatura",
+    "padrao": "/banco/pets/videos/pit-bull-musculoso-musculatura.mp4"
    },
    {
     "id": "corDestaque",

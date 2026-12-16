@@ -89,7 +89,7 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
                 nome = re.sub(r"[^a-z0-9-]", "", pathlib.Path(val.split("?")[0]).stem.lower())[:60]
                 pasta_q = pathlib.Path(tempfile.mkdtemp(prefix="vid-" + chave + "-" + nome + "-"))
                 entrada = baixar(val, pasta_q)
-                r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "8", "-i", entrada, "-vf",
+                r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", "20", "-i", entrada, "-vf",
                                     f"fps={fps},scale=1080:-2", "-q:v", "4", str(pasta_q / "f%04d.jpg")])
                 qs = sorted(pasta_q.glob("f*.jpg"))
                 if r.returncode or not qs:
@@ -152,15 +152,11 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
             ini, fim = float(c[0]), float(c[1])
             local = max(0.0, t - ini) * lento * fps  # quadros desde o começo da cena
             cena = max(1.0, (fim - ini) * lento * fps)
-            vel = min(1.0, max(0.5, n / cena))  # câmera lenta até 2x para o vídeo caber na cena
+            vel = min(1.0, max(0.45, n / cena))  # câmera lenta até ~2,2x para o vídeo caber na cena
             p = int(local * vel)
-            if p < n:
-                return p
-            if chave.startswith("ingrediente"):
-                return n - 1  # ingrediente caindo: para no último quadro, nunca cai de novo
-            ciclo = 2 * (n - 1)  # pet: vai e volta, sem pulo
-            m = p % ciclo
-            return m if m < n else ciclo - m
+            # 16/12/2026 (Rodrigo: o cão levantava a cabeça e abaixava de novo, "deu ideia de emenda"): o vídeo
+            # nunca volta nem recomeça; se a cena for mais longa, fica no último quadro (o zoom lento do modelo continua)
+            return min(p, n - 1)
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps),
                                "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                                "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", str(saida)],

@@ -478,6 +478,24 @@
           "nome": "Nexus AI"
         }
       ]
+    },
+    {
+      "id": "giltec",
+      "nome": "GILTEC · Sheila",
+      "banco": "GILTEC",
+      "voz": "Sua obra precisa de equipamento? A GILTEC aluga para você.\nChama a GILTEC no WhatsApp e peça o seu orçamento.",
+      "todos": {
+        "logo": "/banco/marcas/giltec-logo.png",
+        "corFundo": "#0b1a45",
+        "corDestaque": "#ffc93c",
+        "botao": "Chama no WhatsApp",
+        "rodape": "ORÇAMENTO SEM COMPROMISSO"
+      },
+      "modelos": {},
+      "nexus": "giltec-locacoes",
+      "modelosLiberados": [
+        "equipamentos-da-obra"
+      ]
     }
   ]
 }
