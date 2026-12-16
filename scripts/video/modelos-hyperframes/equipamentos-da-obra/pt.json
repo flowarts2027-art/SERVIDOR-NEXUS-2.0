@@ -1,6 +1,6 @@
 {
  "titulo": "Equipamentos da obra",
- "descricao": "Para locadora (GILTEC): uma pergunta abre e até 4 artes prontas do painel do cliente entram na hora em que a voz fala de cada equipamento. Fecha com a logo e o botão. Poucos movimentos, sem IA.",
+ "descricao": "Para locadora (GILTEC): uma pergunta abre e até 4 equipamentos entram na hora em que a voz fala deles: primeiro a cena de obra, depois a foto do produto com nome e vantagem. Fecha com a logo e o botão. Poucos movimentos.",
  "duracaoVariavel": true,
  "campos": {
   "pergunta": {
@@ -8,55 +8,71 @@
    "padrao": "Sua obra precisa de equipamento?"
   },
   "fotoAbertura": {
-   "rotulo": "Foto da abertura (vazio: usa o equipamento 1)",
+   "rotulo": "Foto da abertura (vazio: usa a cena do equipamento 1)",
    "padrao": ""
   },
   "equipamento1": {
-   "rotulo": "Foto do equipamento 1",
+   "rotulo": "Equipamento 1: foto do produto (sem fundo)",
+   "padrao": ""
+  },
+  "cena1": {
+   "rotulo": "Equipamento 1: cena de obra (entra sozinha ao escolher o equipamento)",
    "padrao": ""
   },
   "nomeEquipamento1": {
-   "rotulo": "Nome do equipamento 1 (só para a narração)",
+   "rotulo": "Nome do equipamento 1",
    "padrao": ""
   },
   "vantagem1": {
-   "rotulo": "Vantagem do equipamento 1 (só para a narração)",
+   "rotulo": "Vantagem do equipamento 1",
    "padrao": ""
   },
   "equipamento2": {
-   "rotulo": "Foto do equipamento 2",
+   "rotulo": "Equipamento 2: foto do produto (sem fundo)",
+   "padrao": ""
+  },
+  "cena2": {
+   "rotulo": "Equipamento 2: cena de obra (entra sozinha ao escolher o equipamento)",
    "padrao": ""
   },
   "nomeEquipamento2": {
-   "rotulo": "Nome do equipamento 2 (só para a narração)",
+   "rotulo": "Nome do equipamento 2",
    "padrao": ""
   },
   "vantagem2": {
-   "rotulo": "Vantagem do equipamento 2 (só para a narração)",
+   "rotulo": "Vantagem do equipamento 2",
    "padrao": ""
   },
   "equipamento3": {
-   "rotulo": "Foto do equipamento 3",
+   "rotulo": "Equipamento 3: foto do produto (sem fundo)",
+   "padrao": ""
+  },
+  "cena3": {
+   "rotulo": "Equipamento 3: cena de obra (entra sozinha ao escolher o equipamento)",
    "padrao": ""
   },
   "nomeEquipamento3": {
-   "rotulo": "Nome do equipamento 3 (só para a narração)",
+   "rotulo": "Nome do equipamento 3",
    "padrao": ""
   },
   "vantagem3": {
-   "rotulo": "Vantagem do equipamento 3 (só para a narração)",
+   "rotulo": "Vantagem do equipamento 3",
    "padrao": ""
   },
   "equipamento4": {
-   "rotulo": "Foto do equipamento 4",
+   "rotulo": "Equipamento 4: foto do produto (sem fundo)",
+   "padrao": ""
+  },
+  "cena4": {
+   "rotulo": "Equipamento 4: cena de obra (entra sozinha ao escolher o equipamento)",
    "padrao": ""
   },
   "nomeEquipamento4": {
-   "rotulo": "Nome do equipamento 4 (só para a narração)",
+   "rotulo": "Nome do equipamento 4",
    "padrao": ""
   },
   "vantagem4": {
-   "rotulo": "Vantagem do equipamento 4 (só para a narração)",
+   "rotulo": "Vantagem do equipamento 4",
    "padrao": ""
   },
   "titulo": {
