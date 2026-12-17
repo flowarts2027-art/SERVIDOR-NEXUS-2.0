@@ -723,6 +723,7 @@
   const beneficioDe = g => (BENEFICIOS[g.nome] || [""])[0];
   // nome para falar: marca e linha, sem o resto (ex.: "Fórmula Natural Fresh Meat")
   const nomeFala = emb => String(emb?.nome || "").split(",")[0].split(/\s+(?:C[ãa]es|Gatos|Filhotes?|Adultos?|para)\b/i)[0].trim() || "esta ração";
+  let ganchoVez = Math.floor(Math.random() * 4);
   function narracaoDe(emb, paraFinal, escolhidos) {
     if (!emb) return "";
     const ings = escolhidos || ingredientesDe(emb);
@@ -733,8 +734,20 @@
     // Uma LINHA por cena (11/12/2026: a fala citava os 3 ingredientes antes de eles aparecerem). Linha 0 = abertura
     // com o pet; depois uma linha por ingrediente (na mesma ordem da tela); depois a linha do pet comendo; por fim a
     // embalagem com o botão. O modelo troca a cena no segundo em que a linha começa a ser falada.
-    const linhas = [(gato ? "Você sabe o que vai no pote do seu gato?" : "Você sabe o que vai na tigela do seu cachorro?")
-      + (ings.length ? " Olha o que tem na " + nome + "." : " A " + nome + " foi pensada para a nutrição completa do seu " + pet + ".")];
+    // 17/12/2026 (Rodrigo): todo vídeo abria igual e falava só com o tutor, mas o Eduardo vende ~90% para loja.
+    // Agora o gancho muda a cada vídeo e fala com o lojista no vídeo de revenda.
+    const ganchos = !paraFinal && cliente.publico !== "final"
+      ? ["Lojista, olha o que tem dentro da " + nome + ".",
+         "Quando o cliente da sua loja perguntar o que tem na " + nome + ", a resposta é esta.",
+         "Para a prateleira da sua loja: veja o que vai na " + nome + ".",
+         "Dono de pet shop, conheça a " + nome + " por dentro."]
+      : [(gato ? "Você sabe o que vai no pote do seu gato?" : "Você sabe o que vai na tigela do seu cachorro?") + " Olha o que tem na " + nome + ".",
+         "Antes de encher a tigela, veja o que tem na " + nome + ".",
+         "O que tem dentro da " + nome + "? Olha só.",
+         "Seu " + pet + " merece saber o que come. Veja a " + nome + "."];
+    ganchoVez += 1;
+    const linhas = [ings.length ? ganchos[ganchoVez % ganchos.length]
+      : "A " + nome + " foi pensada para a nutrição completa do seu " + pet + "."];
     ings.slice(0, 4).forEach(g => linhas.push((BENEFICIOS[g.nome] || [])[1] || g.nome + "."));
     // todos os nutrientes da composição (sem o corte de 4 da molécula), para a fala bater com a molécula do vídeo
     const txtComp = composicaoReal(c);
@@ -750,14 +763,15 @@
     if (vit.length) falas.push((vit.length > 1 ? "vitaminas " : "vitamina ") + junta(vit.slice(0, 3)) + ", que ajudam na imunidade");
     const prot = c.proteina ? String(c.proteina).replace(/,0+$/, "") : "";
     const temProt = prot && parseFloat(prot.replace(",", ".")) >= 15;
-    linhas.push(falas.length ? "Ela ainda tem " + falas.join("; ") + "." + (temProt ? " São " + prot.replace(".", ",") + " por cento de proteína." : "")
+    // 17/12/2026: em 13 s, ômega + vitaminas + proteína era informação demais. Só um destaque por vídeo.
+    linhas.push(falas.length ? "Ela ainda tem " + falas[ganchoVez % falas.length] + "."
       : temProt ? "São " + prot.replace(".", ",") + " por cento de proteína." : "É um sabor que o seu " + pet + " aprova.");
     const petisco = /bifinho|petisco|biscoit|cookie|snack|osso|palito|sach[eê]|cremoso/i.test(String(emb.nome || ""));
     linhas.push((petisco ? "É o petisco que o seu " + pet + " adora, para dar como recompensa. "
                          : "É sabor que o seu " + pet + " gosta, com nutrição completa em cada refeição. ")
       + (cliente.cta ? String(cliente.cta)
-        : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
-                    : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct."));
+        : paraFinal ? "Quer saber onde comprar? Chama no WhatsApp do link da bio."
+                    : "Quer comprar ou revender? Chama no WhatsApp do link da bio."));
     return linhas.join("\n").slice(0, 1200);
   }
   // Vitrine da linha (11/12/2026): no máximo 8 embalagens. Com 20, cada uma ficava 1,3 s e a voz não acompanhava.
@@ -853,8 +867,8 @@
       (gato ? "Procurando a ração certa para o seu gato? " : "Procurando a ração certa para o seu cachorro? ") + "Conheça a " + nomeFala(emb) + ".",
       ...vs.map(fraseVantagem),
       (petisco ? "É o petisco que o seu " + pet + " adora. " : "É sabor que o seu " + pet + " gosta, com nutrição completa. ")
-        + (cliente.cta ? String(cliente.cta) : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
-                                                         : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.")
+        + (cliente.cta ? String(cliente.cta) : paraFinal ? "Quer saber onde comprar? Chama no WhatsApp do link da bio."
+                                                         : "Quer comprar ou revender? Chama no WhatsApp do link da bio.")
     ].join("\n").slice(0, 1200);
   }
   // Vitrine da linha (10/12/2026): narração da linha inteira, uma frase curta por embalagem (o que tem dentro)
@@ -884,8 +898,8 @@
     fim.push("Tem opção para cada fase e cada porte do seu pet.");
     partes.push(fim.join(" "));
     partes.push(cliente.cta ? String(cliente.cta)
-      : paraFinal ? "Quer saber onde comprar? Comenta QUERO que eu te mando no direct."
-                  : "Quer comprar ou revender? Comenta QUERO que eu te mando no direct.");
+      : paraFinal ? "Quer saber onde comprar? Chama no WhatsApp do link da bio."
+                  : "Quer comprar ou revender? Chama no WhatsApp do link da bio.");
     return partes.join("\n").slice(0, 1200);
   }
   function escreverNarracaoLinha(lista) {

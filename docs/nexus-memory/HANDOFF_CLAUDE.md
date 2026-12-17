@@ -405,3 +405,7 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Agora: `whatsapp_messages.reply_state` ('new' → 'working' → 'done', antigas = 'done'). O webhook responde dentro de 24 s (sem "digitando…" perto do limite); o cron de 1 minuto (`retryWhatsAppReplies`) termina o que ficou para trás (até 3 tentativas, últimos 15 min). Rascunho em 'sending' não é reenviado (sem mensagem em dobro). OpenAI do David: 15 s; "digitando…" máx. 3 s por mensagem.
 - `/api/whatsapp/number-check` passa a mostrar o perfil comercial (foto, recado) para conferir a logo. Testes 1139/1139 + 2 novos.
 - Próximo passo: depois do deploy, abrir o number-check no Master e ver se a Meta tem a foto do 99025-4657.
+
+## 2026-12-17 (20h) — Reels de ração: gancho variado, lojista, 1 destaque e WhatsApp no lugar do QUERO
+- Narração (public/reels.js, narracaoDe): 4 ganchos que alternam; no vídeo de revenda o gancho fala com o lojista; só 1 destaque de nutriente por vídeo (antes ômega+vitaminas+proteína).
+- Adimax e Quatree: CTA "Comenta QUERO" virou "Chama no WhatsApp do link da bio" (narração, botão e faixas), porque o direct do QUERO só chega a testadores até o app ficar Live. Flow Arts manteve o QUERO.
