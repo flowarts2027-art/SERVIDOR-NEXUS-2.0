@@ -251,7 +251,9 @@ export async function davidReply(env, clientId, request, fetcher = fetch, deps =
       const { system, user } = freeAliceMessages(request);
       const data = await respond(env, clientId, {
         input: [{ role: "system", content: system }, { role: "user", content: user }],
-        max_output_tokens: 900
+        max_output_tokens: 900,
+        // 17/12/2026: a OpenAI esperava até 20 s; com a reserva e o "digitando…" passava do limite do webhook.
+        nexusTimeoutMs: 15000
       });
       const answer = parseAliceText(openAIText(data), "openai");
       if (answer) return answer;
@@ -325,7 +327,7 @@ export async function showTyping(env, messageId, fetcher = fetch) {
 // Tempo de "digitação" de cada mensagem: parece gente, mas sem deixar o cliente esperando muito.
 export function typingDelayMs(text, env) {
   if (String(env?.WHATSAPP_HUMAN_DELAY || "").trim().toLowerCase() === "off") return 0;
-  return Math.min(4500, 1000 + String(text || "").length * 30);
+  return Math.min(3000, 800 + String(text || "").length * 25);
 }
 
 export function sleep(ms, env) {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { createHmac } from "node:crypto";
-import { handleWhatsAppWebhook, handleWhatsAppProtected } from "../src/whatsapp-agent.js";
+import { handleWhatsAppWebhook, handleWhatsAppProtected, retryWhatsAppReplies } from "../src/whatsapp-agent.js";
 import { knowledgePrompt } from "../src/whatsapp-knowledge.js";
 
 const source = fs.readFileSync(new URL("../src/whatsapp-agent.js", import.meta.url), "utf8");
@@ -312,5 +312,40 @@ test("handoff: a pausa vence e o David volta sozinho; pausa pelo botão do Maste
     assert.equal(f.contact().bot_paused_until, null, "botão do Master: sem prazo");
     await f.receive("E agora?");
     assert.equal(f.sent.length, 2, "pausado pelo botão não volta sozinho");
+  } finally { f.close(); }
+});
+
+test("17/12: mensagem que o webhook não respondeu (corte de tempo) é respondida pelo cron, uma vez só", async () => {
+  const f = fixture();
+  try {
+    await f.call("/api/whatsapp/settings", "POST", { autoReply: true });
+    await f.receive("Oi");
+    assert.equal(f.sent.length, 1);
+    assert.equal(f.db.prepare("SELECT reply_state FROM whatsapp_messages WHERE direction='inbound'").get().reply_state, "done");
+    // Simula o corte: mensagem gravada, mas o trabalho parou antes da IA responder.
+    const payload = JSON.stringify({ from: "5521988887777", id: "wamid.cut1", type: "text", text: { body: "Quanto custa?" } });
+    f.db.prepare(`INSERT INTO whatsapp_messages(id,client_id,wa_id,provider_message_id,direction,message_type,text,status,payload_json,created_at,reply_state,reply_started_at,reply_attempts)
+      VALUES('wamid.cut1',?1,'5521988887777','wamid.cut1','inbound','text','Quanto custa?','received',?2,?3,'working',?4,1)`)
+      .run({ "?1": CLIENT, "?2": payload, "?3": new Date().toISOString(), "?4": new Date(Date.now() - 3 * 60 * 1000).toISOString() });
+    const out = await retryWhatsAppReplies(f.env);
+    assert.equal(out.answered, 1);
+    assert.equal(f.sent.length, 2);
+    assert.equal(f.sent[1].to, "5521988887777");
+    await retryWhatsAppReplies(f.env);
+    assert.equal(f.sent.length, 2, "não responde de novo");
+  } finally { f.close(); }
+});
+
+test("17/12: envio que já tinha começado não é repetido pelo cron", async () => {
+  const f = fixture();
+  try {
+    await f.call("/api/whatsapp/settings", "POST", { autoReply: true });
+    await f.receive("Oi");
+    f.db.prepare("UPDATE whatsapp_messages SET reply_state='working',reply_started_at=?1 WHERE direction='inbound'")
+      .run({ "?1": new Date(Date.now() - 3 * 60 * 1000).toISOString() });
+    f.db.prepare("UPDATE whatsapp_drafts SET status='sending'").run();
+    await retryWhatsAppReplies(f.env);
+    assert.equal(f.sent.length, 1);
+    assert.equal(f.db.prepare("SELECT reply_state FROM whatsapp_messages WHERE direction='inbound'").get().reply_state, "done");
   } finally { f.close(); }
 });

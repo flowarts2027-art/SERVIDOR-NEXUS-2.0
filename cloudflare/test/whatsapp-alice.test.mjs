@@ -272,7 +272,7 @@ test("auto-reply OFF: Alice only drafts, nothing is sent", async () => {
 test("memory merge keeps old facts and delays stay short", () => {
   assert.deepEqual(mergeMemory({ nome: "Ana", cidade: "Rio" }, { cidade: "", negocio: "salão", inventado: "x" }), { nome: "Ana", negocio: "salão", cidade: "Rio" });
   assert.equal(typingDelayMs("oi", { WHATSAPP_HUMAN_DELAY: "off" }), 0);
-  assert.equal(typingDelayMs("x".repeat(5000), {}), 4500);
+  assert.equal(typingDelayMs("x".repeat(5000), {}), 3000);
 });
 
 // Reserva grátis da Alice (Groq e outros) quando o Gemini falha.

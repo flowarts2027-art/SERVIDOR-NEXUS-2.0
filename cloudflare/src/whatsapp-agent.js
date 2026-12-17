@@ -163,6 +163,17 @@ export async function ensureWhatsAppSchema(env) {
     // coluna já existe
   }
 
+  // 17/12/2026 (Rodrigo: "o David demora e às vezes para de responder"): cada mensagem recebida guarda se já foi
+  // respondida. Mensagens antigas ficam como 'done'; as novas entram como 'new'. Se o trabalho do webhook for
+  // cortado no meio (limite de ~30 s da Cloudflare), o cron de 1 minuto termina a resposta.
+  for (const sql of [
+    "ALTER TABLE whatsapp_messages ADD COLUMN reply_state TEXT NOT NULL DEFAULT 'done'",
+    "ALTER TABLE whatsapp_messages ADD COLUMN reply_started_at TEXT",
+    "ALTER TABLE whatsapp_messages ADD COLUMN reply_attempts INTEGER NOT NULL DEFAULT 0"
+  ]) {
+    try { await env.DB.prepare(sql).run(); } catch { /* coluna já existe */ }
+  }
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_wa_messages_reply ON whatsapp_messages(client_id, reply_state, created_at)").run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_wa_contacts_updated ON whatsapp_contacts(client_id, updated_at DESC)").run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_wa_messages_phone ON whatsapp_messages(client_id, wa_id, created_at DESC)").run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_wa_drafts_status ON whatsapp_drafts(client_id, status, created_at DESC)").run();
@@ -364,6 +375,7 @@ async function storeInbound(env, clientId, value) {
       .map(contact => [String(contact?.wa_id || ""), String(contact?.profile?.name || "")])
   );
 
+  const stored = [];
   const messages = Array.isArray(value?.messages) ? value.messages : [];
   for (const message of messages) {
     const waId = cleanPhone(message?.from);
@@ -378,8 +390,8 @@ async function storeInbound(env, clientId, value) {
     const rowId = providerId || `wa-in-${clientId}-${waId}-${Date.now()}`;
     const inserted = await env.DB.prepare(
       `INSERT OR IGNORE INTO whatsapp_messages(
-        id,client_id,wa_id,provider_message_id,direction,message_type,text,status,payload_json,created_at
-      ) VALUES(?1,?2,?3,?4,'inbound',?5,?6,'received',?7,?8)`
+        id,client_id,wa_id,provider_message_id,direction,message_type,text,status,payload_json,created_at,reply_state
+      ) VALUES(?1,?2,?3,?4,'inbound',?5,?6,'received',?7,?8,'new')`
     ).bind(
       rowId, clientId, waId, providerId || null,
       String(message?.type || "unknown"),
@@ -400,45 +412,137 @@ async function storeInbound(env, clientId, value) {
         last_message_at=excluded.last_message_at,
         updated_at=CURRENT_TIMESTAMP`
     ).bind(`wa-contact-${clientId}-${waId}`, clientId, waId, displayName, createdAt).run();
-
-    // Quem escreve para o número da Flow entra no CRM (ou passa para "conversando").
-    // Quem já é cliente (Nexus ou streaming) não vira lead.
-    const alreadyClient = await knownCustomer(env, clientId, waId).catch(() => ({}));
-    if (!alreadyClient.customerType && !alreadyClient.nexus) {
-      await addFromWhatsApp(env, { phone: waId, name: displayName }).catch(() => null);
-    }
-
-    const type = String(message?.type || "");
-    const nonText = { classification: "cliente", priority: 60, needsHuman: false, fallback: false,
-      reply: NON_TEXT_REPLY, reason: `mensagem do tipo ${type || "desconhecido"}` };
-    let draft = null;
-    // David responde texto pela OpenAI; áudio e imagem pelo Gemini (15/11/2026).
-    if (whatsappKnowledge(clientId) && (text || MEDIA_TYPES.has(type))) {
-      draft = await buildAliceDraft(env, clientId, waId, displayName, text, message, rowId).catch(() => null);
-    }
-    if (!draft) {
-      draft = text && !MEDIA_TYPES.has(type) ? await buildDraft(env, clientId, waId, displayName, text) : nonText;
-    }
-    draft.inboundMessageId = providerId;
-    const draftId = `wa-draft-${providerId || Date.now()}`;
-    await env.DB.prepare(
-      `INSERT INTO whatsapp_drafts(
-        id,message_id,client_id,wa_id,classification,priority,needs_human,reply_text,reason,status,created_at,updated_at
-      ) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,'pending',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)`
-    ).bind(
-      draftId,
-      rowId, clientId, waId, draft.classification,
-      draft.priority, draft.needsHuman ? 1 : 0,
-      draft.reply, draft.reason
-    ).run();
-
-    await env.DB.prepare(
-      `UPDATE whatsapp_contacts SET classification=?3,priority=?4,needs_human=CASE WHEN ?5=1 THEN 1 ELSE needs_human END,updated_at=CURRENT_TIMESTAMP
-       WHERE client_id=?1 AND wa_id=?2`
-    ).bind(clientId, waId, draft.classification, draft.priority, draft.needsHuman ? 1 : 0).run();
-
-    await autoReply(env, clientId, waId, draft, draftId);
+    stored.push(rowId);
   }
+  return stored;
+}
+
+// 17/12/2026 (Rodrigo: "o David demora a responder e às vezes para"). O webhook tem só uns 30 s de trabalho
+// depois de responder à Meta; IA lenta + "digitando…" passavam disso e a Cloudflare cortava a resposta no meio.
+// Agora cada mensagem é "pega" uma vez (reply_state); o webhook tenta dentro do prazo e o cron de 1 minuto
+// termina o que ficou para trás (até 3 tentativas, só mensagens dos últimos 15 minutos).
+const WEBHOOK_BUDGET_MS = 24 * 1000;
+const REPLY_STALE_MS = 2 * 60 * 1000;
+const REPLY_RETRY_WINDOW_MS = 15 * 60 * 1000;
+const REPLY_MAX_ATTEMPTS = 3;
+
+async function claimInbound(env, clientId, rowId) {
+  const result = await env.DB.prepare(
+    `UPDATE whatsapp_messages SET reply_state='working',reply_started_at=?3,reply_attempts=reply_attempts+1
+     WHERE client_id=?1 AND id=?2 AND direction='inbound' AND reply_attempts<?5
+       AND (reply_state='new' OR (reply_state='working' AND reply_started_at<?4))`
+  ).bind(clientId, rowId, nowIso(), new Date(Date.now() - REPLY_STALE_MS).toISOString(), REPLY_MAX_ATTEMPTS).run();
+  return Number(result?.meta?.changes || 0) > 0;
+}
+
+async function finishInbound(env, clientId, rowId) {
+  await env.DB.prepare("UPDATE whatsapp_messages SET reply_state='done' WHERE client_id=?1 AND id=?2").bind(clientId, rowId).run();
+}
+
+// Monta o rascunho do David para uma mensagem recebida e, com o robô ligado, responde.
+export async function answerInbound(env, clientId, rowId, { deadline = 0 } = {}) {
+  if (!(await claimInbound(env, clientId, rowId))) return { skipped: "not_claimed" };
+  const row = await env.DB.prepare(
+    "SELECT wa_id,provider_message_id,message_type,payload_json FROM whatsapp_messages WHERE client_id=?1 AND id=?2"
+  ).bind(clientId, rowId).first();
+  if (!row) return { skipped: "missing" };
+  const waId = String(row.wa_id);
+  const providerId = String(row.provider_message_id || "");
+  const message = safeJson(row.payload_json, {});
+  const text = messageText(message);
+  const type = String(message?.type || row.message_type || "");
+  const draftId = `wa-draft-${providerId || rowId}`;
+
+  const existing = await env.DB.prepare(
+    "SELECT status,reply_text,needs_human FROM whatsapp_drafts WHERE id=?1 AND client_id=?2"
+  ).bind(draftId, clientId).first();
+  if (existing) {
+    // Rascunho pronto, mas o envio foi cortado antes de começar: manda agora (uma mensagem só).
+    // 'sending' = já começou a mandar; não repete para o cliente não receber em dobro.
+    if (existing.status === "pending" && existing.reply_text) {
+      await autoReply(env, clientId, waId, {
+        reply: existing.reply_text, needsHuman: Boolean(Number(existing.needs_human)), inboundMessageId: providerId
+      }, draftId, { deadline });
+    }
+    await finishInbound(env, clientId, rowId);
+    return { resumed: true };
+  }
+
+  const contact = await env.DB.prepare(
+    "SELECT display_name FROM whatsapp_contacts WHERE client_id=?1 AND wa_id=?2"
+  ).bind(clientId, waId).first();
+  const displayName = String(contact?.display_name || "");
+
+  // Quem escreve para o número da Flow entra no CRM (ou passa para "conversando").
+  // Quem já é cliente (Nexus ou streaming) não vira lead.
+  const alreadyClient = await knownCustomer(env, clientId, waId).catch(() => ({}));
+  if (!alreadyClient.customerType && !alreadyClient.nexus) {
+    await addFromWhatsApp(env, { phone: waId, name: displayName }).catch(() => null);
+  }
+
+  const nonText = { classification: "cliente", priority: 60, needsHuman: false, fallback: false,
+    reply: NON_TEXT_REPLY, reason: `mensagem do tipo ${type || "desconhecido"}` };
+  let draft = null;
+  // David responde texto pela OpenAI; áudio e imagem pelo Gemini (15/11/2026).
+  if (whatsappKnowledge(clientId) && (text || MEDIA_TYPES.has(type))) {
+    draft = await buildAliceDraft(env, clientId, waId, displayName, text, message, rowId).catch(() => null);
+  }
+  if (!draft) {
+    draft = text && !MEDIA_TYPES.has(type) ? await buildDraft(env, clientId, waId, displayName, text) : nonText;
+  }
+  draft.inboundMessageId = providerId;
+  await env.DB.prepare(
+    `INSERT OR IGNORE INTO whatsapp_drafts(
+      id,message_id,client_id,wa_id,classification,priority,needs_human,reply_text,reason,status,created_at,updated_at
+    ) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,'pending',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)`
+  ).bind(
+    draftId,
+    rowId, clientId, waId, draft.classification,
+    draft.priority, draft.needsHuman ? 1 : 0,
+    draft.reply, draft.reason
+  ).run();
+
+  await env.DB.prepare(
+    `UPDATE whatsapp_contacts SET classification=?3,priority=?4,needs_human=CASE WHEN ?5=1 THEN 1 ELSE needs_human END,updated_at=CURRENT_TIMESTAMP
+     WHERE client_id=?1 AND wa_id=?2`
+  ).bind(clientId, waId, draft.classification, draft.priority, draft.needsHuman ? 1 : 0).run();
+
+  const out = await autoReply(env, clientId, waId, draft, draftId, { deadline });
+  await finishInbound(env, clientId, rowId);
+  return out;
+}
+
+// Cron de 1 minuto: responde as mensagens que o webhook não terminou (corte de tempo ou erro).
+let whatsappSchemaReady = false;
+export async function retryWhatsAppReplies(env, { limit = 3 } = {}) {
+  const clientId = String(env?.WHATSAPP_CLIENT_ID || "").trim();
+  if (!clientId || !env?.DB) return { checked: 0 };
+  if (!whatsappSchemaReady) {
+    await ensureWhatsAppSchema(env);
+    whatsappSchemaReady = true;
+  }
+  const rows = await env.DB.prepare(
+    `SELECT id FROM whatsapp_messages
+     WHERE client_id=?1 AND direction='inbound' AND reply_attempts<?5 AND created_at>?2
+       AND (reply_state='new' OR (reply_state='working' AND reply_started_at<?3))
+     ORDER BY created_at ASC LIMIT ?4`
+  ).bind(
+    clientId,
+    new Date(Date.now() - REPLY_RETRY_WINDOW_MS).toISOString(),
+    new Date(Date.now() - REPLY_STALE_MS).toISOString(),
+    limit, REPLY_MAX_ATTEMPTS
+  ).all();
+  const ids = (rows?.results || []).map(r => String(r.id));
+  const done = [];
+  for (const id of ids) {
+    try {
+      await answerInbound(env, clientId, id);
+      done.push(id);
+    } catch (error) {
+      console.warn("whatsapp_retry_failed", String(error?.message || error).slice(0, 140));
+    }
+  }
+  return { checked: ids.length, answered: done.length };
 }
 
 // 16/12/2026 (Rodrigo: "tem hora que ele não responde"): passar para o Rodrigo pausava a conversa para sempre.
@@ -447,7 +551,7 @@ const PAUSA_HUMANO_MS = 2 * 60 * 60 * 1000;  // o Rodrigo respondeu: o David fic
 
 // Resposta automática: só com o robô ligado no painel, conversa não pausada
 // e dentro do limite por hora. Ao passar para humano, o robô pausa a conversa.
-async function autoReply(env, clientId, waId, draft, draftId) {
+async function autoReply(env, clientId, waId, draft, draftId, { deadline = 0 } = {}) {
   if (!(await autoReplyEnabled(env, clientId))) return { sent: false, reason: "auto_reply_off" };
   const contact = await env.DB.prepare(
     "SELECT bot_paused, bot_paused_until FROM whatsapp_contacts WHERE client_id=?1 AND wa_id=?2"
@@ -460,6 +564,10 @@ async function autoReply(env, clientId, waId, draft, draftId) {
       "UPDATE whatsapp_contacts SET bot_paused=0,bot_paused_until=NULL,updated_at=CURRENT_TIMESTAMP WHERE client_id=?1 AND wa_id=?2"
     ).bind(clientId, waId).run();
   }
+  // Começou a mandar: se o trabalho for cortado no meio, o cron não manda de novo (cliente não recebe em dobro).
+  await env.DB.prepare(
+    "UPDATE whatsapp_drafts SET status='sending',updated_at=CURRENT_TIMESTAMP WHERE id=?1 AND client_id=?2 AND status='pending'"
+  ).bind(draftId, clientId).run();
   try {
     const parts = Array.isArray(draft.messages) && draft.messages.length ? draft.messages : [draft.reply];
     if (Array.isArray(draft.messages) && draft.messages.length) {
@@ -467,7 +575,9 @@ async function autoReply(env, clientId, waId, draft, draftId) {
       const fetcher = env.__whatsappFetch || fetch;
       for (let i = 0; i < parts.length; i += 1) {
         await showTyping(env, draft.inboundMessageId, fetcher);
-        await sleep(typingDelayMs(parts[i], env), env);
+        // Perto do limite de tempo do webhook, manda sem a pausa de "digitando…".
+        const wait = typingDelayMs(parts[i], env);
+        await sleep(deadline && Date.now() + wait > deadline ? 0 : wait, env);
         const last = i === parts.length - 1;
         await sendAndRecord(env, clientId, waId, parts[i], { draftId: last ? draftId : "", auto: true });
       }
@@ -529,12 +639,19 @@ export async function handleWhatsAppWebhook(request, env, url, ctx) {
   if (!clientId) return json({ error: "whatsapp_client_id_not_configured" }, 503);
 
   await ensureWhatsAppSchema(env);
+  const deadline = Date.now() + WEBHOOK_BUDGET_MS;
   const work = (async () => {
     for (const entry of Array.isArray(body?.entry) ? body.entry : []) {
       for (const change of Array.isArray(entry?.changes) ? entry.changes : []) {
         if (change?.field !== "messages") continue;
-        await storeInbound(env, clientId, change?.value || {});
+        const stored = await storeInbound(env, clientId, change?.value || {});
         await storeDeliveryStatuses(env, clientId, change?.value || {});
+        for (const rowId of stored) {
+          // Sem tempo para começar outra resposta: o cron de 1 minuto responde.
+          if (Date.now() > deadline - 8000) break;
+          await answerInbound(env, clientId, rowId, { deadline }).catch(error =>
+            console.warn("whatsapp_answer_failed", String(error?.message || error).slice(0, 140)));
+        }
       }
     }
   })();
@@ -739,12 +856,27 @@ export async function handleWhatsAppProtected(request, env, url) {
       { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) }
     ).catch(error => ({ ok: false, status: 0, json: async () => ({ error: { message: String(error?.message || error) } }) }));
     const data = await response.json().catch(() => ({}));
+    // 17/12/2026 (Rodrigo: "o WhatsApp não está mostrando a imagem que eu escolhi"): mostra a foto e o recado
+    // que a Meta tem no perfil comercial do número (só leitura).
+    let profile = null;
+    if (response.ok) {
+      const profileRes = await fetch(
+        `https://graph.facebook.com/${encodeURIComponent(version)}/${encodeURIComponent(phoneNumberId)}/whatsapp_business_profile?fields=profile_picture_url,about,description,vertical,websites`,
+        { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) }
+      ).catch(() => null);
+      const profileData = profileRes ? await profileRes.json().catch(() => ({})) : {};
+      const item = Array.isArray(profileData?.data) ? profileData.data[0] || {} : {};
+      profile = profileRes?.ok
+        ? { hasPicture: Boolean(item.profile_picture_url), pictureUrl: item.profile_picture_url || "", about: item.about || "", vertical: item.vertical || "", websites: item.websites || [] }
+        : { error: String(profileData?.error?.message || "profile_unavailable").slice(0, 200) };
+    }
     return json({
       ok: Boolean(response.ok),
       httpStatus: response.status,
       phoneNumberIdEnd: phoneNumberId.slice(-4),
       graphVersion: version,
       number: response.ok ? data : null,
+      profile,
       error: response.ok ? null : { code: data?.error?.code || null, subcode: data?.error?.error_subcode || null, message: String(data?.error?.message || "").slice(0, 200) }
     }, response.ok ? 200 : 502);
   }

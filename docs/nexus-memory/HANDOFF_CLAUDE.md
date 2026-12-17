@@ -399,3 +399,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Causa do "tem hora que ele não responde": `needsHuman` pausava a conversa para sempre. Agora `whatsapp_contacts.bot_paused_until`: passar para o Rodrigo pausa 15 min; resposta do Rodrigo pelo Master pausa 2 h; vencido o prazo, o David volta. Pausa pelo botão do Master continua sem prazo. Teste novo em whatsapp-agent.test.mjs.
 - `whatsapp-knowledge.js`: Nexus CRM (funções reais) e Nexus Movies (7 dias grátis, link da página). Preços do CRM e do Movies não estão no site: o David não informa valor e chama o Rodrigo.
 - Número do David: WHATSAPP_PHONE_NUMBER_ID na Cloudflare trocado para o 21 99025-4657 (id …3824), robô ligado. Testes 1137/1137.
+
+## 2026-12-17 (19h30) — David: responde sempre (corte de 30 s do webhook) + foto do perfil no diagnóstico
+- Causa provável do "demora e às vezes para": tudo rodava no `waitUntil` do webhook (~30 s). OpenAI (até 20 s) + reserva Gemini/grátis + "digitando…" (até 13 s) passava do limite e a Cloudflare cortava a resposta.
+- Agora: `whatsapp_messages.reply_state` ('new' → 'working' → 'done', antigas = 'done'). O webhook responde dentro de 24 s (sem "digitando…" perto do limite); o cron de 1 minuto (`retryWhatsAppReplies`) termina o que ficou para trás (até 3 tentativas, últimos 15 min). Rascunho em 'sending' não é reenviado (sem mensagem em dobro). OpenAI do David: 15 s; "digitando…" máx. 3 s por mensagem.
+- `/api/whatsapp/number-check` passa a mostrar o perfil comercial (foto, recado) para conferir a logo. Testes 1139/1139 + 2 novos.
+- Próximo passo: depois do deploy, abrir o number-check no Master e ver se a Meta tem a foto do 99025-4657.

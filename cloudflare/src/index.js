@@ -28,7 +28,7 @@ import { handleBrand } from "./client-identity.js";
 import { handleClientName } from "./client-name.js";
 import { missingPostsBoard, sendMissingPostsAlert } from "./missing-posts.js";
 import { createAgentArt } from "./agent-art.js";
-import { handleWhatsAppWebhook, handleWhatsAppProtected, whatsappConfigStatus } from "./whatsapp-agent.js";
+import { handleWhatsAppWebhook, handleWhatsAppProtected, whatsappConfigStatus, retryWhatsAppReplies } from "./whatsapp-agent.js";
 import { instagramCredentialStatus, instagramPublishingHealth } from "./instagram-credentials.js";
 import { instagramMasterConfigStatus, handleInstagramOAuthCallback, handleInstagramComplianceRequest } from "./instagram.js";
 import { masterCredentialsValid, createMasterSession, authenticatePortalUser, createPortalSession, masterSessionCookie, portalSessionCookie, loginRateLimitStatus, recordLoginFailure, clearLoginFailures, resolvePortalSession, resolveMasterSession } from "./auth.js";
@@ -614,6 +614,10 @@ export default {
       if (at.getUTCHours() === 12 && at.getUTCMinutes() === 7) {
         ctx.waitUntil(runCompetitorWatch(env, at).then(out => console.log("flow_radar_competitor_watch", JSON.stringify({ ok: out.ok, error: out.error || "", posts: out.posts?.length || 0, skipped: out.skipped || "" }))).catch(error => console.warn("flow_radar_competitor_watch_failed", String(error?.message || error).slice(0, 120))));
       }
+      // David (17/12/2026): termina as respostas do WhatsApp que o webhook não conseguiu mandar a tempo.
+      ctx.waitUntil(retryWhatsAppReplies(env).then(out => {
+        if (out.checked) console.log("whatsapp_retry", JSON.stringify(out));
+      }).catch(error => console.warn("whatsapp_retry_failed", String(error?.message || error).slice(0, 140))));
       // Campanhas pedidas pelo Master (fila): roda aqui porque o cron aguenta até 15 minutos.
       ctx.waitUntil(runQueuedCampaigns(env).catch(error =>
         console.warn("gemini_queue_failed", String(error?.message || error).slice(0, 140))
