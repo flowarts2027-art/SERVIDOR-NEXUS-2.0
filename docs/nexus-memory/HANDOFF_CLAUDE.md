@@ -405,3 +405,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Agora: `whatsapp_messages.reply_state` ('new' → 'working' → 'done', antigas = 'done'). O webhook responde dentro de 24 s (sem "digitando…" perto do limite); o cron de 1 minuto (`retryWhatsAppReplies`) termina o que ficou para trás (até 3 tentativas, últimos 15 min). Rascunho em 'sending' não é reenviado (sem mensagem em dobro). OpenAI do David: 15 s; "digitando…" máx. 3 s por mensagem.
 - `/api/whatsapp/number-check` passa a mostrar o perfil comercial (foto, recado) para conferir a logo. Testes 1139/1139 + 2 novos.
 - Próximo passo: depois do deploy, abrir o number-check no Master e ver se a Meta tem a foto do 99025-4657.
+- 17/12 (19h40): Editor de Reels, modelo Ingredientes da ração: os 4 ingredientes e o vídeo do pet comendo saíram do "Ver detalhes" fechado e ficam num bloco "Você escolhe aqui" com passos numerados (o Rodrigo não achava os campos).

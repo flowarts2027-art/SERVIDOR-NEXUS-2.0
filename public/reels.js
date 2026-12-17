@@ -103,12 +103,26 @@
     // Página curta (Rodrigo, 10/12/2026): em cima só o essencial (embalagem, nome, pet). O que o editor
     // preenche sozinho fica fechado em "Ver detalhes"; continua indo junto no vídeo.
     const AVANCADO = /^(etiqueta|selo|pergunta|tituloIngredientes|ingrediente\d|nomeIngrediente\d|beneficio\d|molecula\d|nomeMolecula\d|nutriente\d|fotoComendo|fraseComendo|vantagem\d|botao|rodape|logo|brandLogo|corFundo|corDestaque|nome\d+|final\d|imagem([5-9]|1\d|20))$/;
+    // 17/12/2026 (Rodrigo: "fico perdido, não acho onde pôr o cão comendo"): desde 16/12 os ingredientes são
+    // escolhidos à mão, mas ficavam escondidos em "Ver detalhes". No modelo de ingredientes eles e o vídeo do
+    // pet comendo ficam à vista, logo abaixo do essencial, num bloco com passos numerados.
+    const AMAO = m.id === "ingredientes-da-racao" ? /^(ingrediente\d|fotoComendo)$/ : /^$/;
     const essenciais = m.campos.filter(c => !campoPet(c) && !AVANCADO.test(c.id));
-    const avancados = m.campos.filter(c => !campoPet(c) && AVANCADO.test(c.id));
+    const aMao = m.campos.filter(c => AMAO.test(c.id));
+    const avancados = m.campos.filter(c => !campoPet(c) && AVANCADO.test(c.id) && !AMAO.test(c.id));
     $("campos").replaceChildren(...essenciais.map(c => montarCampo(c)));
+    if (aMao.length) {
+      const bloco = el("div", { class: "pets-bloco a-mao" },
+        el("h3", { text: "Você escolhe aqui" }),
+        el("p", { class: "hint", text: "1) Escolha a embalagem lá em cima.  2) Em cada ingrediente, toque em \"Escolher do banco\".  3) Escolha o vídeo do pet comendo na vasilha." }));
+      aMao.forEach(c => bloco.append(montarCampo(c)));
+      $("campos").append(bloco);
+    }
     if (avancados.length) {
       const det = el("details", { class: "pets-bloco detalhes" },
-        el("summary", { text: "Ver detalhes (o editor preenche sozinho: ingredientes, benefícios, vantagens, botão e cores)" }));
+        el("summary", { text: m.id === "ingredientes-da-racao"
+          ? "Ver detalhes (o editor preenche sozinho: nomes, benefícios, vitaminas, botão e cores)"
+          : "Ver detalhes (o editor preenche sozinho: ingredientes, benefícios, vantagens, botão e cores)" }));
       avancados.forEach(c => det.append(montarCampo(c)));
       $("campos").append(det);
     }
