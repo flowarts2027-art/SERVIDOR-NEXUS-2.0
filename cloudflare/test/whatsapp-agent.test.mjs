@@ -292,3 +292,25 @@ test("known customers: Nexus client from the Master and streaming client marked 
     assert.equal(f.sent.length, 0, "robô desligado: ninguém recebe nada sozinho");
   } finally { f.close(); }
 });
+
+test("handoff: a pausa vence e o David volta sozinho; pausa pelo botão do Master não vence", async () => {
+  const f = fixture({ aiReply: { classification: "lead", priority: 90, needsHuman: true, reply: "Vou chamar o Rodrigo.", reason: "preço" } });
+  try {
+    await f.call("/api/whatsapp/settings", "POST", { autoReply: true });
+    await f.receive("Quanto custa o CRM?");
+    assert.equal(f.sent.length, 1);
+    assert.equal(f.contact().bot_paused, 1);
+    assert.ok(Date.parse(f.contact().bot_paused_until) > Date.now(), "pausa de 15 min");
+    await f.receive("Oi?");
+    assert.equal(f.sent.length, 1, "dentro dos 15 min o David espera o Rodrigo");
+    f.db.prepare("UPDATE whatsapp_contacts SET bot_paused_until=?").run(new Date(Date.now() - 1000).toISOString());
+    await f.receive("Tem alguém aí?");
+    assert.equal(f.sent.length, 2, "pausa vencida: o David volta a responder");
+
+    await f.call("/api/whatsapp/contact", "POST", { phone: "5521999990000", botPaused: true });
+    assert.equal(f.contact().bot_paused, 1);
+    assert.equal(f.contact().bot_paused_until, null, "botão do Master: sem prazo");
+    await f.receive("E agora?");
+    assert.equal(f.sent.length, 2, "pausado pelo botão não volta sozinho");
+  } finally { f.close(); }
+});

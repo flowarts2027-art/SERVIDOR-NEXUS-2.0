@@ -394,3 +394,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 ## 2026-12-16 (20h) — Reels GILTEC: legenda certa, sincronia na pausa da voz e 6 equipamentos
 - `alinhar_fala.py`: a legenda palavra por palavra usa as palavras do TEXTO da narração (o Whisper escrevia "Geoteque" e "a luga"); o Whisper só dá o tempo, proporcional às letras dentro de cada linha. A troca de cena encosta na pausa da voz mais próxima (até 1,5 s); se o casamento falhar, usa as maiores pausas em ordem (antes a betoneira entrava 1,2 s adiantada).
 - Modelo `equipamentos-da-obra`: até 6 equipamentos (sorteio de 6 + abertura); legenda também nas cenas em tela cheia; fileira do final com até 6. Vantagem até 70 letras (`max` no pt.json, aceito pelo `build_catalogo.py`) — "sem esforço" saía cortado em 40. `reels.js?v=20261216h`.
+
+## 2026-12-16 (21h) — David: volta sozinho depois de passar para o Rodrigo + conhece CRM e Nexus Movies
+- Causa do "tem hora que ele não responde": `needsHuman` pausava a conversa para sempre. Agora `whatsapp_contacts.bot_paused_until`: passar para o Rodrigo pausa 15 min; resposta do Rodrigo pelo Master pausa 2 h; vencido o prazo, o David volta. Pausa pelo botão do Master continua sem prazo. Teste novo em whatsapp-agent.test.mjs.
+- `whatsapp-knowledge.js`: Nexus CRM (funções reais) e Nexus Movies (7 dias grátis, link da página). Preços do CRM e do Movies não estão no site: o David não informa valor e chama o Rodrigo.
+- Número do David: WHATSAPP_PHONE_NUMBER_ID na Cloudflare trocado para o 21 99025-4657 (id …3824), robô ligado. Testes 1137/1137.

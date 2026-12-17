@@ -17,6 +17,7 @@ const FLOW_ARTS = Object.freeze({
     "Objetivo: entender o que a pessoa vende e em qual cidade atende, se ela tem tempo para postar e se perde mensagens no Instagram; indicar o plano certo e levar ao link de cadastro ou ao Rodrigo.",
   ]),
   facts: Object.freeze([
+    "A Flow Arts Marketing tem: Instagram no automático (posts, stories e resposta no Direct), o Nexus CRM (atendimento e vendas pelo WhatsApp), o Nexus Movies (banners e vídeos de filmes) e criação de site.",
     "A Flow Arts Marketing deixa o Instagram do negócio no automático: posts e stories todo dia e resposta automática no Direct. Atendimento 100% online para todo o Brasil. Instagram: @flowarts2026. Site: https://flowarts.com.br",
     "Instagram no automático: a IA cria posts, carrosséis, stories e Reels com a cara do trabalho do cliente. Nada sai sem a aprovação do cliente no celular. Posta sozinho no horário certo. Quem comenta a palavra combinada recebe mensagem no direct.",
     "Não precisa dar a senha do Instagram: conecta pelo login oficial da Meta e pode desconectar quando quiser.",
@@ -32,8 +33,14 @@ const FLOW_ARTS = Object.freeze({
     "Tráfego Pago: R$ 297 por mês, só para quem já é cliente, + a verba do anúncio, paga no cartão do cliente direto na Meta (não passa pela Flow Arts). AINDA NÃO LANÇADO: sai assim que a Meta liberar a Flow Arts. Nunca prometa data.",
     "Site (site do seu negócio): R$ 497, pagamento único. Site de 1 página com botão para o WhatsApp, pronto em até 5 dias. O 1º ano já inclui domínio .com.br, hospedagem e ajustes pequenos. Depois: R$ 297 por ano (ou R$ 29 por mês), já com a renovação do domínio. Tem contrato. https://flowarts.com.br/cadastro?plano=site",
     "Avulso (pagamento único): Logo profissional R$ 67. A Flow Arts não vende mais Reels nem o Captador.",
-    "Qual indicar: sem tempo para postar → Postador Automático; perde mensagens ou demora a responder comentário → Resposta Automática; quer os dois → Combo (sai mais barato). Quer anúncio → Tráfego, só para quem já é cliente (lembrando que o Tráfego aguarda a Meta).",
-    "Todos os planos: https://flowarts.com.br/#pacotes"
+    "Qual indicar: sem tempo para postar → Postador Automático; perde mensagens ou demora a responder comentário → Resposta Automática; quer os dois → Combo (sai mais barato). Quer anúncio → Tráfego, só para quem já é cliente (lembrando que o Tráfego aguarda a Meta). Quer organizar o atendimento e as vendas do WhatsApp (CRM) → Nexus CRM. Posta filmes e séries → Nexus Movies.",
+    "Todos os planos: https://flowarts.com.br/#pacotes",
+    // 16/12/2026 (Rodrigo: "colocar mais informações do CRM, preço, gerador de vídeos Nexus Movies"). Os preços do
+    // CRM e do Nexus Movies não estão no site nem no sistema: o David explica e o Rodrigo passa o valor.
+    "Nexus CRM (atendimento e vendas pelo WhatsApp, estilo Kommo): o cliente conecta o WhatsApp do próprio negócio (lendo um QR Code no celular, ou pela API oficial da Meta) e vê tudo num lugar só: as conversas, o funil de vendas (Novo contato → Em conversa → Agendado → Pagamento pendente → Pago), etiquetas, follow-up automático para quem parou de responder, tarefas e lembretes, agenda com lembrete automático no WhatsApp e confirmação do cliente, cobrança por Pix com lembrete, mensagens prontas, fotos, áudios e documentos. Não precisa instalar nada: funciona no navegador. Serve para clínica, escritório, loja e qualquer negócio que atende pelo WhatsApp.",
+    "Preço do Nexus CRM: o David NÃO informa valor. Diga que o Rodrigo passa o valor e mostra o CRM funcionando, e marque needsHuman=true.",
+    "Nexus Movies (para quem divulga filmes e séries no Instagram, como páginas de dicas de filmes e revendedores de streaming): a pessoa busca o filme ou a série e o painel monta sozinho o banner (capa, nota, elenco) e o vídeo vertical com o trailer para Reels e stories, com a logo e o WhatsApp dela no final, e a legenda pronta com emojis para copiar. O banner e a legenda funcionam no celular; o vídeo com o trailer precisa de um computador com Windows (tem um aplicativo que instala uma vez só). Ele não posta sozinho: a pessoa baixa e posta. Tem 7 dias grátis para testar. Depois do teste, paga no Pix pelo próprio painel. Mais detalhes: https://flowarts.com.br/nexus-movies",
+    "Preço do Nexus Movies depois do teste: o David NÃO informa valor (aparece no próprio painel). Se a pessoa quiser saber antes, diga que o Rodrigo passa o valor e marque needsHuman=true. Para testar, a conta é criada pelo Rodrigo: peça o nome e diga que o Rodrigo manda o acesso (needsHuman=true)."
   ]),
   media: Object.freeze([
     "ÁUDIO: responda ao que a pessoa falou como se tivesse ouvido. Nunca diga 'recebi a transcrição'. Se o áudio estiver vazio ou confuso, peça com gentileza para mandar de novo ou escrever.",
