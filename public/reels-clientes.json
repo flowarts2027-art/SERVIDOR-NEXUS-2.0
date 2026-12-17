@@ -13,11 +13,11 @@
       "id": "adimax",
       "nome": "Adimax · Eduardo (revenda)",
       "banco": "Adimax",
-      "voz": "Chegou linha nova da Adimax para a sua loja. Fórmula Natural, Origens e Magnus com preço de revenda. Comenta QUERO que eu te mando a tabela.",
+      "voz": "Chegou linha nova da Adimax para a sua loja. Fórmula Natural, Origens e Magnus com preço de revenda. Chama no WhatsApp do link da bio que eu te mando a tabela.",
       "todos": {
         "corFundo": "#0a4a5c",
         "corDestaque": "#f2b705",
-        "botao": "Comenta QUERO",
+        "botao": "Chama no WhatsApp",
         "rodape": "EDUARDO · REPRESENTANTE ADIMAX"
       },
       "modelos": {
@@ -44,13 +44,13 @@
           "appName": "Sua loja",
           "headlineTop": "SUA LOJA",
           "headlineAccent": "VENDENDO MAIS",
-          "footerText": "Comenta QUERO"
+          "footerText": "Chama no WhatsApp"
         },
         "share-sheet-carousel": {
           "shareTitle": "Compartilhar",
           "senderName": "Eduardo · Adimax",
           "itemLabel": "a linha nova",
-          "stripText": "TABELA DE REVENDA NO DIRECT · COMENTA QUERO"
+          "stripText": "TABELA DE REVENDA NO WHATSAPP · LINK NA BIO"
         },
         "message-thread-reveal": {
           "contactName": "Lojista",
@@ -71,7 +71,7 @@
           "ecFeature1": "Giro|rápido",
           "ecFeature2": "Margem|boa",
           "ecFeature3": "Entrega|certa",
-          "ecCta": "Comenta QUERO"
+          "ecCta": "Chama no WhatsApp"
         },
         "ai-chat-reveal": {
           "botName": "Assistente",
@@ -84,7 +84,7 @@
           "bullet3": "Entrega com o representante",
           "ecHeadline": "Prateleira cheia.|Venda certa.",
           "ecSub": "Peça a tabela de revenda da Adimax.",
-          "ecCta": "Comenta QUERO",
+          "ecCta": "Chama no WhatsApp",
           "ecFooter": "EDUARDO · REPRESENTANTE ADIMAX"
         },
         "notes-reveal": {
@@ -106,11 +106,11 @@
           "check2Value": "BOA",
           "check3Label": "CLIENTE",
           "check3Value": "FIEL",
-          "brandDomain": "Comenta QUERO"
+          "brandDomain": "Chama no WhatsApp"
         },
         "ingredientes-da-racao": {
           "tituloIngredientes": "O QUE TEM DENTRO",
-          "botao": "Comenta QUERO",
+          "botao": "Chama no WhatsApp",
           "rodape": "PEÇA A TABELA DE REVENDA"
         }
       },
@@ -141,10 +141,10 @@
         ]
       ],
       "vozes": [
-        "Chegou {linha} para a sua loja. Linha completa para {especie}, com preço de revenda. Comenta QUERO que eu te mando a tabela.",
-        "Lojista, o seu cliente procura {linha}. Tenha a linha completa na prateleira. Comenta QUERO e receba a tabela de revenda.",
-        "{linha} da Adimax: qualidade que o tutor conhece e margem boa para a sua loja. Comenta QUERO.",
-        "Sua loja com {linha} vende mais. Peça a tabela de revenda com o Eduardo. Comenta QUERO."
+        "Chegou {linha} para a sua loja. Linha completa para {especie}, com preço de revenda. Chama no WhatsApp do link da bio que eu te mando a tabela.",
+        "Lojista, o seu cliente procura {linha}. Tenha a linha completa na prateleira. Chama no WhatsApp do link da bio e receba a tabela de revenda.",
+        "{linha} da Adimax: qualidade que o tutor conhece e margem boa para a sua loja. Chama no WhatsApp do link da bio.",
+        "Sua loja com {linha} vende mais. Peça a tabela de revenda com o Eduardo no WhatsApp do link da bio."
       ],
       "variacoes": {
         "vitrine-da-linha": {
@@ -226,9 +226,9 @@
             "a tabela da {linha}"
           ],
           "stripText": [
-            "TABELA DE REVENDA NO DIRECT · COMENTA QUERO",
+            "TABELA DE REVENDA NO WHATSAPP · LINK NA BIO",
             "LINHA {LINHA} PARA SUA LOJA · CHAMA NO DIRECT",
-            "PEÇA JÁ · COMENTA QUERO"
+            "PEÇA JÁ · WHATSAPP NA BIO"
           ]
         },
         "message-thread-reveal": {
@@ -281,9 +281,9 @@
       "nexus": "adimax-eduardo-soares",
       "final": {
         "vozes": [
-          "Seu cão merece {linha}. Ingredientes selecionados para {especie}. Comenta QUERO.",
-          "Pelo bonito, energia e saúde todo dia. {linha} da Adimax para {especie}. Comenta QUERO e peça a sua.",
-          "Cada raça tem a sua necessidade. Conheça a linha {linha} para {especie}. Comenta QUERO."
+          "Seu cão merece {linha}. Ingredientes selecionados para {especie}. Chama no WhatsApp do link da bio.",
+          "Pelo bonito, energia e saúde todo dia. {linha} da Adimax para {especie}. Chama no WhatsApp do link da bio e peça a sua.",
+          "Cada raça tem a sua necessidade. Conheça a linha {linha} para {especie}. Chama no WhatsApp do link da bio."
         ],
         "variacoes": {
           "vitrine-da-linha": {
@@ -346,15 +346,15 @@
     },
     {
       "id": "quatree",
-      "cta": "Quer o preço? Comenta QUERO que eu te mando no direct.",
+      "cta": "Quer o preço? Chama no WhatsApp do link da bio.",
       "nome": "Quatree Dog · Ericsson",
       "banco": "Quatree",
-      "voz": "Ração Quatree com preço que cabe no bolso e qualidade que o seu pet merece. Comenta QUERO que eu te mando o preço.",
+      "voz": "Ração Quatree com preço que cabe no bolso e qualidade que o seu pet merece. Chama no WhatsApp do link da bio que eu te mando o preço.",
       "todos": {
         "logo": "/banco/marcas/quatree-logo.png",
         "corFundo": "#e8590c",
         "corDestaque": "#ffd43b",
-        "botao": "Comenta QUERO",
+        "botao": "Chama no WhatsApp",
         "rodape": "PEÇA O PREÇO NO DIRECT"
       },
       "modelos": {
@@ -380,11 +380,11 @@
           "appName": "Quatree Dog",
           "headlineTop": "SEU PET",
           "headlineAccent": "BEM ALIMENTADO",
-          "footerText": "Comenta QUERO"
+          "footerText": "Chama no WhatsApp"
         },
         "ingredientes-da-racao": {
           "tituloIngredientes": "O QUE TEM DENTRO",
-          "botao": "Comenta QUERO",
+          "botao": "Chama no WhatsApp",
           "rodape": "PEÇA O PREÇO NO DIRECT"
         }
       },
@@ -407,8 +407,8 @@
         ]
       ],
       "vozes": [
-        "Ração {linha} com qualidade que o seu pet merece. Comenta QUERO que eu te mando o preço.",
-        "Seu pet bem alimentado com {linha}. Comenta QUERO e peça o seu."
+        "Ração {linha} com qualidade que o seu pet merece. Chama no WhatsApp do link da bio que eu te mando o preço.",
+        "Seu pet bem alimentado com {linha}. Chama no WhatsApp do link da bio e peça o seu."
       ],
       "variacoes": {
         "vitrine-da-linha": {
