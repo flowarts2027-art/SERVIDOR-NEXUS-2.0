@@ -136,6 +136,13 @@ export async function ensureWhatsAppSchema(env) {
   } catch {
     // coluna já existe
   }
+  // 16/12/2026: até quando a pausa vale. Passar para o Rodrigo pausa 15 min; resposta dele pausa 2 h; depois o
+  // David volta sozinho. Pausa pelo botão do Master não tem prazo (coluna vazia).
+  try {
+    await env.DB.prepare("ALTER TABLE whatsapp_contacts ADD COLUMN bot_paused_until TEXT").run();
+  } catch {
+    // coluna já existe
+  }
   // Tipo de cliente marcado pelo Rodrigo no Master ("streaming" ou vazio).
   try {
     await env.DB.prepare("ALTER TABLE whatsapp_contacts ADD COLUMN customer_type TEXT NOT NULL DEFAULT ''").run();
@@ -434,14 +441,25 @@ async function storeInbound(env, clientId, value) {
   }
 }
 
+// 16/12/2026 (Rodrigo: "tem hora que ele não responde"): passar para o Rodrigo pausava a conversa para sempre.
+const PAUSA_HANDOFF_MS = 15 * 60 * 1000;  // David chamou o Rodrigo: espera 15 min por ele
+const PAUSA_HUMANO_MS = 2 * 60 * 60 * 1000;  // o Rodrigo respondeu: o David fica fora 2 h
+
 // Resposta automática: só com o robô ligado no painel, conversa não pausada
 // e dentro do limite por hora. Ao passar para humano, o robô pausa a conversa.
 async function autoReply(env, clientId, waId, draft, draftId) {
   if (!(await autoReplyEnabled(env, clientId))) return { sent: false, reason: "auto_reply_off" };
   const contact = await env.DB.prepare(
-    "SELECT bot_paused FROM whatsapp_contacts WHERE client_id=?1 AND wa_id=?2"
+    "SELECT bot_paused, bot_paused_until FROM whatsapp_contacts WHERE client_id=?1 AND wa_id=?2"
   ).bind(clientId, waId).first();
-  if (Number(contact?.bot_paused || 0)) return { sent: false, reason: "bot_paused" };
+  if (Number(contact?.bot_paused || 0)) {
+    const ate = Date.parse(String(contact?.bot_paused_until || ""));
+    if (!Number.isFinite(ate) || ate > Date.now()) return { sent: false, reason: "bot_paused" };
+    // 16/12/2026: a pausa venceu (o Rodrigo não respondeu a tempo ou já parou de responder): o David volta.
+    await env.DB.prepare(
+      "UPDATE whatsapp_contacts SET bot_paused=0,bot_paused_until=NULL,updated_at=CURRENT_TIMESTAMP WHERE client_id=?1 AND wa_id=?2"
+    ).bind(clientId, waId).run();
+  }
   try {
     const parts = Array.isArray(draft.messages) && draft.messages.length ? draft.messages : [draft.reply];
     if (Array.isArray(draft.messages) && draft.messages.length) {
@@ -464,8 +482,8 @@ async function autoReply(env, clientId, waId, draft, draftId) {
   }
   if (draft.needsHuman) {
     await env.DB.prepare(
-      "UPDATE whatsapp_contacts SET bot_paused=1,needs_human=1,updated_at=CURRENT_TIMESTAMP WHERE client_id=?1 AND wa_id=?2"
-    ).bind(clientId, waId).run();
+      "UPDATE whatsapp_contacts SET bot_paused=1,needs_human=1,bot_paused_until=?3,updated_at=CURRENT_TIMESTAMP WHERE client_id=?1 AND wa_id=?2"
+    ).bind(clientId, waId, new Date(Date.now() + PAUSA_HANDOFF_MS).toISOString()).run();
   }
   return { sent: true };
 }
@@ -835,8 +853,8 @@ export async function handleWhatsAppProtected(request, env, url) {
       const result = await sendAndRecord(env, clientId, to, text, { draftId: body?.draftId, auto: false });
       // Uma pessoa respondeu: o robô sai dessa conversa até ser religado.
       await env.DB.prepare(
-        "UPDATE whatsapp_contacts SET bot_paused=1,unread_count=0,updated_at=CURRENT_TIMESTAMP WHERE client_id=?1 AND wa_id=?2"
-      ).bind(clientId, to).run();
+        "UPDATE whatsapp_contacts SET bot_paused=1,unread_count=0,bot_paused_until=?3,updated_at=CURRENT_TIMESTAMP WHERE client_id=?1 AND wa_id=?2"
+      ).bind(clientId, to, new Date(Date.now() + PAUSA_HUMANO_MS).toISOString()).run();
       return json({ ok: true, to, providerMessageId: result.providerMessageId });
     } catch (error) {
       return json({ error: String(error?.message || error), limit: error?.limit }, Number(error?.status || 502));
@@ -858,7 +876,7 @@ export async function handleWhatsAppProtected(request, env, url) {
     const values = [clientId, waId];
     if (typeof body?.botPaused === "boolean") {
       values.push(body.botPaused ? 1 : 0);
-      fields.push(`bot_paused=?${values.length}`);
+      fields.push(`bot_paused=?${values.length}`, "bot_paused_until=NULL");  // botão do Master: sem prazo
       if (!body.botPaused) fields.push("needs_human=0");
     }
     if (body?.read === true) fields.push("unread_count=0");
