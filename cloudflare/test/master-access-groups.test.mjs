@@ -83,10 +83,7 @@ test("mensagem do acesso: o texto pedido, linha por linha", () => {
     "🔗 Painel: https://painel.flowarts.com.br/",
     "👤 Usuário: giltec.neto",
     "🔑 Senha: abc12345",
-    "📲 Antes de conectar o Instagram, aceite o convite de testador:",
-    "https://www.instagram.com/accounts/manage_access/",
-    'Abra a aba "Convites de testador" e toque em Aceitar.',
-    'Depois entre no painel e toque em "Conectar Instagram".'
+    '📲 Entre no painel e toque em "Conectar Instagram". No celular, ele abre a conta que já está logada: é só tocar em Permitir.'
   ].join("\n"));
 });
 
@@ -238,7 +235,7 @@ test("tela: botão grande nas duas janelas, aviso grande e Novo grupo", () => {
   const html = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
   const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
   const css = readFileSync(new URL("../../public/styles.css", import.meta.url), "utf8");
-  const card = html.slice(html.indexOf('id="new-client-access"'), html.indexOf('id="tester-invite"'));
+  const card = html.slice(html.indexOf('id="new-client-access"'), html.indexOf('id="whatsapp"'));
   const dialog = html.slice(html.indexOf('id="portal-access-dialog"'));
   for (const box of [card, dialog]) {
     assert.match(box, /class="primary access-copy"[^>]*>Copiar acesso/);
