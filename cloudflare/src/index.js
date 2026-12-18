@@ -606,7 +606,7 @@ export default {
         ));
         return;
       }
-      // Flow Arts only: authorized feed, hourly and disabled unless configured.
+      if (String(env.NEXUS_ONE_PIECE || "0") === "1" && at.getUTCMinutes() % 5 === 1 && [0, 1, 2, 9, 10, 11].includes(at.getUTCHours())) { ctx.waitUntil(runGeminiDaily(env, at, { onePiece: true }).then(out => console.log("gemini_daily_alone", JSON.stringify(out).slice(0, 300))).catch(error => console.warn("gemini_daily_alone_failed", String(error?.message || error).slice(0, 140)))); return; } // 30/11/2026: campanha diária sozinha nos minutos 1 e 6, uma peça por vez (Too many subrequests). Flow Arts only: authorized feed, hourly and disabled unless configured.
       if (at.getUTCMinutes() === 0 && env.RADAR_FEED_URL && env.RADAR_FEED_HOST) {
         ctx.waitUntil(runRadarDiscovery(env).then(out => console.log("flow_radar_discovery", JSON.stringify(out))).catch(error => console.warn("flow_radar_discovery_failed", String(error?.message || error).slice(0, 120))));
       }
