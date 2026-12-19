@@ -8,9 +8,8 @@ const $$ = selector => Array.from(document.querySelectorAll(selector));
 // Demonstração pública (/demo): negócio fictício, só leitura.
 const DEMO = new URLSearchParams(window.location.search).get("demo") === "1";
 const DEMO_BLOCKED = "Isto é uma demonstração. No painel de verdade, este botão funciona.";
-// Enquanto o app da Meta estiver em teste, o cliente precisa aceitar o convite de testador
-// antes de conectar. Quando o app ficar Live, mude para false e o passo some.
-const MODO_TESTE_META = true;
+// O app da Meta foi aprovado e está Ativo (17/12/2026): o cliente conecta direto, sem convite de testador.
+const MODO_TESTE_META = false;
 const IG_TESTER_INVITES_URL = "https://www.instagram.com/accounts/manage_access/";
 
 function testerStepsHtml(connectLabel = "Conectar Instagram / Connect Instagram") {

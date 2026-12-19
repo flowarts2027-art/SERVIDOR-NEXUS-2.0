@@ -153,7 +153,7 @@ export async function startInstagramOAuth(env, request, clientId, returnTo = "")
   authorize.searchParams.set("response_type", "code");
   authorize.searchParams.set("scope", INSTAGRAM_SCOPES.join(","));
   authorize.searchParams.set("state", state);
-  authorize.searchParams.set("force_reauth", "true");
+  // Sem force_reauth (18/12/2026): no celular abre direto a conta já logada.
   authorize.searchParams.set("enable_fb_login", "0");
   return { url: authorize.toString(), expiresAt };
 }

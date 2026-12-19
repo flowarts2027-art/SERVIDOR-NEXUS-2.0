@@ -405,3 +405,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Agora: `whatsapp_messages.reply_state` ('new' → 'working' → 'done', antigas = 'done'). O webhook responde dentro de 24 s (sem "digitando…" perto do limite); o cron de 1 minuto (`retryWhatsAppReplies`) termina o que ficou para trás (até 3 tentativas, últimos 15 min). Rascunho em 'sending' não é reenviado (sem mensagem em dobro). OpenAI do David: 15 s; "digitando…" máx. 3 s por mensagem.
 - `/api/whatsapp/number-check` passa a mostrar o perfil comercial (foto, recado) para conferir a logo. Testes 1139/1139 + 2 novos.
 - Próximo passo: depois do deploy, abrir o number-check no Master e ver se a Meta tem a foto do 99025-4657.
+
+## 2026-12-18 (21h) — Instagram sem convite de testador (app da Meta aprovado)
+- Conferido na Meta: envio de 17/12 aprovado (instagram_business_content_publish aprovado; basic, manage_messages, manage_comments e insights renovados). App "Flow Arts Nexus" Ativo.
+- Painel do cliente: `MODO_TESTE_META = false` (só o botão "Conectar Instagram"). Login do Instagram sem `force_reauth`: no celular abre a conta já logada. Mensagem do "Copiar acesso" sem o passo do convite; Master sem o quadro "Convite de testador".
+- WhatsApp: modelo `aviso_arte_painel` (conta Global Play Streaming) foi passado para Marketing pela Meta; pedido de volta para Utilidade enviado em 18/12 (em revisão). Aviso segue ligado; sai quando a Meta aprovar.
+- Testes 1139/1139. Próximo passo: cliente que estava esperando toca em "Conectar Instagram" pelo celular.

@@ -64,7 +64,7 @@ em vez de só acrescentar texto no fim.
 ## Estado em 27/11/2026
 - No ar: correções da auditoria (trava do login antes da senha; páginas de status só com login; nenhuma página abre
   dentro de outro site; webhook do Instagram sem senha padrão; testes antes do deploy) e privacidade da memória.
-- Meta: App Review reenviado em 11/11 (conferir o estado). Até o app ficar Live, o direct do QUERO só chega a testadores.
+- Meta (18/12/2026): App Review do app "Flow Arts Nexus" APROVADO em 17/12 (content_publish + renovações); app Ativo. Cliente conecta o Instagram direto, sem convite de testador (`MODO_TESTE_META = false`).
 - WhatsApp: aviso de arte para aprovar ligado para todos menos a Maskara.
 - Alcance baixo na Flow Arts e no Nexus AI: estratégia atual é o brinde no link da bio + SEO
   (/brinde e /nexus-movies pedidos ao Google em 26/11; conferir o Search Console a partir de 03/12).
