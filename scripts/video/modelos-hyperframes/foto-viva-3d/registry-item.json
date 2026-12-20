@@ -1,0 +1,74 @@
+{
+  "name": "foto-viva-3d",
+  "type": "hyperframes:block",
+  "description": "Foto do pet com movimento 3D, embalagem girando com brilho, 3 vantagens e botão.",
+  "duration": 11,
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "files": [
+    {
+      "path": "foto-viva-3d.html"
+    }
+  ],
+  "variables": [
+    {
+      "id": "etiqueta",
+      "type": "string"
+    },
+    {
+      "id": "gancho",
+      "type": "string"
+    },
+    {
+      "id": "titulo",
+      "type": "string"
+    },
+    {
+      "id": "imagem",
+      "type": "image"
+    },
+    {
+      "id": "fotoPet",
+      "type": "image"
+    },
+    {
+      "id": "selo",
+      "type": "string"
+    },
+    {
+      "id": "vantagem1",
+      "type": "string"
+    },
+    {
+      "id": "vantagem2",
+      "type": "string"
+    },
+    {
+      "id": "vantagem3",
+      "type": "string"
+    },
+    {
+      "id": "botao",
+      "type": "string"
+    },
+    {
+      "id": "rodape",
+      "type": "string"
+    },
+    {
+      "id": "logo",
+      "type": "image"
+    },
+    {
+      "id": "corFundo",
+      "type": "color"
+    },
+    {
+      "id": "corDestaque",
+      "type": "color"
+    }
+  ],
+  "license": "Modelo próprio do Nexus (Flow Arts). Fonte Montserrat: OFL (assets/OFL-Montserrat.txt)."
+}

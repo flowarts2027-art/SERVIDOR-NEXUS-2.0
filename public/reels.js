@@ -68,9 +68,12 @@
 
   // modelos liberados para o cliente (Rodrigo, 10/12/2026): a Adimax começa só com "Ingredientes da ração";
   // cliente sem a lista vê todos. Para liberar mais, acrescente o id em "modelosLiberados" no reels-clientes.json.
-  const liberado = m => !cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id);
+  // 20/12/2026: Rodrigo tirou o "Produto em destaque" (abertura com foto parada, básico e curto demais); no lugar entrou
+  // o "Foto viva 3D". Some da galeria e do "Gerar automático" para todos. Os vídeos já feitos continuam em "Meus vídeos".
+  const RETIRADOS = new Set(["produto-destaque"]);
+  const liberado = m => !RETIRADOS.has(m.id) && (!cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id));
   // 11/12/2026: estes modelos crescem até o tamanho da narração; o tempo do exemplo (11 s, 13 s) confundia
-  const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "vitrine-da-linha", "nexus-em-movimento", "reels-todo-dia"]);
+  const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "foto-viva-3d", "vitrine-da-linha", "nexus-em-movimento", "reels-todo-dia"]);
   function duracaoTexto(m) {
     if (SEGUE_VOZ.has(m.id)) return "do tamanho da narração (uns 20 a 45 segundos)";
     return (m.duracaoVariavel ? "até " : "") + Math.round(m.duracao) + " segundos";
@@ -434,8 +437,8 @@
     const packs = doCliente.filter(b => /^embalagem/.test(b.tipo) && daEspecie(b));
     const brancos = packs.filter(b => !ehOficial(b)).length >= 4 ? packs.filter(b => !ehOficial(b)) : packs;
     if (!packs.length) return [];
-    const ordem = ["vitrine-da-linha", "ingredientes-da-racao", "produto-destaque", "notification-cascade", "ingredientes-da-racao",
-      "share-sheet-carousel", "produto-destaque", "message-thread-reveal", "ingredientes-da-racao", "ai-chat-reveal", "notes-reveal", "vitrine-da-linha"];
+    const ordem = ["vitrine-da-linha", "ingredientes-da-racao", "foto-viva-3d", "notification-cascade", "ingredientes-da-racao",
+      "share-sheet-carousel", "foto-viva-3d", "message-thread-reveal", "ingredientes-da-racao", "ai-chat-reveal", "notes-reveal", "vitrine-da-linha"];
     const paletaToda = cliente.paleta || [[cliente.todos?.corFundo || "#0a4a5c", cliente.todos?.corDestaque || "#f2b705"]];
     // cores: o tema que o Rodrigo escolheu em todos os vídeos, ou sorteadas (sem repetir seguido)
     const paleta = corAuto !== "sortear" && paletaToda[Number(corAuto)] ? [paletaToda[Number(corAuto)]] : embaralha(paletaToda);
@@ -449,7 +452,7 @@
       // cliente que vende ao dono do pet (Quatree): todo vídeo fala com o tutor
       const paraFinal = cliente.publico === "final" || (Boolean(cliente.final) && i % 8 === 7);
       const ordemLiberada = ordem.filter(id => liberado({ id }));
-      const escolhaFinal = (cliente.publico === "final" || i % 16 === 7 || !liberado({ id: "produto-destaque" })) ? "ingredientes-da-racao" : "produto-destaque";
+      const escolhaFinal = (cliente.publico === "final" || i % 16 === 7 || !liberado({ id: "foto-viva-3d" })) ? "ingredientes-da-racao" : "foto-viva-3d";
       // só a Adimax (que tem o bloco "final") força o modelo do vídeo de cliente final; a Quatree alterna normal
       const m = modelos.find(x => x.id === (paraFinal && cliente.final && liberado({ id: escolhaFinal }) ? escolhaFinal
         : (ordemLiberada.length ? ordemLiberada[(i + inicio) % ordemLiberada.length] : ordem[(i + inicio) % ordem.length])));
@@ -479,12 +482,19 @@
         for (let k = fila.length + 1; k <= 20; k++) campos["imagem" + k] = "";
         resumo = fila.length + " embalagens";
         narr = narracaoLinha(fila, paraFinal);
-      } else if (m.id === "produto-destaque") {
+      } else if (m.id === "produto-destaque" || m.id === "foto-viva-3d") {
         const b = proximaRacao(filaProduto, plano, () => true);
         usadosAqui.push(chaveProduto(b));
         campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
         Object.assign(campos, qualidade(b));
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
+        if (m.id === "foto-viva-3d") {  // frase da abertura (20/12/2026): fala com o lojista ou com o tutor
+          const bicho = /gato/i.test(String(b.especie || "")) && !/c[ãa]es/i.test(String(b.especie || "")) ? "gato" : "cão";
+          const raca = racaDe(pet); const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
+          campos.gancho = sorteia(paraFinal
+            ? ["Seu " + bicho + " merece o melhor", nomeRaca ? "Tem um " + nomeRaca + " em casa?" : "Energia para o dia todo", "Pelo bonito e saudável"]
+            : ["A ração que o tutor procura", "Qualidade que vende sozinha", nomeRaca ? "O tutor de " + nomeRaca + " procura isso" : "Giro rápido na prateleira"]);
+        }
         resumo = nomeCurto(b.nome);
         narr = narracaoProduto(b, paraFinal, [campos.vantagem1, campos.vantagem2, campos.vantagem3]);
       } else if (m.id === "ingredientes-da-racao") {
@@ -900,7 +910,7 @@
     const atualTxt = $("voz-texto").value.trim();
     if (atualTxt && atualTxt !== vozAuto && atualTxt !== String(cliente.voz || "")) return;
     const vant = [1, 2, 3].map(k => $("campos").querySelector(`[name="vantagem${k}"]`)?.value || "");
-    const t = atual?.id === "produto-destaque" ? narracaoProduto(emb, cliente.publico === "final", vant)
+    const t = (atual?.id === "produto-destaque" || atual?.id === "foto-viva-3d") ? narracaoProduto(emb, cliente.publico === "final", vant)
                                              : narracaoDe(emb, cliente.publico === "final", atual?.id === "ingredientes-da-racao" ? ingsEscolhidos() : undefined);
     if (!t) return;
     $("voz-texto").value = t; vozAuto = t;

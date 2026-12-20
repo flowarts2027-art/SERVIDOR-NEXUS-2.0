@@ -112,6 +112,14 @@
           "tituloIngredientes": "O QUE TEM DENTRO",
           "botao": "Comenta QUERO",
           "rodape": "PEÇA A TABELA DE REVENDA"
+        },
+        "foto-viva-3d": {
+          "etiqueta": "PARA SUA LOJA",
+          "vantagem1": "Giro rápido na prateleira",
+          "vantagem2": "Margem boa para o lojista",
+          "vantagem3": "Marca que o cliente procura",
+          "rodape": "PEÇA A TABELA DE REVENDA",
+          "selo": "Qualidade Adimax"
         }
       },
       "paleta": [
@@ -276,6 +284,20 @@
             "aí coloquei {linha} na prateleira",
             "aí falei com o representante"
           ]
+        },
+        "foto-viva-3d": {
+          "etiqueta": [
+            "PARA SUA LOJA",
+            "MAIS VENDIDO",
+            "NOVIDADE",
+            "DESTAQUE DA SEMANA",
+            "LINHA {LINHA}"
+          ],
+          "rodape": [
+            "PEÇA A TABELA DE REVENDA",
+            "FALE COM O EDUARDO",
+            "ENTREGA NA SUA LOJA"
+          ]
         }
       },
       "nexus": "adimax-eduardo-soares",
@@ -335,13 +357,35 @@
               "O QUE TEM DENTRO",
               "FEITA COM"
             ]
+          },
+          "foto-viva-3d": {
+            "etiqueta": [
+              "PARA O SEU PET",
+              "NUTRIÇÃO COMPLETA"
+            ],
+            "rodape": [
+              "PEÇA A SUA",
+              "FALE COM O EDUARDO"
+            ],
+            "vantagem1": [
+              "Ingredientes selecionados",
+              "Marca de confiança"
+            ],
+            "vantagem2": [
+              "Sabor que o pet ama",
+              "Pet feliz todo dia"
+            ],
+            "vantagem3": [
+              "Qualidade Adimax",
+              "Peça a sua com o Eduardo"
+            ]
           }
         }
       },
       "modelosLiberados": [
         "ingredientes-da-racao",
         "vitrine-da-linha",
-        "produto-destaque"
+        "foto-viva-3d"
       ]
     },
     {
@@ -386,6 +430,13 @@
           "tituloIngredientes": "O QUE TEM DENTRO",
           "botao": "Comenta QUERO",
           "rodape": "PEÇA O PREÇO NO DIRECT"
+        },
+        "foto-viva-3d": {
+          "etiqueta": "OFERTA",
+          "selo": "Qualidade Quatree",
+          "vantagem1": "Pet forte e saudável",
+          "vantagem2": "Pelo bonito",
+          "vantagem3": "Preço que cabe no bolso"
         }
       },
       "paleta": [
@@ -435,13 +486,28 @@
             "Preço que cabe no bolso",
             "Entrega rápida"
           ]
+        },
+        "foto-viva-3d": {
+          "etiqueta": [
+            "OFERTA",
+            "MAIS VENDIDO",
+            "NOVIDADE"
+          ],
+          "vantagem1": [
+            "Pet forte e saudável",
+            "Mais energia no dia a dia"
+          ],
+          "vantagem3": [
+            "Preço que cabe no bolso",
+            "Entrega rápida"
+          ]
         }
       },
       "nexus": "grupo:quatree-dog",
       "modelosLiberados": [
         "ingredientes-da-racao",
         "vitrine-da-linha",
-        "produto-destaque"
+        "foto-viva-3d"
       ],
       "publico": "final"
     },

@@ -326,6 +326,110 @@ export const REELS_MODELOS = Object.freeze([
   "duracaoVariavel": true
  },
  {
+  "id": "foto-viva-3d",
+  "titulo": "Foto viva 3D",
+  "descricao": "A foto do pet ganha movimento 3D, uma luz leva para a embalagem girando com brilho, 3 vantagens e o botão.",
+  "duracao": 11.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "etiqueta",
+    "tipo": "texto",
+    "rotulo": "Etiqueta de cima",
+    "padrao": "NOVIDADE",
+    "max": 40
+   },
+   {
+    "id": "gancho",
+    "tipo": "texto",
+    "rotulo": "Frase da abertura (aparece com o pet)",
+    "padrao": "Seu cão merece o melhor",
+    "max": 44
+   },
+   {
+    "id": "titulo",
+    "tipo": "texto",
+    "rotulo": "Nome do produto",
+    "padrao": "Ração Premium Cães Adultos",
+    "max": 52
+   },
+   {
+    "id": "imagem",
+    "tipo": "imagem",
+    "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
+    "padrao": null
+   },
+   {
+    "id": "fotoPet",
+    "tipo": "imagem",
+    "rotulo": "Foto do pet da abertura (ganha movimento 3D)",
+    "padrao": ""
+   },
+   {
+    "id": "selo",
+    "tipo": "texto",
+    "rotulo": "Selo redondo",
+    "padrao": "Qualidade",
+    "max": 40
+   },
+   {
+    "id": "vantagem1",
+    "tipo": "texto",
+    "rotulo": "Vantagem 1",
+    "padrao": "Ingredientes selecionados",
+    "max": 50
+   },
+   {
+    "id": "vantagem2",
+    "tipo": "texto",
+    "rotulo": "Vantagem 2",
+    "padrao": "Sabor que o pet ama",
+    "max": 40
+   },
+   {
+    "id": "vantagem3",
+    "tipo": "texto",
+    "rotulo": "Vantagem 3",
+    "padrao": "Marca de confiança",
+    "max": 40
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão",
+    "padrao": "Comenta QUERO",
+    "max": 40
+   },
+   {
+    "id": "rodape",
+    "tipo": "texto",
+    "rotulo": "Frase embaixo do botão",
+    "padrao": "PEÇA O SEU PELO DIRECT",
+    "max": 44
+   },
+   {
+    "id": "logo",
+    "tipo": "imagem",
+    "rotulo": "Logo (opcional)",
+    "padrao": ""
+   },
+   {
+    "id": "corFundo",
+    "tipo": "cor",
+    "rotulo": "Cor do fundo",
+    "padrao": "#0d3b66"
+   },
+   {
+    "id": "corDestaque",
+    "tipo": "cor",
+    "rotulo": "Cor de destaque (botão e selo)",
+    "padrao": "#ffd166"
+   }
+  ],
+  "duracaoVariavel": true
+ },
+ {
   "id": "ingredientes-da-racao",
   "titulo": "Ingredientes da ração",
   "descricao": "O pet abre, os ingredientes de verdade passam com o benefício de cada um, o pet come na vasilha e fecha com a embalagem. O vídeo acompanha a narração.",

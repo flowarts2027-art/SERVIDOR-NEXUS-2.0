@@ -1,0 +1,64 @@
+{
+ "titulo": "Foto viva 3D",
+ "descricao": "A foto do pet ganha movimento 3D, uma luz leva para a embalagem girando com brilho, 3 vantagens e o botão.",
+ "campos": {
+  "etiqueta": {
+   "rotulo": "Etiqueta de cima",
+   "padrao": "NOVIDADE"
+  },
+  "gancho": {
+   "rotulo": "Frase da abertura (aparece com o pet)",
+   "padrao": "Seu cão merece o melhor",
+   "max": 44
+  },
+  "titulo": {
+   "rotulo": "Nome do produto",
+   "padrao": "Ração Premium Cães Adultos"
+  },
+  "imagem": {
+   "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
+   "padrao": null
+  },
+  "fotoPet": {
+   "rotulo": "Foto do pet da abertura (ganha movimento 3D)",
+   "padrao": ""
+  },
+  "selo": {
+   "rotulo": "Selo redondo",
+   "padrao": "Qualidade"
+  },
+  "vantagem1": {
+   "rotulo": "Vantagem 1",
+   "padrao": "Ingredientes selecionados"
+  },
+  "vantagem2": {
+   "rotulo": "Vantagem 2",
+   "padrao": "Sabor que o pet ama"
+  },
+  "vantagem3": {
+   "rotulo": "Vantagem 3",
+   "padrao": "Marca de confiança"
+  },
+  "botao": {
+   "rotulo": "Botão",
+   "padrao": "Comenta QUERO"
+  },
+  "rodape": {
+   "rotulo": "Frase embaixo do botão",
+   "padrao": "PEÇA O SEU PELO DIRECT"
+  },
+  "logo": {
+   "rotulo": "Logo (opcional)",
+   "padrao": ""
+  },
+  "corFundo": {
+   "rotulo": "Cor do fundo",
+   "padrao": "#0d3b66"
+  },
+  "corDestaque": {
+   "rotulo": "Cor de destaque (botão e selo)",
+   "padrao": "#ffd166"
+  }
+ },
+ "duracaoVariavel": true
+}
