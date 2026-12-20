@@ -362,10 +362,9 @@ export const REELS_MODELOS = Object.freeze([
    },
    {
     "id": "videoPet",
-    "tipo": "texto",
+    "tipo": "imagem",
     "rotulo": "Vídeo do pet da abertura (opcional; o cão se mexendo)",
-    "padrao": "",
-    "max": 40
+    "padrao": ""
    },
    {
     "id": "fotoPet",

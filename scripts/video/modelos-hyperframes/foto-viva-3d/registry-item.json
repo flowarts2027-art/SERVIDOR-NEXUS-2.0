@@ -31,7 +31,7 @@
     },
     {
       "id": "videoPet",
-      "type": "string"
+      "type": "image"
     },
     {
       "id": "fotoPet",
