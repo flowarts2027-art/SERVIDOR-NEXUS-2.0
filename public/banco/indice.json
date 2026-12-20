@@ -1,6 +1,11 @@
 {
  "atualizado": "2026-12-16",
  "imagens": [
+  {"marca":"Pets","linha":"Giros 3D","tipo":"giro","especie":"Cães","raca":["yorkshire"],"porte":"pequeno","nome":"Yorkshire girando (3D, Flow)","arquivo":"/banco/pets/giros/yorkshire-giro.mp4","origem":"Flow","video":true},
+  {"marca":"Pets","linha":"Giros 3D","tipo":"giro","especie":"Cães","raca":["shih-tzu"],"porte":"pequeno","nome":"Shih Tzu girando (3D, Flow)","arquivo":"/banco/pets/giros/shih-tzu-giro.mp4","origem":"Flow","video":true},
+  {"marca":"Pets","linha":"Giros 3D","tipo":"giro","especie":"Cães","raca":["labrador"],"porte":"grande","nome":"Labrador girando (3D, Flow)","arquivo":"/banco/pets/giros/labrador-giro.mp4","origem":"Flow","video":true},
+  {"marca":"Pets","linha":"Giros 3D","tipo":"giro","especie":"Cães","raca":["golden"],"porte":"grande","nome":"Golden Retriever girando (3D, Flow)","arquivo":"/banco/pets/giros/golden-giro.mp4","origem":"Flow","video":true},
+  {"marca":"Pets","linha":"Giros 3D","tipo":"giro","especie":"Cães","raca":["border-collie"],"porte":"medio","nome":"Border Collie girando (3D, Flow)","arquivo":"/banco/pets/giros/border-collie-giro.mp4","origem":"Flow","video":true},
   {"marca":"Adimax","tipo":"logo","nome":"Logo Adimax","arquivo":"/banco/marcas/logo-adimax-com-arcos-orbitais.png"},
   {"marca":"Quatree","tipo":"logo","nome":"Logo Quatree","arquivo":"/banco/marcas/quatreedog.jpg"},
   {
