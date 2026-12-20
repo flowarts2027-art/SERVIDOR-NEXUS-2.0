@@ -63,29 +63,46 @@ def main(foto, saida, frase, fonte, seg=6.0, fps=30):
         dp = np.full(src.shape[:2], 0.35, np.float32)
     d = cv2.resize(dp, (src.shape[1], src.shape[0]))
     src, d = enquadrar(src), enquadrar(d[..., None].repeat(3, 2))[..., 0]
-    d = cv2.GaussianBlur(d, (0, 0), 9)                     # borda suave: menos rasgo
+    # Camadas (20/12/2026): torcer a foto pixel a pixel rasgava e duplicava o pet nas bordas (fundo branco).
+    # Agora o pet é recortado pela profundidade e anda NA FRENTE; o fundo, preenchido atrás dele, anda devagar
+    # no sentido contrário. É o mesmo efeito 3D, sem rasgo.
+    d8 = (np.clip(d, 0, 1) * 255).astype(np.uint8)
+    corte, _ = cv2.threshold(cv2.GaussianBlur(d8, (0, 0), 3), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    alfa = np.clip((d8.astype(np.float32) - (corte - 12)) / 24.0, 0, 1)      # perto = 1 (o pet)
+    alfa = cv2.GaussianBlur(alfa, (0, 0), 2.5)
+    # fundo sem o pet: preenche o buraco (em tamanho pequeno, rápido) e devolve no tamanho certo
+    buraco = (cv2.dilate((alfa > 0.15).astype(np.uint8), np.ones((25, 25), np.uint8)) * 255)
+    pq = 4
+    fundo_pq = cv2.inpaint(cv2.resize(src, None, fx=1 / pq, fy=1 / pq, interpolation=cv2.INTER_AREA),
+                           cv2.resize(buraco, None, fx=1 / pq, fy=1 / pq, interpolation=cv2.INTER_NEAREST), 9, cv2.INPAINT_TELEA)
+    fundo_cheio = cv2.GaussianBlur(cv2.resize(fundo_pq, (src.shape[1], src.shape[0]), interpolation=cv2.INTER_CUBIC), (0, 0), 3)
+    m3 = cv2.GaussianBlur(buraco, (0, 0), 6).astype(np.float32)[..., None] / 255.0
+    fundo = (src.astype(np.float32) * (1 - m3) + fundo_cheio.astype(np.float32) * m3).astype(np.uint8)
     H, W = src.shape[:2]; OH, OW = 1920, 1080
-    ys, xs = np.mgrid[0:OH, 0:OW].astype(np.float32)
-    cx, cy = W / 2, H / 2
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}",
         "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", saida],
         stdin=subprocess.PIPE)
+
+    def camada(img, zoom, dx, dy, borda):
+        # leva o centro da foto (W x H) ao centro da tela (1080 x 1920), com zoom e deslocamento
+        m = np.float32([[zoom, 0, OW / 2 - zoom * W / 2 + dx], [0, zoom, OH / 2 - zoom * H / 2 + dy]])
+        return cv2.warpAffine(img, m, (OW, OH), flags=cv2.INTER_LINEAR, borderMode=borda)
+
     n = int(seg * fps)
-    PERIODO = 6.0   # 20/12/2026 (Rodrigo: "cadê o 3D?"): câmera girando em volta do pet sem parar, uma volta a cada 6 s
+    PERIODO = 6.0   # (Rodrigo: "cadê o 3D?") câmera girando em volta do pet sem parar, uma volta a cada 6 s
+    base = max(OW / W, OH / H)
     for i in range(n):
         t = i / fps
         th = 2 * np.pi * t / PERIODO
-        entra = min(1.0, t / 1.2); entra = entra * entra * (3 - 2 * entra)   # começa parado e ganha movimento em 1,2 s
-        zoom = float(1.06 + 0.07 * (1 - np.cos(th)) / 2)           # chega perto e afasta
-        dx = float(160 * np.sin(th) * entra)                         # câmera vai de um lado ao outro
-        dy = float(55 * np.sin(2 * th) * entra)
-        push = float(0.16 * (1 - np.cos(th)) / 2 * entra)            # o pet "salta" para a frente quando a câmera chega perto
-        bx = cx + (xs - OW / 2) / zoom; by = cy + (ys - OH / 2) / zoom
-        dd = cv2.remap(d, bx, by, cv2.INTER_LINEAR)
-        k = (dd - 0.3)                                       # perto anda mais, longe anda menos (sentido contrário)
-        mx = bx + dx * k * 2.0 - (xs - OW / 2) / zoom * push * k
-        my = by + dy * k * 2.0 - (ys - OH / 2) / zoom * push * k
-        fr = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        entra = min(1.0, t / 1.0); entra = entra * entra * (3 - 2 * entra)
+        perto = float((1 - np.cos(th)) / 2) * entra          # 0 = longe, 1 = câmera perto
+        sx = float(np.sin(th)) * entra; sy = float(np.sin(2 * th)) * entra
+        zf = base * (1.02 + 0.03 * perto)                    # fundo: mexe pouco
+        zp = base * (1.02 + 0.10 * perto)                    # pet: chega bem mais perto
+        bg = camada(fundo, zf, -40 * sx, -14 * sy, cv2.BORDER_REFLECT)
+        fg = camada(src, zp, 70 * sx, 22 * sy, cv2.BORDER_REFLECT)
+        a = camada(alfa, zp, 70 * sx, 22 * sy, cv2.BORDER_CONSTANT)[..., None]
+        fr = (fg.astype(np.float32) * a + bg.astype(np.float32) * (1 - a)).astype(np.uint8)
         fr = texto(fr, i / fps, frase, fonte)
         p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
