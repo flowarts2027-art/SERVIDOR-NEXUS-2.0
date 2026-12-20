@@ -1,0 +1,20 @@
+name: Teste foto viva 3D
+on:
+  push:
+    branches: [claude/teste-foto-viva]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers pillow opencv-python-headless numpy
+      - run: |
+          mkdir -p saida
+          F=scripts/social/fonts/Montserrat.ttf
+          python scripts/video/foto-viva/foto_viva.py public/banco/pets/fases/beagle-filhote-em-pe.jpg saida/foto-viva-beagle.mp4 "SEU FILHOTE|MERECE O MELHOR" $F
+          python scripts/video/foto-viva/foto_viva.py public/banco/pets/racas/border-collie-brincando.jpg saida/foto-viva-border.mp4 "ENERGIA PARA|O DIA TODO" $F
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foto-viva
+          path: saida/*.mp4
