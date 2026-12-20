@@ -340,8 +340,7 @@
       },
       "modelosLiberados": [
         "ingredientes-da-racao",
-        "vitrine-da-linha",
-        "produto-destaque"
+        "vitrine-da-linha"
       ]
     },
     {
@@ -440,8 +439,7 @@
       "nexus": "grupo:quatree-dog",
       "modelosLiberados": [
         "ingredientes-da-racao",
-        "vitrine-da-linha",
-        "produto-destaque"
+        "vitrine-da-linha"
       ],
       "publico": "final"
     },

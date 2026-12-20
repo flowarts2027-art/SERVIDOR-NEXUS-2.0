@@ -68,7 +68,10 @@
 
   // modelos liberados para o cliente (Rodrigo, 10/12/2026): a Adimax começa só com "Ingredientes da ração";
   // cliente sem a lista vê todos. Para liberar mais, acrescente o id em "modelosLiberados" no reels-clientes.json.
-  const liberado = m => !cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id);
+  // 20/12/2026: Rodrigo tirou o "Produto em destaque" (abertura com foto parada, básico e curto demais).
+  // Some da galeria e do "Gerar automático" para todos os clientes. Os vídeos já feitos continuam em "Meus vídeos".
+  const RETIRADOS = new Set(["produto-destaque"]);
+  const liberado = m => !RETIRADOS.has(m.id) && (!cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id));
   // 11/12/2026: estes modelos crescem até o tamanho da narração; o tempo do exemplo (11 s, 13 s) confundia
   const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "vitrine-da-linha", "nexus-em-movimento", "reels-todo-dia"]);
   function duracaoTexto(m) {

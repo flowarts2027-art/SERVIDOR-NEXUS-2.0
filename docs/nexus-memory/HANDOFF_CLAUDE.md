@@ -411,3 +411,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Painel do cliente: `MODO_TESTE_META = false` (só o botão "Conectar Instagram"). Login do Instagram sem `force_reauth`: no celular abre a conta já logada. Mensagem do "Copiar acesso" sem o passo do convite; Master sem o quadro "Convite de testador".
 - WhatsApp: modelo `aviso_arte_painel` (conta Global Play Streaming) foi passado para Marketing pela Meta; pedido de volta para Utilidade enviado em 18/12 (em revisão). Aviso segue ligado; sai quando a Meta aprovar.
 - Testes 1139/1139. Próximo passo: cliente que estava esperando toca em "Conectar Instagram" pelo celular.
+
+## 2026-12-20 (08h30) — Aviso no WhatsApp ativo + "Produto em destaque" retirado
+- Meta: modelo `aviso_arte_painel` Ativo (categoria Marketing, ~R$ 0,32 por mensagem) na conta Global Play Streaming, a mesma do número 21 99025-4657 (qualidade Alta). Nada mudou no código: o aviso já estava ligado no wrangler.
+- Editor de Reels: Rodrigo achou o "Produto em destaque" básico e curto (abertura com foto parada). Retirado da galeria e do "Gerar automático" para todos (`RETIRADOS` em `public/reels.js`, fora do `modelosLiberados` da Adimax e da Quatree). Arquivos do modelo ficam no repositório. `reels.js?v=20261220a`. Testes 1139/1139.
+- Adimax: vídeo "Origens Cães Adultos Médio e Grande Carne" feito no editor (Rodrigo não gostou, não enviado). Muse gerando no Flow 3 cenas do Reels de petisco (Biscoito Origens Frango + 7 Grãos: senta, dá a pata, ganha o biscoito) → branch muse-memoria, `docs/nexus-memory/muse/reels/petisco-origens/`.
+- Próximo passo: conferir as cenas do Muse, montar o Reels do petisco com a foto real do pacote e a voz do Gemini, mostrar ao Rodrigo antes de enviar ao painel do Eduardo.
