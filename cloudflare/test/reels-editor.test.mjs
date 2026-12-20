@@ -25,8 +25,8 @@ function fakeEnv() {
 
 const call = (fn, env, path, init = {}) => fn(new Request(BASE + path, init), env, new URL(BASE + path));
 
-test("catálogo: 11 modelos em pé, todos com rótulos e padrões em português", () => {
-  assert.equal(REELS_MODELOS.length, 11);
+test("catálogo: 12 modelos em pé, todos com rótulos e padrões em português", () => {
+  assert.equal(REELS_MODELOS.length, 12);
   for (const m of REELS_MODELOS) {
     assert.equal(m.altura, 1920);
     assert.ok(m.campos.length > 0);

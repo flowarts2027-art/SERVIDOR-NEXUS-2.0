@@ -411,3 +411,10 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Painel do cliente: `MODO_TESTE_META = false` (só o botão "Conectar Instagram"). Login do Instagram sem `force_reauth`: no celular abre a conta já logada. Mensagem do "Copiar acesso" sem o passo do convite; Master sem o quadro "Convite de testador".
 - WhatsApp: modelo `aviso_arte_painel` (conta Global Play Streaming) foi passado para Marketing pela Meta; pedido de volta para Utilidade enviado em 18/12 (em revisão). Aviso segue ligado; sai quando a Meta aprovar.
 - Testes 1139/1139. Próximo passo: cliente que estava esperando toca em "Conectar Instagram" pelo celular.
+
+## 2026-12-20 (09h30) — Modelo novo "Foto viva 3D" no Editor de Reels (no lugar do Produto em destaque)
+- Meta: modelo `aviso_arte_painel` Ativo (Marketing, ~R$ 0,32 por mensagem), mesma conta do 21 99025-4657. Aviso já estava ligado.
+- Rodrigo achou o "Produto em destaque" básico (abertura com foto parada): saiu da galeria e do "Gerar automático" (`RETIRADOS` em `public/reels.js`); no lugar, `foto-viva-3d` (Adimax e Quatree, `modelosLiberados`).
+- Foto viva 3D: o workflow `reels-editor-render.yml` roda `scripts/video/foto-viva/foto_viva.py --campos` (IA grátis Depth Anything V2 Small, CPU) e troca a foto do pet por um clipe com movimento 3D; plano B sem a IA = só zoom e câmera. Modelo: frase da abertura palavra por palavra, luz + clarão, embalagem girando em 3D com brilho, 3 vantagens na voz, botão. `reels.js?v=20261220a`. Testes 1139/1139.
+- Testes recusados: Muse Video 2 (robotizado, errou a ordem) e Muse/Flow do petisco (Rodrigo desistiu). Branch `claude/teste-foto-viva` é só teste (não fazer merge).
+- Próximo passo: Rodrigo gera 1 vídeo real no painel com o modelo e diz se fica.

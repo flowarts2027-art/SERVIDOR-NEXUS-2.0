@@ -156,6 +156,13 @@ jobs:
           M=scripts/video/modelos-hyperframes
           test -f "$M/$MODELO/pt.json"
           python $M/tirar_fundo.py /tmp/campos.json || true
+          # Foto viva 3D (20/12/2026): a foto do pet vira um clipe com movimento 3D (IA gratuita Depth Anything V2 Small).
+          # Se algo falhar, o clipe sai só com zoom e movimento de câmera, ou fica a foto parada: o Reels nunca quebra.
+          if [ "$MODELO" = "foto-viva-3d" ]; then
+            pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers opencv-python-headless numpy \
+              || echo "IA de profundidade não instalou: foto viva só com movimento de câmera"
+            python scripts/video/foto-viva/foto_viva.py --campos /tmp/campos.json || true
+          fi
           python $M/render_modelo.py "$M/$MODELO" /tmp/campos.json /tmp/reel.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
       - name: Juntar voz e música
         if: env.MUSICA != '' || env.VOZ_URL != '' || env.VOZ_TEXTO != ''
