@@ -369,6 +369,14 @@ async function buildAliceDraft(env, clientId, waId, displayName, text, message, 
   return answer;
 }
 
+// Mensagem para outro número da mesma conta da Meta (ex.: o WhatsApp pessoal do Rodrigo) não é do robô.
+export function numeroDoRobo(env, value) {
+  const meu = String(env.WHATSAPP_PHONE_NUMBER_ID || "").trim();
+  const destino = String(value?.metadata?.phone_number_id || "").trim();
+  if (!meu || !destino) return true;   // sem dado para comparar: segue como antes
+  return destino === meu;
+}
+
 async function storeInbound(env, clientId, value) {
   const contacts = new Map(
     (Array.isArray(value?.contacts) ? value.contacts : [])
@@ -644,6 +652,9 @@ export async function handleWhatsAppWebhook(request, env, url, ctx) {
     for (const entry of Array.isArray(body?.entry) ? body.entry : []) {
       for (const change of Array.isArray(entry?.changes) ? entry.changes : []) {
         if (change?.field !== "messages") continue;
+        // 20/12/2026 (Rodrigo: "o robô está com os dois WhatsApp"): o 21 96481-6185 dele está na mesma conta da Meta
+        // (Caixa de Entrada do Business Suite) e as mensagens dele chegavam aqui. Só vale o número do robô.
+        if (!numeroDoRobo(env, change?.value)) continue;
         const stored = await storeInbound(env, clientId, change?.value || {});
         await storeDeliveryStatuses(env, clientId, change?.value || {});
         for (const rowId of stored) {
