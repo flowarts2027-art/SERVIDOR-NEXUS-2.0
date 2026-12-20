@@ -152,7 +152,7 @@
         } catch (e) { aviso(e.message, "bad"); }
       };
       const doBanco = el("button", { type: "button", class: "send secundario banco-botao", text: "Escolher do banco" });
-      const ehPet = c.id === "fotoPet" || /^pet\d+$/.test(c.id);
+      const ehPet = c.id === "fotoPet" || c.id === "videoPet" || /^pet\d+$/.test(c.id);
       if (/^molecula\d$/.test(c.id)) {
         doBanco.onclick = (ev) => {
           ev.preventDefault();
@@ -488,6 +488,14 @@
         campos.imagem = b.arquivo; campos.titulo = nomeCurto(b.nome);
         Object.assign(campos, qualidade(b));
         const pet = petPara(b, i); if (pet) campos.fotoPet = pet.arquivo;
+        if (m.id === "foto-viva-3d" && pet && /\.mp4$/i.test(pet.arquivo)) {
+          // 20/12/2026: o vídeo do cão abre o Reels e a FOTO do mesmo cão (mesma raça) vira 3D no fundo
+          campos.videoPet = pet.arquivo;
+          const fotos = (banco || []).filter(x => x.tipo === "pet" && !x.video && !/\.mp4$/i.test(x.arquivo) && racaDe(x) && racaDe(x) === racaDe(pet));
+          const naFase = fotos.filter(x => faseDe(x) === faseDe(pet));
+          const foto = escolhePet(naFase.length ? naFase : fotos, i);
+          campos.fotoPet = foto ? foto.arquivo : "";
+        }
         if (m.id === "foto-viva-3d") {  // frase da abertura (20/12/2026): fala com o lojista ou com o tutor
           const bicho = /gato/i.test(String(b.especie || "")) && !/c[ãa]es/i.test(String(b.especie || "")) ? "gato" : "cão";
           const raca = racaDe(pet); const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";

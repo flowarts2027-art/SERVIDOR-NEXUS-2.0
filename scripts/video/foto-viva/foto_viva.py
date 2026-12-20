@@ -103,7 +103,7 @@ def campos(caminho, saida="/tmp/foto-viva.mp4"):
         print("foto viva: sem foto do pet (ou já é vídeo), nada a fazer"); return
     try:
         local = baixar(foto, tempfile.mkdtemp(prefix="fv-"))
-        main(local, saida, "", "", seg=6.0)
+        main(local, saida, "", "", seg=9.0)
     except Exception as e:  # noqa: BLE001
         print("foto viva falhou, fica a foto parada:", e, file=sys.stderr); return
     c["fotoPet"] = saida
