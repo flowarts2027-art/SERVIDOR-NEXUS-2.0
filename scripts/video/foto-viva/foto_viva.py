@@ -23,11 +23,13 @@ def texto(frame, t, frase, fonte):
     a = min(1.0, (t - 0.6) / 0.5)
     img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
     camada = Image.new("RGBA", img.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(camada)
-    f = ImageFont.truetype(fonte, 92)
-    y = 260 - int((1 - a) * 60)
+    f = ImageFont.truetype(fonte, 104)
+    try: f.set_variation_by_name("ExtraBold")
+    except Exception: pass
+    y = 1480 + int((1 - a) * 60)          # embaixo, no chão: nunca em cima do pet
     for i, linha in enumerate(frase.split("|")):
         bw = dr.textlength(linha, font=f); x = (1080 - bw) / 2; yy = y + i * 110
-        dr.text((x + 4, yy + 5), linha, font=f, fill=(0, 0, 0, int(140 * a)))
+        dr.text((x + 5, yy + 6), linha, font=f, fill=(0, 0, 0, int(170 * a)), stroke_width=8, stroke_fill=(0, 0, 0, int(120 * a)))
         dr.text((x, yy), linha, font=f, fill=(255, 255, 255, int(255 * a)))
     return cv2.cvtColor(np.array(Image.alpha_composite(img, camada).convert("RGB")), cv2.COLOR_RGB2BGR)
 
@@ -45,14 +47,14 @@ def main(foto, saida, frase, fonte, seg=6.0, fps=30):
     n = int(seg * fps)
     for i in range(n):
         t = i / (n - 1); e = t * t * (3 - 2 * t)           # suave no começo e no fim
-        zoom = 1.0 + 0.10 * e                              # câmera chegando perto
-        dx, dy = -55 * (e - 0.5), -25 * (e - 0.5)          # câmera andando de lado
+        zoom = 1.0 + 0.16 * e                              # câmera chegando perto
+        dx, dy = -130 * (e - 0.5), -50 * (e - 0.5)          # câmera andando de lado
         # ponto da foto que cai em cada pixel da tela, sem o efeito de profundidade
         bx = cx + (xs - OW / 2) / zoom; by = cy + (ys - OH / 2) / zoom
         dd = cv2.remap(d, bx, by, cv2.INTER_LINEAR)
         k = (dd - 0.35)                                    # perto anda mais, longe anda menos
-        mx = bx + dx * k * 2.2 - (xs - OW / 2) / zoom * 0.06 * e * k
-        my = by + dy * k * 2.2 - (ys - OH / 2) / zoom * 0.06 * e * k
+        mx = bx + dx * k * 2.2 - (xs - OW / 2) / zoom * 0.10 * e * k
+        my = by + dy * k * 2.2 - (ys - OH / 2) / zoom * 0.10 * e * k
         fr = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         fr = texto(fr, i / fps, frase, fonte)
         p.stdin.write(fr.tobytes())
