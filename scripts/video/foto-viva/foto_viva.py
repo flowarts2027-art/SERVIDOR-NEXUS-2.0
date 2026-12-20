@@ -23,9 +23,16 @@ def texto(frame, t, frase, fonte):
     a = min(1.0, (t - 0.6) / 0.5)
     img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
     camada = Image.new("RGBA", img.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(camada)
-    f = ImageFont.truetype(fonte, 104)
-    try: f.set_variation_by_name("ExtraBold")
-    except Exception: pass
+    tam = 104
+    while True:   # diminui até a linha mais larga caber em 960 px
+        f = ImageFont.truetype(fonte, tam)
+        try: f.set_variation_by_name("ExtraBold")
+        except Exception: pass
+        if max(dr.textlength(l, font=f) for l in frase.split("|")) <= 960 or tam <= 60: break
+        tam -= 4
+    # sombra escura no pé da tela para o texto ler em qualquer foto
+    grad = np.zeros((1920, 1080), np.uint8); grad[1250:] = np.linspace(0, int(190 * a), 670)[:, None].astype(np.uint8)
+    camada.putalpha(Image.fromarray(grad)); dr = ImageDraw.Draw(camada)
     y = 1480 + int((1 - a) * 60)          # embaixo, no chão: nunca em cima do pet
     for i, linha in enumerate(frase.split("|")):
         bw = dr.textlength(linha, font=f); x = (1080 - bw) / 2; yy = y + i * 110
