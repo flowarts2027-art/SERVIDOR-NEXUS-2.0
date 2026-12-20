@@ -76,10 +76,10 @@ def main(foto, saida, frase, fonte, seg=6.0, fps=30):
         t = i / fps
         th = 2 * np.pi * t / PERIODO
         entra = min(1.0, t / 1.2); entra = entra * entra * (3 - 2 * entra)   # começa parado e ganha movimento em 1,2 s
-        zoom = 1.06 + 0.07 * (1 - np.cos(th)) / 2           # chega perto e afasta
-        dx = 160 * np.sin(th) * entra                         # câmera vai de um lado ao outro
-        dy = 55 * np.sin(2 * th) * entra
-        push = 0.16 * (1 - np.cos(th)) / 2 * entra            # o pet "salta" para a frente quando a câmera chega perto
+        zoom = float(1.06 + 0.07 * (1 - np.cos(th)) / 2)           # chega perto e afasta
+        dx = float(160 * np.sin(th) * entra)                         # câmera vai de um lado ao outro
+        dy = float(55 * np.sin(2 * th) * entra)
+        push = float(0.16 * (1 - np.cos(th)) / 2 * entra)            # o pet "salta" para a frente quando a câmera chega perto
         bx = cx + (xs - OW / 2) / zoom; by = cy + (ys - OH / 2) / zoom
         dd = cv2.remap(d, bx, by, cv2.INTER_LINEAR)
         k = (dd - 0.3)                                       # perto anda mais, longe anda menos (sentido contrário)
