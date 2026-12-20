@@ -15,7 +15,7 @@ jobs:
           mkdir -p saida
           F=scripts/social/fonts/Montserrat.ttf
           python scripts/video/foto-viva/foto_viva.py public/banco/pets/fases/beagle-filhote-em-pe.jpg saida/foto-viva-beagle.mp4 "SEU FILHOTE|MERECE O MELHOR" $F
-          python scripts/video/foto-viva/foto_viva.py public/banco/pets/racas/border-collie-brincando.jpg saida/foto-viva-border.mp4 "ENERGIA PARA|O DIA TODO" $F
+          python scripts/video/foto-viva/foto_viva.py public/banco/pets/fases/beagle-filhote-em-pe.jpg saida/clipe-beagle.mp4 "" $F
       - run: |
           mkdir -p docs/nexus-memory/amostras && cp saida/*.mp4 docs/nexus-memory/amostras/
           git config user.name "nexus-bot" && git config user.email "nexus-bot@users.noreply.github.com"
