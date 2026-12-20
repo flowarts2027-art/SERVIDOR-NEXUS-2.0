@@ -63,7 +63,7 @@ def main(foto, saida, frase, fonte, seg=6.0, fps=30):
         dp = np.full(src.shape[:2], 0.35, np.float32)
     d = cv2.resize(dp, (src.shape[1], src.shape[0]))
     src, d = enquadrar(src), enquadrar(d[..., None].repeat(3, 2))[..., 0]
-    d = cv2.GaussianBlur(d, (0, 0), 6)                     # borda suave: menos rasgo
+    d = cv2.GaussianBlur(d, (0, 0), 9)                     # borda suave: menos rasgo
     H, W = src.shape[:2]; OH, OW = 1920, 1080
     ys, xs = np.mgrid[0:OH, 0:OW].astype(np.float32)
     cx, cy = W / 2, H / 2
@@ -71,16 +71,20 @@ def main(foto, saida, frase, fonte, seg=6.0, fps=30):
         "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", saida],
         stdin=subprocess.PIPE)
     n = int(seg * fps)
+    PERIODO = 6.0   # 20/12/2026 (Rodrigo: "cadê o 3D?"): câmera girando em volta do pet sem parar, uma volta a cada 6 s
     for i in range(n):
-        t = i / (n - 1); e = t * t * (3 - 2 * t)           # suave no começo e no fim
-        zoom = 1.0 + 0.16 * e                              # câmera chegando perto
-        dx, dy = -130 * (e - 0.5), -50 * (e - 0.5)          # câmera andando de lado
-        # ponto da foto que cai em cada pixel da tela, sem o efeito de profundidade
+        t = i / fps
+        th = 2 * np.pi * t / PERIODO
+        entra = min(1.0, t / 1.2); entra = entra * entra * (3 - 2 * entra)   # começa parado e ganha movimento em 1,2 s
+        zoom = 1.06 + 0.07 * (1 - np.cos(th)) / 2           # chega perto e afasta
+        dx = 160 * np.sin(th) * entra                         # câmera vai de um lado ao outro
+        dy = 55 * np.sin(2 * th) * entra
+        push = 0.16 * (1 - np.cos(th)) / 2 * entra            # o pet "salta" para a frente quando a câmera chega perto
         bx = cx + (xs - OW / 2) / zoom; by = cy + (ys - OH / 2) / zoom
         dd = cv2.remap(d, bx, by, cv2.INTER_LINEAR)
-        k = (dd - 0.35)                                    # perto anda mais, longe anda menos
-        mx = bx + dx * k * 2.2 - (xs - OW / 2) / zoom * 0.10 * e * k
-        my = by + dy * k * 2.2 - (ys - OH / 2) / zoom * 0.10 * e * k
+        k = (dd - 0.3)                                       # perto anda mais, longe anda menos (sentido contrário)
+        mx = bx + dx * k * 2.0 - (xs - OW / 2) / zoom * push * k
+        my = by + dy * k * 2.0 - (ys - OH / 2) / zoom * push * k
         fr = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         fr = texto(fr, i / fps, frase, fonte)
         p.stdin.write(fr.tobytes())
@@ -103,7 +107,7 @@ def campos(caminho, saida="/tmp/foto-viva.mp4"):
         print("foto viva: sem foto do pet (ou já é vídeo), nada a fazer"); return
     try:
         local = baixar(foto, tempfile.mkdtemp(prefix="fv-"))
-        main(local, saida, "", "", seg=6.0)
+        main(local, saida, "", "", seg=30.0)
     except Exception as e:  # noqa: BLE001
         print("foto viva falhou, fica a foto parada:", e, file=sys.stderr); return
     c["fotoPet"] = saida
