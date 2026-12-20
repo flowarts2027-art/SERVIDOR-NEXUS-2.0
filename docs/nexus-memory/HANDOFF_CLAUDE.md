@@ -418,3 +418,6 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Foto viva 3D: o workflow `reels-editor-render.yml` roda `scripts/video/foto-viva/foto_viva.py --campos` (IA grátis Depth Anything V2 Small, CPU) e troca a foto do pet por um clipe com movimento 3D; plano B sem a IA = só zoom e câmera. Modelo: frase da abertura palavra por palavra, luz + clarão, embalagem girando em 3D com brilho, 3 vantagens na voz, botão. `reels.js?v=20261220a`. Testes 1139/1139.
 - Testes recusados: Muse Video 2 (robotizado, errou a ordem) e Muse/Flow do petisco (Rodrigo desistiu). Branch `claude/teste-foto-viva` é só teste (não fazer merge).
 - Próximo passo: Rodrigo gera 1 vídeo real no painel com o modelo e diz se fica.
+
+## 2026-12-20 (12h) — Foto viva 3D, 2ª versão
+- Rodrigo: não gostou do fundo azul e achou curto. Agora a abertura é o VÍDEO real do cão (`videoPet`, do banco), depois da luz a FOTO do mesmo cão em 3D fica sozinha ~2,4 s e segue no fundo (levemente desfocada e escurecida, sem cor de fundo) com a embalagem girando na frente. Sem narração: 13 s; com narração, do tamanho da voz. Corrigido o quadro preto na troca (filtro começava em brightness 0). Clipe 3D com 9 s. `reels.js?v=20261220b`.

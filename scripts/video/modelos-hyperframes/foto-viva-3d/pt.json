@@ -1,6 +1,6 @@
 {
  "titulo": "Foto viva 3D",
- "descricao": "A foto do pet ganha movimento 3D, uma luz leva para a embalagem girando com brilho, 3 vantagens e o botão.",
+ "descricao": "Abre com o vídeo do cão, a foto dele ganha movimento 3D no fundo, a embalagem entra girando com brilho, 3 vantagens e o botão.",
  "campos": {
   "etiqueta": {
    "rotulo": "Etiqueta de cima",
@@ -19,8 +19,12 @@
    "rotulo": "Foto da embalagem (de preferência com fundo transparente)",
    "padrao": null
   },
+  "videoPet": {
+   "rotulo": "Vídeo do pet da abertura (opcional; o cão se mexendo)",
+   "padrao": ""
+  },
   "fotoPet": {
-   "rotulo": "Foto do pet da abertura (ganha movimento 3D)",
+   "rotulo": "Foto do pet (vira 3D no fundo; use a mesma raça do vídeo)",
    "padrao": ""
   },
   "selo": {

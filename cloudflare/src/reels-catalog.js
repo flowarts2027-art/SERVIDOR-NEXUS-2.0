@@ -328,8 +328,8 @@ export const REELS_MODELOS = Object.freeze([
  {
   "id": "foto-viva-3d",
   "titulo": "Foto viva 3D",
-  "descricao": "A foto do pet ganha movimento 3D, uma luz leva para a embalagem girando com brilho, 3 vantagens e o botão.",
-  "duracao": 11.0,
+  "descricao": "Abre com o vídeo do cão, a foto dele ganha movimento 3D no fundo, a embalagem entra girando com brilho, 3 vantagens e o botão.",
+  "duracao": 13.0,
   "largura": 1080,
   "altura": 1920,
   "campos": [
@@ -361,9 +361,15 @@ export const REELS_MODELOS = Object.freeze([
     "padrao": null
    },
    {
+    "id": "videoPet",
+    "tipo": "imagem",
+    "rotulo": "Vídeo do pet da abertura (opcional; o cão se mexendo)",
+    "padrao": ""
+   },
+   {
     "id": "fotoPet",
     "tipo": "imagem",
-    "rotulo": "Foto do pet da abertura (ganha movimento 3D)",
+    "rotulo": "Foto do pet (vira 3D no fundo; use a mesma raça do vídeo)",
     "padrao": ""
    },
    {
