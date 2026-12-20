@@ -117,7 +117,7 @@
       // Rodrigo (20/12/2026): abertura com o VÍDEO real do cão; depois da luz, a foto do cão em 3D aparece sozinha
       // uns 2,4 s e a embalagem entra na frente dela. Sem vídeo do pet, a abertura já é a foto em 3D.
       const temVideo = typeof V.videoPet === "string" && V.videoPet.trim() !== "";
-      const FOTO = temVideo ? 2.4 : 0;
+      const FOTO = temVideo ? 3.0 : 0;
       const P = sincronizado ? Math.min(TOT - 5, Math.max(3.2 + FOTO, CENAS[1] - 1.1)) : 3.6 + FOTO;   // embalagem entra
       const ABRE = P - FOTO;                                                                               // luz passa
       const entraV = k => sincronizado ? Math.max(P + 1.4 + k * 0.5, CENAS[k + 1] - 0.3) : P + 1.6 + k * PASSO_V;
@@ -125,7 +125,8 @@
       FIM = Math.min(FIM, TOT - 1.6);
       window.__duracaoReal = Math.round(TOT * 100) / 100;
       // o vídeo do cão toca na abertura; o clipe 3D toca do fim da abertura até o fim (devagar, sem parar)
-      window.__cenasVideo = temVideo ? { videoPet: [0, ABRE + 0.4], fotoPet: [ABRE, TOT] } : { fotoPet: [0, TOT] };
+      // o clipe 3D tem 30 s e toca na velocidade normal (esticado, o movimento sumia: "cadê o 3D?", 20/12/2026)
+      window.__cenasVideo = temVideo ? { videoPet: [0, ABRE + 0.4], fotoPet: [ABRE, ABRE + 30] } : { fotoPet: [0, 30] };
       if (!temVideo) document.getElementById("fv-video").remove();
 
       // brilho que passa só por cima da embalagem (a própria foto é a máscara)
@@ -147,9 +148,9 @@
         .from("#fv-t2", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, ABRE + 0.45);
       if (temVideo) tl.set("#fv-video", { opacity: 0 }, ABRE + 0.3);
       tl.set("#fv-pet", { filter: "blur(0px) brightness(1)" }, 0)   // começa do normal (sem isso a tela ficava preta na troca)
-        .fromTo("#fv-pet", { scale: 1.0 }, { scale: 1.06, duration: TOT, ease: "none" }, 0)
+        .set("#fv-pet", { scale: 1.0 }, 0)
         // 3) a foto 3D fica no fundo, escurecida (sem cor de fundo), e a embalagem entra girando na frente
-        .to("#fv-pet", { filter: "blur(5px) brightness(.8)", duration: 0.9, ease: "power2.out" }, P)
+        .to("#fv-pet", { filter: "blur(2px) brightness(.8)", duration: 0.9, ease: "power2.out" }, P)
         .to("#fv-pe", { opacity: 0, duration: 0.4 }, P)
         .to("#fv-tinta", { opacity: 0.75, duration: 0.6 }, P)
         .to("#fv-raios", { opacity: 0.45, duration: 0.8 }, P + 0.1)

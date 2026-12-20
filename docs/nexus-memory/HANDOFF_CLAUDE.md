@@ -421,3 +421,7 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 
 ## 2026-12-20 (12h) — Foto viva 3D, 2ª versão
 - Rodrigo: não gostou do fundo azul e achou curto. Agora a abertura é o VÍDEO real do cão (`videoPet`, do banco), depois da luz a FOTO do mesmo cão em 3D fica sozinha ~2,4 s e segue no fundo (levemente desfocada e escurecida, sem cor de fundo) com a embalagem girando na frente. Sem narração: 13 s; com narração, do tamanho da voz. Corrigido o quadro preto na troca (filtro começava em brightness 0). Clipe 3D com 9 s. `reels.js?v=20261220b`.
+
+## 2026-12-20 (12h30) — Foto viva 3D, 3ª versão (3D de verdade, em camadas)
+- Rodrigo: "cadê o efeito 3D?" (o clipe esticado no vídeo todo parecia foto). Agora o 3D é em CAMADAS: o pet recortado pela profundidade (Depth Anything V2 Small) anda na frente; o fundo, preenchido atrás dele (inpaint), anda devagar no sentido contrário. Câmera girando sem parar (uma volta a cada 6 s), clipe de 30 s na velocidade normal. Sem o rasgo da versão por pixel.
+- Branch `claude/foto-viva-forte`, esperando o OK do Rodrigo para o merge (ele vê o vídeo antes).
