@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Foto viva 3D (Nexus, 20/12/2026; 2ª versão: abertura com vídeo real do cão e fundo sem azul, pedido do Rodrigo: "um modelo mais atraente, com efeito diferente").
+<!-- Pet em 3D (id foto-viva-3d; Nexus, 20/12/2026; 3ª versão: vídeo do cão + GIRO 3D do Flow, sem o efeito na foto, pedido do Rodrigo: "um modelo mais atraente, com efeito diferente").
      Abertura: a foto do pet vira vídeo com movimento 3D (o GitHub faz o clipe com a IA Depth Anything V2 antes de montar,
      scripts/video/foto-viva/foto_viva.py). Uma luz passa e leva para a embalagem real, que entra girando em 3D com brilho;
      depois 3 vantagens (no tempo da voz) e o botão. O pet fica desfocado no fundo da segunda parte. -->
@@ -20,7 +20,7 @@
       background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,.28) 38%, rgba(0,0,0,.45) 62%, rgba(0,0,0,.82)); }
     #fv-topo-sombra { position: absolute; left: 0; right: 0; top: 0; height: 560px; opacity: 0;
       background: linear-gradient(180deg, rgba(0,0,0,.7), transparent); }
-    #fv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+    #fv-video, #fv-giro { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
     #fv-raios { position: absolute; left: 540px; top: 860px; width: 1700px; height: 1700px; margin: -850px 0 0 -850px; opacity: 0;
       background: repeating-conic-gradient(rgba(255,255,255,.09) 0 6deg, transparent 6deg 18deg); border-radius: 50%;
       -webkit-mask: radial-gradient(circle, #000 20%, transparent 62%); mask: radial-gradient(circle, #000 20%, transparent 62%); }
@@ -68,6 +68,7 @@
   <div id="fv-root" data-composition-id="foto-viva-3d" data-width="1080" data-height="1920" data-duration="13">
     <img id="fv-pet" data-var-src="fotoPet" src="" alt="" />
     <img id="fv-video" data-var-src="videoPet" src="" alt="" />
+    <img id="fv-giro" data-var-src="giroPet" src="" alt="" />
     <div id="fv-topo-sombra"></div>
     <div id="fv-pe"></div>
     <div id="fv-tinta"></div>
@@ -116,8 +117,11 @@
       const sincronizado = CENAS.length >= 5 && alvo > 0;
       // Rodrigo (20/12/2026): abertura com o VÍDEO real do cão; depois da luz, a foto do cão em 3D aparece sozinha
       // uns 2,4 s e a embalagem entra na frente dela. Sem vídeo do pet, a abertura já é a foto em 3D.
-      const temVideo = typeof V.videoPet === "string" && V.videoPet.trim() !== "";
-      const FOTO = temVideo ? 2.4 : 0;
+      // 20/12/2026 (Rodrigo: "o animal não ficou em 3D"): o 3D agora é o GIRO feito no Flow (câmera girando em volta
+      // do cão, banco /banco/pets/giros). Saiu o efeito na foto. Ordem: vídeo do cão → luz → giro 3D → embalagem.
+      const tem = k => typeof V[k] === "string" && V[k].trim() !== "";
+      const temVideo = tem("videoPet"), temGiro = tem("giroPet");
+      const FOTO = temVideo && temGiro ? 3.6 : 0;
       const P = sincronizado ? Math.min(TOT - 5, Math.max(3.2 + FOTO, CENAS[1] - 1.1)) : 3.6 + FOTO;   // embalagem entra
       const ABRE = P - FOTO;                                                                               // luz passa
       const entraV = k => sincronizado ? Math.max(P + 1.4 + k * 0.5, CENAS[k + 1] - 0.3) : P + 1.6 + k * PASSO_V;
@@ -125,8 +129,13 @@
       FIM = Math.min(FIM, TOT - 1.6);
       window.__duracaoReal = Math.round(TOT * 100) / 100;
       // o vídeo do cão toca na abertura; o clipe 3D toca do fim da abertura até o fim (devagar, sem parar)
-      window.__cenasVideo = temVideo ? { videoPet: [0, ABRE + 0.4], fotoPet: [ABRE, TOT] } : { fotoPet: [0, TOT] };
+      // giro: até 6 s na velocidade normal (de frente até o perfil) e para no perfil; sem giro, o vídeo do cão segue no fundo
+      window.__cenasVideo = {};
+      if (temVideo) window.__cenasVideo.videoPet = [0, temGiro ? ABRE + 0.4 : TOT];
+      if (temGiro) window.__cenasVideo.giroPet = temVideo ? [ABRE, ABRE + 6] : [0, 6];
       if (!temVideo) document.getElementById("fv-video").remove();
+      if (!temGiro) document.getElementById("fv-giro").remove();
+      const FUNDO = ["#fv-pet", temVideo ? "#fv-video" : null, temGiro ? "#fv-giro" : null].filter(Boolean).join(", ");
 
       // brilho que passa só por cima da embalagem (a própria foto é a máscara)
       const emb = document.getElementById("fv-emb"), brilho = document.getElementById("fv-brilho");
@@ -145,11 +154,11 @@
         .to("#fv-topo-sombra", { opacity: 1, duration: 0.4 }, ABRE + 0.3)
         .to("#fv-topo", { opacity: 1, duration: 0.01 }, ABRE + 0.45)
         .from("#fv-t2", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, ABRE + 0.45);
-      if (temVideo) tl.set("#fv-video", { opacity: 0 }, ABRE + 0.3);
-      tl.set("#fv-pet", { filter: "blur(0px) brightness(1)" }, 0)   // começa do normal (sem isso a tela ficava preta na troca)
+      if (temVideo && temGiro) tl.set("#fv-giro", { opacity: 0 }, 0).set("#fv-giro", { opacity: 1 }, ABRE + 0.3).set("#fv-video", { opacity: 0 }, ABRE + 0.3);
+      tl.set(FUNDO, { filter: "blur(0px) brightness(1)" }, 0)   // começa do normal (sem isso a tela ficava preta na troca)
         .fromTo("#fv-pet", { scale: 1.0 }, { scale: 1.06, duration: TOT, ease: "none" }, 0)
         // 3) a foto 3D fica no fundo, escurecida (sem cor de fundo), e a embalagem entra girando na frente
-        .to("#fv-pet", { filter: "blur(5px) brightness(.8)", duration: 0.9, ease: "power2.out" }, P)
+        .to(FUNDO, { filter: "blur(3px) brightness(.8)", duration: 0.9, ease: "power2.out" }, P)
         .to("#fv-pe", { opacity: 0, duration: 0.4 }, P)
         .to("#fv-tinta", { opacity: 0.75, duration: 0.6 }, P)
         .to("#fv-raios", { opacity: 0.45, duration: 0.8 }, P + 0.1)

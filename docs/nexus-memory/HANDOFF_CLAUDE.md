@@ -421,3 +421,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 
 ## 2026-12-20 (12h) — Foto viva 3D, 2ª versão
 - Rodrigo: não gostou do fundo azul e achou curto. Agora a abertura é o VÍDEO real do cão (`videoPet`, do banco), depois da luz a FOTO do mesmo cão em 3D fica sozinha ~2,4 s e segue no fundo (levemente desfocada e escurecida, sem cor de fundo) com a embalagem girando na frente. Sem narração: 13 s; com narração, do tamanho da voz. Corrigido o quadro preto na troca (filtro começava em brightness 0). Clipe 3D com 9 s. `reels.js?v=20261220b`.
+
+## 2026-12-20 (12h40) — "Pet em 3D" com giro do Flow (id foto-viva-3d)
+- Rodrigo recusou o efeito 3D na foto (camadas/parallax): "só moveu a câmera, o animal não ficou em 3D". Saiu do workflow (o script `scripts/video/foto-viva/foto_viva.py` fica no repositório, sem uso). Branches `claude/teste-foto-viva` e `claude/foto-viva-forte` são só teste, não fazer merge.
+- Novo: GIRO 3D feito no Google Flow (vídeo a partir da foto "sentado" do banco, câmera em meia volta de frente até o perfil). Banco `public/banco/pets/giros/<raca>-giro.mp4` com `tipo: "giro"` (`scripts/banco-imagens/add_giro.py`). Feitos: border-collie, golden, labrador, shih-tzu, yorkshire (conta Flow globalplaystreaming26, créditos acabaram). Faltam spitz, bulldog-frances, maine-coon (outra conta) e as outras raças.
+- Modelo: vídeo do cão → luz → giro 3D (3,6 s sozinho) → embalagem girando na frente; sem giro, sai sem a parte 3D. Gerar automático põe o giro da mesma raça (`giroPet`). `reels.js?v=20261220c`.

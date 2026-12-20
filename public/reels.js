@@ -152,7 +152,7 @@
         } catch (e) { aviso(e.message, "bad"); }
       };
       const doBanco = el("button", { type: "button", class: "send secundario banco-botao", text: "Escolher do banco" });
-      const ehPet = c.id === "fotoPet" || c.id === "videoPet" || /^pet\d+$/.test(c.id);
+      const ehPet = c.id === "fotoPet" || c.id === "videoPet" || c.id === "giroPet" || /^pet\d+$/.test(c.id);
       if (/^molecula\d$/.test(c.id)) {
         doBanco.onclick = (ev) => {
           ev.preventDefault();
@@ -495,6 +495,12 @@
           const naFase = fotos.filter(x => faseDe(x) === faseDe(pet));
           const foto = escolhePet(naFase.length ? naFase : fotos, i);
           campos.fotoPet = foto ? foto.arquivo : "";
+        }
+        if (m.id === "foto-viva-3d") {  // giro 3D do Flow da mesma raça do cão (20/12/2026); sem giro, sai sem a parte 3D
+          const r = racaDe(pet) || (b.raca || [])[0];
+          const giros = (banco || []).filter(x => x.tipo === "giro" && r && racaDe(x) === r);
+          const g = giros.length ? escolhePet(giros, i) : null;
+          campos.giroPet = g ? g.arquivo : "";
         }
         if (m.id === "foto-viva-3d") {  // frase da abertura (20/12/2026): fala com o lojista ou com o tutor
           const bicho = /gato/i.test(String(b.especie || "")) && !/c[ãa]es/i.test(String(b.especie || "")) ? "gato" : "cão";
