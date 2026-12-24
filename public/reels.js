@@ -619,7 +619,18 @@
   };
 
   // nome curto para a vitrine: tira a marca e o "Super Premium"
+  // ração por raça (24/12/2026): só o nome das raças. Antes saía "Raças Específica Adultos Bulldog Francês", cortado
+  // e lido assim na narração. As fotos oficial e do Muse da mesma ração passam a ter o mesmo nome.
+  const RACAS_DA_RACAO = ["Bulldog Francês", "Pug", "Labrador", "Golden Retriever", "Pit Bull", "Rottweiler", "Shih Tzu", "Lhasa Apso", "Yorkshire", "Maltês", "Spitz"];
+  const racasDaRacao = n => {
+    if (!/\bRaças\s+(Espec[íi]ficas?|Cães)\b/i.test(n || "")) return "";
+    const r = RACAS_DA_RACAO.filter(x => String(n).includes(x));
+    if (!r.length) return "";
+    return (r.length > 1 ? r.slice(0, -1).join(", ") + " e " + r[r.length - 1] : r[0]) + (/filhote/i.test(n) ? " filhotes" : "");
+  };
   const nomeCurto = n => {
+    const racas = racasDaRacao(n);
+    if (racas) return racas;
     let t = String(n || "").split(",")[0].replace(/^(F[óo]rmula Natural|Origens|Magnus|Quatree)\s*/i, "")
       .replace(/\b(Super Premium|Premium Especial|Premium)\b\s*/gi, "").replace(/\bPortes?\s+/gi, "")
       .replace(/\bSabor\s+/gi, "").replace(/\s+/g, " ").trim();
@@ -900,6 +911,7 @@
     itens.slice(0, MAX_VITRINE).forEach(b => {
       const ings = ingredientesDe(b).slice(0, 2).map(g => g.nome.toLowerCase());
       const nome = nomeCurto(b.nome), com = junta(ings);
+      if (racasDaRacao(b.nome)) { partes.push("Para " + nome + "."); return; }   // a receita é a mesma: não repete ingrediente
       // mesma receita da anterior: fala "também com" para não soar repetido
       partes.push(!ings.length ? nome + "." : com === antes ? nome + ", também com " + com + "." : nome + ", feita com " + com + ".");
       antes = ings.length ? com : antes;

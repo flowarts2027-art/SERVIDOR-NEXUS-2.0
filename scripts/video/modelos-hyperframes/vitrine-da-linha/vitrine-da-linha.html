@@ -282,7 +282,7 @@
             const linhas = []; itens[c].nome.split(/\s+/).filter(Boolean).forEach(p => { const u = linhas.length - 1; if (u >= 0 && (linhas[u] + " " + p).length <= 11) linhas[u] += " " + p; else linhas.push(p); });
             spNome = linhas.map(p => { const d = document.createElement("div"); d.textContent = p; nm.appendChild(d); return d; });
             nm.style.left = lado(c) > 0 ? "56px" : "auto"; nm.style.right = lado(c) > 0 ? "auto" : "56px"; nm.style.width = "auto";
-            for (let f = 78; f >= 36; f -= 3) { nm.style.fontSize = f + "px"; if (nm.offsetWidth <= 430 && nm.offsetHeight <= 420) break; }
+            for (let f = 78; f >= 36; f -= 3) { nm.style.fontSize = f + "px"; if (nm.offsetWidth <= 392 && nm.offsetHeight <= 420) break; }
             spNome.forEach(d => { d.style.marginLeft = lado(c) > 0 ? "0" : "auto"; d.style.transformOrigin = lado(c) > 0 ? "0 50%" : "100% 50%"; });
           }
           const l = t - INI[c], fimC = c + 1 < n ? INI[c + 1] : TG, f = cl((t - fimC + 0.18) / 0.15);

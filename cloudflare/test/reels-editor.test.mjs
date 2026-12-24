@@ -474,3 +474,15 @@ test("vitrine: reconhece o cenário com chão também pelo nome que o renderizad
   for (const ok of ["file:///tmp/vid-pet1-golden-retriever-fundo-ab12/f0001.jpg", "/banco/pets/videos/pug-fundo.mp4", "file:///tmp/vid-pet2-pug-filhote-abertura-x/f0001.jpg", "/banco/pets/racas/pug-sentado.jpg"]) assert.ok(re.test(ok), ok);
   assert.ok(!re.test("file:///tmp/vid-pet1-golden-abertura-ab12/f0001.jpg"), "close de abertura não tem chão");
 });
+
+test("ração por raça: nome e narração só com as raças, igual na foto oficial e na do Muse", () => {
+  const js = fs.readFileSync(new URL("../../public/reels.js", import.meta.url), "utf8");
+  const trecho = js.slice(js.indexOf("  const RACAS_DA_RACAO"), js.indexOf("  // pet da raça da embalagem: mesma raça"));
+  const nomeCurto = new Function(trecho + "\nreturn nomeCurto;")();
+  assert.equal(nomeCurto("Origens Premium Especial Raças Específica Cães Adultos Bulldog Francês e Pug"), "Bulldog Francês e Pug");
+  assert.equal(nomeCurto("Origens Raças Cães Adultos Bulldog Francês Pug"), "Bulldog Francês e Pug");
+  assert.equal(nomeCurto("Origens Premium Especial Raças Específicas Cães Filhotes Yorkshire, Maltês e Spitz"), "Yorkshire, Maltês e Spitz filhotes");
+  // "raças" que falam de porte não mudam
+  assert.equal(nomeCurto("Quatree Life Cães Adultos Raças Pequenas"), "Life Cães Adultos Raças Pequenas");
+  assert.equal(nomeCurto("Quatree Select Power Adultos Todas as Raças"), "Select Power Adultos Todas as Raças");
+});
