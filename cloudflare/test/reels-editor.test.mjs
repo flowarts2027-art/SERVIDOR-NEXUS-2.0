@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -436,4 +437,40 @@ test("equipamentos da obra: aceita arte pronta do painel do cliente e recusa cam
   assert.equal(ok.equipamento1, BASE + "/media/posts/giltec-locacoes/upload-feed-cbe7747a-e9ef-46d7-bb0e-6ff1333002d6/imagem.jpg");
   assert.throws(() => montarCampos(m, { equipamento1: "/media/posts/giltec-locacoes/../segredo.jpg" }, BASE));
   assert.throws(() => montarCampos(m, { equipamento1: "/media/clients/x/logo.png" }, BASE));
+});
+
+test("vitrine nova (24/12/2026): pergunta da abertura no catálogo e sons nos cortes ligados na montagem", () => {
+  const v = modeloPorId("vitrine-da-linha");
+  assert.ok(v.campos.some(c => c.id === "gancho"), "campo da pergunta");
+  assert.equal(montarCampos(v, {}, BASE).gancho, "Qual é a do seu pet?");
+  const ler = f => fs.readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+  const sons = ler("scripts/video/modelos-hyperframes/sons.py");
+  for (const id of ["vitrine-da-linha", "ingredientes-da-racao", "foto-viva-3d"]) {
+    const html = ler(`scripts/video/modelos-hyperframes/${id}/${id}.html`);
+    assert.match(html, /window\.__sons\s*=/, id);
+    for (const [, tipo] of html.matchAll(/, "(vento|batida|toque|subida|brilho)", /g)) assert.ok(sons.includes(`tipo == "${tipo}"`), tipo);
+  }
+  assert.match(ler(".github/workflows/reels-editor-render.yml"), /sons\.py \/tmp\/reel\.mp4\.sons\.json/);
+});
+
+test("banco: arquivo que o Rodrigo mandou tirar nunca volta (nem com outro nome)", () => {
+  const raiz = new URL("../../public/", import.meta.url);
+  const { arquivos } = JSON.parse(fs.readFileSync(new URL("../../scripts/banco-imagens/retirados.json", import.meta.url), "utf8"));
+  const idx = JSON.parse(fs.readFileSync(new URL("banco/indice.json", raiz), "utf8")).imagens;
+  const barrados = new Set(arquivos.map(a => a.sha256));
+  for (const a of arquivos) {
+    assert.ok(!idx.some(b => b.arquivo === a.arquivo), a.arquivo + ": " + a.motivo);
+    assert.ok(!fs.existsSync(new URL("." + a.arquivo, raiz)), a.arquivo);
+  }
+  for (const b of idx.filter(x => x.arquivo.startsWith("/banco/pets/"))) {
+    const h = createHash("sha256").update(fs.readFileSync(new URL("." + b.arquivo, raiz))).digest("hex");
+    assert.ok(!barrados.has(h), b.arquivo + " é uma cópia de um arquivo retirado");
+  }
+});
+
+test("vitrine: reconhece o cenário com chão também pelo nome que o renderizador dá aos quadros", () => {
+  const html = fs.readFileSync(new URL("../../scripts/video/modelos-hyperframes/vitrine-da-linha/vitrine-da-linha.html", import.meta.url), "utf8");
+  const re = new RegExp(html.match(/temChao = src => \/(.+)\/\.test\(src\)/)[1]);
+  for (const ok of ["file:///tmp/vid-pet1-golden-retriever-fundo-ab12/f0001.jpg", "/banco/pets/videos/pug-fundo.mp4", "file:///tmp/vid-pet2-pug-filhote-abertura-x/f0001.jpg", "/banco/pets/racas/pug-sentado.jpg"]) assert.ok(re.test(ok), ok);
+  assert.ok(!re.test("file:///tmp/vid-pet1-golden-abertura-ab12/f0001.jpg"), "close de abertura não tem chão");
 });

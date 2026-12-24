@@ -38,6 +38,34 @@ def ler_modelo(pasta):
     return item, pasta / html
 
 
+async def medir_caixas(page):
+    """Mede onde a embalagem começa e termina dentro da foto (24/12/2026): muitas têm borda vazia de até 31% embaixo e
+    pareciam flutuar. Vale para <img data-caixa="chave">; o modelo lê em window.__caixas (esquerda, topo, direita, base, 0 a 1)."""
+    caixas = {}
+    try:
+        import io
+        import urllib.parse
+        from PIL import Image
+        for chave, src in await page.evaluate("""() => [...document.querySelectorAll('img[data-caixa]')]
+                .filter(i => i.style.display !== 'none' && i.getAttribute('src')).map(i => [i.dataset.caixa, i.src])"""):
+            try:
+                if src.startswith("file://"):
+                    dados = pathlib.Path(urllib.parse.unquote(urllib.parse.urlparse(src).path)).read_bytes()
+                else:
+                    pedido = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) NexusReels/1.0"})
+                    with urllib.request.urlopen(pedido, timeout=40) as resp:
+                        dados = resp.read()
+                im = Image.open(io.BytesIO(dados)).convert("RGBA")
+                cx = im.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()
+                if cx:
+                    caixas[chave] = [cx[0] / im.width, cx[1] / im.height, cx[2] / im.width, cx[3] / im.height]
+            except Exception as e:  # noqa: BLE001
+                print("não medi a embalagem", chave, e, file=sys.stderr)
+    except ImportError:
+        print("sem Pillow: embalagens sem medida", file=sys.stderr)
+    await page.evaluate("(c) => { window.__caixas = c; }", caixas)
+
+
 SEEK_JS = """
 (t) => {
   const root = document.querySelector('[data-composition-id]');
@@ -125,6 +153,7 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
         # espera as imagens carregarem (fotos vindas do Nexus) antes do primeiro quadro
         await page.evaluate("""() => Promise.all([...document.images].map(i => i.complete ? 0 :
                                new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 15000); })))""")
+        await medir_caixas(page)
         if not await page.evaluate(SEEK_JS, 0):
             sys.exit("timeline do modelo não carregou (GSAP faltando?)")
         # modelo com duração que muda (ex.: Vitrine com mais ou menos embalagens) avisa o tempo certo
@@ -144,6 +173,10 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
         total = int(round(dur * fps))
         # cena de cada vídeo (12/12/2026): o modelo que avisa onde cada vídeo aparece faz o vídeo começar com a cena
         cenas = await page.evaluate("window.__cenasVideo || {}") or {}
+        # sons nos cortes (24/12/2026): o modelo diz o segundo e o tipo; o sons.py monta a trilha com isso
+        sons = await page.evaluate("window.__sons || []") or []
+        pathlib.Path(str(saida) + ".sons.json").write_text(json.dumps(
+            {"duracao": dur, "sons": [[round(float(s[0]) * lento, 3), str(s[1]), float(s[2]) if len(s) > 2 else 1.0] for s in sons]}))
 
         def quadro_video(chave, n, t, i):
             c = cenas.get(chave)

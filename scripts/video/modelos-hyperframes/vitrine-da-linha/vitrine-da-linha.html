@@ -1,6 +1,10 @@
 <!doctype html>
-<!-- Vitrine da linha (Nexus, 10/12/2026). Modelo próprio no padrão HyperFrames: até 6 embalagens giram num
-     anel em 3D, a da frente fica grande e mostra o nome; no fim, cartão com botão. Foto vazia sai do anel. -->
+<!-- Vitrine da linha (Nexus). Versão 3, 24/12/2026. O cão aparece num cenário com chão de verdade; a embalagem vem de perto dele
+     andando pelo chão até a frente da câmera e PARA apoiada, com sombra (Rodrigo: "parece que a ração tá voando"). No final a linha
+     inteira fica em pé no chão e o cão aparece por trás, sem ser tampado; o texto e o botão ficam em cima, na parede.
+     Mesmos campos e mesma sincronia (temposCenas: linha 0 = abertura, 1..n = uma embalagem cada, n+1 = benefícios, n+2 = convite).
+     window.__caixas (render_modelo.py) diz onde a embalagem termina dentro da foto, para a base tocar o chão.
+     window.__sons avisa os cortes para o som bater junto (sons.py). -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
@@ -9,45 +13,46 @@
   <style>
     @font-face { font-family: "Montserrat"; src: url("assets/Montserrat.ttf") format("truetype"); font-weight: 100 900; }
     html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
-    #vl-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif;
-      color: #fff; background: var(--fundo, #0b3d2e); }
-    #vl-luz { position: absolute; inset: 0; background:
-      radial-gradient(ellipse 70% 38% at 50% 52%, rgba(255,255,255,.30), transparent 70%),
-      radial-gradient(ellipse 90% 60% at 50% 110%, rgba(0,0,0,.55), transparent 70%),
-      linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.35)); }
-    .vl-pet { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-    #vl-pet-sombra { position: absolute; inset: 0; display: none;
-      background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.2) 28%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.8) 100%); }
-    #vl-chao { position: absolute; left: 90px; right: 90px; top: 1250px; height: 120px; border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0,0,0,.45), transparent 70%); filter: blur(6px); }
-    #vl-topo { position: absolute; top: 150px; left: 60px; right: 60px; text-align: center; }
-    #vl-t1 { font-size: 46px; font-weight: 700; letter-spacing: .18em; color: var(--destaque, #ffd166); }
-    #vl-t2 { font-size: 96px; font-weight: 900; line-height: 1.02; margin-top: 14px; text-shadow: 0 6px 24px rgba(0,0,0,.35); }
-    #vl-palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    .vl-item { position: absolute; left: 540px; top: 900px; width: 540px; height: 760px; margin: -380px 0 0 -270px;
-      will-change: transform, opacity; }
-    .vl-item img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
-    #vl-nome { position: absolute; top: 1320px; left: 80px; right: 80px; text-align: center; font-size: 58px; font-weight: 800;
-      text-shadow: 0 4px 18px rgba(0,0,0,.4); }
-    /* com pet: pet na metade de cima, fila de embalagens embaixo (nada na frente da cara) */
-    .com-pet .vl-pet { height: 1100px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-    .com-pet #vl-pet-sombra { height: 1100px; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 100%) !important; }
-    .com-pet .vl-item { top: 1420px; width: 430px; height: 600px; margin: -300px 0 0 -215px; }
-    .com-pet #vl-chao { top: 1670px; }
-    .com-pet #vl-nome { top: 1760px; font-size: 50px; }
-    #vl-fim { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 34px; background: var(--fundo, #0b3d2e); opacity: 0; }
-    #vl-fim-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% 45%, rgba(255,255,255,.22), transparent 70%); }
-    #vl-fim h2 { position: relative; margin: 0 80px; font-size: 92px; font-weight: 900; line-height: 1.05; text-align: center; }
-    #vl-fim p { position: relative; margin: 0 90px; font-size: 46px; font-weight: 600; text-align: center; opacity: .92; }
-    #vl-botao { position: relative; padding: 34px 70px; border-radius: 999px; background: var(--destaque, #ffd166);
-      color: #111; font-size: 60px; font-weight: 900; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-    #vl-logo { position: relative; max-width: 360px; max-height: 160px; object-fit: contain; }
-    #vl-rodape { position: relative; font-size: 38px; font-weight: 700; letter-spacing: .08em; opacity: .85; }
+    #vl-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; background: #222; color: #1b1714; }
+    #vl-root.escuro { color: #fff; }
+    #vl-camera, #vl-mundo { position: absolute; inset: 0; }
+    /* sem pet: um estúdio com parede e chão na cor do cliente */
+    #vl-estudio { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 75% 34% at 50% 44%, color-mix(in srgb, var(--fundo) 40%, #fff), transparent 78%),
+      linear-gradient(180deg, var(--fundo) 0, color-mix(in srgb, var(--fundo) 82%, #fff) 66%, color-mix(in srgb, var(--fundo) 60%, #000) 67.5%, color-mix(in srgb, var(--fundo) 88%, #fff) 88%, var(--fundo) 100%); }
+    .vl-cena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 100%; }
+    .vl-pet { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }
+    .vl-espelho { top: -1918px; transform: scaleY(-1); }     /* continua a parede para cima quando o cão desce */
+    #vl-veu { position: absolute; left: 0; right: 0; top: 0; height: 440px; background: linear-gradient(180deg, rgba(255,252,246,.75), rgba(255,252,246,.4) 60%, transparent); }
+    .escuro #vl-veu { background: linear-gradient(180deg, rgba(0,0,0,.72), rgba(0,0,0,.4) 45%, transparent); }
+    /* embalagem no chão: sombra que cai para trás + sombra de contato colada na base */
+    .vl-item { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; display: none; }
+    .vl-item img { position: absolute; }
+    .vl-item .caida { filter: brightness(0) blur(20px); opacity: .34; transform-origin: 50% 100%; }
+    .vl-item .base { filter: brightness(0) blur(11px); opacity: .62; }      /* acompanha o contorno de baixo da embalagem */
+    .vl-item .toque { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(20,10,0,.8), rgba(20,10,0,.42) 42%, transparent 70%); }
+    .vl-brilho { position: absolute; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+    .vl-brilho i { position: absolute; top: -10%; left: 0; width: 34%; height: 120%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); }
+    #vl-t1 { position: absolute; left: 64px; top: 112px; font-size: 40px; font-weight: 800; letter-spacing: .06em; color: #111; background: var(--destaque); padding: 14px 30px; border-radius: 14px; white-space: nowrap; }
+    .vl-titulo { position: absolute; left: 64px; right: 64px; top: 208px; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+    .escuro .vl-titulo, .escuro #vl-f2, .escuro #vl-rodape { text-shadow: 0 4px 24px rgba(0,0,0,.55); }
+    .vl-mascara { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .04em .14em 0; margin-right: .2em; }
+    .vl-mascara > span { display: inline-block; }
+    /* nome do produto: etiquetas empilhadas, uma por linha */
+    #vl-nome { position: absolute; left: 56px; bottom: 330px; width: 520px; font-weight: 900; line-height: 1; letter-spacing: -.02em; color: #111; }
+    #vl-nome div { display: table; background: var(--destaque); padding: .13em .24em .17em; margin-top: 8px; border-radius: 10px; white-space: nowrap; transform-origin: 0 50%; }
+    #vl-fim { position: absolute; left: 64px; right: 64px; top: 208px; }
+    #vl-f1 { text-wrap: balance; font-size: 88px; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
+    #vl-f2 { font-size: 44px; font-weight: 700; margin-top: 16px; }
+    #vl-botao { display: inline-block; margin-top: 26px; padding: 28px 54px; border-radius: 24px; background: var(--destaque); color: #111; font-size: 58px; font-weight: 900; letter-spacing: -.01em; box-shadow: 0 14px 34px rgba(0,0,0,.25); white-space: nowrap; transform-origin: 0 50%; }
+    #vl-rodape { margin-top: 18px; font-size: 34px; font-weight: 700; }
+    #vl-logo { position: absolute; right: 56px; top: 84px; max-width: 230px; max-height: 110px; object-fit: contain; }
   </style>
 </head>
 <body>
   <div id="vl-root" data-composition-id="vitrine-da-linha" data-width="1080" data-height="1920" data-duration="30">
+   <div id="vl-camera">
+    <div id="vl-estudio"></div>
     <img class="vl-pet" data-var-src="pet1" src="" alt="" />
     <img class="vl-pet" data-var-src="pet2" src="" alt="" />
     <img class="vl-pet" data-var-src="pet3" src="" alt="" />
@@ -68,169 +73,243 @@
     <img class="vl-pet" data-var-src="pet18" src="" alt="" />
     <img class="vl-pet" data-var-src="pet19" src="" alt="" />
     <img class="vl-pet" data-var-src="pet20" src="" alt="" />
-    <div id="vl-pet-sombra"></div>
-    <div id="vl-luz"></div>
-    <div id="vl-chao"></div>
-    <div id="vl-topo"><div id="vl-t1">LINHA COMPLETA</div><div id="vl-t2">Sua marca de ração</div></div>
-    <div id="vl-palco">
-      <div class="vl-item"><img data-var-src="imagem1" src="assets/exemplo-1.png" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem2" src="assets/exemplo-2.png" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem3" src="assets/exemplo-3.png" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem4" src="assets/exemplo-4.png" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem5" src="assets/exemplo-5.png" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem6" src="assets/exemplo-6.png" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem7" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem8" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem9" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem10" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem11" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem12" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem13" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem14" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem15" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem16" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem17" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem18" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem19" src="" alt="" /></div>
-      <div class="vl-item"><img data-var-src="imagem20" src="" alt="" /></div>
+    <div id="vl-veu"></div>
+    <div id="vl-mundo">
+      <div class="vl-item"><img class="vl-foto" data-caixa="1" data-var-src="imagem1" src="assets/exemplo-1.png" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="2" data-var-src="imagem2" src="assets/exemplo-2.png" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="3" data-var-src="imagem3" src="assets/exemplo-3.png" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="4" data-var-src="imagem4" src="assets/exemplo-4.png" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="5" data-var-src="imagem5" src="assets/exemplo-5.png" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="6" data-var-src="imagem6" src="assets/exemplo-6.png" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="7" data-var-src="imagem7" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="8" data-var-src="imagem8" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="9" data-var-src="imagem9" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="10" data-var-src="imagem10" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="11" data-var-src="imagem11" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="12" data-var-src="imagem12" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="13" data-var-src="imagem13" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="14" data-var-src="imagem14" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="15" data-var-src="imagem15" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="16" data-var-src="imagem16" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="17" data-var-src="imagem17" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="18" data-var-src="imagem18" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="19" data-var-src="imagem19" src="" alt="" /></div>
+      <div class="vl-item"><img class="vl-foto" data-caixa="20" data-var-src="imagem20" src="" alt="" /></div>
     </div>
     <div id="vl-nome"></div>
-    <div id="vl-fim">
-      <div id="vl-fim-luz"></div>
-      <img id="vl-logo" data-var-src="logo" src="" alt="" />
-      <h2 id="vl-f1">Tem pra todo pet</h2>
-      <p id="vl-f2">Peça a tabela completa</p>
-      <div id="vl-botao">Comenta QUERO</div>
-      <div id="vl-rodape">CHAMA NO DIRECT</div>
-    </div>
+    <div id="vl-gancho" class="vl-titulo"></div>
+    <div id="vl-t2" class="vl-titulo"></div>
+    <div id="vl-t1"></div>
+    <div id="vl-fim"><div id="vl-f1"></div><div id="vl-f2"></div><div id="vl-botao"></div><div id="vl-rodape"></div></div>
+   </div>
+    <img id="vl-logo" data-var-src="logo" src="" alt="" />
   </div>
   <script>
     (function () {
       const V = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const $ = id => document.getElementById(id);
       const txt = (k, d) => (typeof V[k] === "string" && V[k].trim()) ? V[k].trim() : d;
       const cor = (k, d) => (/^#[0-9a-f]{6}$/i.test(V[k] || "") ? V[k] : d);
-      const root = document.getElementById("vl-root");
+      const root = $("vl-root");
       root.style.setProperty("--fundo", cor("corFundo", "#0b3d2e"));
       root.style.setProperty("--destaque", cor("corDestaque", "#ffd166"));
-      document.getElementById("vl-t1").textContent = txt("titulo1", "LINHA COMPLETA");
-      document.getElementById("vl-t2").textContent = txt("titulo2", "Sua marca de ração");
-      document.getElementById("vl-f1").textContent = txt("final1", "Tem pra todo pet");
-      document.getElementById("vl-f2").textContent = txt("final2", "Peça a tabela completa");
-      document.getElementById("vl-botao").textContent = txt("botao", "Comenta QUERO");
-      document.getElementById("vl-rodape").textContent = txt("rodape", "CHAMA NO DIRECT");
-      const NOMES = Array.from({ length: 20 }, (_, i) => txt("nome" + (i + 1), ""));
-      const pets = [...document.querySelectorAll(".vl-pet")];
-      const itens = [...document.querySelectorAll(".vl-item")].map((el, i) => ({ el, img: el.querySelector("img"), nome: NOMES[i], pet: pets[i] }));
-      const temFoto = im => im && im.style.display !== "none" && im.getAttribute("src");
-      // enquadra a cara do pet na metade de cima (10/12/2026: a embalagem nunca tampa a cara).
-      // Vídeo "comendo": cara mais embaixo; foto e "abertura": cara mais em cima.
-      const focoPet = src => /comendo/.test(src) ? "50% 80%" : /fundo/.test(src) ? "50% 0%" : /abertura/.test(src) ? "50% 22%" : "50% 9%";
+      [["vl-t1", "titulo1", "LINHA COMPLETA"], ["vl-t2", "titulo2", "Sua marca de ração"], ["vl-f1", "final1", "Tem pra todo pet"],
+        ["vl-f2", "final2", "Peça a tabela completa"], ["vl-botao", "botao", "Comenta QUERO"], ["vl-rodape", "rodape", "CHAMA NO DIRECT"]]
+        .forEach(([id, k, d]) => { $(id).textContent = txt(k, d); });
 
-      const ativos = () => itens.filter(it => it.img.style.display !== "none" && it.img.getAttribute("src"));
-      const nomeEl = document.getElementById("vl-nome");
-      const estado = { giro: 0 };  // giro em "posições": 1 = um produto para o lado
-
-      function desenhar() {
-        const lista = ativos();
-        const n = Math.max(1, lista.length);
-        let frente = null, melhor = -99;
-        itens.forEach(it => { it.el.style.opacity = 0; });
-        lista.forEach((it, i) => {
-          // fila: d = distância até a frente (com volta), 0 = na frente
-          let d = ((i - estado.giro) % n + n) % n; if (d > n / 2) d -= n;
-          const ad = Math.abs(d);
-          if (ad > 2.2) { it.el.style.opacity = 0; return; }
-          const x = Math.sign(d) * (ad < 1 ? ad * 330 : 330 + (ad - 1) * 190);
-          const escala = ad < 1 ? 1 - 0.42 * ad : 0.58 - 0.16 * (ad - 1);
-          it.el.style.transform = `translate(${x}px, ${-30 * Math.min(ad, 1)}px) scale(${escala}) rotateY(${-d * 14}deg)`;
-          it.el.style.zIndex = String(100 - Math.round(ad * 20));
-          it.el.style.opacity = String(Math.max(0, Math.min(1, 1.1 - 0.38 * ad)) * estado.alfa);
-          it.el.style.filter = `brightness(${1 - 0.22 * Math.min(ad, 1.5)})`;
-          if (-ad > melhor) { melhor = -ad; frente = it; }
-        });
-        let algumPet = false;
-        lista.forEach((it, i) => {
-          let d = ((i - estado.giro) % n + n) % n; if (d > n / 2) d -= n;
-          const vis = temFoto(it.pet) ? Math.max(0, 1 - Math.abs(d)) * estado.alfa : 0;
-          if (it.pet) { it.pet.style.opacity = String(vis); it.pet.style.transform = `scale(${1.08 - 0.08 * (1 - Math.min(1, Math.abs(d)))})`; }
-          if (temFoto(it.pet)) algumPet = true;
-        });
-        document.getElementById("vl-pet-sombra").style.display = algumPet ? "block" : "none";
-        nomeEl.textContent = frente ? frente.nome : "";
-        nomeEl.style.opacity = String(Math.max(0, 1 + melhor / 0.12) * estado.alfa);
+      const cl = x => Math.max(0, Math.min(1, x));
+      const sai = x => 1 - Math.pow(1 - cl(x), 4);
+      const meio = x => { x = cl(x); return x < .5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const mola = x => { x = cl(x); const c = 1.3; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+      const mix = (a, b, x) => a + (b - a) * x;
+      function palavras(el, texto) {
+        el.innerHTML = "";
+        return texto.split(/\s+/).filter(Boolean).map(p => {
+          const m = document.createElement("span"), s = document.createElement("span");
+          m.className = "vl-mascara"; s.textContent = p; m.appendChild(s); el.appendChild(m); return s; });
       }
-      estado.alfa = 0;
+      function cabe(el, max, min, altura, largura) {
+        for (let t = max; t >= min; t -= 4) { el.style.fontSize = t + "px"; if (el.scrollHeight <= altura && el.scrollWidth <= largura) return; }
+      }
+      const ligada = im => Boolean(im && im.style.display !== "none" && im.getAttribute("src"));
 
-      // duracaoAlvo (10/12/2026): o vídeo cresce até o tamanho da narração; cada embalagem fica mais tempo na frente
-      const alvo = Math.min(90, Math.max(0, parseFloat(V.duracaoAlvo) || 0));
-      // temposCenas (11/12/2026): segundo em que começa cada linha da narração.
-      // Linha 0 = abertura, linha k = embalagem k, a linha seguinte à última embalagem abre a tela final.
-      const CENAS = String(V.temposCenas || "").split(",").map(parseFloat).filter(x => isFinite(x) && x >= 0);
-      let PASSO = 1.3;
-      const DUR_GIRO_FIXO = 0.75;
-      const tl = gsap.timeline({ paused: true, onUpdate: desenhar });
+      // cenário com chão de verdade: vídeos "fundo", os de filhote/idoso e as fotos das raças. "abertura" adulto é close, sem chão.
+      // na montagem o vídeo vira quadros numa pasta "vid-pet1-NOME-xxxx": o nome do arquivo continua no caminho, a pasta do banco não
+      const temChao = src => /-fundo[-.]|-(filhote|idoso)-|\/fases\/|\/racas\//.test(src);
+      // topo da cabeça (parte da altura) nos vídeos "fundo", medido no banco
+      const CABECA = { "bulldog-ingles": .26, corgi: .2, dachshund: .28, "golden-retriever": .138, "husky-siberiano": .092, "labrador-retriever": .165, "lhasa-apso": .25,
+        "maine-coon": .2, maltes: .217, "pit-bull": .15, pug: .273, rottweiler: .175, "shih-tzu": .19, "spitz-alemao": .2, "yorkshire-terrier": .198 };
+      const cabeca = src => { const raca = Object.keys(CABECA).find(k => src.includes(k + "-fundo")); return raca ? CABECA[raca] : .2; };
+
+      const CHAO = 1886;                                                   // altura da base das embalagens na frente
+      let itens = [], n = 0, INI = [], TG = 0, TC = 0, TOTAL = 30, pronto = false, spGancho = [], grupo = [], alguemPet = false;
+      const caixas = [...document.querySelectorAll(".vl-item")], pets = [...document.querySelectorAll(".vl-pet")];
+
       function montar() {
-        tl.clear();
-        if (itens.some(it => temFoto(it.pet) && temFoto(it.img))) {
-          document.getElementById("vl-root").classList.add("com-pet");
-          itens.forEach(it => { if (temFoto(it.pet)) it.pet.style.objectPosition = focoPet(it.pet.getAttribute("src")); });
+        pronto = true;
+        const CX = window.__caixas || {};
+        itens = caixas.map((el, i) => ({ el, foto: el.querySelector(".vl-foto"), pet: pets[i], i, nome: txt("nome" + (i + 1), "").replace(/^Raças\s+/i, "") }))
+          .filter(it => ligada(it.foto));
+        n = itens.length;
+        itens.forEach(it => {
+          const src = it.foto.getAttribute("src"), nw = it.foto.naturalWidth || 700, nh = it.foto.naturalHeight || 1000;
+          const [l, t, r, b] = CX[it.i + 1] || [0.03, 0.02, 0.97, 0.98];
+          // a origem da caixa (0,0) é o ponto onde a embalagem toca o chão; altura visível = 1000 px, largura limitada
+          const e = Math.min(1000 / ((b - t) * nh), 760 / ((r - l) * nw));
+          it.larg = (r - l) * nw * e; it.alt = (b - t) * nh * e;
+          const pos = { width: nw * e, height: nh * e, left: -(l + r) / 2 * nw * e, top: -b * nh * e };
+          const por = el => Object.entries(pos).forEach(([k, v]) => { el.style[k] = v + "px"; });
+          por(it.foto);
+          const caida = document.createElement("img"); caida.src = src; caida.className = "caida"; por(caida);
+          caida.style.transformOrigin = `50% ${b * 100}%`; caida.style.transform = "skewX(-52deg) scaleY(.36)"; it.caida = caida;
+          it.el.insertBefore(caida, it.foto);
+          const base = document.createElement("img"); base.src = src; base.className = "base"; por(base); base.style.transform = "translateY(15px)";
+          base.style.clipPath = `inset(${(b - 0.22 * (b - t)) * 100}% -10% -10% -10%)`; it.el.insertBefore(base, it.foto);
+          [[1.12, 74, .55], [.94, 34, 1]].forEach(([w, h, o]) => { const s = document.createElement("div"); s.className = "toque"; s.style.cssText = `width:${it.larg * w}px;height:${h}px;left:${-it.larg * w / 2}px;top:${-h * .62}px;opacity:${o}`; it.el.insertBefore(s, it.foto); });
+          const br = document.createElement("div"); br.className = "vl-brilho"; por(br); br.innerHTML = "<i></i>"; br.style.webkitMaskImage = br.style.maskImage = `url("${src}")`; it.el.appendChild(br); it.faixa = br.firstChild;
+          it.temPet = ligada(it.pet);
+          if (it.temPet) {
+            alguemPet = true; const p = it.pet.getAttribute("src"); it.chao = temChao(p); it.topo = cabeca(p);
+            const cena = document.createElement("div"); cena.className = "vl-cena"; it.pet.replaceWith(cena); cena.appendChild(it.pet); it.cena = cena;
+            // cópia de cabeça para baixo em cima: a parede continua quando o cão desce (o renderizador troca o quadro das duas)
+            const esp = it.pet.cloneNode(); esp.classList.add("vl-espelho"); cena.appendChild(esp); it.imgs = [it.pet, esp];
+          }
+        });
+        spGancho = palavras($("vl-gancho"), txt("gancho", "Qual é a do seu pet?"));
+        cabe($("vl-gancho"), 128, 80, 290, 952);
+        cabe($("vl-t2"), 76, 44, 170, 952);
+        cabe($("vl-f1"), 88, 56, 190, 952);
+        for (let t = 58; t > 34 && $("vl-botao").offsetWidth > 930; t -= 3) $("vl-botao").style.fontSize = t + "px";
+
+        // tempos. Sem narração: um corte a cada 4 batidas da música "animada" (124 por minuto)
+        const alvo = Math.min(90, Math.max(0, parseFloat(V.duracaoAlvo) || 0));
+        const C = String(V.temposCenas || "").split(",").map(parseFloat).filter(x => isFinite(x) && x >= 0);
+        const cresce = C.every((x, i) => !i || x > C[i - 1] + 0.35);
+        const BAT = 60 / 124;
+        if (alvo && C.length >= n + 2 && cresce) {
+          INI = itens.map((_, k) => Math.max(0.9, C[k + 1] - 0.3));
+          TG = Math.max(INI[n - 1] + 1, C[n + 1] - 0.3);
+          TC = C.length >= n + 3 ? Math.max(TG + 1.2, C[n + 2] - 0.2) : TG + 1.6;
+          TOTAL = Math.max(alvo, TC + 3);
+        } else {
+          let abre = 5 * BAT, passo = (n > 8 ? 3 : 4) * BAT, grp = 4 * BAT, fim = 7 * BAT;
+          const base = abre + n * passo + grp + fim;
+          if (alvo > base) { const f = alvo / base; abre *= Math.min(f, 1.6); grp *= f; fim *= Math.min(f, 1.6); passo = (alvo - abre - grp - fim) / Math.max(1, n); }
+          INI = itens.map((_, k) => abre + k * passo); TG = abre + n * passo; TC = TG + grp; TOTAL = TC + fim;
         }
-        const n = Math.max(1, ativos().length);
-        // narração com uma linha por embalagem: a embalagem k chega na frente quando a frase dela começa
-        const sincronizado = CENAS.length >= n + 2 && alvo > 0;
-        let fimUltima = 1.4, fimTela = 3.4;
-        const base = 1.6 + (n - 1) * PASSO + fimUltima + fimTela;
-        if (alvo > base) {
-          const extra = alvo - base;
-          if (n > 1) { PASSO += Math.min(6, extra * 0.8 / (n - 1)); }
-          const resto = alvo - (1.6 + (n - 1) * PASSO + fimUltima + fimTela);
-          fimUltima += Math.max(0, resto) * 0.5; fimTela += Math.max(0, resto) * 0.5;
-        }
-        let fimFila = 1.6 + (n - 1) * PASSO + fimUltima;      // a última fica um pouco mais na frente
-        let total = fimFila + fimTela;
-        // quando gira para a embalagem k (k = 1..n-1): sem narração por cena, em passos iguais
-        let giroEm = k => 1.6 + (k - 1) * PASSO;
-        if (sincronizado) {
-          const DUR_GIRO = 0.75;
-          // a embalagem k+1 termina de chegar 0,1 s antes de a frase dela começar
-          giroEm = k => Math.max(0.9 + (k - 1) * 0.8, CENAS[k + 1] - DUR_GIRO - 0.1);
-          fimFila = Math.max(giroEm(n - 1) + DUR_GIRO + 0.8, CENAS[n + 1] - 0.4);
-          // 12/12/2026 (Rodrigo: "ficou muito tempo falando e já tinha aparecido a imagem final"): a linha dos
-          // benefícios (ômega, vitaminas, fases) passa com a vitrine ainda girando; a tela final só entra no convite.
-          if (CENAS.length >= n + 3 && CENAS[n + 2] - 0.4 > fimFila + 1) fimFila = CENAS[n + 2] - 0.4;
-          total = Math.max(alvo, fimFila + 3.2);
-        }
-        // giros extras enquanto fala dos benefícios: a vitrine continua passando as embalagens, sem ficar parada
-        const extras = [];
-        if (sincronizado && n > 1) {
-          const ultimo = giroEm(n - 1) + DUR_GIRO_FIXO + 1.2;
-          for (let t = ultimo, g = n; t + DUR_GIRO_FIXO < fimFila - 0.3; t += 1.8, g++) extras.push([t, g]);
-        }
-        window.__duracaoReal = Math.round(total * 100) / 100;
-        tl.from("#vl-t1", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, 0.1)
-          .from("#vl-t2", { y: 50, opacity: 0, duration: 0.7, ease: "power3.out" }, 0.3)
-          .fromTo(estado, { alfa: 0 }, { alfa: 1, duration: 0.8, ease: "power2.out", onUpdate: desenhar }, 0.5);
-        for (let k = 1; k < n; k++) tl.fromTo(estado, { giro: k - 1 }, { giro: k, duration: 0.75, ease: "power2.inOut", onUpdate: desenhar, immediateRender: false }, giroEm(k));
-        extras.forEach(([t, g]) => tl.fromTo(estado, { giro: g - 1 }, { giro: g, duration: DUR_GIRO_FIXO, ease: "power2.inOut", onUpdate: desenhar, immediateRender: false }, t));
-        tl.to(estado, { alfa: 0, duration: 0.5, onUpdate: desenhar }, fimFila)
-          .to(["#vl-topo", "#vl-chao", "#vl-pet-sombra"], { opacity: 0, duration: 0.5 }, fimFila)
-          .to("#vl-fim", { opacity: 1, duration: 0.6 }, fimFila + 0.2)
-          .from("#vl-logo", { scale: 0.7, opacity: 0, duration: 0.5, ease: "back.out(2)" }, fimFila + 0.4)
-          .from("#vl-f1", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, fimFila + 0.5)
-          .from("#vl-f2", { y: 40, opacity: 0, duration: 0.5, ease: "power3.out" }, fimFila + 0.7)
-          .from("#vl-botao", { scale: 0.6, opacity: 0, duration: 0.55, ease: "back.out(2.2)" }, fimFila + 1.0)
-          .to("#vl-botao", { scale: 1.07, duration: 0.45, yoyo: true, repeat: Math.max(3, Math.ceil((total - fimFila - 1.6) / 0.45)), ease: "sine.inOut" }, fimFila + 1.6)
-          .from("#vl-rodape", { opacity: 0, duration: 0.5 }, fimFila + 1.4)
-          .set({}, {}, total);
-        estado.giro = 0;
+        // foto da linha inteira: fileiras em pé no chão, a de trás mais para cima e um pouco menor
+        const filas = n <= 3 ? 1 : n <= 7 ? 2 : n <= 14 ? 3 : 4, porFila = []; let falta = n;
+        for (let f = 0; f < filas; f++) { const q = Math.ceil(falta / (filas - f)); porFila.push(q); falta -= q; }
+        porFila.sort((a, b) => a - b);                                     // mais embalagens na frente
+        const asp = Math.max(...itens.map(it => it.larg / it.alt)), maior = porFila[filas - 1];
+        const H = Math.min([660, 500, 380, 320][filas - 1], 990 / (asp * (1 + (maior - 1) * 0.94)));
+        grupo = []; let k = n - 1;
+        porFila.forEach((q, f) => { for (let c = 0; c < q; c++, k--) { const tras = filas - 1 - f, h = H * (1 - 0.06 * tras);
+          grupo[k] = { x: 540 + (c - (q - 1) / 2) * Math.min(H * asp * 0.94 * (tras ? 1.02 : 1), 990 / Math.max(1, q)), y: CHAO - 10 - tras * H * 0.36, e: Math.min(h / itens[k].alt, H * asp / itens[k].larg), z: f * 20 + c, ordem: n - 1 - k }; } });
+
+        window.__duracaoReal = Math.round(TOTAL * 100) / 100;
+        window.__cenasVideo = {};
+        itens.forEach((it, k) => { if (it.temPet) window.__cenasVideo["pet" + (it.i + 1)] = [k ? INI[k] - 0.1 : 0, k + 1 < n ? INI[k + 1] + 0.1 : TOTAL]; });
+        const S = window.__sons = [[0.12, "toque", 0.6]];
+        INI.forEach((t, k) => { S.push([t - (k ? 0.3 : 0.15), "vento", k % 2 ? 0.8 : 1], [t + 0.42, "batida", 1]); });
+        for (let q = 0; q < n; q++) S.push([TG + 0.36 + q * Math.min(0.11, 0.9 / n), "toque", 0.7]);
+        S.push([TC - 0.5, "subida", 0.6], [TC + 0.12, "batida", 0.8], [TC + 0.5, "brilho", 0.8]);
+        tl.clear(); tl.set({}, {}, TOTAL);
       }
-      // monta só no primeiro seek: o renderizador esconde as fotos vazias depois de abrir a página
-      const seekOriginal = tl.seek.bind(tl);
-      let montado = false;
-      tl.seek = (t, s) => { if (!montado) { montado = true; montar(); } return seekOriginal(t, s); };
+
+      const lado = k => (k % 2 ? -1 : 1);                                  // 1 = embalagem à direita, cão à esquerda
+      let nomeDe = -1, spNome = [];
+      function desenhar(t) {
+        let c = -1; INI.forEach((x, k) => { if (t >= x) c = k; }); if (t >= TG) c = n;
+        const noGrupo = c === n, atual = itens[Math.max(0, Math.min(n - 1, c))];
+        root.className = !atual || (atual.temPet && atual.chao) ? "" : "escuro";
+        $("vl-estudio").style.display = atual && atual.temPet ? "none" : "";
+        // a câmera inteira (cão + chão + embalagem) corre de lado na troca: a embalagem nunca se solta do chão
+        let corre = 0;
+        for (let k = 1; k < n; k++) {
+          if (t < INI[k] && t > INI[k] - 0.2) corre = -Math.pow(cl((t - INI[k] + 0.2) / 0.2), 3) * 480 * lado(k);
+          else if (t >= INI[k] && t < INI[k] + 0.42) corre = (1 - sai((t - INI[k]) / 0.42)) * 480 * lado(k);
+        }
+        const borra = Math.abs(corre) / 20;
+
+        itens.forEach((it, k) => {
+          if (!it.temPet) return;
+          const dentro = k === c || (k === 0 && c === -1) || (noGrupo && k === n - 1);
+          it.imgs.forEach(im => { im.style.opacity = dentro ? "1" : "0"; }); it.cena.style.display = dentro ? "" : "none";
+          if (!dentro) return;
+          const ini = k ? INI[k] : 0, fimC = k + 1 < n ? INI[k + 1] : TG;
+          const vem = k ? 1 : meio((t - INI[0] + 0.1) / 0.6), g = noGrupo ? meio((t - TG) / 0.6) : 0;
+          // zoom de cada fase e o quanto o cão desce para a cabeça não encostar no texto de cima
+          const e = mix(mix(1.02, 1.2, vem), 1.02, g) + 0.035 * cl((t - ini) / Math.max(0.5, fimC - ini)) * (1 - g);
+          const alvoY = mix(mix(540, 385, vem), 660, g);
+          const desce = it.chao ? Math.max(0, alvoY - (1920 - (1 - it.topo) * 1920 * e)) : 0;
+          const dx = -lado(k) * 104 * vem * (1 - g);
+          it.cena.style.transform = `translate(${dx + corre}px, ${desce + Math.abs(corre) * 2.2}px) scale(${e + Math.abs(corre) / 500})`;
+          it.cena.style.filter = borra > 0.6 ? `blur(${borra}px)` : "none";
+        });
+
+        // embalagens
+        itens.forEach((it, k) => {
+          const el = it.el; let x, y, e, a = 1;
+          if (!noGrupo && k === c) {
+            // vem de perto do cão, andando pelo chão, até a frente da câmera; depois fica parada
+            const l = t - INI[k], p = mola((l - 0.04) / 0.5), longe = mix(k || it.temPet ? 0.34 : 0.5, 1, p);
+            const tam = it.temPet ? 0.96 : 1.08, cx = it.temPet ? 540 + lado(k) * mix(60, 232, p) : 540 + lado(k) * mix(k ? 40 : 0, 180, p);
+            x = cx + corre * 1.9; y = mix(it.temPet ? 1720 : 1500, CHAO, longe < 1 ? (longe - 0.34) / 0.66 : p); e = tam * longe * (1 + 0.02 * cl(l / 3)); a = cl((l - 0.02) / 0.1);
+            it.faixa.style.transform = `translateX(${mix(-180, 420, meio((l - 0.6) / 0.8))}%) skewX(-16deg)`;
+            it.caida.style.display = "";
+          } else if (noGrupo) {
+            const g = grupo[k], l = t - TG - 0.14 - g.ordem * Math.min(0.11, 0.9 / n), p = mola(l / 0.42);
+            x = g.x; y = mix(g.y - 170, g.y, p); e = g.e * mix(0.55, 1, p); a = cl(l / 0.1); el.style.zIndex = g.z;
+            it.faixa.style.transform = `translateX(${mix(-180, 420, meio((t - TC - 0.3 - k * 0.05) / 0.8))}%) skewX(-16deg)`;
+            it.caida.style.display = n > 8 ? "none" : "";
+          } else if (c === -1 && k === 0 && !it.temPet) {
+            // sem pet: a primeira embalagem já abre em pé no fundo e depois vem para a frente
+            x = 540; e = 0.54; y = 1594; a = cl(t / 0.15); it.caida.style.display = "";
+            it.faixa.style.transform = `translateX(${mix(-180, 420, meio((t - 0.7) / 0.9))}%) skewX(-16deg)`;
+          } else { el.style.display = "none"; return; }
+          el.style.display = a > 0 ? "block" : "none"; el.style.opacity = String(a);
+          el.style.transform = `translate(${x}px, ${y}px) scale(${e})`;
+          el.style.filter = borra > 0.6 && !noGrupo ? `blur(${borra * 0.8}px)` : "none";
+        });
+
+        // nome do produto
+        const nm = $("vl-nome");
+        if (c >= 0 && c < n) {
+          if (nomeDe !== c) {
+            nomeDe = c; nm.innerHTML = "";
+            // junta as palavras em linhas curtas (até 11 letras) para a letra ficar grande
+            const linhas = []; itens[c].nome.split(/\s+/).filter(Boolean).forEach(p => { const u = linhas.length - 1; if (u >= 0 && (linhas[u] + " " + p).length <= 11) linhas[u] += " " + p; else linhas.push(p); });
+            spNome = linhas.map(p => { const d = document.createElement("div"); d.textContent = p; nm.appendChild(d); return d; });
+            nm.style.left = lado(c) > 0 ? "56px" : "auto"; nm.style.right = lado(c) > 0 ? "auto" : "56px"; nm.style.width = "auto";
+            for (let f = 78; f >= 36; f -= 3) { nm.style.fontSize = f + "px"; if (nm.offsetWidth <= 430 && nm.offsetHeight <= 420) break; }
+            spNome.forEach(d => { d.style.marginLeft = lado(c) > 0 ? "0" : "auto"; d.style.transformOrigin = lado(c) > 0 ? "0 50%" : "100% 50%"; });
+          }
+          const l = t - INI[c], fimC = c + 1 < n ? INI[c + 1] : TG, f = cl((t - fimC + 0.18) / 0.15);
+          spNome.forEach((d, i) => { const e = sai((l - 0.36 - i * 0.07) / 0.35) * (1 - f); d.style.transform = `scaleX(${e})`; d.style.opacity = e > 0.02 ? "1" : "0"; });
+          nm.style.display = "";
+        } else nm.style.display = "none";
+
+        // textos de cima
+        spGancho.forEach((s, i) => { const e = sai((t - 0.1 - i * 0.08) / 0.5), f = cl((t - INI[0] + 0.2 - i * 0.015) / 0.2); s.style.transform = `translateY(${120 * (1 - e) - 120 * f * f}%)`; });
+        $("vl-gancho").style.visibility = t < INI[0] + 0.2 ? "visible" : "hidden";
+        $("vl-t1").style.transform = `translateX(${-900 * (1 - sai((t - 0.05) / 0.45))}px)`;
+        const f = t - TC;
+        $("vl-t2").style.transform = `translateX(${-1150 * (1 - sai((t - INI[0] - 0.15) / 0.5)) - 1150 * Math.pow(cl((f + 0.25) / 0.25), 3)}px)`;
+        $("vl-fim").style.visibility = f > -0.05 ? "visible" : "hidden";
+        const ent = (id, a) => { const e = sai((f - a) / 0.45); $(id).style.opacity = String(cl((f - a) / 0.15)); $(id).style.transform = `translateX(${-120 * (1 - e)}px)`; };
+        ent("vl-f1", 0.05); ent("vl-f2", 0.18); ent("vl-rodape", 0.5);
+        $("vl-botao").style.opacity = String(cl((f - 0.3) / 0.12));
+        $("vl-botao").style.transform = `scale(${mix(0.6, 1, mola((f - 0.3) / 0.45)) + 0.035 * Math.max(0, Math.sin((f - 1.1) * 6.5)) * (f > 1.1 ? 1 : 0)})`;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, TOTAL);
+      const seek0 = tl.seek.bind(tl);
+      // monta só no primeiro quadro: o renderizador esconde as fotos vazias e mede as embalagens depois de abrir a página
+      tl.seek = (t, s) => { if (!pronto) montar(); desenhar(Math.max(0, t)); return seek0(t, s); };
       window.__timelines = window.__timelines || {};
       window.__timelines["vitrine-da-linha"] = tl;
-      desenhar();
     })();
   </script>
 </body>

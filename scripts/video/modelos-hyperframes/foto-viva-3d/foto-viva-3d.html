@@ -181,6 +181,9 @@
         .from("#fv-rodape", { opacity: 0, y: 20, duration: 0.5, immediateRender: false }, FIM + 0.7)
         .from("#fv-logo", { opacity: 0, duration: 0.6 }, ABRE + 1)
         .set({}, {}, TOT);
+      // sons nos cortes (24/12/2026, ver sons.py)
+      window.__sons = [[0.6, "batida", 0.6], [ABRE - 0.15, "vento", 1], [ABRE + 0.25, "batida", 0.8], [P, "vento", 0.9], [P + 1.0, "batida", 1], [P + 1.35, "brilho", 0.7],
+        ...[0, 1, 2].map(k => [entraV(k) + 0.2, "toque", 0.9]), [FIM + 0.45, "batida", 0.8], [FIM + 0.7, "brilho", 0.6]];
       window.__timelines = window.__timelines || {};
       window.__timelines["foto-viva-3d"] = tl;
       const seek0 = tl.seek.bind(tl); let ok = false;

@@ -1492,7 +1492,7 @@ export const REELS_MODELOS = Object.freeze([
  {
   "id": "vitrine-da-linha",
   "titulo": "Vitrine da linha",
-  "descricao": "Até 20 embalagens passam em fila, uma de cada vez na frente, com o nome. O vídeo fica mais longo quanto mais embalagens (cerca de 1,3 s cada). No fim, um cartão com botão.",
+  "descricao": "Abre com o pet em tela cheia e uma pergunta. Cada embalagem (até 20) ganha a sua cena, com o pet e o nome grande. No fim, a linha inteira aparece junta com o botão.",
   "duracao": 30.0,
   "largura": 1080,
   "altura": 1920,
@@ -1510,6 +1510,13 @@ export const REELS_MODELOS = Object.freeze([
     "rotulo": "Título grande",
     "padrao": "Sua marca de ração",
     "max": 40
+   },
+   {
+    "id": "gancho",
+    "tipo": "texto",
+    "rotulo": "Pergunta da abertura (aparece com o pet)",
+    "padrao": "Qual é a do seu pet?",
+    "max": 44
    },
    {
     "id": "imagem1",
