@@ -225,6 +225,9 @@
         if (ART) window.__cenasVideo.videoArticulacoes = ART;
         if (MUS) window.__cenasVideo.videoMusculatura = MUS;
         ings.forEach((it, i) => { window.__cenasVideo["ingrediente" + (it.i + 1)] = [INI[i], i + 1 < ings.length ? INI[i + 1] : (temCom ? T2 : T3)]; });
+        // sons nos cortes (24/12/2026, ver sons.py)
+        window.__sons = INI.map(x => [Math.max(0, x - 0.35), "vento", 0.7]).concat(INI.map(x => [x + 0.12, "toque", 0.8]),
+          temCom ? [[Math.max(0, T2 - 0.35), "vento", 0.6]] : [], [[Math.max(0, T3 - 0.3), "vento", 0.9], [T3 + 0.55, "batida", 0.9], [T3 + 1.5, "brilho", 0.8]]);
         tl.clear(); tl.set({}, {}, TOTAL);
       }
       const cl = (x) => Math.max(0, Math.min(1, x));
@@ -242,16 +245,18 @@
           const s = INI[i], fim = i + 1 < ings.length ? INI[i + 1] : (temCom ? T2 : T3), l = t - s;
           it.el.style.opacity = String(i === 0 ? cl((fim + 0.7 - t) / 0.7) : Math.min(cl((l + 0.7) / 0.7), cl((fim + 0.7 - t) / 0.7)));
           if (i === ings.length - 1) it.el.style.opacity = String(cl((l + 0.7) / 0.7));
+          // 24/12/2026: o nome some antes de o próximo ingrediente aparecer (antes "Arroz" ficava em cima da cenoura)
+          const some = cl((fim - 0.4 - t) / 0.2);
           const nome = it.el.querySelector(".ing-nome span");
-          nome.style.transform = `scale(${0.6 + 0.4 * ease(l / 0.45)})`; nome.style.opacity = String(cl(l / 0.25));
+          nome.style.transform = `scale(${0.6 + 0.4 * ease(l / 0.45)})`; nome.style.opacity = String(cl(l / 0.25) * some);
           // molécula deste ingrediente: entra depois do nome do ingrediente, e o nome dela aparece embaixo
           const mol = it.el.querySelector(".mol"), mn = it.el.querySelector(".mol-nome");
           if (temFoto(mol)) {
-            mol.style.opacity = String(cl((l - 0.2) / 0.4)); mol.style.transform = `scale(${0.8 + 0.2 * ease((l - 0.2) / 0.6)})`;
-            mn.style.opacity = mn.textContent ? String(cl((l - 0.5) / 0.3)) : "0"; mn.style.transform = `translateY(${30 * (1 - ease((l - 0.5) / 0.4))}px)`;
+            mol.style.opacity = String(cl((l - 0.2) / 0.4) * some); mol.style.transform = `scale(${0.8 + 0.2 * ease((l - 0.2) / 0.6)})`;
+            mn.style.opacity = mn.textContent ? String(cl((l - 0.5) / 0.3) * some) : "0"; mn.style.transform = `translateY(${30 * (1 - ease((l - 0.5) / 0.4))}px)`;
           }
           const ben = it.el.querySelector(".ing-ben");
-          if (ben.textContent) { ben.style.opacity = String(cl((l - 0.8) / 0.4)); ben.style.transform = `translateY(${30 * (1 - ease((l - 0.8) / 0.5))}px)`; }
+          if (ben.textContent) { ben.style.opacity = String(cl((l - 0.8) / 0.4) * some); ben.style.transform = `translateY(${30 * (1 - ease((l - 0.8) / 0.5))}px)`; }
         });
         // cena do pet comendo
         const l4 = t - T2;

@@ -426,3 +426,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Rodrigo recusou o efeito 3D na foto (camadas/parallax): "só moveu a câmera, o animal não ficou em 3D". Saiu do workflow (o script `scripts/video/foto-viva/foto_viva.py` fica no repositório, sem uso). Branches `claude/teste-foto-viva` e `claude/foto-viva-forte` são só teste, não fazer merge.
 - Novo: GIRO 3D feito no Google Flow (vídeo a partir da foto "sentado" do banco, câmera em meia volta de frente até o perfil). Banco `public/banco/pets/giros/<raca>-giro.mp4` com `tipo: "giro"` (`scripts/banco-imagens/add_giro.py`). Feitos: border-collie, golden, labrador, shih-tzu, yorkshire (conta Flow globalplaystreaming26, créditos acabaram). Faltam spitz, bulldog-frances, maine-coon (outra conta) e as outras raças.
 - Modelo: vídeo do cão → luz → giro 3D (3,6 s sozinho) → embalagem girando na frente; sem giro, sai sem a parte 3D. Gerar automático põe o giro da mesma raça (`giroPet`). `reels.js?v=20261220c`.
+
+## 2026-12-24 — Editor de Reels: Vitrine da linha refeita e sons nos cortes
+- Vitrine da linha v2 (mesmo id, mesmos campos + `gancho`): o cão abre em tela cheia com uma pergunta; cada embalagem tem a sua cena (vídeo do pet, painel na cor do cliente, embalagem com espessura, nome grande); no fim a linha inteira se junta e o botão entra na mesma cena. Mesma sincronia por `temposCenas`. Testada com 5 embalagens com pet e 20 sem pet.
+- Sons nos cortes: o modelo avisa em `window.__sons`, o `render_modelo.py` grava `<saida>.sons.json` e o `sons.py` cria a trilha (só biblioteca padrão; se falhar, o vídeo sai sem os sons). Ligado na Vitrine, Ingredientes e Pet em 3D; mais baixo quando tem narração.
+- Ingredientes da ração: o nome some antes de o próximo ingrediente aparecer ("Arroz" ficava em cima da cenoura).
+- `reels.js?v=20261224a`. Próximo passo: o Rodrigo aprova o vídeo de teste; depois do merge, gerar 1 vídeo com narração real pelo painel.

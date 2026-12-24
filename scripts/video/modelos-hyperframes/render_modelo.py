@@ -144,6 +144,10 @@ async def renderizar(pasta, textos, saida, gsap, fps, quadros):
         total = int(round(dur * fps))
         # cena de cada vídeo (12/12/2026): o modelo que avisa onde cada vídeo aparece faz o vídeo começar com a cena
         cenas = await page.evaluate("window.__cenasVideo || {}") or {}
+        # sons nos cortes (24/12/2026): o modelo diz o segundo e o tipo; o sons.py monta a trilha com isso
+        sons = await page.evaluate("window.__sons || []") or []
+        pathlib.Path(str(saida) + ".sons.json").write_text(json.dumps(
+            {"duracao": dur, "sons": [[round(float(s[0]) * lento, 3), str(s[1]), float(s[2]) if len(s) > 2 else 1.0] for s in sons]}))
 
         def quadro_video(chave, n, t, i):
             c = cenas.get(chave)

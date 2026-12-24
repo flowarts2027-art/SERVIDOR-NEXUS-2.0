@@ -24,6 +24,7 @@
         "vitrine-da-linha": {
           "titulo1": "ADIMAX",
           "titulo2": "Linha completa",
+          "gancho": "Sua loja já tem essa linha?",
           "final1": "A linha inteira na sua loja",
           "final2": "Peça a tabela de revenda"
         },
@@ -156,6 +157,11 @@
       ],
       "variacoes": {
         "vitrine-da-linha": {
+          "gancho": [
+            "Sua loja já tem essa linha?",
+            "O tutor procura. Você tem?",
+            "Falta essa na sua prateleira?"
+          ],
           "titulo1": [
             "ADIMAX",
             "PARA SUA LOJA",
@@ -309,6 +315,10 @@
         ],
         "variacoes": {
           "vitrine-da-linha": {
+            "gancho": [
+              "Qual é a do seu pet?",
+              "Qual dessas o seu pet come?"
+            ],
             "titulo1": [
               "PARA O SEU PET",
               "NUTRIÇÃO DE VERDADE"
@@ -463,6 +473,11 @@
       ],
       "variacoes": {
         "vitrine-da-linha": {
+          "gancho": [
+            "Qual é a do seu pet?",
+            "Qual dessas o seu pet come?",
+            "Já escolheu a do seu pet?"
+          ],
           "titulo2": [
             "Linha {linha}",
             "{linha} para {especie}"

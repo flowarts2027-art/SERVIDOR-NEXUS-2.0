@@ -157,12 +157,14 @@ jobs:
           test -f "$M/$MODELO/pt.json"
           python $M/tirar_fundo.py /tmp/campos.json || true
           python $M/render_modelo.py "$M/$MODELO" /tmp/campos.json /tmp/reel.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
-      - name: Juntar voz e música
-        if: env.MUSICA != '' || env.VOZ_URL != '' || env.VOZ_TEXTO != ''
+      - name: Juntar voz, música e sons dos cortes
         run: |
           set -euo pipefail
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/reel.mp4)
           F=$(python -c "print(max(0, $D - 1.5))")
+          # sons dos cortes (24/12/2026): se falhar, o vídeo sai sem eles
+          rm -f /tmp/sons.wav; python scripts/video/modelos-hyperframes/sons.py /tmp/reel.mp4.sons.json /tmp/sons.wav || echo "sem sons nos cortes"
+          if [ -z "$MUSICA" ] && [ ! -f /tmp/voz.bin ] && [ ! -f /tmp/sons.wav ]; then echo "vídeo sem som"; exit 0; fi
           IN=(-i /tmp/reel.mp4); FILTRO=""; N=1; MIX=""
           if [ -n "$MUSICA" ]; then
             case "$MUSICA" in biblioteca:*) M="public/reels-musicas/${MUSICA#biblioteca:}.mp3";; *) curl -fsS --max-filesize 16000000 -o /tmp/musica.bin "$MUSICA"; M=/tmp/musica.bin;; esac
@@ -172,8 +174,12 @@ jobs:
           if [ -f /tmp/voz.bin ]; then
             IN+=(-i /tmp/voz.bin); FILTRO+="[$N:a]adelay=300|300,volume=1.6[v];"; MIX+="[v]"; N=$((N+1))
           fi
+          if [ -f /tmp/sons.wav ]; then
+            VS=0.8; [ -f /tmp/voz.bin ] && VS=0.4   # mais baixos quando tem narração
+            IN+=(-i /tmp/sons.wav); FILTRO+="[$N:a]volume=$VS[s];"; MIX+="[s]"; N=$((N+1))
+          fi
           K=$((N-1))
-          FILTRO+="${MIX}amix=inputs=$K:duration=longest:normalize=0,apad,afade=t=out:st=$F:d=1.5[a]"
+          FILTRO+="${MIX}amix=inputs=$K:duration=longest:normalize=0,alimiter=limit=0.95:level=false,apad,afade=t=out:st=$F:d=1.5[a]"
           ffmpeg -v error -y "${IN[@]}" -filter_complex "$FILTRO" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k \
             -t "$D" -movflags +faststart /tmp/reel-som.mp4
           mv /tmp/reel-som.mp4 /tmp/reel.mp4

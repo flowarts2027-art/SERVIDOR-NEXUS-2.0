@@ -61,6 +61,9 @@ em vez de só acrescentar texto no fim.
 - GILTEC (16/12/2026): modelo "Equipamentos da obra" usa só as cenas NOVAS do Muse (`public/banco/giltec/`), nunca as
   artes dos posts; abre com 4 equipamentos sorteados sem repetir os últimos. Nada de Natal na GILTEC.
 
+- Vitrine da linha v2 e sons nos cortes (24/12/2026): abertura com o cão e pergunta (`gancho`), uma cena por embalagem, linha
+  inteira no final. Modelo novo que quiser som avisa os segundos em `window.__sons` (tipos em `sons.py`).
+
 ## Estado em 27/11/2026
 - No ar: correções da auditoria (trava do login antes da senha; páginas de status só com login; nenhuma página abre
   dentro de outro site; webhook do Instagram sem senha padrão; testes antes do deploy) e privacidade da memória.

@@ -437,3 +437,17 @@ test("equipamentos da obra: aceita arte pronta do painel do cliente e recusa cam
   assert.throws(() => montarCampos(m, { equipamento1: "/media/posts/giltec-locacoes/../segredo.jpg" }, BASE));
   assert.throws(() => montarCampos(m, { equipamento1: "/media/clients/x/logo.png" }, BASE));
 });
+
+test("vitrine nova (24/12/2026): pergunta da abertura no catálogo e sons nos cortes ligados na montagem", () => {
+  const v = modeloPorId("vitrine-da-linha");
+  assert.ok(v.campos.some(c => c.id === "gancho"), "campo da pergunta");
+  assert.equal(montarCampos(v, {}, BASE).gancho, "Qual é a do seu pet?");
+  const ler = f => fs.readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+  const sons = ler("scripts/video/modelos-hyperframes/sons.py");
+  for (const id of ["vitrine-da-linha", "ingredientes-da-racao", "foto-viva-3d"]) {
+    const html = ler(`scripts/video/modelos-hyperframes/${id}/${id}.html`);
+    assert.match(html, /window\.__sons\s*=/, id);
+    for (const [, tipo] of html.matchAll(/, "(vento|batida|toque|subida|brilho)", /g)) assert.ok(sons.includes(`tipo == "${tipo}"`), tipo);
+  }
+  assert.match(ler(".github/workflows/reels-editor-render.yml"), /sons\.py \/tmp\/reel\.mp4\.sons\.json/);
+});
