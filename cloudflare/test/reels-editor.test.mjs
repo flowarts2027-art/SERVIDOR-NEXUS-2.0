@@ -467,3 +467,10 @@ test("banco: arquivo que o Rodrigo mandou tirar nunca volta (nem com outro nome)
     assert.ok(!barrados.has(h), b.arquivo + " é uma cópia de um arquivo retirado");
   }
 });
+
+test("vitrine: reconhece o cenário com chão também pelo nome que o renderizador dá aos quadros", () => {
+  const html = fs.readFileSync(new URL("../../scripts/video/modelos-hyperframes/vitrine-da-linha/vitrine-da-linha.html", import.meta.url), "utf8");
+  const re = new RegExp(html.match(/temChao = src => \/(.+)\/\.test\(src\)/)[1]);
+  for (const ok of ["file:///tmp/vid-pet1-golden-retriever-fundo-ab12/f0001.jpg", "/banco/pets/videos/pug-fundo.mp4", "file:///tmp/vid-pet2-pug-filhote-abertura-x/f0001.jpg", "/banco/pets/racas/pug-sentado.jpg"]) assert.ok(re.test(ok), ok);
+  assert.ok(!re.test("file:///tmp/vid-pet1-golden-abertura-ab12/f0001.jpg"), "close de abertura não tem chão");
+});

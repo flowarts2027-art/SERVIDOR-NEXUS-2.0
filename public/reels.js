@@ -478,7 +478,7 @@
         const fila = [lider].concat(embaralha(oficiais).filter(b => !vistos.has(chaveProduto(b)) && vistos.add(chaveProduto(b)))).slice(0, MAX_VITRINE);
         linhasAqui.push(chaveLinha(lider));
         fila.forEach((b, k) => { campos["imagem" + (k + 1)] = b.arquivo; campos["nome" + (k + 1)] = nomeCurto(b.nome);
-          const pet = petPara(b, k + i); if (pet) campos["pet" + (k + 1)] = pet.arquivo; });
+          const pet = petPara(b, k + i, true); if (pet) campos["pet" + (k + 1)] = pet.arquivo; });
         for (let k = fila.length + 1; k <= 20; k++) campos["imagem" + k] = "";
         resumo = fila.length + " embalagens";
         narr = narracaoLinha(fila, paraFinal);
@@ -641,7 +641,11 @@
     if (petsEvitar && p) petsEvitar.add(p.arquivo);
     return p;
   }
-  function petPara(emb, k) {
+  // Vitrine (24/12/2026): a embalagem fica em pé no chão, então o pet precisa estar num cenário com chão de verdade.
+  // 1º vídeo "fundo" (ou o de filhote/idoso), 2º foto da raça sentada ou em pé; o close "abertura" só se não houver outro.
+  const comChao = lista => { const v = lista.filter(p => /-fundo\.mp4$|\/fases\/[^/]*\.mp4$/.test(p.arquivo)); if (v.length) return v;
+    const f = lista.filter(p => /\/(racas|fases)\/[^/]*(sentado|em-pe)[^/]*\.(jpg|png|webp)$/.test(p.arquivo)); return f.length ? f : lista; };
+  function petPara(emb, k, chao = false) {
     // vídeo "comendo" não vai de fundo: o cão mexe a cabeça e a embalagem acabaria tampando a cara (10/12/2026)
     const pets = (banco || []).filter(b => b.tipo === "pet" && !/comendo/.test(b.arquivo) && faseDe(b) === faseDe(emb));
     if (!pets.length || !emb) return null;
@@ -664,6 +668,7 @@
       : porte ? cand.filter(p => p.porte === porte) : [];
     if (noPorte.length) cand = noPorte;
     // gerador automático: primeiro os pets que ainda não apareceram (antes de preferir vídeo), para variar o cão
+    if (chao) cand = comChao(cand);
     const frescos = petsEvitar ? cand.filter(p => !petsEvitar.has(p.arquivo)) : [];
     if (frescos.length) cand = frescos;
     const emVideo = cand.filter(p => p.video);  // pet se mexendo chama mais atenção: vídeo primeiro
@@ -1015,7 +1020,7 @@
       if (nome) nome.value = b ? nomeCurto(b.nome) : "";
       if (b && caixa) caixa.append(miniatura(b.arquivo));
       // 12/12/2026: o cão da capa entra sozinho (vídeo primeiro); dá para trocar no campo do pet
-      porFoto("pet" + k, b ? petPara(b, k) : null);
+      porFoto("pet" + k, b ? petPara(b, k, true) : null);
     }
     const linhas = [...new Set(usar.map(b => b.linha))];
     const t2 = form.querySelector('input[name="titulo2"]');
