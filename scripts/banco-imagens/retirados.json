@@ -1,0 +1,10 @@
+{
+ "nota": "Arquivos que o Rodrigo mandou tirar do banco. Nunca pôr de volta: o teste do editor barra pelo nome e pelo conteúdo. Vídeo novo e corrigido entra com OUTRO nome.",
+ "arquivos": [
+  {
+   "arquivo": "/banco/pets/videos/bulldog-frances-abertura.mp4",
+   "sha256": "c56072adea09b3f86e3a875536f57c823111c33af5c2245d9f9fdb7cb948534c",
+   "motivo": "mecha de pelo comprido voando atrás da cabeça; a raça tem pelo curto (tirado em 11/12, voltou em 13/12, tirado de novo em 24/12/2026)"
+  }
+ ]
+}

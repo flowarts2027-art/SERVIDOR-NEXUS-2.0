@@ -432,3 +432,5 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Sons nos cortes: o modelo avisa em `window.__sons`, o `render_modelo.py` grava `<saida>.sons.json` e o `sons.py` cria a trilha (só biblioteca padrão; se falhar, o vídeo sai sem os sons). Ligado na Vitrine, Ingredientes e Pet em 3D; mais baixo quando tem narração.
 - Ingredientes da ração: o nome some antes de o próximo ingrediente aparecer ("Arroz" ficava em cima da cenoura).
 - `reels.js?v=20261224a`. Próximo passo: o Rodrigo aprova o vídeo de teste; depois do merge, gerar 1 vídeo com narração real pelo painel.
+- Banco: tirado de novo o `bulldog-frances-abertura.mp4` (mecha de pelo voando; saiu em 11/12 e voltou em 13/12 com o pacote do Muse). Trava nova: `scripts/banco-imagens/retirados.json` + teste (nome e conteúdo).
+- Vitrine (pedidos do Rodrigo no mesmo dia): saiu o painel de cor embaixo da ração e a cor lisa do final. Com pet, o cão cobre a tela toda, com a embalagem e o nome por cima; no final o último cão segue se mexendo no fundo, desfocado. Sem pet, continua a cor do cliente.

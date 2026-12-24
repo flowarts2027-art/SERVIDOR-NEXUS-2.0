@@ -43,12 +43,14 @@
     .vl-brilho i { position: absolute; top: -10%; left: 0; width: 38%; height: 120%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); }
     #vl-halo { position: absolute; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%; opacity: 0;
       background: radial-gradient(circle, rgba(255,255,255,.85), rgba(255,255,255,.25) 35%, transparent 66%); }
-    #vl-nome { position: absolute; width: 460px; top: 1270px; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
+    #vl-nome { position: absolute; width: 460px; top: 1270px; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; text-shadow: 0 5px 26px rgba(0,0,0,.65); }
     /* faixas da troca de cena */
     .vl-faixa { position: absolute; left: -340px; top: -100px; width: 1760px; height: 2120px; display: none; }
     /* linha inteira + convite */
     #vl-grupo-fundo { opacity: 0; background: radial-gradient(ellipse 85% 40% at 50% 38%, color-mix(in srgb, var(--fundo) 45%, #fff), transparent 78%),
       linear-gradient(180deg, var(--fundo), color-mix(in srgb, var(--fundo) 62%, #000)); }
+    /* com pet: o fundo do final é o próprio cão se mexendo, desfocado e escurecido, sem cor lisa (Rodrigo, 24/12/2026) */
+    #vl-grupo-fundo.com-pet { background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.22) 22%, rgba(0,0,0,.3) 50%, rgba(0,0,0,.7) 62%, rgba(0,0,0,.8)); }
     #vl-chao { position: absolute; left: 60px; right: 60px; height: 130px; border-radius: 50%; opacity: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); }
     #vl-fim { position: absolute; left: 64px; right: 64px; top: 1120px; text-align: center; }
     #vl-f1 { font-size: 92px; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
@@ -154,8 +156,8 @@
       }
 
       const ligada = im => Boolean(im && im.style.display !== "none" && im.getAttribute("src"));
-      // quanto o pet sobe para a cara ficar acima do painel (depende do tipo de imagem do banco)
-      const sobe = src => /comendo/.test(src) ? 520 : /fundo/.test(src) ? 0 : /abertura/.test(src) ? 190 : 80;
+      // quanto o pet sobe para a embalagem não tampar a cara (depende do tipo de imagem do banco)
+      const sobe = src => /comendo/.test(src) ? 200 : /fundo/.test(src) ? 0 : /abertura/.test(src) ? 110 : 40;
 
       const TROCA = 0.52;
       let itens = [], n = 0, INI = [], TG = 0, TC = 0, TOTAL = 30, pronto = false, spGancho = [], grupo = [], alguemPet = false;
@@ -217,9 +219,10 @@
           grupo[n - 1 - k] = { x: 540 + (c - (q - 1) / 2) * passoX * mix(1, 1.08, frente), y: 1050 - (filas - 1 - f) * altF * 0.44 - altF / 2,
             e: altF / 760 * mix(0.94, 1.08, filas > 1 ? frente : 1), z: f * 20 + (10 - Math.abs(c - (q - 1) / 2)), ordem: k, giro: (c - (q - 1) / 2) * -5 }; } });
 
+        $("vl-grupo-fundo").className = itens[n - 1] && itens[n - 1].temPet ? "com-pet" : "";
         window.__duracaoReal = Math.round(TOTAL * 100) / 100;
         window.__cenasVideo = {};
-        itens.forEach((it, k) => { if (it.temPet) window.__cenasVideo["pet" + (it.i + 1)] = [k ? INI[k] - TROCA / 2 : 0, (k + 1 < n ? INI[k + 1] : TG) + TROCA / 2]; });
+        itens.forEach((it, k) => { if (it.temPet) window.__cenasVideo["pet" + (it.i + 1)] = [k ? INI[k] - TROCA / 2 : 0, k + 1 < n ? INI[k + 1] + TROCA / 2 : TOTAL]; });
         const S = window.__sons = [[0.15, "batida", 0.6]];
         INI.forEach((t, k) => { S.push([t - 0.3, "vento", k % 2 ? 0.8 : 1], [t + 0.2, "batida", 1]); });
         S.push([TG - 0.3, "vento", 1]);
@@ -240,21 +243,25 @@
         // pets: o da primeira embalagem é o mesmo da abertura (uma tomada só, a câmera desce)
         itens.forEach((it, k) => {
           if (!it.temPet) return;
-          const dentro = !noGrupo && (k === c || (k === 0 && c === -1));
+          const dentro = k === c || (k === 0 && c === -1) || (noGrupo && k === n - 1);   // o último pet segue no fundo do final
           it.pet.style.opacity = dentro ? "1" : "0";
           if (!dentro) return;
-          const ini = k ? INI[k] : 0, fim = k + 1 < n ? INI[k + 1] : TG;
+          const ini = k ? INI[k] : 0, fim = k + 1 < n ? INI[k + 1] : TOTAL;
           const desce = k ? 1 : meio((t - INI[0] + 0.1) / 0.6);
           let x = 0, borra = 0;
-          // troca "chicote" (cenas ímpares): a imagem corre de lado e freia
-          if (k && k % 2 === 1) { const e = 1 - sai((t - INI[k]) / 0.42); x = e * 700; borra = e * 26; }
-          if (k + 1 < n && (k + 1) % 2 === 1) { const e = Math.pow(cl((t - INI[k + 1] + 0.22) / 0.22), 3); x -= e * 700; borra += e * 26; }
-          const zoom = mix(1.03, 1.13, cl((t - ini) / Math.max(0.5, fim - ini))) + (k ? 0.16 * (1 - sai((t - INI[k]) / 0.5)) : 0.12 * (1 - sai(t / 0.7)));
+          // troca "chicote": a imagem corre de lado e freia, uma cena para cada lado
+          if (k && !noGrupo) { const e = 1 - sai((t - INI[k]) / 0.42); x = e * 700 * (k % 2 ? 1 : -1); borra = e * 26; }
+          if (k + 1 < n) { const e = Math.pow(cl((t - INI[k + 1] + 0.22) / 0.22), 3); x -= e * 700 * (k % 2 ? -1 : 1); borra += e * 26; }
+          // o pet cobre a tela toda (Rodrigo, 24/12/2026: sem painel de cor embaixo); o zoom tampa o espaço que ele subiu
+          const zoom = it.sobe * desce / 1200 + mix(1.03, 1.13, cl((t - ini) / Math.max(0.5, fim - ini))) + (k ? 0.16 * (1 - sai((t - INI[k]) / 0.5)) : 0.12 * (1 - sai(t / 0.7)));
           it.pet.style.transform = `translate(${x}px, ${-it.sobe * desce}px) scale(${zoom + Math.abs(x) / 480})`;
+          if (noGrupo) { const g = sai((t - TG) / 0.45); it.pet.style.transform = `translateY(${-it.sobe}px) scale(${zoom + 0.05 * g})`; it.pet.style.filter = `blur(${7 * g}px)`; return; }
           it.pet.style.filter = borra > 0.5 ? `blur(${borra}px)` : "none";
         });
-        $("vl-topo-sombra").style.opacity = noGrupo || !alguemPet ? "0" : "1";
-        $("vl-abre-sombra").style.opacity = noGrupo ? "0" : String((alguemPet ? 1 : 0) * (1 - cl((t - INI[0]) / 0.4)));
+        const temFim = n && itens[n - 1].temPet, gF = noGrupo ? (temFim ? cl((t - TG) / 0.35) : 1) : 0;   // entrada do final
+        $("vl-topo-sombra").style.opacity = alguemPet ? String(1 - gF) : "0";
+        $("vl-abre-sombra").style.opacity = noGrupo ? String(alguemPet ? 0.78 * (1 - gF) : 0) : String(alguemPet ? mix(1, 0.78, cl((t - INI[0]) / 0.4)) : 0);
+        const semPainel = noGrupo || Boolean(n && itens[Math.max(0, c)].temPet);
 
         // frase da abertura
         spGancho.forEach((s, i) => { const e = sai((t - 0.12 - i * 0.09) / 0.55), f = cl((t - INI[0] + 0.22 - i * 0.015) / 0.2);
@@ -266,7 +273,7 @@
         const sobePainel = sai((t - INI[0] + 0.05) / 0.55);
         let inc = lado(0);
         for (let k = 1; k < n; k++) inc = mix(inc, lado(k), meio((t - INI[k] + 0.2) / 0.45));
-        [["vl-painel-fio", -16], ["vl-painel", 0]].forEach(([id, dy]) => { $(id).style.transform = `translateY(${dy + 1000 * (1 - sobePainel)}px) rotate(${-4.5 * inc}deg)`; $(id).style.visibility = noGrupo || t < INI[0] - 0.1 ? "hidden" : "visible"; });
+        [["vl-painel-fio", -16], ["vl-painel", 0]].forEach(([id, dy]) => { $(id).style.transform = `translateY(${dy + 1000 * (1 - sobePainel)}px) rotate(${-4.5 * inc}deg)`; $(id).style.visibility = semPainel || t < INI[0] - 0.1 ? "hidden" : "visible"; });
 
         // nome do produto, do lado contrário da embalagem
         if (c >= 0 && c < n) {
@@ -285,8 +292,8 @@
           const el = it.el, l = t - INI[k], fimC = k + 1 < n ? INI[k + 1] : TG;
           if (!noGrupo && t > INI[k] - 0.02 && t < fimC) {
             const d = lado(k), e = mola(l / 0.5), f = Math.pow(cl((t - fimC + 0.2) / 0.2), 2);
-            const cx = (d > 0 ? 790 : 290) + f * d * 800, cy = 1275 + (it.temPet ? 0 : -330);
-            const esc = (it.deitada ? 0.98 : 1) * mix(2.1, it.temPet ? 0.96 : 1.12, e) ;
+            const cx = (d > 0 ? 790 : 290) + f * d * 800, cy = it.temPet ? 1330 : 945;
+            const esc = (it.deitada ? 0.98 : 1) * mix(2.1, it.temPet ? 0.94 : 1.12, e) ;
             const gy = mix(-d * 95, -d * 9, e) + Math.sin(l * 1.7) * 7 * cl((l - 0.4) / 0.5) + f * d * 60;
             el.style.opacity = String(cl(l / 0.1)); el.style.zIndex = 50;
             el.style.transform = `translate3d(${cx - 270}px, ${cy - 380 + (1 - cl(l / 0.5)) * -120 - 8 * Math.sin(l * 2.1)}px, 0) scale(${esc}) rotateY(${gy}deg) rotateZ(${d * mix(16, 3, e)}deg)`;
@@ -311,10 +318,10 @@
           } else el.style.display = "none";
         });
 
-        // faixas da troca (cenas pares e a entrada da linha inteira)
+        // faixas da troca, só quando não tem pet (cenas pares e a entrada da linha inteira)
         const fx = [$("vl-fx1"), $("vl-fx2")]; let ativa = null;
-        INI.forEach((x, k) => { if (k && k % 2 === 0 && Math.abs(t - x) < 0.42) ativa = [x, k % 4 ? 1 : -1]; });
-        if (Math.abs(t - TG) < 0.42) ativa = [TG, 1];
+        if (!alguemPet) INI.forEach((x, k) => { if (k && k % 2 === 0 && Math.abs(t - x) < 0.42) ativa = [x, k % 4 ? 1 : -1]; });
+        if (!temFim && Math.abs(t - TG) < 0.42) ativa = [TG, 1];
         fx.forEach((el, i) => {
           if (!ativa) { el.style.display = "none"; return; }
           const v = (t - ativa[0]) / 0.2 + (i ? -0.08 : 0.08);              // -1 fora, 0 cobre tudo, 1 fora do outro lado
@@ -327,7 +334,7 @@
         $("vl-t2").style.transform = `translateX(${-1100 * (1 - eT)}px)`;
 
         // linha inteira e convite
-        $("vl-grupo-fundo").style.opacity = noGrupo ? "1" : "0";
+        $("vl-grupo-fundo").style.opacity = String(gF);
         const chao = $("vl-chao"); chao.style.opacity = noGrupo ? "1" : "0"; chao.style.top = mix(1375, 990, conv) + "px";
         const f = t - TC;
         $("vl-fim").style.visibility = f > -0.05 ? "visible" : "hidden";

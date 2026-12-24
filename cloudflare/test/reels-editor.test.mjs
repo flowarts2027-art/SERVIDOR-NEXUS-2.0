@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -450,4 +451,19 @@ test("vitrine nova (24/12/2026): pergunta da abertura no catálogo e sons nos co
     for (const [, tipo] of html.matchAll(/, "(vento|batida|toque|subida|brilho)", /g)) assert.ok(sons.includes(`tipo == "${tipo}"`), tipo);
   }
   assert.match(ler(".github/workflows/reels-editor-render.yml"), /sons\.py \/tmp\/reel\.mp4\.sons\.json/);
+});
+
+test("banco: arquivo que o Rodrigo mandou tirar nunca volta (nem com outro nome)", () => {
+  const raiz = new URL("../../public/", import.meta.url);
+  const { arquivos } = JSON.parse(fs.readFileSync(new URL("../../scripts/banco-imagens/retirados.json", import.meta.url), "utf8"));
+  const idx = JSON.parse(fs.readFileSync(new URL("banco/indice.json", raiz), "utf8")).imagens;
+  const barrados = new Set(arquivos.map(a => a.sha256));
+  for (const a of arquivos) {
+    assert.ok(!idx.some(b => b.arquivo === a.arquivo), a.arquivo + ": " + a.motivo);
+    assert.ok(!fs.existsSync(new URL("." + a.arquivo, raiz)), a.arquivo);
+  }
+  for (const b of idx.filter(x => x.arquivo.startsWith("/banco/pets/"))) {
+    const h = createHash("sha256").update(fs.readFileSync(new URL("." + b.arquivo, raiz))).digest("hex");
+    assert.ok(!barrados.has(h), b.arquivo + " é uma cópia de um arquivo retirado");
+  }
 });
