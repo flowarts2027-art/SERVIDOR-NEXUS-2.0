@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1E3D">
+  <link rel="manifest" href="/portal.webmanifest">
+  <link rel="icon" type="image/webp" href="/assets/nexus-logo-azul-oficial.webp">
+  <link rel="apple-touch-icon" href="/brand/app-cliente-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Flow Arts">
+  <title>Meu Instagram · Painel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/client-lite.css?v=150">
+  <link rel="stylesheet" href="/flow-crm.css?v=4">
+  <script src="/upload-rules.js?v=1" defer></script>
+  <script src="/client-lite.js?v=147" defer></script>
+  <script src="/captador.js?v=12" defer></script>
+  <script src="/ads.js?v=2" defer></script>
+  <script src="/planos.js?v=4" defer></script>
+  <script src="/negocio.js?v=2" defer></script>
+  <script src="/biblioteca.js?v=7" defer></script>
+  <script src="/campanha.js?v=3" defer></script>
+  <script src="/window-alert.js?v=1" defer></script>
+  <script src="/enviar.js?v=4" defer></script>
+  <script src="/autoreply.js?v=4" defer></script>
+  <script src="/ig-tools.js?v=1" defer></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <section class="login-card">
+      <img class="nexus-login-logo" src="/assets/nexus-mark-green.png" alt="NEXUS" width="96" height="96">
+      <p class="login-brand">Painel do cliente</p>
+      <h1>Entre para ver o seu Instagram</h1>
+      <form id="login-form">
+        <label>Usuário<input name="username" autocomplete="username" required></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+        <label class="check"><input id="login-save-password" type="checkbox"> Lembrar a senha neste aparelho</label>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <div class="top-inner">
+        <div class="top-copy">
+          <img class="nexus-top-logo" src="/assets/nexus-logo-azul-oficial.webp" alt="NEXUS" width="64" height="64">
+          <p class="top-kicker">PAINEL DO CLIENTE</p>
+          <p class="hello" id="hello">Olá</p>
+          <p class="status" id="agent-status"><span class="dot"></span><span>Carregando…</span></p>
+        </div>
+        <div class="top-actions">
+          <span class="top-chip"><i></i> NEXUS ativo</span>
+          <button id="refresh" class="icon-btn" type="button" aria-label="Atualizar">↻</button>
+          <button id="logout-top" class="logout-top" type="button" data-logout aria-label="Sair do painel"><span aria-hidden="true">⎋</span>Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabbar" aria-label="Seções do painel">
+      <a class="nav-brand" href="/portal" aria-label="NEXUS by Flow Arts">
+        <img class="nexus-official-logo" src="/assets/nexus-logo-azul-oficial.webp" alt="NEXUS" width="112" height="112">
+      </a>
+      <p class="nav-caption">Conteúdo que conecta</p>
+      <p class="nav-section-label">NAVEGAÇÃO</p>
+      <button type="button" data-tab="inicio" class="active"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>Início</button>
+      <button type="button" data-tab="posts"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Posts<b class="badge" id="badge-posts" hidden></b></button>
+      <button type="button" data-tab="numeros" class="more-tab"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Números</button>
+      <button type="button" data-tab="contatos" class="more-tab"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4.1a4 4 0 0 1 0 7.8"/><path d="M22 21c0-3.2-2-5.9-5-6.7"/></svg></span>Contatos</button>
+      <button type="button" data-tab="campanha"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>Campanha</button>
+      <button type="button" data-tab="biblioteca"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L5 21"/></svg></span>Biblioteca</button>
+      <button type="button" data-tab="crm" class="flow-only" hidden><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5 18c.6-2 2-3 4-3s3.4 1 4 3M15 9h3M15 13h3"/></svg></span>CRM</button>
+      <button type="button" data-tab="radar" class="flow-only" hidden><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 12 18.5 5.5"/></svg></span>Radar Comercial</button>
+      <button type="button" data-tab="buscar"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg></span>Buscar</button>
+      <button type="button" data-tab="negocio" class="more-tab"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span>Meu negócio</button>
+      <button type="button" data-tab="conta" class="more-tab"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Conta</button>
+      <button type="button" id="more-btn" class="more-btn" aria-expanded="false" aria-controls="more-sheet"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Mais</button>
+      <div id="more-sheet" class="more-sheet" hidden>
+        <p class="more-title">Mais opções</p>
+        <div class="more-grid">
+          <button type="button" data-tab="numeros"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Números</button>
+          <button type="button" data-tab="contatos"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4.1a4 4 0 0 1 0 7.8"/><path d="M22 21c0-3.2-2-5.9-5-6.7"/></svg></span>Contatos</button>
+          <button type="button" data-tab="biblioteca"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L5 21"/></svg></span>Biblioteca</button>
+          <button type="button" data-tab="crm" class="flow-only" hidden><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5 18c.6-2 2-3 4-3s3.4 1 4 3M15 9h3M15 13h3"/></svg></span>CRM</button>
+          <button type="button" data-tab="radar" class="flow-only" hidden><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 12 18.5 5.5"/></svg></span>Radar</button>
+          <button type="button" data-tab="negocio"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span>Meu negócio</button>
+          <button type="button" data-tab="conta"><span aria-hidden="true" class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Conta</button>
+        </div>
+      </div>
+      <div class="nav-spotlight" aria-hidden="true">
+        <span class="nav-spotlight-icon">✦</span>
+        <strong>Conteúdo que aproxima marcas e pessoas.</strong>
+        <small>Planeje. Aprove. Evolua.</small>
+      </div>
+    </nav>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <main class="content">
+      <section id="tab-inicio" class="tab">
+        <div id="next-post"></div>
+        <div class="stats" id="home-stats"></div>
+        <section class="block">
+          <div class="block-head"><h2>Contatos recentes</h2><button type="button" class="link" data-go="contatos">Ver todos</button></div>
+          <div id="home-leads"></div>
+        </section>
+      </section>
+
+      <section id="tab-posts" class="tab" hidden>
+        <h1 class="page-title">Seus posts</h1>
+        <details class="upload-box" id="upload-box">
+          <summary class="btn btn-primary">＋ Enviar conteúdo pronto</summary>
+          <form id="upload-form" class="upload-form">
+            <fieldset class="upload-types">
+              <legend>O que você vai enviar?</legend>
+              <label><input type="radio" name="type" value="feed" checked> Feed (1 imagem)</label>
+              <label><input type="radio" name="type" value="carousel"> Carrossel</label>
+              <label><input type="radio" name="type" value="reel"> Reels</label>
+              <label><input type="radio" name="type" value="story"> Stories</label>
+            </fieldset>
+            <div id="upload-rules" data-upload-rules="post"></div>
+            <label id="upload-images-label">Imagem<input type="file" id="upload-images" accept="image/jpeg,image/png,image/webp"></label>
+            <label id="upload-video-label" hidden>Vídeo (MP4, em pé)<input type="file" id="upload-video" accept="video/mp4,video/quicktime"></label>
+            <p class="muted" id="upload-order-help" hidden>As imagens ficam na ordem do número no nome do arquivo (1, 2, 3…). Use as setas para trocar.</p>
+            <div id="upload-preview" class="upload-preview"></div>
+            <label id="upload-caption-label">Legenda<textarea name="caption" rows="5" maxlength="2200"></textarea></label>
+            <div class="upload-when">
+              <label>Dia<input type="date" name="date" required></label>
+              <label>Hora<input type="time" name="time" value="19:00" required></label>
+            </div>
+            <p class="muted">Você já está aprovando: o post sai no dia e hora escolhidos. Dá para trocar o dia ou cancelar depois, em "Agendados".</p>
+            <button type="submit" class="btn btn-primary">Enviar e agendar</button>
+            <p class="muted" id="upload-status" role="status"></p>
+          </form>
+        </details>
+        <div class="segmented" role="tablist" aria-label="Filtrar posts">
+          <button type="button" data-filter="aprovar" class="active">Aprovar</button>
+          <button type="button" data-filter="agendados">Agendados</button>
+          <button type="button" data-filter="publicados">Publicados</button>
+          <button type="button" data-filter="calendario">Calendário</button>
+        </div>
+        <div id="post-list" class="post-list"></div>
+        <div id="calendar" class="calendar" hidden></div>
+      </section>
+
+      <section id="tab-numeros" class="tab" hidden>
+        <h1 class="page-title">Números do Instagram</h1>
+        <div id="insights"></div>
+      </section>
+
+      <section id="tab-contatos" class="tab" hidden>
+        <h1 class="page-title">Contatos</h1>
+        <p class="lead-intro">Pessoas que mostraram interesse nos seus posts.</p>
+        <div id="lead-list"></div>
+      </section>
+
+      <section id="tab-crm" class="tab" hidden>
+        <h1 class="page-title">CRM da Flow Arts</h1>
+        <p class="lead-intro">Empresas para chamar, retornos e o Caçador. Nada é enviado sozinho: você manda pelo seu WhatsApp ou Instagram.</p>
+        <div class="crm-summary" id="crm-summary"></div>
+        <section class="panel crm-via" id="crm-via"></section>
+        <details class="fold" id="crm-daily-fold"><summary><span class="fold-icon">⏰</span><span><strong>Busca diária e aviso no celular</strong><small id="crm-daily-sub">Todo dia às 9h o Nexus separa empresas para você chamar</small></span></summary><div class="fold-body">
+          <p class="muted">Todo dia, a partir das 9h, o Nexus procura empresas sem site no mapa, uma de cada nicho (em rodízio, primeiro os que têm exemplo). Elas entram em <b>Para chamar</b>, com a mensagem e o exemplo prontos. Nada é enviado sozinho: você toca em Abrir WhatsApp e envia.</p>
+          <div class="crm-daily-row">
+            <label class="crm-check"><input type="checkbox" id="crm-daily-on" checked> Busca diária ligada</label>
+            <label>Empresas por dia<select id="crm-daily-target"><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label>
+            <button type="button" class="ghost" id="crm-daily-run">Buscar agora</button>
+            <button type="button" class="ghost" id="crm-daily-clean">Limpar quem não respondeu</button>
+          </div>
+          <div class="crm-daily-row">
+            <button type="button" class="primary" id="push-enable">Ativar aviso neste celular</button>
+            <button type="button" class="ghost" id="push-test" hidden>Testar aviso</button>
+          </div>
+          <p class="muted" id="crm-daily-msg" role="status"></p>
+          <p class="muted crm-push-help">No iPhone, o aviso só funciona com o painel adicionado à Tela de Início (Compartilhar › Adicionar à Tela de Início) e aberto por lá.</p>
+        </div></details>
+        <section class="panel crm-today" id="crm-today">
+          <div class="panel-head"><div><h2>Falar hoje</h2><p class="muted">Contatos com retorno marcado para hoje ou atrasado.</p></div></div>
+          <div id="crm-due" class="crm-list"><p class="muted">Carregando…</p></div>
+        </section>
+        <details class="fold" id="crm-add-fold"><summary><span class="fold-icon">＋</span><span><strong>Novo contato</strong><small>Contato manual pelo Instagram</small></span></summary><div class="fold-body">
+          <form id="crm-form" class="crm-form">
+            <label>Nome<input name="name" maxlength="80" required placeholder="Ex.: João"></label>
+            <label>Negócio<input name="business" maxlength="80" placeholder="Ex.: Pizzaria do João"></label>
+            <label>Instagram da empresa<input name="instagram" maxlength="100" placeholder="@empresa ou link do perfil"></label>
+            <label>WhatsApp (com DDD)<input name="phone" inputmode="tel" maxlength="20" required placeholder="22 99999-9999"></label>
+            <label>Tipo de negócio<select name="niche"><option value="">Não sei / outro</option><option value="cafeteria">Cafeteria</option><option value="restaurante">Restaurante</option><option value="lanchonete">Lanchonete</option><option value="padaria">Padaria</option><option value="bar">Bar</option><option value="salao">Salão de beleza e barbearia</option><option value="academia">Academia</option><option value="pet">Pet shop</option><option value="racao">Loja de ração</option><option value="agropecuaria">Agropecuária</option><option value="veterinario">Veterinário</option><option value="dentista">Dentista</option><option value="clinica">Clínica e consultório</option><option value="farmacia">Farmácia</option><option value="mercado">Mercado</option><option value="roupas">Loja de roupas</option><option value="oficina">Oficina mecânica</option><option value="hotel">Hotel e pousada</option><option value="imobiliaria">Imobiliária</option><option value="contabilidade">Contabilidade</option><option value="material">Material de construção</option></select></label>
+            <label>Interesse<select name="interest"><option value="">Ainda não sei</option><option value="pacote">Pacote de Instagram</option><option value="site">Site</option><option value="pacote-site">Pacote + site</option><option value="outro">Outro</option></select></label>
+            <label>Etapa<select name="stage"><option value="contato">Mandei mensagem</option><option value="conversando">Conversando</option><option value="proposta">Proposta enviada</option><option value="cliente">Virou cliente</option><option value="nao-quer">Não quer agora</option></select></label>
+            <label>Voltar a falar em<select name="followDays"><option value="7" selected>7 dias</option><option value="3">3 dias</option><option value="1">Amanhã</option><option value="15">15 dias</option><option value="30">30 dias</option><option value="0">Não marcar</option></select></label>
+            <label class="wide">Anotação<textarea name="notes" rows="3" maxlength="1000" placeholder="Ex.: Gostou do pacote, pediu para falar depois do dia 20."></textarea></label>
+            <button type="submit" class="primary">Salvar contato</button>
+            <p class="muted wide" id="crm-form-msg" role="status"></p>
+          </form>
+        </div></details>
+        <details class="fold" id="crm-template-fold"><summary><span class="fold-icon">✉</span><span><strong>Mensagem modelo da Meta</strong><small>Para mandar pelo número da Flow depois de 24 h</small></span></summary><div class="fold-body">
+          <p class="muted">A Meta só deixa o número da Flow mandar mensagem livre até 24 h depois que a pessoa falou com ele. Depois disso, vai uma mensagem modelo que a Meta aprova antes. Cada envio de modelo é cobrado pela Meta.</p>
+          <p class="crm-step"><b>1.</b> No Gerenciador do WhatsApp da Meta, crie um modelo: categoria <b>Marketing</b>, idioma <b>Português (BR)</b>.</p>
+          <p class="crm-step"><b>2.</b> Use este texto (o {{1}} vira o nome da pessoa):</p>
+          <pre class="crm-template-text">Olá, {{1}}! Aqui é o Rodrigo, da Flow Arts. Passando para saber se você ainda tem interesse em deixar o Instagram do seu negócio em dia. Posso te mostrar como funciona?</pre>
+          <p class="crm-step"><b>3.</b> Quando a Meta aprovar, escreva aqui o nome do modelo, igual aparece lá.</p>
+          <form id="crm-template-form" class="crm-form">
+            <label>Nome do modelo<input name="templateName" maxlength="512" placeholder="ex.: retorno_flow" autocomplete="off"></label>
+            <label class="crm-check"><input type="checkbox" name="templateUsesName" checked> O modelo tem o {{1}} com o nome</label>
+            <button type="submit" class="primary">Salvar modelo</button>
+            <p class="muted wide" id="crm-template-msg" role="status"></p>
+          </form>
+        </div></details>
+        <section class="panel">
+          <div class="panel-head crm-head"><div><h2>Todos os contatos</h2></div>
+            <label class="crm-search">Buscar<input id="crm-search" type="search" placeholder="Nome, negócio ou número"></label></div>
+          <div class="crm-tabs" id="crm-tabs" role="tablist"></div>
+          <div id="crm-list" class="crm-list"><p class="muted">Carregando…</p></div>
+        </section>
+              <details class="fold" id="cacador-fold"><summary><span class="fold-icon">◆</span><span><strong>Caçador de clientes</strong><small>Buscar empresas no mapa</small></span></summary><div class="fold-body">
+        <div class="prospect-panel" id="prospect-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">CAÇADOR DE CLIENTES</p><h2>Empresas sem site</h2><p class="muted">Resultados do Google Maps, com nota de 0 a 10. A lista não fica guardada: só quem você chamar no WhatsApp fica salvo. A mensagem já vem pronta. Você toca em "Abrir no WhatsApp" e envia do seu celular.</p></div>
+          </div>
+          <div class="prospect-actions">
+            <label>Tipo de negócio<select id="prospect-niche"><option value="">Todos, em rodízio</option><option value="cafeteria">Cafeteria</option><option value="restaurante">Restaurante</option><option value="lanchonete">Lanchonete</option><option value="padaria">Padaria</option><option value="bar">Bar</option><option value="salao">Salão de beleza e barbearia</option><option value="academia">Academia</option><option value="pet">Pet shop</option><option value="racao">Loja de ração</option><option value="agropecuaria">Agropecuária</option><option value="veterinario">Veterinário</option><option value="dentista">Dentista</option><option value="clinica">Clínica e consultório</option><option value="farmacia">Farmácia</option><option value="mercado">Mercado</option><option value="roupas">Loja de roupas</option><option value="oficina">Oficina mecânica</option><option value="hotel">Hotel e pousada</option><option value="imobiliaria">Imobiliária</option><option value="contabilidade">Contabilidade</option><option value="material">Material de construção</option></select></label>
+            <label>Cidade e estado<input id="prospect-city" maxlength="60" placeholder="Ex.: Niterói RJ (vazio = rodízio)" autocomplete="off"></label>
+            <button class="primary" id="prospect-search" type="button">Buscar empresas</button>
+            <span id="prospect-usage" class="muted"></span>
+          </div>
+          <div class="prospect-tabs" id="prospect-tabs" role="tablist"></div>
+          <div id="prospect-list" class="prospect-list"><p class="muted">Carregando…</p></div>
+        </div>
+        </div></details>
+        <details class="fold" id="exemplos-fold"><summary><span class="fold-icon">▦</span><span><strong>Exemplos por nicho</strong><small>A arte 2×2 que vai junto com a mensagem</small></span></summary><div class="fold-body">
+        <section class="examples-panel" id="examples-panel">
+          <div class="panel-head"><div><h2>Exemplos por nicho</h2><p class="muted">Uma arte com quatro cenas em 2×2 para cada tipo de negócio. Use o exemplo na apresentação comercial e baixe pelo CRM para anexar manualmente. Estes modelos não são posts e não vão para o Instagram.</p></div></div>
+          <div id="examples-list" class="examples-list"><p class="muted">Carregando…</p></div>
+        </section>
+        </div></details>
+      </section>
+
+      <section id="tab-radar" class="tab radar-dashboard" hidden>
+        <header class="radar-hero">
+          <span class="radar-eyebrow">FLOW ARTS · EXCLUSIVO</span>
+          <h1>Radar Comercial</h1>
+          <p>Central de oportunidades e contatos da Flow Arts. Consulte a origem de cada lead, aprove o contato e acompanhe os resultados em um só lugar.</p>
+          <p id="flow-radar-status" class="radar-source" role="status" hidden></p>
+        </header>
+        <section class="radar-results radar-connection" aria-label="Conexão do Instagram">
+          <div class="radar-results-head">
+            <h2>Conexão do Instagram</h2>
+            <span id="flow-radar-connection-badge" class="radar-category">Verificando…</span>
+          </div>
+          <p id="flow-radar-connection-status" class="radar-count" role="status">Verificando a conta da Flow Arts…</p>
+          <button type="button" class="radar-approve" id="flow-radar-connect-instagram">Conectar Instagram / Connect Instagram</button>
+        </section>
+        <div class="radar-overview">
+          <div class="radar-kpi"><strong id="flow-radar-total">—</strong><span>Oportunidades</span></div>
+          <div class="radar-kpi"><strong id="flow-radar-approved">—</strong><span>Aprovadas</span></div>
+        </div>
+        <section class="radar-results" aria-label="Oportunidades verificadas">
+          <div class="radar-results-head">
+            <h2>Oportunidades encontradas</h2>
+            <button type="button" class="radar-refresh" id="flow-radar-refresh" aria-label="Atualizar oportunidades">↻ Atualizar</button>
+          </div>
+          <p class="radar-count" id="flow-radar-count" role="status">Carregando oportunidades…</p>
+          <div id="flow-radar-leads" class="radar-grid" role="region" aria-label="Leads do Radar"></div>
+        </section>
+        <section class="radar-results radar-watch" aria-label="Vigia de concorrentes">
+          <div class="radar-results-head">
+            <h2>Vigia de concorrentes</h2>
+            <button type="button" class="radar-refresh" id="flow-radar-watch-run">↻ Olhar agora</button>
+          </div>
+          <p class="radar-count" id="flow-radar-watch-status" role="status">Carregando…</p>
+          <form id="flow-radar-competitor-add" class="radar-inline-form">
+            <label for="flow-radar-competitor-input">@ ou link do perfil para vigiar</label>
+            <div class="radar-inline-row">
+              <input id="flow-radar-competitor-input" name="instagram" placeholder="@perfil" autocomplete="off" autocapitalize="none" required>
+              <button type="submit" class="radar-approve">Vigiar</button>
+            </div>
+          </form>
+          <p class="radar-count" id="flow-radar-competitor-msg" role="status"></p>
+          <div id="flow-radar-competitors" class="radar-chips"></div>
+          <h3 class="radar-subtitle">Posts que bombaram</h3>
+          <div id="flow-radar-hot-posts" class="radar-grid"></div>
+          <details class="radar-paste">
+            <summary>Viu alguém comentando em outro post?</summary>
+            <form id="flow-radar-paste-form" class="radar-inline-form">
+              <label for="flow-radar-paste-post">Link do post</label>
+              <input id="flow-radar-paste-post" name="post_url" placeholder="https://www.instagram.com/p/…" autocomplete="off" required>
+              <label for="flow-radar-paste-user">@ de quem comentou</label>
+              <input id="flow-radar-paste-user" name="instagram" placeholder="@pessoa" autocomplete="off" autocapitalize="none" required>
+              <label for="flow-radar-paste-text">O que a pessoa escreveu (se quiser)</label>
+              <input id="flow-radar-paste-text" name="comment" placeholder="ex.: quero um site" autocomplete="off">
+              <button type="submit" class="radar-approve">Salvar no Radar</button>
+            </form>
+            <p class="radar-count" id="flow-radar-paste-msg" role="status"></p>
+          </details>
+        </section>
+        <details class="radar-results radar-metrics-fold" aria-label="Métricas futuras de tráfego e atendimento"><summary><strong>Estatísticas de tráfego e atendimento</strong><span class="radar-category">Automático quando conectado</span></summary><div class="radar-fold-content">
+          
+          <p class="radar-count" id="flow-radar-campaign-status" role="status">Verificando eventos disponíveis…</p>
+          <div class="radar-funnel">
+            <div class="radar-kpi"><strong id="radar-metric-click">—</strong><span>Cliques no anúncio</span></div>
+            <div class="radar-kpi"><strong id="radar-metric-like">—</strong><span>Curtidas</span></div>
+            <div class="radar-kpi"><strong id="radar-metric-start">—</strong><span>Inícios de formulário</span></div>
+            <div class="radar-kpi"><strong id="radar-metric-submit">—</strong><span>Formulários enviados</span></div>
+            <div class="radar-kpi"><strong id="radar-metric-whats">—</strong><span>Aberturas do WhatsApp</span></div>
+            <div class="radar-kpi"><strong id="radar-metric-qualified">—</strong><span>Leads qualificados</span></div>
+          </div>
+          <p class="radar-count">Esta área se preencherá quando as integrações correspondentes estiverem ativas. Abrir o WhatsApp não confirma que houve conversa.</p>
+        </div></details>
+      </section>
+
+      <section id="tab-buscar" class="tab" hidden>
+        <h1 class="page-title">Buscar clientes</h1>
+        <div id="captador"><div class="empty"><strong>Carregando…</strong></div></div>
+      </section>
+
+      <section id="tab-campanha" class="tab" hidden>
+        <h1 class="page-title">Campanha</h1>
+        <div id="campanha"><div class="empty"><strong>Carregando…</strong></div></div>
+      </section>
+
+      <section id="tab-biblioteca" class="tab" hidden>
+        <h1 class="page-title">Biblioteca de artes</h1>
+        <div id="biblioteca"><div class="empty"><strong>Carregando…</strong></div></div>
+      </section>
+
+      <section id="tab-negocio" class="tab" hidden>
+        <h1 class="page-title">Meu negócio</h1>
+        <div id="negocio"><div class="empty"><strong>Carregando…</strong></div></div>
+      </section>
+
+      <section id="tab-conta" class="tab" hidden>
+        <h1 class="page-title">Conta</h1>
+        <section class="block" id="plan-box" hidden></section>
+        <section class="block" id="instagram-box"></section>
+        <section class="block" id="autoreply-box" hidden></section>
+        <section class="block" id="ig-direct-box" hidden></section>
+        <section class="block" id="ig-comments-box" hidden></section>
+        <section class="block">
+          <h2>Precisa de ajuda?</h2>
+          <p class="muted">Fale direto com a nossa equipe pelo WhatsApp.</p>
+          <a id="support-link" class="btn btn-whats" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </section>
+        <button id="logout" type="button" class="btn btn-logout" data-logout>Sair do painel</button>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

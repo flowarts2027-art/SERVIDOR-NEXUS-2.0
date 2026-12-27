@@ -1,0 +1,1999 @@
+{
+  "_leia": "Campanha diária com texto escrito por código (Rodrigo, 28/10/2026). Títulos com 3 linhas (a 3ª em destaque), 3 vantagens curtas e legenda. Sem preço, sem prazo prometido, sem telefone na imagem. A IA só faz a foto.",
+  "giltec": {
+    "pasta": "clientes/giltec",
+    "tema": "giltec",
+    "ciclo": [
+      [
+        "compactador",
+        "betoneira",
+        "martelete",
+        "gerador",
+        "motobomba",
+        "compressor"
+      ],
+      [
+        "vibrador",
+        "andaime",
+        "torre",
+        "escora",
+        "guincho",
+        "alisadora"
+      ],
+      [
+        "retro",
+        "rolo",
+        "nivel",
+        "serra",
+        "placa",
+        "mangote"
+      ],
+      [
+        "gerador25",
+        "gerador60",
+        "gerador250",
+        "bombaauto",
+        "argamassa",
+        "corte"
+      ],
+      [
+        "furadeira",
+        "impacto",
+        "parafusadeira",
+        "condutor",
+        "martelo",
+        "bombaSub"
+      ],
+      [
+        "guinchoLaje",
+        "regua",
+        "motobombaDiesel",
+        "esmerilhadeira",
+        "talha",
+        "lavadora"
+      ],
+      [
+        "perfurador",
+        "policorte",
+        "serraCircular",
+        "andaimeTubular",
+        "bombaMangote",
+        "carrinho"
+      ]
+    ],
+    "equipamentos": {
+      "compactador": {
+        "foto": "a yellow and black vibratory plate compactor compacting a gravel base, operated by a worker",
+        "titulos": [
+          [
+            "Compactação",
+            "firme para",
+            "sua obra"
+          ],
+          [
+            "Base bem",
+            "compactada",
+            "começa aqui"
+          ],
+          [
+            "Solo firme",
+            "antes do",
+            "piso"
+          ]
+        ],
+        "vantagens": [
+          "Solo firme",
+          "Menos retrabalho",
+          "Orçamento no zap"
+        ],
+        "nome": "compactador (placa vibratória)"
+      },
+      "betoneira": {
+        "foto": "an orange electric concrete mixer mixing concrete, a worker adding sand with a shovel",
+        "titulos": [
+          [
+            "Concreto",
+            "pronto na",
+            "sua obra"
+          ],
+          [
+            "Mistura",
+            "por igual",
+            "toda vez"
+          ],
+          [
+            "Menos braço,",
+            "mais",
+            "concreto"
+          ]
+        ],
+        "vantagens": [
+          "Mistura por igual",
+          "Menos esforço",
+          "Orçamento no zap"
+        ],
+        "nome": "betoneira"
+      },
+      "martelete": {
+        "foto": "a worker using an electric demolition hammer (jackhammer) to break an old concrete floor, dust in the air",
+        "titulos": [
+          [
+            "Quebra",
+            "sem parar",
+            "na sua reforma"
+          ],
+          [
+            "Reforma",
+            "com mais",
+            "força"
+          ],
+          [
+            "Piso velho",
+            "sai mais",
+            "rápido"
+          ]
+        ],
+        "vantagens": [
+          "Pisos e lajes",
+          "Mais força",
+          "Orçamento no zap"
+        ],
+        "nome": "martelete / rompedor"
+      },
+      "gerador": {
+        "foto": "a portable power generator running on a construction site, cables powering work lights and tools",
+        "titulos": [
+          [
+            "Energia",
+            "para a obra",
+            "não parar"
+          ],
+          [
+            "Obra sem",
+            "rede elétrica?",
+            "Tem solução"
+          ],
+          [
+            "Ferramenta",
+            "ligada o dia",
+            "todo"
+          ]
+        ],
+        "vantagens": [
+          "Obra sem rede",
+          "Ferramentas ligadas",
+          "Orçamento no zap"
+        ],
+        "nome": "gerador"
+      },
+      "motobomba": {
+        "foto": "industrial unbranded water pump pumping water on construction site",
+        "titulos": [
+          [
+            "Motobomba de drenagem",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Motobomba de drenagem",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Motobomba de drenagem"
+      },
+      "compressor": {
+        "foto": "unbranded portable diesel air compressor trailer in construction site",
+        "titulos": [
+          [
+            "Compressor a diesel",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Compressor a diesel",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Compressor a diesel"
+      },
+      "vibrador": {
+        "foto": "gasoline concrete immersion vibrator with flexible shaft next to concrete pour",
+        "titulos": [
+          [
+            "Vibrador de concreto",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Vibrador de concreto",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Vibrador de concreto"
+      },
+      "andaime": {
+        "foto": "facade scaffolding installed at construction site",
+        "titulos": [
+          [
+            "Andaime fachadeiro",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Andaime fachadeiro",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Andaime fachadeiro"
+      },
+      "torre": {
+        "foto": "mobile diesel light tower at nighttime construction site",
+        "titulos": [
+          [
+            "Torre de iluminação",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Torre de iluminação",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Torre de iluminação"
+      },
+      "escora": {
+        "foto": "adjustable steel props holding concrete slab formwork",
+        "titulos": [
+          [
+            "Escora metálica",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Escora metálica",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Escora metálica"
+      },
+      "guincho": {
+        "foto": "column material hoist at a building construction site",
+        "titulos": [
+          [
+            "Guincho de coluna",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Guincho de coluna",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Guincho de coluna"
+      },
+      "alisadora": {
+        "foto": "gasoline walk-behind concrete power trowel on new concrete floor",
+        "titulos": [
+          [
+            "Alisadora de piso",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Alisadora de piso",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Alisadora de piso"
+      },
+      "retro": {
+        "foto": "backhoe loader at Brazilian construction site",
+        "titulos": [
+          [
+            "Retroescavadeira",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Retroescavadeira",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Retroescavadeira"
+      },
+      "rolo": {
+        "foto": "road roller on road construction site",
+        "titulos": [
+          [
+            "Rolo compactador",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Rolo compactador",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Rolo compactador"
+      },
+      "nivel": {
+        "foto": "laser level tripod at construction site",
+        "titulos": [
+          [
+            "Nível a laser",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Nível a laser",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Nível a laser"
+      },
+      "serra": {
+        "foto": "masonry saw on construction site",
+        "titulos": [
+          [
+            "Serra mármore",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Serra mármore",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Serra mármore"
+      },
+      "placa": {
+        "foto": "vibratory compactor plate on gravel at construction site",
+        "titulos": [
+          [
+            "Placa vibratória",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Placa vibratória",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Placa vibratória"
+      },
+      "mangote": {
+        "foto": "concrete vibrator flexible shaft in concrete slab",
+        "titulos": [
+          [
+            "Mangote vibrador",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Mangote vibrador",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Mangote vibrador"
+      },
+      "gerador25": {
+        "foto": "unbranded enclosed industrial generator at construction site",
+        "titulos": [
+          [
+            "Gerador 25 kVA",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Gerador 25 kVA",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Gerador 25 kVA"
+      },
+      "gerador60": {
+        "foto": "unbranded enclosed diesel generator at construction site",
+        "titulos": [
+          [
+            "Gerador 60 kVA",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Gerador 60 kVA",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Gerador 60 kVA"
+      },
+      "gerador250": {
+        "foto": "large industrial enclosed generator at construction site",
+        "titulos": [
+          [
+            "Gerador 250 kVA",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Gerador 250 kVA",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Gerador 250 kVA"
+      },
+      "bombaauto": {
+        "foto": "large auto priming pumping unit removing water from excavation",
+        "titulos": [
+          [
+            "Bomba autoaspirante",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Bomba autoaspirante",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Bomba autoaspirante"
+      },
+      "argamassa": {
+        "foto": "mortar mixer at construction site",
+        "titulos": [
+          [
+            "Argamassadeira",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Argamassadeira",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Argamassadeira"
+      },
+      "corte": {
+        "foto": "concrete floor cutter on construction site",
+        "titulos": [
+          [
+            "Cortadora de piso",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Cortadora de piso",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Cortadora de piso"
+      },
+      "furadeira": {
+        "foto": "hand held power drill on carpentry construction bench",
+        "titulos": [
+          [
+            "Furadeira",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Furadeira",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Furadeira"
+      },
+      "impacto": {
+        "foto": "impact wrench on construction materials bench",
+        "titulos": [
+          [
+            "Chave de impacto",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Chave de impacto",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Chave de impacto"
+      },
+      "parafusadeira": {
+        "foto": "cordless screwdriver at construction workshop",
+        "titulos": [
+          [
+            "Parafusadeira",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Parafusadeira",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Parafusadeira"
+      },
+      "condutor": {
+        "foto": "construction debris chute hanging from scaffold",
+        "titulos": [
+          [
+            "Condutor de resíduos",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Condutor de resíduos",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Condutor de resíduos"
+      },
+      "martelo": {
+        "foto": "electric demolition hammer at concrete renovation",
+        "titulos": [
+          [
+            "Martelo demolidor",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Martelo demolidor",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Martelo demolidor"
+      },
+      "bombaSub": {
+        "foto": "submersible pump dewatering deep construction pit",
+        "titulos": [
+          [
+            "Bomba submersível",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Bomba submersível",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Bomba submersível"
+      },
+      "guinchoLaje": {
+        "foto": "construction material hoist at slab edge",
+        "titulos": [
+          [
+            "Guincho de laje",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Guincho de laje",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Guincho de laje"
+      },
+      "regua": {
+        "foto": "concrete vibrating screed on freshly laid slab",
+        "titulos": [
+          [
+            "Régua vibratória",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Régua vibratória",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Régua vibratória"
+      },
+      "motobombaDiesel": {
+        "foto": "large diesel high-flow water pump removing water at jobsite",
+        "titulos": [
+          [
+            "Motobomba diesel",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Motobomba diesel",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Motobomba diesel"
+      },
+      "esmerilhadeira": {
+        "foto": "angle grinder on steel cutting workstation",
+        "titulos": [
+          [
+            "Esmerilhadeira",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Esmerilhadeira",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Esmerilhadeira"
+      },
+      "talha": {
+        "foto": "chain hoist at construction lift point",
+        "titulos": [
+          [
+            "Talha de corrente",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Talha de corrente",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Talha de corrente"
+      },
+      "lavadora": {
+        "foto": "industrial pressure washer cleaning construction area",
+        "titulos": [
+          [
+            "Lavadora de alta pressão",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Lavadora de alta pressão",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Lavadora de alta pressão"
+      },
+      "perfurador": {
+        "foto": "gasoline earth auger drilling ground for construction",
+        "titulos": [
+          [
+            "Perfurador de solo",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Perfurador de solo",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Perfurador de solo"
+      },
+      "policorte": {
+        "foto": "abrasive cutoff saw on safe construction workshop bench",
+        "titulos": [
+          [
+            "Policorte",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Policorte",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Policorte"
+      },
+      "serraCircular": {
+        "foto": "circular saw on timber construction bench",
+        "titulos": [
+          [
+            "Serra circular",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Serra circular",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Serra circular"
+      },
+      "andaimeTubular": {
+        "foto": "tubular steel scaffold on building work",
+        "titulos": [
+          [
+            "Andaime tubular",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Andaime tubular",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Andaime tubular"
+      },
+      "bombaMangote": {
+        "foto": "flexible shaft drainage pump with gasoline motor in waterlogged site",
+        "titulos": [
+          [
+            "Bomba mangote",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Bomba mangote",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Bomba mangote"
+      },
+      "carrinho": {
+        "foto": "heavy duty steel wheelbarrow on masonry building site",
+        "titulos": [
+          [
+            "Carrinho de mão",
+            "para sua",
+            "obra"
+          ],
+          [
+            "Locação de",
+            "Carrinho de mão",
+            "na GILTEC"
+          ],
+          [
+            "Equipamento",
+            "para sua",
+            "obra"
+          ]
+        ],
+        "vantagens": [
+          "Consulte opções",
+          "Para obras",
+          "Peça orçamento"
+        ],
+        "nome": "Carrinho de mão"
+      }
+    },
+    "cenas": [
+      "a single-family house under construction in a Brazilian neighborhood",
+      "a multi-storey building under construction with concrete pillars and scaffolding",
+      "an apartment or shop interior being renovated, exposed plaster",
+      "highway road works in the state of Rio de Janeiro with orange cones and green mountains",
+      "earthworks site with exposed soil and gravel",
+      "a construction site in the mountain region of Rio de Janeiro with green hills behind"
+    ],
+    "stories": [
+      {
+        "foto": "workers laying bricks on a house under construction, seen from behind, green hills behind",
+        "titulo": [
+          "Sua obra",
+          "no ritmo",
+          "certo"
+        ],
+        "vantagens": [
+          "Construtoras",
+          "Reformas",
+          "Obras em estradas"
+        ]
+      },
+      {
+        "foto": "an empty shop interior being renovated, ladder and drywall, worker measuring a wall",
+        "titulo": [
+          "Reforma",
+          "sem dor de",
+          "cabeça"
+        ],
+        "vantagens": [
+          "Equipamento certo",
+          "Atendimento da Rose",
+          "Orçamento no zap"
+        ]
+      },
+      {
+        "foto": "highway road works with fresh asphalt and orange cones, workers in orange vests at a distance, misty mountains",
+        "titulo": [
+          "Obra em",
+          "estrada?",
+          "A GILTEC atende"
+        ],
+        "vantagens": [
+          "Estado do RJ",
+          "Locação",
+          "Orçamento no zap"
+        ]
+      },
+      {
+        "foto": "a multi-storey concrete structure with scaffolding seen from the ground at golden hour",
+        "titulo": [
+          "Do começo",
+          "ao fim",
+          "da sua obra"
+        ],
+        "vantagens": [
+          "Compactador",
+          "Martelete",
+          "Gerador"
+        ]
+      },
+      {
+        "foto": "earthworks site with leveled soil and survey stakes, a worker checking the ground",
+        "titulo": [
+          "Precisa de",
+          "equipamento",
+          "para a obra?"
+        ],
+        "vantagens": [
+          "Fale com a Rose",
+          "Peça orçamento",
+          "Comente QUERO"
+        ]
+      },
+      {
+        "foto": "construction materials and tools organized at a residential site, morning light",
+        "titulo": [
+          "Alugar",
+          "sem se",
+          "preocupar"
+        ],
+        "vantagens": [
+          "Sem manutenção",
+          "Sem guardar",
+          "Use e devolva"
+        ]
+      }
+    ],
+    "rodape_story": "ou comente QUERO no post de hoje",
+    "seguranca": "every worker wears hard hat, high-visibility vest, gloves and safety boots",
+    "legendas": {
+      "carrossel": "{t1} {t2} {t3}.\n\nVeja duas opções de locação da GILTEC: {e1} e {e2}. Conte o serviço, a cidade da obra no estado do Rio de Janeiro e o período de uso para consultar a disponibilidade.\n\nFale com a Rose pelo WhatsApp e peça seu orçamento. Comente QUERO neste post que a Rose te chama no direct.\n\n#GILTEC #LocacaoDeEquipamentos #ConstrucaoCivilRJ #ObrasRJ #ReformasRJ #RioDeJaneiro",
+      "post": "{t1} {t2} {t3}.\n\nA GILTEC Locações aluga {e1} para obras e reformas no estado do Rio de Janeiro. Conte qual serviço será feito, o local da obra e o período de uso para consultar a opção certa.\n\nFale com a Rose pelo WhatsApp e peça seu orçamento. Comente QUERO neste post que a Rose te chama no direct.\n\n#GILTEC #LocacaoDeEquipamentos #ConstrucaoCivilRJ #ObrasRJ #RioDeJaneiro"
+    }
+  },
+  "primeiro-teste": {
+    "pasta": "",
+    "tema": "flow",
+    "dias": [
+      {
+        "tema": "Seu Instagram postando sozinho",
+        "carrossel": [
+          {
+            "foto": "a small business owner behind the counter serving a customer, busy morning, seen from behind",
+            "titulo": [
+              "Sem tempo",
+              "para postar",
+              "no Instagram?"
+            ],
+            "vantagens": [
+              "Loja cheia",
+              "Dia corrido",
+              "Perfil parado"
+            ]
+          },
+          {
+            "foto": "a phone lying on a wooden counter next to a coffee cup, screen facing down, morning light",
+            "titulo": [
+              "A Flow Arts",
+              "faz as",
+              "artes"
+            ],
+            "vantagens": [
+              "Do seu ramo",
+              "Com sua logo",
+              "Sem você criar"
+            ]
+          },
+          {
+            "foto": "hands holding a phone over a desk, screen facing away from the viewer, soft natural light",
+            "titulo": [
+              "Você aprova",
+              "pelo",
+              "celular"
+            ],
+            "vantagens": [
+              "Um toque",
+              "Pede ajuste",
+              "Quando quiser"
+            ]
+          },
+          {
+            "foto": "a calendar on an office wall with a few days marked, top light",
+            "titulo": [
+              "E o post",
+              "sai no",
+              "horário"
+            ],
+            "vantagens": [
+              "Manhã e tarde",
+              "Todo dia",
+              "Sem esquecer"
+            ]
+          },
+          {
+            "foto": "a shop entrance with an open sign at golden hour, no faces",
+            "titulo": [
+              "Seu perfil",
+              "sempre",
+              "vivo"
+            ],
+            "vantagens": [
+              "2 posts por dia",
+              "2 stories",
+              "No automático"
+            ]
+          }
+        ],
+        "post1900": {
+          "foto": "an empty shop at dusk with the lights still on, seen from the street",
+          "titulo": [
+            "Quantos dias",
+            "seu perfil",
+            "ficou parado?"
+          ],
+          "vantagens": [
+            "1 semana",
+            "1 mês",
+            "Nem lembro"
+          ]
+        },
+        "stories": [
+          {
+            "foto": "a busy kitchen of a small restaurant, steam and movement, no faces",
+            "titulo": [
+              "Correria",
+              "hoje?",
+              "Normal."
+            ],
+            "vantagens": [
+              "Você trabalha",
+              "A gente posta",
+              "Mande QUERO"
+            ]
+          },
+          {
+            "foto": "a phone on a stand at a shop counter, screen facing away",
+            "titulo": [
+              "Post",
+              "aprovado",
+              "em 1 toque"
+            ],
+            "vantagens": [
+              "Pelo celular",
+              "Sem app novo",
+              "Fácil"
+            ]
+          },
+          {
+            "foto": "a street of small shops at night with warm lights",
+            "titulo": [
+              "Amanhã",
+              "tem post",
+              "novo"
+            ],
+            "vantagens": [
+              "No horário",
+              "Sem você lembrar",
+              "Mande QUERO"
+            ]
+          }
+        ],
+        "legendas": {
+          "0900": "Sem tempo para postar no Instagram?\n\nA Flow Arts faz as artes do seu negócio, você aprova pelo celular com um toque e o post sai sozinho no horário. Todo dia, manhã e tarde, sem você precisar lembrar.\n\nSalve e mande para um amigo que tem negócio e vive sem tempo.\n\nComente QUERO que eu te chamo no direct e mostro como funciona.\n\n#FlowArtsMarketing #InstagramParaNegocios #MarketingDigital #PequenosNegocios #NovaFriburgo",
+          "1900": "Pergunta rápida: quantos dias o Instagram do seu negócio ficou sem post?\n\n1 semana, 1 mês ou nem lembra? Responde nos comentários.\n\nComente QUERO que eu te mostro como deixar o seu perfil postando sozinho.\n\n#FlowArtsMarketing #InstagramParaNegocios #MarketingDigital #PequenosNegocios #NovaFriburgo"
+        }
+      },
+      {
+        "tema": "Comentou QUERO, recebeu no Direct",
+        "carrossel": [
+          {
+            "foto": "a phone on a café table showing a blurred social feed, screen angled away, warm light",
+            "titulo": [
+              "Alguém",
+              "comentou",
+              "no seu post?"
+            ],
+            "vantagens": [
+              "Interessado",
+              "Quer preço",
+              "Quer saber mais"
+            ]
+          },
+          {
+            "foto": "an empty shop counter at lunch time, nobody attending, seen from the door",
+            "titulo": [
+              "E você",
+              "demorou",
+              "para responder"
+            ],
+            "vantagens": [
+              "Cliente esfria",
+              "Vai embora",
+              "Venda perdida"
+            ]
+          },
+          {
+            "foto": "hands typing on a laptop in a small office, screen facing away",
+            "titulo": [
+              "Resposta",
+              "automática",
+              "no Direct"
+            ],
+            "vantagens": [
+              "Na hora",
+              "Sua mensagem",
+              "Sem você ali"
+            ]
+          },
+          {
+            "foto": "a phone resting on a notebook with a pen, top view",
+            "titulo": [
+              "Você escreve",
+              "a mensagem",
+              "uma vez"
+            ],
+            "vantagens": [
+              "Do seu jeito",
+              "Com seu link",
+              "Pronto"
+            ]
+          },
+          {
+            "foto": "a shop owner handing a bag to a customer at the counter, both seen from the side, smiling",
+            "titulo": [
+              "Cliente",
+              "atendido",
+              "rápido"
+            ],
+            "vantagens": [
+              "Mais conversa",
+              "Mais pedidos",
+              "Menos espera"
+            ]
+          }
+        ],
+        "post1900": {
+          "foto": "a phone face down on a sofa at night, soft lamp light",
+          "titulo": [
+            "Quanto tempo",
+            "você leva para",
+            "responder?"
+          ],
+          "vantagens": [
+            "Na hora",
+            "Horas depois",
+            "Esqueço"
+          ]
+        },
+        "stories": [
+          {
+            "foto": "a small bakery counter in the morning with bread on display, no faces",
+            "titulo": [
+              "Comentou",
+              "QUERO?",
+              "Recebeu."
+            ],
+            "vantagens": [
+              "No Direct",
+              "Na hora",
+              "Mande QUERO"
+            ]
+          },
+          {
+            "foto": "a phone on a table next to keys and a wallet, screen facing down",
+            "titulo": [
+              "Sem ficar",
+              "de olho no",
+              "celular"
+            ],
+            "vantagens": [
+              "Responde sozinho",
+              "Dia e noite",
+              "Fácil"
+            ]
+          },
+          {
+            "foto": "a closed shop with the lights off at night, street view",
+            "titulo": [
+              "Até com",
+              "a loja",
+              "fechada"
+            ],
+            "vantagens": [
+              "Resposta na hora",
+              "Cliente feliz",
+              "Mande QUERO"
+            ]
+          }
+        ],
+        "legendas": {
+          "0900": "Alguém comentou no seu post e você demorou para responder?\n\nCom a Resposta Automática da Flow Arts, quem comenta a palavra no seu post recebe a sua mensagem no Direct na hora. Você escreve a mensagem uma vez e pronto.\n\nSalve para lembrar e mande para quem vive perdendo mensagem.\n\nComente QUERO e veja funcionando agora no seu Direct.\n\n#FlowArtsMarketing #InstagramParaNegocios #MarketingDigital #PequenosNegocios #NovaFriburgo",
+          "1900": "Responde aí: quanto tempo você leva para responder um comentário no Instagram?\n\nNa hora, horas depois ou às vezes esquece?\n\nComente QUERO e veja a resposta automática chegando no seu Direct.\n\n#FlowArtsMarketing #InstagramParaNegocios #MarketingDigital #PequenosNegocios #NovaFriburgo"
+        }
+      },
+      {
+        "tema": "Como funciona o Postador Automático",
+        "carrossel": [
+          {
+            "foto": "a tidy small business office desk with a plant and a laptop, screen facing away, morning",
+            "titulo": [
+              "Como",
+              "funciona o",
+              "Postador?"
+            ],
+            "vantagens": [
+              "Simples",
+              "Pelo celular",
+              "Sem complicação"
+            ]
+          },
+          {
+            "foto": "a designer's desk with color samples and a tablet, screen facing away, top view",
+            "titulo": [
+              "1. A arte",
+              "chega no",
+              "seu painel"
+            ],
+            "vantagens": [
+              "Do seu ramo",
+              "Com sua logo",
+              "Pronta"
+            ]
+          },
+          {
+            "foto": "hands holding a phone near a shop window, screen facing away",
+            "titulo": [
+              "2. Você",
+              "aprova ou",
+              "pede ajuste"
+            ],
+            "vantagens": [
+              "Um toque",
+              "Do celular",
+              "Quando puder"
+            ]
+          },
+          {
+            "foto": "a wall clock in a small shop showing morning time, shelves behind",
+            "titulo": [
+              "3. Sai",
+              "sozinho no",
+              "horário"
+            ],
+            "vantagens": [
+              "Feed",
+              "Stories",
+              "Todo dia"
+            ]
+          },
+          {
+            "foto": "a small business street with several shops open, sunny afternoon, no faces",
+            "titulo": [
+              "Você cuida",
+              "do negócio.",
+              "A gente posta."
+            ],
+            "vantagens": [
+              "Menos trabalho",
+              "Perfil ativo",
+              "Comece hoje"
+            ]
+          }
+        ],
+        "post1900": {
+          "foto": "a shop owner's notebook with a to-do list on a counter, pen beside it, no faces",
+          "titulo": [
+            "O que mais",
+            "falta no seu",
+            "Instagram?"
+          ],
+          "vantagens": [
+            "Tempo",
+            "Ideias",
+            "Constância"
+          ]
+        },
+        "stories": [
+          {
+            "foto": "a coffee cup and a phone on a windowsill at sunrise",
+            "titulo": [
+              "Painel",
+              "no seu",
+              "celular"
+            ],
+            "vantagens": [
+              "Vê as artes",
+              "Aprova",
+              "Mande QUERO"
+            ]
+          },
+          {
+            "foto": "an organized shelf of products in a small shop, soft light",
+            "titulo": [
+              "Arte",
+              "do seu",
+              "ramo"
+            ],
+            "vantagens": [
+              "Sua logo",
+              "Seu estilo",
+              "Sem repetir"
+            ]
+          },
+          {
+            "foto": "a quiet street of shops at dusk, lights turning on",
+            "titulo": [
+              "Post de",
+              "amanhã já",
+              "está pronto"
+            ],
+            "vantagens": [
+              "No horário",
+              "Sem esquecer",
+              "Mande QUERO"
+            ]
+          }
+        ],
+        "legendas": {
+          "0900": "Como funciona o Postador Automático da Flow Arts, em 3 passos:\n\n1. A arte do seu negócio chega no seu painel.\n2. Você aprova pelo celular ou pede ajuste.\n3. O post sai sozinho no horário, todo dia.\n\nVocê cuida do negócio. A gente cuida do Instagram.\n\nSalve e mande para quem precisa.\n\nComente QUERO que eu te chamo no direct e mostro o painel.\n\n#FlowArtsMarketing #InstagramParaNegocios #MarketingDigital #PequenosNegocios #NovaFriburgo",
+          "1900": "O que mais falta no Instagram do seu negócio: tempo, ideias ou constância?\n\nResponde nos comentários.\n\nComente QUERO que eu te mostro como deixar tudo no automático.\n\n#FlowArtsMarketing #InstagramParaNegocios #MarketingDigital #PequenosNegocios #NovaFriburgo"
+        }
+      }
+    ],
+    "rodape_story": "ou comente QUERO no post de hoje",
+    "_obs": "03/11/2026: foco só na automação do Instagram (Postador Automático e Resposta Automática). Sem Captador, sem busca de leads. Público: dono de pequeno negócio sem tempo de postar. Sem preço na imagem e sem prometer alcance. Sem post das 12h (o horário fica para o Reel)."
+  },
+  "maskara-assessoria": {
+    "pasta": "clientes/maskara-assessoria",
+    "tema": "maskara",
+    "dias": [
+      {
+        "post0900": {
+          "foto": "a consultant at a desk organizing folders of documents for a client, seen from the side, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "Seu CR",
+            "precisa de",
+            "atenção?"
+          ],
+          "vantagens": [
+            "CR",
+            "CRAF",
+            "Guia de tráfego"
+          ]
+        },
+        "post1200": {
+          "foto": "an indoor sport shooting range with empty lanes and paper targets far away, a person with ear muffs and safety glasses seen from behind, no firearm visible, nobody pointing anything",
+          "titulo": [
+            "Documentação",
+            "CAC",
+            "em dia?"
+          ],
+          "vantagens": [
+            "Assessoria",
+            "Acompanhamento",
+            "Sem complicação"
+          ]
+        },
+        "post1900": {
+          "foto": "a client and a consultant talking across a desk, hands and folders in focus, faces not needed, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "Dúvida",
+            "sobre o seu",
+            "processo?"
+          ],
+          "vantagens": [
+            "SIGMA",
+            "SINARM",
+            "Transferências"
+          ]
+        },
+        "stories": [
+          {
+            "foto": "an empty indoor shooting sports club lane with paper targets, dramatic light, no firearm visible, nobody pointing anything",
+            "titulo": [
+              "Bom dia,",
+              "atirador",
+              "esportivo!"
+            ],
+            "vantagens": [
+              "CR",
+              "CRAF",
+              "Guia"
+            ]
+          },
+          {
+            "foto": "a table with ear protection muffs, safety glasses and a closed hard case, dark background, no firearms",
+            "titulo": [
+              "Papelada",
+              "em ordem,",
+              "tiro tranquilo"
+            ],
+            "vantagens": [
+              "Assessoria",
+              "Documental",
+              "Mande QUERO"
+            ]
+          },
+          {
+            "foto": "a consultant typing on a laptop at night, desk lamp, screen facing the consultant, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+            "titulo": [
+              "Fale com",
+              "a Maskara",
+              "hoje"
+            ],
+            "vantagens": [
+              "CR",
+              "CRAF",
+              "SIGMA"
+            ]
+          }
+        ],
+        "legendas": {
+          "1200": "Documentação CAC em dia?\n\nOrganizar papel, prazo e sistema toma tempo. A gente faz a assessoria documental e te orienta em cada etapa.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "1900": "Ficou com dúvida sobre o seu processo?\n\nSIGMA, SINARM, transferências: a Maskara explica o caminho e acompanha a sua documentação.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "0900": "Seu CR precisa de atenção?\n\nA Maskara Assessoria cuida da documentação de CAC com você: CR, CRAF, guia de tráfego e acompanhamento do processo.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF"
+        }
+      },
+      {
+        "post0900": {
+          "foto": "close view of hands sorting printed forms into labeled blank folders on a wooden desk, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "Precisa de",
+            "assessoria",
+            "documental?"
+          ],
+          "vantagens": [
+            "CR",
+            "CRAF",
+            "Transferência"
+          ]
+        },
+        "post1200": {
+          "foto": "a shooting sports club reception area with wooden counter and lockers, warm light, no firearm visible, nobody pointing anything",
+          "titulo": [
+            "Seu CRAF",
+            "está",
+            "em dia?"
+          ],
+          "vantagens": [
+            "Renovação",
+            "Acompanhamento",
+            "Orientação"
+          ]
+        },
+        "post1900": {
+          "foto": "a consultant explaining something to a client at a round table, papers between them, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "Começou",
+            "agora no",
+            "tiro esportivo?"
+          ],
+          "vantagens": [
+            "Primeiro CR",
+            "Orientação",
+            "Passo certo"
+          ]
+        },
+        "stories": [
+          {
+            "foto": "rows of ear protection muffs hanging on a wall at a sport shooting club, no firearm visible, nobody pointing anything",
+            "titulo": [
+              "Documento",
+              "certo, sem",
+              "dor de cabeça"
+            ],
+            "vantagens": [
+              "CR",
+              "CRAF",
+              "Guia"
+            ]
+          },
+          {
+            "foto": "a desk with a closed laptop, a coffee and neat stacks of folders, morning light, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+            "titulo": [
+              "A gente",
+              "cuida da",
+              "papelada"
+            ],
+            "vantagens": [
+              "Assessoria",
+              "Documental",
+              "Mande QUERO"
+            ]
+          },
+          {
+            "foto": "an indoor shooting range seen from the back of the room, lanes and soft lights, no firearm visible, nobody pointing anything",
+            "titulo": [
+              "Fale com",
+              "a Maskara",
+              "hoje"
+            ],
+            "vantagens": [
+              "SIGMA",
+              "SINARM",
+              "Transferência"
+            ]
+          }
+        ],
+        "legendas": {
+          "1200": "Seu CRAF está em dia?\n\nRenovação e acompanhamento da documentação sem você se perder no processo. A gente orienta cada passo.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "1900": "Começou agora no tiro esportivo?\n\nO primeiro CR tem várias etapas. A Maskara te orienta desde o começo para você fazer tudo do jeito certo.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "0900": "Precisa de assessoria documental?\n\nA Maskara Assessoria organiza a documentação de CAC: CR, CRAF, transferências e guias, sempre com orientação clara.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF"
+        }
+      },
+      {
+        "post0900": {
+          "foto": "a consultant reviewing a checklist on a clipboard beside a stack of folders, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "Guia de",
+            "tráfego",
+            "em dia?"
+          ],
+          "vantagens": [
+            "Guia",
+            "CRAF",
+            "Orientação"
+          ]
+        },
+        "post1200": {
+          "foto": "a person with ear muffs and safety glasses walking along an empty indoor range, seen from behind, no firearm visible, nobody pointing anything",
+          "titulo": [
+            "Assessoria",
+            "para quem é",
+            "CAC"
+          ],
+          "vantagens": [
+            "CR",
+            "CRAF",
+            "SIGMA"
+          ]
+        },
+        "post1900": {
+          "foto": "two people shaking hands over a desk with folders, faces not needed, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "Transferência",
+            "sem",
+            "complicação"
+          ],
+          "vantagens": [
+            "Transferência",
+            "Documentos",
+            "Acompanhamento"
+          ]
+        },
+        "stories": [
+          {
+            "foto": "a closed hard case and ear muffs on a bench at a shooting sports club, morning light, no firearms",
+            "titulo": [
+              "Bom dia,",
+              "atirador",
+              "CAC!"
+            ],
+            "vantagens": [
+              "CR",
+              "CRAF",
+              "Guia"
+            ]
+          },
+          {
+            "foto": "an organized filing cabinet drawer with blank folders, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+            "titulo": [
+              "Tudo",
+              "organizado",
+              "para você"
+            ],
+            "vantagens": [
+              "Assessoria",
+              "Documental",
+              "Mande QUERO"
+            ]
+          },
+          {
+            "foto": "a consultant on the phone at a desk, evening light, seen from the side, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+            "titulo": [
+              "Fale com",
+              "a Maskara",
+              "hoje"
+            ],
+            "vantagens": [
+              "Orientação",
+              "Acompanhamento",
+              "Mande QUERO"
+            ]
+          }
+        ],
+        "legendas": {
+          "1200": "Assessoria para quem é CAC.\n\nCR, CRAF, SIGMA: a gente acompanha a sua documentação e explica cada etapa, sem enrolação.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "1900": "Transferência sem complicação.\n\nA Maskara orienta e acompanha a documentação da transferência do começo ao fim.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "0900": "Guia de tráfego em dia?\n\nA Maskara Assessoria cuida da sua documentação de CAC e te orienta sobre guia, CRAF e CR.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF"
+        }
+      },
+      {
+        "post0900": {
+          "foto": "a tidy reception desk of a documentation office with folders and a desk plant, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "Fale com",
+            "a Maskara",
+            "hoje"
+          ],
+          "vantagens": [
+            "CR",
+            "CRAF",
+            "Guia de tráfego"
+          ]
+        },
+        "post1200": {
+          "foto": "paper targets on a sport shooting range seen from far, soft focus, dramatic light, no firearm visible, nobody pointing anything",
+          "titulo": [
+            "Tiro esportivo",
+            "com papel",
+            "em ordem"
+          ],
+          "vantagens": [
+            "Assessoria",
+            "Documental",
+            "Orientação"
+          ]
+        },
+        "post1900": {
+          "foto": "a client reading a printed page at a desk while a consultant points to a folder, faces not needed, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+          "titulo": [
+            "O que",
+            "falta no seu",
+            "processo?"
+          ],
+          "vantagens": [
+            "Análise",
+            "Orientação",
+            "Acompanhamento"
+          ]
+        },
+        "stories": [
+          {
+            "foto": "lockers and benches at a sport shooting club, nobody around, warm light, no firearm visible, nobody pointing anything",
+            "titulo": [
+              "Documentação",
+              "CAC",
+              "em dia?"
+            ],
+            "vantagens": [
+              "CR",
+              "CRAF",
+              "Guia"
+            ]
+          },
+          {
+            "foto": "hands stamping a blank page next to folders, in a modern dark office with warm light, no readable text on any paper or screen, no firearms",
+            "titulo": [
+              "Assessoria",
+              "documental",
+              "de verdade"
+            ],
+            "vantagens": [
+              "Assessoria",
+              "Documental",
+              "Mande QUERO"
+            ]
+          },
+          {
+            "foto": "an indoor range at night with lane lights on, empty, seen from the back, no firearm visible, nobody pointing anything",
+            "titulo": [
+              "Fale com",
+              "a Maskara",
+              "hoje"
+            ],
+            "vantagens": [
+              "SIGMA",
+              "SINARM",
+              "Mande QUERO"
+            ]
+          }
+        ],
+        "legendas": {
+          "1200": "Tiro esportivo com papel em ordem.\n\nDeixa a documentação com a gente. A Maskara orienta e acompanha cada etapa do seu processo.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "1900": "O que falta no seu processo?\n\nA gente olha a sua documentação de CAC com você e explica o próximo passo.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF",
+          "0900": "Fale com a Maskara hoje.\n\nAssessoria e despachante de documentação de CAC: CR, CRAF, guias e transferências, com acompanhamento.\n\nComenta QUERO abaixo que a gente te chama.\n\n#CAC #Despachante #AssessoriaDocumental #CR #CRAF"
+        }
+      }
+    ]
+  }
+}

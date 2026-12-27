@@ -1,0 +1,12 @@
+Reels FOLLOW-UP 1 — Nexus CRM (vendas pelo WhatsApp)
+Tema: "O cliente pediu orçamento… e você esqueceu de voltar a falar."
+Voz: voz.mp3 — voz masculina pt-BR, velocidade 120, pausa de 0,4s entre os blocos.
+Bloco 1 — 0.0s — "O cliente pediu orçamento… e você esqueceu de voltar a falar."
+Bloco 2 — 4.1s — "Três dias depois, ele comprou do concorrente."
+Bloco 3 — 7.5s — "Não é falta de cliente. É falta de follow-up."
+Bloco 4 — 10.9s — "No Nexus CRM, você marca o cliente com uma etiqueta. Se ele ficar uns dias sem conversa, o sistema manda a mensagem sozinho no WhatsApp."
+Bloco 5 — 19.3s — "Ele responde, e a venda volta pro seu funil."
+Bloco 6 — 22.3s — "Comenta QUERO que eu te mando o teste grátis de três dias."
+Duração total da voz: 25.9s
+Música: musica.wav — 30.0s, 120 BPM, sintetizada, livre de direitos.
+Clipes: clip1.mp4, clip2.mp4, clip3.mp4 — 5.0s cada, 1080x1920, sem rosto em destaque, sem texto legível, sem logo de app.
