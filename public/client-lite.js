@@ -33,9 +33,7 @@ const state = {
   filter: "aprovar",
   calMonth: "",
   calDay: "",
-  plans: {},
-  picked: new Set(),
-  oneByOne: false
+  plans: {}
 };
 
 function escapeHtml(value) {
@@ -465,18 +463,10 @@ function renderPosts() {
       agendados: ["Nenhum post agendado", "Aprove um post e ele entra na fila de publicação."],
       publicados: ["Nenhum post publicado ainda", "Os posts publicados ficam guardados aqui."]
     }[state.filter] || ["Nada aqui", ""];
-    // Muitas artes esperando: grade para aprovar várias de uma vez. Ajuste pedido continua como cartão embaixo.
-    const pending = state.filter === "aprovar" ? list.filter(post => String(post.approvalStatus) === "pending") : [];
-    const many = pending.length >= 4, asGrid = many && !state.oneByOne;
-    const switcher = many ? `<button type="button" class="link" data-one-by-one>${asGrid ? "Ver uma por uma" : "Ver todas em grade"}</button>` : "";
-    $("#approve-grid").hidden = !many;
-    $("#approve-grid").innerHTML = (asGrid ? NexusAprovar.grid(pending, state.picked) : "") + switcher;
-    const cards = asGrid ? list.filter(post => !pending.includes(post)) : list;
-    $("#post-list").innerHTML = cards.length
-      ? cards.map(postCardHtml).join("")
-      : asGrid ? "" : `<div class="empty"><strong>${empty[0]}</strong>${empty[1]}</div>`;
+    $("#post-list").innerHTML = list.length
+      ? list.map(postCardHtml).join("")
+      : `<div class="empty"><strong>${empty[0]}</strong>${empty[1]}</div>`;
   }
-  if (calendar) $("#approve-grid").hidden = true;
   $$(".segmented [data-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.filter === state.filter));
   const pending = state.posts.filter(post => postGroup(post) === "aprovar" && String(post.approvalStatus) !== "correction_requested" && autoReviewed(post)).length;
   const badge = $("#badge-posts");
@@ -528,12 +518,6 @@ function renderHome() {
       ${connected ? "" : testerStepsHtml()}
     </article>`;
   }
-
-  // A semana em imagens (01/01/2027): o cliente bate o olho e vê se falta aprovar ou se está tudo certo.
-  const week = NexusAprovar.week(state.posts);
-  const box = $("#home-week");
-  box.hidden = !week.some(day => day.state !== "empty");
-  if (!box.hidden) box.innerHTML = `<div class="block-head"><h2>Sua semana</h2><button type="button" class="link" data-go="posts">${waiting.length ? "Aprovar posts" : "Ver posts"}</button></div>${NexusAprovar.weekHtml(state.posts)}`;
 
   const published = state.posts.filter(post => post.status === "published").length;
   const insights = state.insights?.ok ? state.insights : null;
@@ -748,7 +732,6 @@ function renderAccount() {
 /* ---------- Carregar e navegar ---------- */
 
 async function loadAll() {
-  if ($("#post-dialog")?.open) $("#post-dialog").close();
   if (DEMO) { await loadDemo(); return; }
   const results = await Promise.allSettled([
     api("/api/portal/posts"),
@@ -1042,33 +1025,6 @@ async function decide(id, button) {
   }
 }
 
-// Aprovar as artes marcadas na grade.
-async function approvePicked(button) {
-  const ids = [...state.picked].map(key => key.split("|").slice(1).join("|"));
-  if (!ids.length || !window.confirm(NexusAprovar.question(ids.length))) return;
-  button.disabled = true;
-  try {
-    const out = await NexusAprovar.approve(ids, part => api("/api/portal/posts/approve-many", {
-      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ids: part })
-    }), (done, total) => { button.textContent = `Aprovando ${done} de ${total}…`; });
-    state.picked.clear();
-    toast(`${out.approved} ${out.approved === 1 ? "arte aprovada" : "artes aprovadas"}.` + (out.skipped ? ` ${out.skipped} ficaram de fora: confira uma por uma.` : " Saem nos dias marcados."));
-  } catch (error) {
-    toast(error.message || "Não deu para aprovar. Tente de novo.");
-  }
-  await loadAll();
-}
-
-// Arte grande, com legenda e os botões de sempre.
-function openPost(key) {
-  const post = state.posts.find(item => NexusAprovar.keyOf(item) === key);
-  if (!post) return;
-  let box = $("#post-dialog");
-  if (!box) { box = document.createElement("dialog"); box.id = "post-dialog"; box.className = "ap-dialog"; document.body.append(box); }
-  box.innerHTML = `<button type="button" class="ap-dialog-close" data-dialog-close aria-label="Fechar">✕</button>${postCardHtml(post)}`;
-  box.showModal();
-}
-
 async function publishNow(id, button) {
   if (!window.confirm("Publicar este post no Instagram agora?")) return;
   button.disabled = true;
@@ -1170,14 +1126,6 @@ document.addEventListener("click", event => {
     toast(DEMO_BLOCKED);
     return;
   }
-  if (DEMO && target.closest("[data-ap-go]")) { toast(DEMO_BLOCKED); return; }
-  if (target.closest("[data-dialog-close]") || target.id === "post-dialog") { $("#post-dialog").close(); return; }
-  const apOpen = target.closest("[data-ap-open]");
-  if (apOpen) { openPost(apOpen.dataset.apOpen); return; }
-  const apGo = target.closest("[data-ap-go]");
-  if (apGo) { approvePicked(apGo); return; }
-  if (target.closest("#approve-grid") && NexusAprovar.toggle(target, state.posts, state.picked)) { renderPosts(); return; }
-  if (target.closest("[data-one-by-one]")) { state.oneByOne = !state.oneByOne; renderPosts(); return; }
   if (target.closest("#more-btn")) { toggleMore(); return; }
   const tabBtn = target.closest(".tabbar [data-tab]");
   if (tabBtn) { showTab(tabBtn.dataset.tab); return; }
