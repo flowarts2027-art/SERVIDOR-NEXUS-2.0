@@ -1,0 +1,11 @@
+m/
+t/
+q/
+mt/
+*.jpg
+v.mp4
+sons.wav
+*.sons.json
+Nexus*
+*.py
+c.json
