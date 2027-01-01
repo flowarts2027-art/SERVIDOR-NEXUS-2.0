@@ -176,3 +176,16 @@ export async function sendMissingPostsAlert(env, now = new Date(), { send = send
   await send(env, String(env.WHATSAPP_CLIENT_ID || "primeiro-teste"), ALERT_TO, missingPostsMessage(board));
   return { sent: true };
 }
+
+// Aviso simples do início do Master (01/01/2027): só o nome de quem não tem NADA marcado de hoje até daqui a 3 dias.
+// Não traz de volta o quadro "Postagens faltando" (removido a pedido do Rodrigo em 11/11/2026).
+export const EMPTY_DAYS = 3;
+export async function clientsWithoutPosts(env, now = new Date()) {
+  const clients = (await listClients(env)).filter(client => client.status === "online" && !BLOCKED_PUBLISH_CLIENTS.has(client.id) && !isClientPaused(env, client.id));
+  if (!clients.length) return [];
+  const today = localDayNumber(now.getTime());
+  const end = new Date((today + EMPTY_DAYS) * DAY_MS - TZ_OFFSET_MS).toISOString();
+  const posts = await loadPosts(env, clients.map(client => client.id), now.toISOString(), end);
+  const busy = new Set(posts.filter(post => post.status !== "failed" && post.status !== "published").map(post => String(post.client_id)));
+  return clients.filter(client => !busy.has(client.id)).map(client => ({ id: client.id, name: clientScreenName(client) }));
+}

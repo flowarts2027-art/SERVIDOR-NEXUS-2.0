@@ -238,7 +238,7 @@ async function instagramMediaInsights(mediaId, headers, mediaType="", withFollow
   return out;
 }
 
-export async function instagramSnapshot(env, client) {
+export async function instagramSnapshot(env, client, { detail = 6, followDetail = 3 } = {}) {
   const conn = await resolveInstagramCredentials(env, client.id);
   const token = String(conn?.accessToken || "");
   const igUserId = String(conn?.igUserId || "").trim();
@@ -268,10 +268,11 @@ export async function instagramSnapshot(env, client) {
     })) : [];
     // The free Worker budget is 50 external subrequests per invocation. Radar
     // and Auditor both call this function in a full cycle, so inspect only
-    // three recent media in detail while retaining basic data for all 25.
+    // a few recent media in detail while retaining basic data for all 25.
+    // O relatório do cliente chama uma vez só e pede os 12 posts que mostra (01/01/2027: 6 saíam com alcance zero).
     const items = await Promise.all(baseItems.map(async (item,index)=>({
       ...item,
-      insights: item.id && index < 6 ? await instagramMediaInsights(item.id, headers, item.mediaType, index < 3) : {}
+      insights: item.id && index < detail ? await instagramMediaInsights(item.id, headers, item.mediaType, index < followDetail) : {}
     })));
 
     let followersCount=null, mediaCount=items.length, username=String(conn?.username||"");

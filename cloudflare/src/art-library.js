@@ -377,7 +377,10 @@ export async function organizeLibrary(env, client, now = new Date(), options = {
         form.append("images", new File([bytes], `${it.id}.${TYPES[it.mime] || "jpg"}`, { type: it.mime }));
       }
       // Sem legenda da IA, o Nexus usa a legenda pronta do ramo (masterUpload).
-      if (piece.type !== "story") form.set("caption", await caption(env, client, first.bytes, first.mime, piece.type));
+      if (piece.type !== "story") {
+        form.set("caption", await caption(env, client, first.bytes, first.mime, piece.type));
+        form.set("legendaAutomatica", "1"); // texto da IA: pode ser trocado pela legenda do produto da arte
+      }
       const res = await upload(env, form, now);
       for (const it of piece.items) Object.assign(it, { status: "programado", when: piece.iso, postType: piece.type, postId: res?.id || "", error: "" });
       result.scheduled.push({ when: piece.iso, type: piece.type, count: piece.items.length });

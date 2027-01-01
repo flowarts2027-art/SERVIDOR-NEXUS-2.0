@@ -288,6 +288,9 @@
           const a = Math.min(cl((t - card.ini) / 0.3), cl((card.fim + 0.3 - t) / 0.3));
           $("ir-card").style.opacity = String(a); $("ir-card").style.transform = `translateX(${-60 * (1 - ease((t - card.ini) / 0.35))}px)`;
         } else $("ir-card").style.opacity = "0";
+        // 01/01/2027: cartão e frase do pet comendo ocupam o mesmo lugar; com o cartão na tela, a frase espera
+        if (temCom) { const perto = CARDS.reduce((m, c) => Math.max(m, Math.min(cl((t - c.ini + 0.3) / 0.3), cl((c.fim + 0.6 - t) / 0.3))), 0);
+          $("ir-com-frase").style.opacity = String(ease((l4 - 0.3) / 0.5) * (1 - perto)); }
         // legenda palavra por palavra sincronizada (Whisper): grupo curto, palavra atual destacada
         const leg = $("ir-legenda");
         if (LEG.length) { let idx = LEG.findIndex(p => t >= p.inicio && t < (p.fim || p.inicio + 0.4));

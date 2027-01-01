@@ -605,10 +605,10 @@ function renderInsights() {
             <div>
               <p>${escapeHtml(formatDate(post.timestamp, false))} · ${escapeHtml((post.caption || "Sem legenda").slice(0, 70))}</p>
               <div class="pm-nums">
-                <span><b>${formatNumber(post.reach)}</b> alcance</span>
+                <span><b>${post.reach == null ? "sem dado" : formatNumber(post.reach)}</b> alcance</span>
                 <span><b>${formatNumber(post.likes)}</b> curtidas</span>
                 <span><b>${formatNumber(post.comments)}</b> comentários</span>
-                <span><b>${formatNumber(post.saved)}</b> salvos</span>
+                <span><b>${post.saved == null ? "sem dado" : formatNumber(post.saved)}</b> salvos</span>
                 <span><b>${formatNumber(post.follows || 0)}</b> ${Number(post.follows) === 1 ? "seguidor" : "seguidores"}</span>
               </div>
             </div>

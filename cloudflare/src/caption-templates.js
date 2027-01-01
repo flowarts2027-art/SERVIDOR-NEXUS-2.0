@@ -7,6 +7,19 @@ import { clientBrand } from "./client-brand.js";
 
 // h = ganchos, b = corpo, t = hashtags. Sem preços, números ou promessas.
 const N = {
+  // 01/01/2027: estes clientes caíam na legenda genérica ("Novidade para você"). Vêm antes porque o nome é mais específico.
+  despachante: { k: /despachante|b[eé]lic|\bcac\b|arma(s)? de fogo/i,
+    h: ["Documentação em dia, do jeito certo", "Dúvida com a papelada? A gente cuida", "Tudo dentro da lei, sem complicação"],
+    b: ["Assessoria para registro, renovação e transferência, com cada etapa explicada.", "Você entende o que precisa, quais são os documentos e em que passo está.", "A gente acompanha o seu processo do começo ao fim."],
+    t: ["#despachante", "#cac", "#documentacao", "#assessoria"] },
+  depilacao: { k: /depila|epila/i,
+    h: ["Pele lisinha e bem cuidada", "Seu momento de autocuidado", "Cuidar da pele também é carinho com você"],
+    b: ["Atendimento com calma, higiene e atenção à sua pele.", "Tire suas dúvidas antes de começar: a conversa faz parte do cuidado.", "Escolha um horário tranquilo e venha se cuidar."],
+    t: ["#epilacao", "#depilacao", "#cuidadoscomapele", "#autocuidado"] },
+  empadas: { k: /empad/i,
+    h: ["Bateu vontade de empada?", "Massa que desmancha na boca", "Empada boa é assim: bem recheada"],
+    b: ["Recheio caprichado e massa douradinha.", "Perfeita para o lanche, para a visita ou para a festa.", "Escolha os seus sabores e faça o seu pedido."],
+    t: ["#empada", "#empadas", "#salgados", "#lanche"] },
   restaurante: { k: /restaurant|comida|almo[cç]o|pizz|marmit|churrasc|self.?service/i,
     h: ["Hoje tem comida feita com carinho", "Bateu a fome? A gente resolve", "Sabor de comida caseira, do jeito que você gosta"],
     b: ["Ingredientes frescos e tempero de verdade, todos os dias.", "Prato bem servido e atendimento que faz você voltar.", "Venha comer com a família ou peça para levar."],
@@ -90,7 +103,12 @@ const N = {
   material: { k: /material de constru|constru[cç][aã]o|home ?center|ferragem|tinta/i,
     h: ["Tudo para a sua obra", "Reforma sem dor de cabeça", "Da fundação ao acabamento"],
     b: ["Material de construção com atendimento que ajuda a escolher.", "Variedade e entrega para a sua obra.", "Peça o seu orçamento pelo WhatsApp."],
-    t: ["#materialdeconstrucao", "#obra", "#reforma", "#construcao"] }
+    t: ["#materialdeconstrucao", "#obra", "#reforma", "#construcao"] },
+  // por último: nome com "Pet" sem outro ramo escrito (ex.: Red Pet)
+  lojapet: { k: /\bpets?\b/i,
+    h: ["Seu pet merece o melhor", "Tudo começa com um pet feliz", "Carinho para quem é da família"],
+    b: ["O que o seu cão ou gato precisa, com atendimento de quem gosta de bicho.", "Conte como é o seu pet e a gente ajuda a escolher.", "Passe na loja ou chame a gente para saber o que tem."],
+    t: ["#petshop", "#amopets", "#cachorro", "#gato"] }
 };
 
 const GENERIC = {
@@ -113,6 +131,13 @@ export function captionNiche(client = {}) {
   const text = [client.niche, brand.niche, client.name, brand.brandName].filter(Boolean).join(" ");
   for (const [key, n] of Object.entries(N)) if (n.k.test(text)) return key;
   return "";
+}
+
+// A legenda é uma das prontas daqui (gancho + texto do nicho)? Serve para saber se alguém escreveu a legenda à mão.
+export function isReadyCaption(client = {}, caption = "") {
+  const parts = String(caption || "").split(/\n\n/).map(part => part.trim());
+  const sets = [N[captionNiche(client)] || GENERIC, GENERIC];
+  return sets.some(n => n.h.includes((parts[0] || "").split("\n")[0].trim()) && n.b.includes(parts[1] || ""));
 }
 
 // Hashtags do nicho (usadas também pelo Radar de virais).

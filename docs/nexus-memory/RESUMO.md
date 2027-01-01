@@ -1,4 +1,4 @@
-# Resumo do Nexus 2.0 — ler PRIMEIRO (atualizado em 27/11/2026)
+# Resumo do Nexus 2.0 — ler PRIMEIRO (atualizado em 01/01/2027)
 
 Este é o único arquivo de memória que toda sessão lê inteiro. Ele substitui a leitura dos 11 arquivos grandes
 (cerca de 1 MB, ou uns 250 mil tokens por sessão). O histórico continua guardado: veja "Onde está o resto".
@@ -14,7 +14,7 @@ em vez de só acrescentar texto no fim.
 - Mapa do código: `graphify-out/` (atualizado em 27/11/2026, commit `3f79ba65`).
 
 ## Como trabalhar
-- Testes: `cd cloudflare && node --test test/*.test.mjs` (1060 testes em 27/11). Rodar antes de todo commit.
+- Testes: `cd cloudflare && node --test test/*.test.mjs` (1151 testes em 01/01/2027). Rodar antes de todo commit.
 - Sempre em branch + pull request. O Rodrigo faz o merge (mande o link direto do PR).
 - **Merge na `main` que mexe em `cloudflare/**` ou `public/**` publica o Nexus** (`deploy-nexus-cloudflare.yml`,
   que roda os testes antes). Avise isso no PR.
@@ -125,3 +125,7 @@ em vez de só acrescentar texto no fim.
 - 11/12/2026: Reels com narração por cena (cada linha = uma cena; Vitrine com até 8 embalagens e Produto em destaque com 1 frase por vantagem, sincronizados com a voz). Vídeo do buldogue com pelo errado removido do banco. Master mostra a arte nos pedidos de correção. PR `claude/reels-cenas-e-correcoes`.
 
 - **David (17/12/2026):** respostas que o webhook não termina a tempo são concluídas pelo cron de 1 minuto (`retryWhatsAppReplies`, coluna `reply_state`).
+
+## Regras novas (01/01/2027)
+- Legenda escrita por quem envia nunca é trocada. Só a automática (pronta do nicho, ou `legendaAutomatica=1`) vira a do produto da arte.
+- Logo: canto liso é livre sem perguntar à IA (`flat-area.js`). Início do Master avisa cliente sem post e Instagram caído (`/api/master/avisos`).
