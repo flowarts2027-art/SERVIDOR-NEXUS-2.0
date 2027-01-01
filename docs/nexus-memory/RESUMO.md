@@ -29,7 +29,7 @@ em vez de só acrescentar texto no fim.
 - `daniela-martins` (depilação/epilação e sobrancelha; moldura própria verde-oliva, logo embaixo no meio).
 - `maskara-assessoria` (despachante de armas de fogo; ver `REGRA_IMAGENS_MASKARA.md`).
 - `quatree-dog` (ração Quatree; foco em venda, ver `QUATREE_DIRETRIZ_VENDAS.md`), `adimax-eduardo-soares` (Adimax).
-- GILTEC (locação de equipamentos): `giltec` (Rose, **pausada** em `NEXUS_PAUSED_CLIENTS`), `giltec-locacoes` (Sheila),
+- GILTEC (locação de equipamentos): `giltec` (Rose, **pausada** em `NEXUS_PAUSED_CLIENTS`), `giltec-locacoes` (Sheila, **pausada** em 01/01/2027),
   `giltec-neto`. Artes da GILTEC já chegam com texto: só recebem a logo. **Sheila (02/12): saiu da repetição de artes**
   (`repeat-arts.js` agora só o Sabor do Campo). Campanha de Natal dela: artes do catálogo GILTEC editadas no Gemini
   (tema de Natal, sem a logo; o Nexus cola a oficial), 2 posts (09:32, 12:32) + 1 story (17:37) por dia, 03 a 25/12.

@@ -446,3 +446,6 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - O PR #804 (aprovação em grade) foi desfeito a pedido do Rodrigo: nele não dava para abrir e ver a arte. Painéis voltaram ao de antes.
 - Ficou só: pedido de correção repetido perdia o endereço da arte (`requestPostRevision`); agora guarda, e os antigos são achados no R2 (`arteGuardada` em `master.js`).
 - Regra: o post tem de aparecer grande, com legenda, antes de qualquer botão de aprovar. Mudança de tela: mostrar a ele antes de publicar.
+
+## 01/01/2027 - Giltec Locações (Sheila) pausada
+- A pedido do Rodrigo, `giltec-locacoes` entrou em `NEXUS_PAUSED_CLIENTS`. Para voltar: tirar o id do wrangler.jsonc.
