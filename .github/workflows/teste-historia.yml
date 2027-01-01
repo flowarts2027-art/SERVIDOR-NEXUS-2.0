@@ -1,0 +1,37 @@
+name: Teste das historias
+on:
+  push:
+    branches: [artes/reels-cenas-reais]
+    paths: [teste/pedido.json]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: claude/historias-reais}
+      - uses: actions/checkout@v4
+        with: {path: artes}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q pyyaml
+          python - <<'P'
+          import yaml,re,json
+          w=yaml.safe_load(open('.github/workflows/reels-editor-render.yml'))
+          for s in w['jobs']['render']['steps']:
+              n=s.get('name','')
+              for k,f in (('Ferramentas','1'),('Narração','2'),('Renderizar','3'),('Juntar','4')):
+                  if n.startswith(k): open(f'/tmp/p{f}.sh','w').write(re.sub(r'\$\{\{.*?\}\}','',s['run']))
+          p=json.load(open('artes/teste/pedido.json'))
+          open('/tmp/env.sh','w').write('\n'.join(f"export {k}={json.dumps(v) if k!='CAMPOS' else chr(39)+json.dumps(v)+chr(39)}" for k,v in p.items() if k!='VOZ_TEXTO'))
+          open('/tmp/vt.txt','w').write(p['VOZ_TEXTO'])
+          P
+      - run: |
+          . /tmp/env.sh; export VOZ_TEXTO="$(cat /tmp/vt.txt)" VOZ_VEL=1 VOZ_MS="" MUSICA=""
+          for i in 1 2 3 4; do S=$(date +%s); bash -eo pipefail /tmp/p$i.sh; echo "passo $i: $(( $(date +%s)-S )) s"; done
+          ls -la /tmp/reel.mp4*
+          cd artes; mkdir -p teste; cp /tmp/reel.mp4 teste/video.mp4; cp /tmp/reel.mp4.capa.jpg teste/capa.jpg; cp /tmp/campos.json teste/campos.json
+          git config user.name nexus; git config user.email nexus@users.noreply.github.com; git add teste; git commit -qm "teste pronto"; git push -q
