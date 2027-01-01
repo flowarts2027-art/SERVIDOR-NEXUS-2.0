@@ -2,7 +2,8 @@ m/
 t/
 q/
 mt/
-*.jpg
+top/
+/*.jpg
 v.mp4
 sons.wav
 *.sons.json
