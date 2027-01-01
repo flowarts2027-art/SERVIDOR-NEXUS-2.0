@@ -79,7 +79,7 @@
     return (m.duracaoVariavel ? "até " : "") + Math.round(m.duracao) + " segundos";
   }
   function mostrarGaleria() {
-    $("galeria").replaceChildren(...modelos.filter(liberado).map(m => {
+    $("galeria").replaceChildren(...modelos.filter(liberado).sort((a, b) => Boolean(b.historias) - Boolean(a.historias)).map(m => {
       const v = el("video", { src: previa(m.id), poster: "/reels-modelos/" + m.id + ".jpg", muted: "", loop: "", playsinline: "", preload: "metadata" });
       v.muted = true;
       const b = el("button", { type: "button", class: "modelo", title: m.descricao }, v,
@@ -106,8 +106,9 @@
     // Página curta (Rodrigo, 10/12/2026): em cima só o essencial (embalagem, nome, pet). O que o editor
     // preenche sozinho fica fechado em "Ver detalhes"; continua indo junto no vídeo.
     const AVANCADO = /^(etiqueta|selo|pergunta|tituloIngredientes|ingrediente\d|nomeIngrediente\d|beneficio\d|molecula\d|nomeMolecula\d|nutriente\d|fotoComendo|fraseComendo|vantagem\d|botao|rodape|logo|brandLogo|corFundo|corDestaque|nome\d+|final\d|imagem([5-9]|1\d|20))$/;
-    const essenciais = m.campos.filter(c => !campoPet(c) && !AVANCADO.test(c.id));
-    const avancados = m.campos.filter(c => !campoPet(c) && AVANCADO.test(c.id));
+    const avancado = c => !m.historias && AVANCADO.test(c.id);  // histórias: são só 3 campos, tudo à vista
+    const essenciais = m.campos.filter(c => !campoPet(c) && !avancado(c));
+    const avancados = m.campos.filter(c => !campoPet(c) && avancado(c));
     $("campos").replaceChildren(...essenciais.map(c => montarCampo(c)));
     if (avancados.length) {
       const det = el("details", { class: "pets-bloco detalhes" },
@@ -247,7 +248,7 @@
     }
     // Reels todo dia (12/12/2026): propaganda do serviço, uma frase por cena
     if (m.historias) prepararHistoria(m);
-    for (const id of ["som-musicas", "dica-fala", "dica-racao"]) $(id).hidden = Boolean(m.historias);
+    for (const id of ["som-musicas", "dica-fala", "dica-racao", "dica-campos"]) $(id).hidden = Boolean(m.historias);
     if (m.id === "reels-todo-dia") { const t = narracaoTodoDia(); $("voz-texto").value = t; vozAuto = t; }
     mostrarPrevia();
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
@@ -376,7 +377,7 @@
         // vozTexto vai sempre (11/12/2026): com a voz do Gemini, o GitHub usa o texto para saber onde começa cada cena
         body: JSON.stringify({ modelo: atual.id, campos, musica, voz: v.url || "", vozTexto: v.texto || (v.url ? $("voz-texto").value.trim() : ""), vozMs: v.ms || "", cliente: cliente.nexus || "" }) });
       enviadoChave = chave;
-      avisoGerar("✓ Pedido enviado (1 vídeo). Fica pronto em uns " + (atual.historias ? "15 a 20" : "4 a 6") + " minutos na aba 3. Meus vídeos.", "ok");
+      avisoGerar("✓ Pedido enviado (1 vídeo). Fica pronto em uns " + (atual.historias ? "5 a 8" : "4 a 6") + " minutos na aba 3. Meus vídeos.", "ok");
     } catch (e) { avisoGerar(e.message, "bad"); }
     $("gerar").disabled = false; $("gerar").textContent = "Gerar vídeo";
   }

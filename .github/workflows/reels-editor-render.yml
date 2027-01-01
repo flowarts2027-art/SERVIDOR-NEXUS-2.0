@@ -58,7 +58,7 @@ jobs:
             echo "$(dirname "$FF")" >> "$GITHUB_PATH"; export PATH="$(dirname "$FF"):$PATH"
           fi
           ffmpeg -version | head -1; ffprobe -version | head -1
-          pip install -q playwright==1.48.0 pillow
+          pip install -q playwright==1.48.0 pillow numpy
           # edge-tts sempre na versão mais nova: a Microsoft recusa (403) versões antigas (10/12/2026)
           pip install -q -U edge-tts
           # tirar o fundo branco das embalagens do Muse (se falhar, o vídeo sai com a foto original)
@@ -149,6 +149,9 @@ jobs:
             [ -f /tmp/tempos-exatos.json ] && cp /tmp/tempos-exatos.json /tmp/voz.wav.tempos.json || true
             fi
             DV="$DV" python scripts/video/modelos-hyperframes/tempos_cenas.py /tmp/campos.json /tmp/voz-cenas.txt /tmp/voz.wav.tempos.json
+            if [ "$MODELO" = "historias-reais" ]; then  # frases curtas: as pausas da voz acertam mais que o Whisper
+              ffmpeg -v error -y -i /tmp/voz.bin /tmp/voz-pausas.wav && python scripts/video/modelos-hyperframes/historias-reais/pausas.py /tmp/voz-pausas.wav /tmp/voz-cenas.txt /tmp/campos.json || echo "ficam os tempos do Whisper"
+            fi
           fi
       - name: Renderizar
         run: |

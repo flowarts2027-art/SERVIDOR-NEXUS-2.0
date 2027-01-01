@@ -225,7 +225,7 @@ norm=lambda t:re.sub(r'[^a-z0-9]','',''.join(ch for ch in unicodedata.normalize(
 def falas(campos,padrao,linhas):
     """Junta o texto de cada linha com o tempo de cada palavra. Destaque azul: o * do texto pronto; em texto mudado, a última palavra."""
     T=[float(x) for x in str(campos.get('temposCenas') or '').split(',') if x.strip()]; n=len(padrao)
-    P=json.loads(campos.get('legendaPalavras') or '[]'); fimv=float(campos.get('duracaoAlvo') or 22)-1.8
+    P=json.loads(campos.get('legendaPalavras') or '[]'); fimv=float(campos.get('duracaoAlvo') or 22)-1.8; Z=[float(x) for x in str(campos.get('finsCenas') or '').split(',') if x.strip()]
     if len(T)!=n: sys.exit(f'a fala precisa de {n} linhas e veio com {len(T)}')
     for i in range(1,n): T[i]=max(T[i],T[i-1]+.35)
     F=[];E=[];k=0
@@ -233,7 +233,7 @@ def falas(campos,padrao,linhas):
         ws=linhas[i].split(); ini=T[i]; prox=T[i+1] if i+1<n else fimv+.1; tem=P[k:k+len(ws)]; k+=len(ws)
         if len(tem)==len(ws) and all(norm(a)==norm(b['palavra']) for a,b in zip(ws,tem)): tp=[min(prox-.05,max(ini,b['inicio'])) for b in tem]; fim=min(prox-.05,max(tp[-1]+.2,tem[-1]['fim']))
         else:
-            tot=sum(len(w)+1 for w in ws) or 1; ac=0; tp=[]; fim=max(ini+.3,prox-.25)
+            tot=sum(len(w)+1 for w in ws) or 1; ac=0; tp=[]; fim=Z[i] if len(Z)==n else max(ini+.3,prox-.25)
             for w in ws: tp.append(ini+(fim-ini)*ac/tot); ac+=len(w)+1
         pad=padrao[i].split(); igual=[norm(w) for w in pad]==[norm(w) for w in ws]; on=[];lig=False
         for j,w in enumerate(pad if igual else ws):
