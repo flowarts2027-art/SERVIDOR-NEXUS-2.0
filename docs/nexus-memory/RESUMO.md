@@ -14,7 +14,7 @@ em vez de só acrescentar texto no fim.
 - Mapa do código: `graphify-out/` (atualizado em 27/11/2026, commit `3f79ba65`).
 
 ## Como trabalhar
-- Testes: `cd cloudflare && node --test test/*.test.mjs` (1151 testes em 01/01/2027). Rodar antes de todo commit.
+- Testes: `cd cloudflare && node --test test/*.test.mjs` (1156 testes em 01/01/2027). Rodar antes de todo commit.
 - Sempre em branch + pull request. O Rodrigo faz o merge (mande o link direto do PR).
 - **Merge na `main` que mexe em `cloudflare/**` ou `public/**` publica o Nexus** (`deploy-nexus-cloudflare.yml`,
   que roda os testes antes). Avise isso no PR.
@@ -36,6 +36,12 @@ em vez de só acrescentar texto no fim.
 - Outros com briefing: `grafica-flash-color`, `trevo-cosmeticos`. Sem briefing (sem moldura): Luciana Carvalho,
   Sabor do Campo, Café Brisa, Meta Review.
 - Travados para publicar: Ragnar, Global Play, `demo-cafe` (`BLOCKED_PUBLISH_CLIENTS` em `publisher.js`).
+
+## Aprovar várias artes (01/01/2027)
+- Grade com "Marcar todas/semana" e "Aprovar as N", no Master (`master-posts.js`) e no painel do cliente
+  (`client-lite.js`); regra e desenho em `public/aprovacao.js`. Servidor: `approvePosts` (`posts.js`), até 40 por chamada,
+  rotas `/api/master|portal/posts/approve-many`. Pula sem arte, sem dia, horário passado, sem revisão.
+- Listas trazem os posts abertos primeiro (Master 160 por cliente, cliente 220).
 
 ## Como as artes chegam hoje
 1. O Rodrigo faz as fotos no Gemini (Gem "FOTOS NEXUS"): só foto, sem texto e sem logo. POST com o assunto à

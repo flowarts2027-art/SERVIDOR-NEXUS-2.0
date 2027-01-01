@@ -767,3 +767,19 @@ table.client-sheet td.client-brand-cell,.group-edit-row.client-brand-row{box-sha
 .wa-search .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wa-open-app{display:block;margin:12px 18px;font-size:18px}
 .wa-msg .wa-failed{opacity:1;color:#b42318;font-weight:800;font-size:15px}
+
+/* 01/01/2027: abas das postagens e cartões dos clientes no início */
+.post-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.post-tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--text);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.post-tabs button.active{background:#16233f;color:#fff;border-color:#16233f}
+#home-clients h2{font-size:22px;margin:4px 0 12px}
+.home-clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin:0 0 18px}
+.hc-card{display:block;width:100%;text-align:left;background:#fff;color:var(--text);border:1px solid var(--line);border-top:6px solid var(--client-primary,#415e87);border-radius:18px;padding:16px;cursor:pointer;font:inherit}
+.hc-card:hover{box-shadow:0 8px 24px #19452e1f}
+.hc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.hc-head .brand-logo{flex:none}
+.hc-head strong{display:block;font-size:19px;line-height:1.2}.hc-head small{font-size:15px;color:var(--muted)}
+.hc-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hc-pill{font-size:15px;font-weight:800;padding:5px 12px;border-radius:99px;background:#e8eef6;color:#22344f}
+.hc-pill.wait{background:#fdf0e1;color:#96450a}.hc-pill.ok{background:#e3f4ec;color:#11664a}.hc-pill.bad{background:#fde8e6;color:#a11b10}
+@media(max-width:700px){.home-clients-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.post-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.post-tabs button{padding:0 8px;font-size:16px;letter-spacing:0}}
