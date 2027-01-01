@@ -41,6 +41,7 @@ function parse(text) {
 
 const STUCK_ERRORS = new Set(["approved_post_missed", "duplicate_caption_blocked", "publish_interrupted"]);
 
+export const MISSED_WINDOW_MS = 3 * 86400000;
 export async function rescheduleMissedToday(env, clientId, now = new Date()) {
   if (BLOCKED_PUBLISH_CLIENTS.has(String(clientId))) return { ok: false, error: "client_archived", found: 0, moved: 0, leftForTomorrow: 0, notReady: 0, slots: [] };
   const rows = await env.DB.prepare(
@@ -48,16 +49,19 @@ export async function rescheduleMissedToday(env, clientId, now = new Date()) {
      WHERE client_id=?1
        AND COALESCE(approval_status,'')='approved'
        AND status IN ('expired','failed','ready','scheduled')
-     ORDER BY COALESCE(scheduled_for,created_at) ASC LIMIT 60`
+     ORDER BY COALESCE(scheduled_for,created_at) DESC LIMIT 60`
   ).bind(String(clientId)).all();
   const nowMs = now.getTime();
   const candidates = (rows?.results || []).filter(row => {
+    // Só os últimos 3 dias (01/01/2027): post velho (Natal, por exemplo) não volta para o Instagram.
+    const at = Date.parse(String(row.scheduled_for || ""));
+    if (Number.isFinite(at) && at < nowMs - MISSED_WINDOW_MS) return false;
     const status = String(row.status || "");
     const error = String(row.error || "");
     if (status === "expired") return error === "approved_post_missed";
     const due = !row.scheduled_for || Date.parse(row.scheduled_for) <= nowMs;
     return due || STUCK_ERRORS.has(error) || status === "failed";
-  });
+  }).reverse(); // do mais antigo para o mais novo
 
   const slots = todaySlots(candidates.length, now);
   const moved = [];

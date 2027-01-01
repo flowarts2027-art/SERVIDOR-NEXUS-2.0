@@ -340,6 +340,8 @@ function renderPostLedger() {
   const nowMs = Date.now();
   const missed = posts.filter(post => {
     if (String(post.approvalStatus || "") !== "approved") return false;
+    // Só os últimos 3 dias, igual ao botão "Reagendar para hoje" no servidor.
+    if (Date.parse(post.scheduledFor || "") < nowMs - 3 * 86400000) return false;
     const status = String(post.status || "");
     const error = String(post.error || "");
     if (status === "expired") return error === "approved_post_missed";

@@ -449,3 +449,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Cliente: "Sua semana" no início. Corrigido: a lista cortava posts abertos quando havia campanha de mês.
 - Teste: `cloudflare/test/aprovar-varias.test.mjs`. Conferido no computador e no celular com dados falsos.
 - Notificações: pedido de correção repetido perdia o endereço da arte (`requestPostRevision`); agora guarda, e os antigos são achados no R2 (`arteGuardada` em `master.js`).
+- "Reagendar para hoje" e o aviso de aprovados que não saíram só olham os últimos 3 dias (`reschedule-today.js`): post antigo não volta ao Instagram.
