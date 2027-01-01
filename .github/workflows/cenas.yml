@@ -17,13 +17,13 @@ jobs:
           set -eu
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           mkdir -p c
-          for p in 7660187/7660187-uhd_2160_3840_25fps 8136212/8136212-hd_1080_1920_25fps 11372816/11372816-hd_1080_1920_60fps 6115073/6115073-uhd_2160_4096_25fps 5896041/5896041-uhd_2160_3840_30fps 6598885/6598885-uhd_2160_3840_30fps 7698901/7698901-uhd_2160_4096_25fps 6943536/6943536-uhd_2160_4096_25fps 38410501/16310025_2160_3840_25fps 5075219/5075219-uhd_2160_4096_25fps 7424077/7424077-uhd_2160_3840_30fps 7424086/uhd_30fps 7424078/7424078-uhd_2160_3840_30fps 3996892/3996892-uhd_2160_4096_25fps 3997187/3997187-uhd_2160_4096_25fps 29532464/12712755_2160_3840_30fps 40409469/17265700_1080_1920_25fps 5780020/5780020-uhd_2160_3840_24fps 16407861/16407861-uhd_2160_3840_24fps 3996909/3996909-uhd_2160_4096_25fps; do
+          for p in 16423978/16423978-uhd_2160_3840_25fps 5617534/5617534-uhd_2160_3840_25fps 7251466/7251466-uhd_2160_3840_25fps 35721566/15140018_2160_3840_30fps 37360771/15824100_1080_1920_30fps 8992672/8992672-uhd_2160_3840_30fps 6414243/6414243-uhd_2160_3840_24fps 7326699/7326699-hd_1080_1920_24fps 16356373/16356373-uhd_2160_3840_30fps 13736678/13736678-uhd_2160_3840_24fps 9046227/9046227-uhd_2160_3840_24fps 8775217/8775217-uhd_2160_3840_25fps 37413885/15845858_2160_3240_25fps 8944843/8944843-uhd_2160_4096_24fps 7491576/7491576-uhd_2160_3840_25fps 7351040/7351040-uhd_2160_4096_25fps 8322524/8322524-uhd_2160_4096_25fps 7679417/7679417-uhd_2160_4096_25fps 8484954/8484954-hd_1080_1920_25fps 6565340/6565340-uhd_2160_3840_24fps 8345816/8345816-uhd_2160_4096_25fps 6565434/6565434-uhd_2160_3840_24fps; do
             curl -fsSL -A "Mozilla/5.0" -o /tmp/v.mp4 "https://videos.pexels.com/video-files/$p.mp4" || { echo "falhou $p"; continue; }
             ffmpeg -v error -y -t 8 -i /tmp/v.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -an -c:v libx264 -crf 21 -pix_fmt yuv420p "c/$(basename $(dirname $p)).mp4"
           done
           A=https://servidor-nexus.diamantehinode2015.workers.dev/media/posts/reels-editor/audio
-          curl -fsS -o va.wav $A/voz-80548717-347b-46a2-a9fd-0651ecf38751.wav
-          curl -fsS -o vb.wav $A/voz-2d94a86f-68f5-4285-a858-a88c17d12c62.wav
-          curl -fsS -o vc.wav $A/voz-7d6429d0-a5c3-4ef7-b5ab-d569d3fe3545.wav
+          curl -fsS -o vd.wav $A/voz-e975457d-52ac-47b4-8895-455d78c06a99.wav
+          curl -fsS -o ve.wav $A/voz-7c9af649-0907-4d0d-9642-d11ecf4e1cb8.wav
+          curl -fsS -o vf.wav $A/voz-f649af81-0c2b-4175-8bd8-834a49adc2b3.wav
           git config user.name "nexus-bot"; git config user.email "bot@flowarts.com.br"
           git add -A && git commit -qm "cenas prontas" && git push
