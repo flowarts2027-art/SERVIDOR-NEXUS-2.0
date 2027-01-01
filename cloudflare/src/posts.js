@@ -153,7 +153,9 @@ export async function requestPostRevision(env, client, postId, instructions) {
   if (row.status === "publishing") throw new Error("publishing_in_progress");
 
   const currentPayload = parseJson(row.payload_json, {});
-  const previousImageUrl = String(currentPayload.imageUrl || currentPayload.publicImageUrl || "");
+  // 01/01/2027: no segundo pedido do mesmo post a arte já saiu do imageUrl; sem isto o endereço dela se perdia.
+  const previousImageUrl = String(currentPayload.imageUrl || currentPayload.publicImageUrl
+    || currentPayload.formatBuild?.carouselUrls?.[0] || currentPayload.blockedRevisionMedia || "");
   const payload = {
     ...currentPayload,
     revisionRequest: text,

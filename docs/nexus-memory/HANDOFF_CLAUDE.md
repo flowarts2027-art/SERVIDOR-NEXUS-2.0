@@ -448,3 +448,4 @@ Escreva no FIM, 3 a 6 linhas por entrada.
   Postagens com abas Para aprovar / Aprovados / Publicados / Todos.
 - Cliente: "Sua semana" no início. Corrigido: a lista cortava posts abertos quando havia campanha de mês.
 - Teste: `cloudflare/test/aprovar-varias.test.mjs`. Conferido no computador e no celular com dados falsos.
+- Notificações: pedido de correção repetido perdia o endereço da arte (`requestPostRevision`); agora guarda, e os antigos são achados no R2 (`arteGuardada` em `master.js`).

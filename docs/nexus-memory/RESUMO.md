@@ -14,7 +14,7 @@ em vez de só acrescentar texto no fim.
 - Mapa do código: `graphify-out/` (atualizado em 27/11/2026, commit `3f79ba65`).
 
 ## Como trabalhar
-- Testes: `cd cloudflare && node --test test/*.test.mjs` (1156 testes em 01/01/2027). Rodar antes de todo commit.
+- Testes: `cd cloudflare && node --test test/*.test.mjs` (1158 testes em 01/01/2027). Rodar antes de todo commit.
 - Sempre em branch + pull request. O Rodrigo faz o merge (mande o link direto do PR).
 - **Merge na `main` que mexe em `cloudflare/**` ou `public/**` publica o Nexus** (`deploy-nexus-cloudflare.yml`,
   que roda os testes antes). Avise isso no PR.

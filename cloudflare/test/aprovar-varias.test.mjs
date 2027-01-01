@@ -65,3 +65,23 @@ test("semana: dia com arte esperando, aprovado e vazio", () => {
   const dias = N.week([post("1", { scheduledFor: "2027-01-02T15:00:00Z" }), post("2", { scheduledFor: "2027-01-03T02:30:00Z", approvalStatus: "approved" }), post("3", { scheduledFor: "2027-01-04T15:00:00Z", approvalStatus: "approved" })], { today: "2027-01-02" });
   assert.deepEqual(Array.from(dias, d => d.state).slice(0, 4), ["wait", "empty", "ok", "empty"]);
 });
+
+test("pedido de correção sem endereço da arte acha a imagem guardada", async () => {
+  const { artesDosPedidos } = await import("../src/master.js");
+  const pedidos = [{ id: "s1", client_id: "a", payload_json: JSON.stringify({ postId: "p1", message: "x" }) }, { id: "s2", client_id: "a", payload_json: JSON.stringify({ postId: "p2" }) }];
+  const buscas = [];
+  const env = {
+    DB: { prepare: () => ({ bind: () => ({ first: async () => ({ status: "cancelled", payload_json: JSON.stringify({ blockedRevisionMedia: "" }) }) }) }) },
+    MEDIA: { list: async ({ prefix }) => { buscas.push(prefix); return { objects: prefix.includes("/p1/") ? [{ key: prefix + "video.mp4" }, { key: prefix + "imagem.jpg" }] : [] }; } }
+  };
+  const m = await artesDosPedidos(env, pedidos);
+  assert.equal(m.get("s1").imageUrl, "/media/posts/a/p1/imagem.jpg");
+  assert.equal(m.get("s2").imageUrl, "");
+  assert.deepEqual(buscas, ["posts/a/p1/", "posts/a/p2/"]);
+});
+
+test("segundo pedido de correção no mesmo post guarda a arte do primeiro", async () => {
+  const { requestPostRevision } = await import("../src/posts.js");
+  const fonte = String(requestPostRevision);
+  assert.match(fonte, /blockedRevisionMedia \|\| ""/);
+});

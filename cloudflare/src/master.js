@@ -246,6 +246,15 @@ async function allSupportTickets(env) {
 
 // Pedido de correção (11/12/2026): o Master mostra a arte que o cliente pediu para corrigir e a nova, se já tiver.
 // Os pedidos antigos não guardavam a imagem: ela é lida do post (blockedRevisionMedia = arte reprovada).
+// Último recurso (01/01/2027): procura no armazenamento a imagem do post cujo endereço se perdeu.
+async function arteGuardada(env, clientId, postId) {
+  try {
+    const found = await env.MEDIA.list({ prefix: `posts/${clientId}/${postId}/`, limit: 20 });
+    const key = (found?.objects || []).map(item => String(item.key)).filter(item => /\.(jpe?g|png|webp)$/i.test(item)).sort()[0];
+    return key ? "/media/" + key.split("/").map(encodeURIComponent).join("/") : "";
+  } catch { return ""; }
+}
+
 export async function artesDosPedidos(env, rows) {
   const mapa = new Map();
   const comPost = rows.map(row => ({ row, p: parseJson(row.payload_json, {}) })).filter(({ p }) => p.postId);
@@ -258,7 +267,7 @@ export async function artesDosPedidos(env, rows) {
     } catch { post = null; }
     const pp = parseJson(post?.payload_json, {});
     const atual = String(pp.imageUrl || pp.publicImageUrl || "");
-    const pedida = String(p.imageUrl || pp.blockedRevisionMedia || "");
+    const pedida = String(p.imageUrl || pp.blockedRevisionMedia || "") || (atual ? "" : await arteGuardada(env, row.client_id, String(p.postId)));
     mapa.set(row.id, {
       imageUrl: pedida,
       newImageUrl: atual && atual !== pedida ? atual : "",
