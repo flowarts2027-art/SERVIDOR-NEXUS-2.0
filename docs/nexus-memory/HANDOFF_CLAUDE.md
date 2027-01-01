@@ -441,3 +441,11 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Números: relatório busca o detalhe dos 12 posts; sem número da Meta aparece "sem dado", não zero. Nichos novos de legenda: despachante, depilação, empadas e loja pet.
 - Master: aviso simples no início (sem post até depois de amanhã e Instagram desconectado). WhatsApp: busca por nome/número, motivo do "não entregue" e link para começar conversa no WhatsApp do celular.
 - Reels: etiqueta do nutriente não cai mais na frase; no Pet em 3D a embalagem fica ao lado do cão e a cena segue em zoom lento; saiu "Mais vendido". Testado em quadros parados, falta gerar 1 vídeo com narração pelo painel.
+
+## 01/01/2027 - Upgrade dos painéis (Master e cliente)
+- Aprovar várias artes de uma vez, por semana ou todas, com uma confirmação. Toque na arte abre grande.
+- Master: início com um cartão por cliente (7 dias em imagem, quantas faltam aprovar, até que dia tem post, Instagram caiu);
+  Postagens com abas Para aprovar / Aprovados / Publicados / Todos.
+- Cliente: "Sua semana" no início. Corrigido: a lista cortava posts abertos quando havia campanha de mês.
+- Teste: `cloudflare/test/aprovar-varias.test.mjs`. Conferido no computador e no celular com dados falsos.
+- Notificações: pedido de correção repetido perdia o endereço da arte (`requestPostRevision`); agora guarda, e os antigos são achados no R2 (`arteGuardada` em `master.js`).

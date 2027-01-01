@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=56">
+  <link rel="stylesheet" href="/styles.css?v=57">
+  <link rel="stylesheet" href="/aprovacao.css?v=1">
   <script src="/tema.js?v=1"></script>
 </head>
 <body>
@@ -53,6 +54,7 @@
 
       <section id="dashboard" class="view active">
         <section class="panel home-avisos" id="home-avisos" aria-live="polite" hidden></section>
+        <section id="home-clients" aria-label="Seus clientes" hidden></section>
         <section class="home-tiles" aria-label="Atalhos">
           <a class="tile" href="/reels.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span class="tile-text"><strong>Editor de Reels</strong><small>Modelos prontos: troque os textos e gere o vídeo</small></span><b class="tile-num">▶</b></a>
           <a class="tile" href="/biblioteca.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><span class="tile-text"><strong>Biblioteca de artes</strong><small>Suba as artes; o Nexus programa sozinho</small></span><b class="tile-num">▤</b></a>
@@ -174,11 +176,13 @@
       <section id="posts" class="view">
         <section class="panel master-post-ledger">
           <div class="panel-head">
-            <div><p class="muted">Aprove, recuse ou exclua. Toque na imagem para ver grande.</p></div>
+            <div><p class="muted">Marque as artes boas e aprove todas de uma vez.</p></div>
             <label class="post-client-filter">Cliente<select id="post-client-filter"><option value="">Todos</option></select></label>
             <label class="post-client-filter post-show-removed"><input type="checkbox" id="post-show-removed"> Mostrar removidos <span id="post-removed-count"></span></label>
           </div>
-          <div class="table-wrap">
+          <div class="post-tabs" id="post-tabs" role="tablist" aria-label="Filtrar postagens"></div>
+          <div id="master-approve" hidden></div>
+          <div class="table-wrap" id="post-ledger-wrap">
             <table class="post-ledger-table sheet">
               <thead><tr><th>Prévia</th><th>Cliente</th><th>Tipo</th><th>Quando</th><th>Situação</th><th>Ações</th></tr></thead>
               <tbody id="post-ledger-body"><tr><td colspan="6">Nenhuma postagem registrada ainda.</td></tr></tbody>
@@ -688,7 +692,9 @@
   </dialog>
   <script src="/upload-rules.js?v=1" defer></script>
   <script src="/brand-editor.js?v=2" defer></script>
-  <script src="/app.js?v=65" defer></script>
+  <script src="/aprovacao.js?v=1" defer></script>
+  <script src="/master-posts.js?v=1" defer></script>
+  <script src="/app.js?v=66" defer></script>
   <script src="/manual-reel.js?v=1" defer></script>
   <script src="/carousel-test.js?v=2" defer></script>
   <script src="/manual-carousel.js?v=2" defer></script>
