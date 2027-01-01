@@ -85,41 +85,6 @@ async function updateRow(env, row, patch = {}) {
   return postRow(env, row.client_id, row.id);
 }
 
-// Aprovar várias artes de uma vez (01/01/2027). Uma leitura e uma gravação por lote, para caber no limite do Worker.
-// Só aprova o que está esperando, com arte pronta, revisada e com horário que ainda não passou. O resto volta em "skipped".
-export const APPROVE_BATCH_MAX = 40;
-export async function approvePosts(env, client, postIds, now = new Date()) {
-  const ids = [...new Set((Array.isArray(postIds) ? postIds : []).map(id => String(id || "").trim()).filter(Boolean))];
-  if (!ids.length) throw new Error("posts_required");
-  if (ids.length > APPROVE_BATCH_MAX) throw new Error("too_many_posts");
-  const marks = ids.map((_, i) => "?" + (i + 2)).join(",");
-  const rows = (await env.DB.prepare(
-    `SELECT id, scheduled_for, status, approval_status, payload_json FROM post_ledger WHERE client_id = ?1 AND id IN (${marks})`
-  ).bind(String(client.id), ...ids).all())?.results || [];
-  const good = rows.filter(row => {
-    if (row.approval_status !== "pending" || !["ready", "scheduled"].includes(row.status)) return false;
-    const at = Date.parse(String(row.scheduled_for || ""));
-    if (!Number.isFinite(at) || at <= now.getTime()) return false;
-    const p = parseJson(row.payload_json, {});
-    if (p.hiddenFromPanel === true || !(p.imageUrl || p.publicImageUrl || p.formatBuild?.imageUrl || p.formatBuild?.carouselUrls?.[0])) return false;
-    const g = p.qualityGates, f = String(p.creativeFeatures?.requestedFormat || "");
-    if (f === "carousel" && !(p.formatBuild?.carouselUrls?.length >= 2)) return false;
-    // Reels e carrossel sem o formato final pronto não publicam: ficam para olhar um por um.
-    if (["reel", "carousel"].includes(f) && g?.formatBuilder !== "approved") return false;
-    return !g || typeof g !== "object" || (g.copyChief === "approved" && g.designer === "approved");
-  }).map(row => row.id);
-  let approved = 0;
-  if (good.length) {
-    const spots = good.map((_, i) => "?" + (i + 2)).join(",");
-    const result = await env.DB.prepare(
-      `UPDATE post_ledger SET approval_status='approved', updated_at=CURRENT_TIMESTAMP
-       WHERE client_id = ?1 AND approval_status='pending' AND status IN ('ready','scheduled') AND id IN (${spots})`
-    ).bind(String(client.id), ...good).run();
-    approved = Number(result?.meta?.changes || 0);
-  }
-  return { ok: true, approved, skipped: ids.length - approved };
-}
-
 export async function decidePost(env, client, postId, decision) {
   const clean = String(decision || "").toLowerCase();
   if (!["approved","rejected"].includes(clean)) throw new Error("invalid_decision");

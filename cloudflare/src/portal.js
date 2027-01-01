@@ -30,7 +30,7 @@ import { startInstagramOAuth, handleInstagramOAuthCallback } from "./instagram.j
 import { AGENT_CORE_MODULES, normalizeAgentCoreConfig, agentCoreState, agentExecutions, saveAgentCoreConfig } from "./agent-core.js";
 import { leadsForClient, leadHunterSummary } from "./leads.js";
 import { leadHunterView, saveLeadHunterConfig, runLeadHunter, discardLead } from "./lead-hunter.js";
-import { approvePosts, decidePost, requestPostRevision, cancelPost, deletePostFromPanel, saveOwnPostContent, publishPostNow, useLibraryImageForPost } from "./posts.js";
+import { decidePost, requestPostRevision, cancelPost, deletePostFromPanel, saveOwnPostContent, publishPostNow, useLibraryImageForPost } from "./posts.js";
 import { addDirective, createCampaign, masterWorkspace } from "./master-workspace.js";
 import { startGitHubVideoRender, startYouTubeVideoIngest, recoverLocalIngestViaServer, retryFailedYoutubeIngestWithLocalHelper, localHelperStaleReason, ingestTimeoutDetail } from "./github-video-render.js";
 import { confirmedVideoSource, isMp4Header, videoErrorMessages, videoRenderQueueExpired } from "./video-source.js";
@@ -489,7 +489,6 @@ export function instagramReturnPath(clientId) {
   return String(clientId || "") === "primeiro-teste" ? "/portal.html?tab=radar" : "/portal.html?tab=instagram";
 }
 
-// Abertos primeiro (01/01/2027): campanha de mês tem 60 posts e os mais antigos sumiam da tela.
 async function listPosts(env, clientId) {
   const result = await env.DB.prepare(
     `SELECT id, client_id, scheduled_for, scheduled_hour, status, approval_status,
@@ -497,7 +496,7 @@ async function listPosts(env, clientId) {
             created_at, updated_at
      FROM post_ledger WHERE client_id = ?1
        AND COALESCE(status,'') NOT IN ('carousel_test','reel_rendering','reel_render_failed')
-     ORDER BY CASE WHEN status IN ('ready','scheduled','publishing') AND COALESCE(approval_status,'') <> 'rejected' THEN 0 ELSE 1 END, updated_at DESC LIMIT 220`
+     ORDER BY updated_at DESC LIMIT 100`
   ).bind(String(clientId)).all();
   return (result?.results || []).map(row => ({
     ...parseJson(row.payload_json, {}),
@@ -1810,16 +1809,6 @@ export async function handlePortalApi(request, env, url, ctx) {
     } catch (error) {
       const code = error instanceof Error ? error.message : String(error);
       return json({ error: code, message: MANUAL_CAROUSEL_MESSAGES[code] }, code === "not_found" ? 404 : 400);
-    }
-  }
-
-  // Aprovar várias artes de uma vez (grade do painel).
-  if (url.pathname === "/api/portal/posts/approve-many" && request.method === "POST") {
-    const body = await request.json().catch(() => ({}));
-    try {
-      return json(await approvePosts(env, client, body.ids));
-    } catch (error) {
-      return json({ error: String(error?.message || error).slice(0, 60), message: "Não deu para aprovar. Tente de novo." }, 400);
     }
   }
 

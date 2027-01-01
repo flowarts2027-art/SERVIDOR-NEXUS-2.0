@@ -356,7 +356,7 @@ function renderPostLedger() {
     missedBox.id = "posts-missed-warning";
     missedBox.className = "card";
     missedBox.setAttribute("role", "alert");
-    ($("#post-tabs") || table).before(missedBox);
+    table.parentNode.insertBefore(missedBox, table);
   }
   if (missedBox) {
     missedBox.style.display = missed.length ? "" : "none";
@@ -365,7 +365,6 @@ function renderPostLedger() {
         + missedClients.map(id => `<button type="button" class="btn" data-reschedule-today="${escapeHtml(id)}" style="margin-top:8px">Reagendar para hoje${missedClients.length > 1 ? " · " + escapeHtml(id) : ""}</button>`).join(" ")
       : "";
   }
-  posts = renderPostTabs(posts);
   const FORMATS = { reel: ["Reels", "fmt-reel"], carousel: ["Carrossel", "fmt-carousel"], story: ["Stories", "fmt-story"], post: ["Feed", "fmt-post"] };
   body.innerHTML = posts.length ? posts.map(post => {
     const [label, cls] = postStatusMeta(post.status);
@@ -448,9 +447,7 @@ document.addEventListener("click", event => {
 async function loadPostLedger() {
   try {
     state.postLedger = await api("/api/master/posts");
-    if ($("#post-dialog")?.open) $("#post-dialog").close();
     renderPostLedger();
-    renderHomeClients();
   } catch (error) {
     console.error(error);
   }
@@ -760,8 +757,6 @@ async function loadHomeAvisos() {
   if (!box) return;
   const data = await api("/api/master/avisos").catch(() => null);
   const nameOf = id => state.clients.find(client => client.id === id)?.name || id;
-  state.instagramDown = data?.instagramCaiu || [];
-  renderHomeClients();
   const lines = [];
   if (data?.instagramCaiu?.length) lines.push(["Instagram desconectado", data.instagramCaiu.map(nameOf)]);
   if (data?.semPost?.length) lines.push(["Sem nada marcado até depois de amanhã", data.semPost.map(item => item.name)]);
@@ -782,7 +777,6 @@ async function load() {
     loadCostReport();
     renderSupportNotifications(support);
     renderPostLedger();
-    renderHomeClients();
     renderMasterLeads();
     renderAgentCore();
     const params = new URLSearchParams(location.search);
@@ -1492,9 +1486,7 @@ document.addEventListener("click", async event => {
   try {
     await api("/api/master/posts/delete", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clientId: button.dataset.clientId, postId: button.dataset.postId }) });
     state.postLedger = await api("/api/master/posts");
-    if ($("#post-dialog")?.open) $("#post-dialog").close();
     renderPostLedger();
-    renderHomeClients();
   } catch (error) {
     alert(error.message || "Não foi possível excluir.");
     button.disabled = false;

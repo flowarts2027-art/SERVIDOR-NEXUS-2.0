@@ -29,7 +29,7 @@ import { masterLeadSummary } from "./leads.js";
 import { instagramCredentialStatus } from "./instagram-credentials.js";
 import { addDirective, createCampaign, masterWorkspace, updateCampaign } from "./master-workspace.js";
 import { handleMasterOpenAI } from "./master-openai.js";
-import { approvePosts, decidePost, deletePostFromPanel } from "./posts.js";
+import { decidePost, deletePostFromPanel } from "./posts.js";
 import { rescheduleMissedToday } from "./reschedule-today.js";
 import { createCarouselTest, carouselTestStatus, stepCarouselTest } from "./format-builder.js";
 import { commentAutoReplyStatus } from "./comment-autoreply.js";
@@ -287,8 +287,6 @@ export async function updateSupportTicketStatus(env, ticketId, status) {
   return { ok: true, id: String(ticketId), status: String(status) };
 }
 
-const openFirst = row => ["ready", "scheduled", "publishing"].includes(row.status) && row.approval_status !== "rejected" ? 0 : 1;
-
 async function allPosts(env) {
   const clients = (await listClients(env)).slice(0, 50);
   const chunks = await Promise.all(clients.map(client =>
@@ -298,14 +296,13 @@ async function allPosts(env) {
               created_at, updated_at
        FROM post_ledger
        WHERE client_id = ?1
-       ORDER BY CASE WHEN status IN ('ready','scheduled','publishing') AND COALESCE(approval_status,'') <> 'rejected' THEN 0 ELSE 1 END, updated_at DESC
-       LIMIT 160`
+       ORDER BY updated_at DESC
+       LIMIT 120`
     ).bind(client.id).all()
   ));
   return chunks.flatMap(result => result?.results || [])
-    // Abertos primeiro (01/01/2027): com campanha de mês inteiro, o corte de 300 escondia post esperando aprovação.
-    .sort((a, b) => openFirst(a) - openFirst(b) || String(b.updated_at || b.created_at || "").localeCompare(String(a.updated_at || a.created_at || "")))
-    .slice(0, 900)
+    .sort((a, b) => String(b.updated_at || b.created_at || "").localeCompare(String(a.updated_at || a.created_at || "")))
+    .slice(0, 300)
     .map(row => ({
       id: row.id,
       clientId: row.client_id,
@@ -1028,18 +1025,6 @@ export async function handleMaster(request, env, url) {
     } catch (error) {
       const code = error instanceof Error ? error.message : String(error);
       return json({ error: code }, code === "not_found" ? 404 : 400);
-    }
-  }
-
-  // Aprovar várias artes de uma vez (grade do Master). Um cliente por chamada.
-  if (url.pathname === "/api/master/posts/approve-many" && request.method === "POST") {
-    const body = await request.json().catch(() => ({}));
-    const client = await getClient(env, String(body?.clientId || "").trim());
-    if (!client) return json({ error: "client_not_found" }, 404);
-    try {
-      return json(await approvePosts(env, client, body.ids));
-    } catch (error) {
-      return json({ error: String(error?.message || error).slice(0, 60) }, 400);
     }
   }
 
