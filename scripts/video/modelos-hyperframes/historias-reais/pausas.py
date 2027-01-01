@@ -9,12 +9,12 @@ import numpy as np
 ATRASO = 0.3; Q = 0.01
 
 
-def pausas(voz):
+def pausas(voz, lim=0.045, menor=0.07):
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", voz, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
     s = np.frombuffer(b, np.int16).astype(np.float32); n = int(16000 * Q)
-    e = np.sqrt((s[:len(s) // n * n].reshape(-1, n) ** 2).mean(1)); alto = e > max(np.percentile(e, 95) * 0.045, 1)
+    e = np.sqrt((s[:len(s) // n * n].reshape(-1, n) ** 2).mean(1)); alto = e > max(np.percentile(e, 95) * lim, 1)
     idx = np.flatnonzero(alto); ini, fim = idx[0] * Q, (idx[-1] + 1) * Q
-    P = [(a * Q, c * Q) for a, c in zip(idx[:-1] + 1, idx[1:]) if (c - a) * Q >= 0.07]
+    P = [(a * Q, c * Q) for a, c in zip(idx[:-1] + 1, idx[1:]) if (c - a) * Q >= menor]
     # "E o post", "A legenda": a vogal solta do começo fica entre duas pausas; quem separa as frases é a maior
     return ini, fim, [p for i, p in enumerate(P) if not (i and p[0] - P[i - 1][1] < 0.22 and P[i - 1][1] - P[i - 1][0] > p[1] - p[0])]
 
@@ -42,7 +42,10 @@ def linhas_no_tempo(voz, linhas):
                 custo = c + (abs(np.log(d / esp))) ** 2 * 3 + 4.0 * dentro(a, b) - (0 if z == len(P) else 1.0 * min(0.5, P[z][1] - P[z][0]))
                 if z not in N or custo < N[z][0]: N[z] = (custo, cam + [(a, b)])
         M = N
-    return M[len(P)][1] if len(P) in M else None
+    if len(P) not in M: return None
+    # começo fraco ("O", "A", "E"): com o ouvido mais fino, recua até 0,24 s dentro da mesma pausa
+    _, _, fino = pausas(voz, 0.022, 0.05); r = M[len(P)][1]; ant = [0] + [b for _, b in r]
+    return [(min([d for _, d in fino if max(a - 0.24, z) < d <= a] or [a]), b) for (a, b), z in zip(r, ant)]
 
 
 if __name__ == "__main__":
