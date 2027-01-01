@@ -185,6 +185,10 @@ export function montarCampos(modelo, entrada, base) {
       campos[c.id] = /^#[0-9a-f]{6}$/i.test(bruto) ? bruto.toLowerCase() : c.padrao;
       continue;
     }
+    if (c.tipo === "opcao") {  // lista fechada (Histórias com cenas reais)
+      campos[c.id] = c.opcoes.some(o => o.id === bruto) ? bruto : c.padrao;
+      continue;
+    }
     if (c.tipo === "texto") {
       const valor = (bruto || c.padrao || "").replace(/[\u0000-\u001f]/g, " ").slice(0, c.max || 120);
       campos[c.id] = valor;
@@ -206,6 +210,15 @@ export function montarCampos(modelo, entrada, base) {
     } // padrao null: fica a imagem que vem no modelo
   }
   return campos;
+}
+
+// Histórias com cenas reais (01/01/2027): cada linha da fala é uma cena, então a fala precisa ter as linhas da história.
+export function conferirHistoria(modelo, campos, texto) {
+  const h = modelo?.historias?.[campos?.historia];
+  if (!h) return "";
+  const n = texto ? texto.split("\n").length : 0;
+  if (!n) return "Esta história precisa da narração.";
+  return n === h.linhas.length ? "" : "Esta história tem " + h.linhas.length + " linhas de fala e a sua está com " + n + ". Pode trocar as palavras, mas deixe uma frase em cada linha.";
 }
 
 const usadosNs = cliente => "reels-usados:" + cliente;
@@ -333,6 +346,8 @@ async function gerar(request, env) {
   // voz da Microsoft: só vale sem a voz pronta do Gemini (uma ou outra)
   // com a voz pronta do Gemini, o texto vai só para o GitHub saber onde começa cada cena
   const ms = voz ? { texto: textoCenas(body?.vozTexto), voz: "" } : narracaoMs(body?.vozTexto, body?.vozMs);
+  const erroHistoria = conferirHistoria(modelo, campos, ms.texto);
+  if (erroHistoria) return json({ error: "fala_invalida", message: erroHistoria }, 400);
   const velocidade = VELOCIDADES_VOZ.includes(String(body?.velocidade ?? "1")) ? String(body?.velocidade ?? "1") : "1";
   const ghToken = String(env.GITHUB_ACTIONS_TOKEN || env.GITHUB_TOKEN || "").trim();
   if (!ghToken) return json({ error: "github_token_missing", message: "O Nexus está sem a chave do GitHub." }, 500);
@@ -341,7 +356,7 @@ async function gerar(request, env) {
   const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
   const jobs = await lerJobs(env);
   const cliente = /^[a-z0-9:-]{2,60}$/.test(String(body?.cliente || "")) ? String(body.cliente) : "";
-  const chamada = String(campos.titulo2 || campos.titulo || campos.headlineTop || campos.titleL1 || "").slice(0, 80);
+  const chamada = String(modelo.historias?.[campos.historia]?.chamada || campos.titulo2 || campos.titulo || campos.headlineTop || campos.titleL1 || "").slice(0, 80);
   jobs.push({ id, modelo: modelo.id, titulo: modelo.titulo, criadoEm: new Date().toISOString(), status: "gerando",
     comMusica: Boolean(musica), comVoz: Boolean(voz || (ms.texto && ms.voz)), vozMs: ms.voz, cliente, chamada, token });
   await gravarJobs(env, jobs);

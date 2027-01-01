@@ -1,0 +1,29 @@
+{
+  "name": "historias-reais",
+  "type": "nexus:cenas",
+  "description": "Hist\u00f3rias com cenas filmadas (Pexels). Montado por historia.py.",
+  "duration": 22,
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "files": [
+    {
+      "path": "historia.py"
+    }
+  ],
+  "variables": [
+    {
+      "id": "historia",
+      "type": "select"
+    },
+    {
+      "id": "ramo",
+      "type": "select"
+    },
+    {
+      "id": "botao",
+      "type": "string"
+    }
+  ]
+}

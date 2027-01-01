@@ -71,9 +71,9 @@
   // 20/12/2026: Rodrigo tirou o "Produto em destaque" (abertura com foto parada, básico e curto demais); no lugar entrou
   // o "Foto viva 3D". Some da galeria e do "Gerar automático" para todos. Os vídeos já feitos continuam em "Meus vídeos".
   const RETIRADOS = new Set(["produto-destaque"]);
-  const liberado = m => !RETIRADOS.has(m.id) && (!cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id));
+  const liberado = m => !RETIRADOS.has(m.id) && (!m.soPara || m.soPara.includes(cliente.id)) && (!cliente.modelosLiberados || cliente.modelosLiberados.includes(m.id));
   // 11/12/2026: estes modelos crescem até o tamanho da narração; o tempo do exemplo (11 s, 13 s) confundia
-  const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "foto-viva-3d", "vitrine-da-linha", "nexus-em-movimento", "reels-todo-dia"]);
+  const SEGUE_VOZ = new Set(["ingredientes-da-racao", "produto-destaque", "foto-viva-3d", "vitrine-da-linha", "nexus-em-movimento", "reels-todo-dia", "historias-reais"]);
   function duracaoTexto(m) {
     if (SEGUE_VOZ.has(m.id)) return "do tamanho da narração (uns 20 a 45 segundos)";
     return (m.duracaoVariavel ? "até " : "") + Math.round(m.duracao) + " segundos";
@@ -125,6 +125,11 @@
       if (c.tipo === "cor") {
         return el("label", {}, c.rotulo,
           el("input", { type: "color", name: c.id, value: c.padrao || "#000000", class: "cor-campo" }));
+      }
+      if (c.tipo === "opcao") {
+        const s = el("select", { name: c.id, class: "opcao-campo" }, ...c.opcoes.map(o => el("option", { value: o.id, text: o.nome })));
+        s.value = c.padrao;
+        return el("label", {}, c.rotulo, s);
       }
       if (c.tipo === "texto") {
         // nome do ingrediente e vitaminas: só a composição oficial preenche (Rodrigo, 10/12/2026: tudo amarrado)
@@ -241,6 +246,8 @@
       sortearEquipamentos();
     }
     // Reels todo dia (12/12/2026): propaganda do serviço, uma frase por cena
+    if (m.historias) prepararHistoria(m);
+    for (const id of ["som-musicas", "dica-fala", "dica-racao"]) $(id).hidden = Boolean(m.historias);
     if (m.id === "reels-todo-dia") { const t = narracaoTodoDia(); $("voz-texto").value = t; vozAuto = t; }
     mostrarPrevia();
     const vagas = m.campos.filter(c => /^imagem\d+$/.test(c.id)).length;
@@ -252,6 +259,25 @@
     }
     aviso("");
     abrir("editar");
+  }
+
+  // Histórias com cenas reais (01/01/2027, pedido do Rodrigo): escolher a história e o ramo já escreve a fala.
+  // Cada linha da fala é uma cena; as palavras podem mudar, a quantidade de linhas não.
+  function prepararHistoria(m) {
+    const campo = n => $("campos").querySelector(`select[name="${n}"]`);
+    const hist = campo("historia"), ramo = campo("ramo");
+    let antes = ramo.value;
+    const escrever = () => {
+      const h = m.historias[hist.value];
+      if (h.ramo) { if (!ramo.disabled) antes = ramo.value; ramo.value = h.ramo; ramo.disabled = true; }
+      else if (ramo.disabled) { ramo.disabled = false; ramo.value = antes; }
+      const troca = h.trocas?.[ramo.value] || [];
+      $("voz-texto").value = troca.concat(h.linhas.slice(troca.length)).join("\n").replaceAll("*", "");
+      vozAuto = $("voz-texto").value;
+    };
+    hist.onchange = escrever; ramo.onchange = escrever;
+    $("campos").prepend(el("p", { class: "hint linha-inteira", text: "Escolha a história e o ramo. A fala, as cenas, a música e os sons entram sozinhos. Na fala, pode trocar as palavras, mas deixe uma frase em cada linha." }));
+    escrever();
   }
 
   function mostrarMusicas() {
@@ -350,7 +376,7 @@
         // vozTexto vai sempre (11/12/2026): com a voz do Gemini, o GitHub usa o texto para saber onde começa cada cena
         body: JSON.stringify({ modelo: atual.id, campos, musica, voz: v.url || "", vozTexto: v.texto || (v.url ? $("voz-texto").value.trim() : ""), vozMs: v.ms || "", cliente: cliente.nexus || "" }) });
       enviadoChave = chave;
-      avisoGerar("✓ Pedido enviado (1 vídeo). Fica pronto em uns 4 a 6 minutos na aba 3. Meus vídeos.", "ok");
+      avisoGerar("✓ Pedido enviado (1 vídeo). Fica pronto em uns " + (atual.historias ? "15 a 20" : "4 a 6") + " minutos na aba 3. Meus vídeos.", "ok");
     } catch (e) { avisoGerar(e.message, "bad"); }
     $("gerar").disabled = false; $("gerar").textContent = "Gerar vídeo";
   }

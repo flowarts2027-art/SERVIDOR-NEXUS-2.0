@@ -44,6 +44,8 @@
       border-radius: 12px; padding: 12px; min-height: 52px; width: 100%; }
     .img-campo video { max-width: 120px; border-radius: 10px; display: block; margin-top: 6px; }
     .img-campo img { max-width: 120px; border-radius: 10px; display: block; margin-top: 6px; }
+    select.opcao-campo { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px; min-height: 56px; width: 100%; }
+    select.opcao-campo:disabled { background: #eef2f6; color: #333; }
     .audio-campo audio { width: 100%; margin-top: 6px; }
     .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .video { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px; }
@@ -98,7 +100,7 @@
     [hidden] { display: none !important; }
   </style>
   <script src="/tema.js?v=1"></script>
-  <script src="/reels.js?v=20270101a" defer></script>
+  <script src="/reels.js?v=20270101b" defer></script>
 </head>
 <body>
   <nav class="barra" role="tablist" aria-label="Editor de Reels">
@@ -133,15 +135,17 @@
           <p class="hint">Campo vazio usa o texto que está escrito em cinza. O vídeo dura <b id="editar-dur">—</b> segundos sem narração; com narração, ele cresce até o tamanho da voz.</p>
           <form id="campos" class="grade"></form>
           <div class="som">
+            <div id="som-musicas">
             <h3>Música</h3>
             <div id="musicas" class="musicas"></div>
             <label>Ou suba a sua música (MP3, WAV, M4A)
               <input type="file" id="musica-arquivo" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/ogg">
             </label>
+            </div>
             <h3>Narração (voz)</h3>
             <label>Texto da narração (vazio: sem voz)
               <textarea id="voz-texto" rows="8" maxlength="1200" placeholder="Ex.: Ração nova chegou! Comenta QUERO que eu te mando o preço."></textarea>
-              <small class="hint">Cada linha é uma cena: na Vitrine e no Pet em 3D, a embalagem ou a vantagem aparece na hora em que a frase dela é falada. Não junte as linhas.</small>
+              <small class="hint" id="dica-fala">Cada linha é uma cena: na Vitrine e no Pet em 3D, a embalagem ou a vantagem aparece na hora em que a frase dela é falada. Não junte as linhas.</small>
             </label>
             <div class="grade">
               <label>Voz <select id="voz-nome"></select></label>
@@ -151,7 +155,7 @@
             </div>
             <button type="button" class="send secundario" id="voz-gerar">Ouvir a voz</button>
             <div id="voz-player"></div>
-            <p class="hint">Ao escolher a ração, a narração dos benefícios é escrita sozinha (você pode mudar). O vídeo fica do tamanho da voz: nada é cortado. A música fica mais baixa quando tem voz. Vozes "Microsoft" não têm limite por dia.</p>
+            <p class="hint" id="dica-racao">Ao escolher a ração, a narração dos benefícios é escrita sozinha (você pode mudar). O vídeo fica do tamanho da voz: nada é cortado. A música fica mais baixa quando tem voz. Vozes "Microsoft" não têm limite por dia.</p>
           </div>
           <div class="result" id="aviso" aria-live="polite"></div>
           <button class="send" id="gerar" type="button">Gerar vídeo</button>

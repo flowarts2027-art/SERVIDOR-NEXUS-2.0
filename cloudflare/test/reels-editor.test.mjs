@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView, musicaValida, REELS_VOZES, narracaoMs, chavesGemini } from "../src/reels-editor.js";
+import { conferirHistoria, handleReelsEditorMaster, handleReelsEditorCallback, montarCampos, modeloPorId, jobsView, musicaValida, REELS_VOZES, narracaoMs, chavesGemini } from "../src/reels-editor.js";
 import { REELS_MODELOS } from "../src/reels-catalog.js";
 
 const BASE = "https://nexus.test";
@@ -26,8 +26,8 @@ function fakeEnv() {
 
 const call = (fn, env, path, init = {}) => fn(new Request(BASE + path, init), env, new URL(BASE + path));
 
-test("catálogo: 12 modelos em pé, todos com rótulos e padrões em português", () => {
-  assert.equal(REELS_MODELOS.length, 12);
+test("catálogo: 13 modelos em pé, todos com rótulos e padrões em português", () => {
+  assert.equal(REELS_MODELOS.length, 13);
   for (const m of REELS_MODELOS) {
     assert.equal(m.altura, 1920);
     assert.ok(m.campos.length > 0);
@@ -117,7 +117,7 @@ test("rotas do editor exigem login do Master e o retorno fica fora do login", ()
 });
 
 test("todo modelo tem pelo menos um lugar para foto (ração, pet, produto)", () => {
-  for (const m of REELS_MODELOS) assert.ok(m.campos.some(c => c.tipo === "imagem" && c.id !== "brandLogo"), m.id);
+  for (const m of REELS_MODELOS.filter(x => !x.historias)) assert.ok(m.campos.some(c => c.tipo === "imagem" && c.id !== "brandLogo"), m.id);
 });
 
 test("música: lista própria, arquivo do editor ou nada; o resto é recusado", () => {
@@ -473,4 +473,23 @@ test("vitrine: reconhece o cenário com chão também pelo nome que o renderizad
   const re = new RegExp(html.match(/temChao = src => \/(.+)\/\.test\(src\)/)[1]);
   for (const ok of ["file:///tmp/vid-pet1-golden-retriever-fundo-ab12/f0001.jpg", "/banco/pets/videos/pug-fundo.mp4", "file:///tmp/vid-pet2-pug-filhote-abertura-x/f0001.jpg", "/banco/pets/racas/pug-sentado.jpg"]) assert.ok(re.test(ok), ok);
   assert.ok(!re.test("file:///tmp/vid-pet1-golden-abertura-ab12/f0001.jpg"), "close de abertura não tem chão");
+});
+
+test("histórias com cenas reais: lista fechada, fala com as linhas certas e só para a Flow Arts", async () => {
+  const m = modeloPorId("historias-reais");
+  assert.deepEqual(m.soPara, ["flowarts", "geral"]);
+  assert.equal(Object.keys(m.historias).length, 6);
+  assert.deepEqual(m.campos[0].opcoes.map(o => o.id), Object.keys(m.historias));
+  const campos = montarCampos(m, { historia: "domingo", ramo: "qualquer" }, BASE);
+  assert.equal(campos.historia, "domingo");
+  assert.equal(campos.ramo, "geral");
+  const fala = m.historias.domingo.linhas.join("\n");
+  assert.equal(conferirHistoria(m, campos, fala), "");
+  assert.match(conferirHistoria(m, campos, "Uma linha só"), /12 linhas/);
+  assert.match(conferirHistoria(m, campos, ""), /narração/);
+  assert.equal(conferirHistoria(modeloPorId("nexus-em-movimento"), {}, ""), "");
+  const env = fakeEnv();
+  const r = await call(handleReelsEditorMaster, env, "/api/master/reels-editor/gerar", { method: "POST",
+    headers: { "content-type": "application/json" }, body: JSON.stringify({ modelo: m.id, campos: { historia: "noite" }, vozTexto: "Oi", vozMs: "ms:pt-BR-ThalitaMultilingualNeural" }) });
+  assert.equal(r.status, 400);
 });
