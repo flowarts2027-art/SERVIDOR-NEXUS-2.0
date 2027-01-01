@@ -507,7 +507,7 @@
           const raca = racaDe(pet); const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
           campos.gancho = sorteia(paraFinal
             ? ["Seu " + bicho + " merece o melhor", nomeRaca ? "Tem um " + nomeRaca + " em casa?" : "Energia para o dia todo", "Pelo bonito e saudável"]
-            : ["A ração que o tutor procura", "Qualidade que vende sozinha", nomeRaca ? "O tutor de " + nomeRaca + " procura isso" : "Giro rápido na prateleira"]);
+            : ["A ração que o tutor procura", "Qualidade para a sua prateleira", nomeRaca ? "O tutor de " + nomeRaca + " procura isso" : "Ração de marca para a sua loja"]);
         }
         resumo = nomeCurto(b.nome);
         narr = narracaoProduto(b, paraFinal, [campos.vantagem1, campos.vantagem2, campos.vantagem3]);
@@ -531,7 +531,7 @@
         const raca = racaDe(pet) || (b.raca || [])[0];
         const nomeRaca = raca ? (racasNomes[raca] || "").split(" (")[0] : "";
         campos.pergunta = paraFinal ? (nomeRaca ? "Tem um " + nomeRaca + " em casa?" : "O que vai na tigela do seu pet?")
-                                    : (nomeRaca ? "O tutor de " + nomeRaca + " procura isso" : "Qualidade que vende sozinha");
+                                    : (nomeRaca ? "O tutor de " + nomeRaca + " procura isso" : "Qualidade para a sua prateleira");
         resumo = nomeCurto(b.nome) + " · " + (ings.map(g => g.nome).join(", ") || "sem ingrediente em vídeo");
         narr = narracaoDe(b, paraFinal);
       } else if (m.id === "share-sheet-carousel") {

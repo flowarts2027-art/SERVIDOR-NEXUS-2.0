@@ -70,13 +70,45 @@
     return "";
   }
 
+  // Busca por nome ou número (01/01/2027). Procura sem acento e sem diferenciar maiúscula.
+  const plain = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function searched() {
+    const typed = $("#wa-search")?.value.trim() || "";
+    if (!typed) return wa.items;
+    const digits = typed.replace(/\D/g, "");
+    return wa.items.filter(item => plain([item.custom_name, item.display_name, item.nexus_client].filter(Boolean).join(" ")).includes(plain(typed))
+      || (digits.length >= 3 && String(item.wa_id || "").includes(digits)));
+  }
+  // Número que ainda não conversou: a Meta só deixa o painel responder quem escreveu, então a conversa nova abre no WhatsApp do celular.
+  function newChatLink() {
+    const digits = ($("#wa-search")?.value || "").replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 13) return "";
+    const phone = digits.length <= 11 ? "55" + digits : digits;
+    return `<a class="wa-open-app" href="https://wa.me/${phone}" target="_blank" rel="noopener">Começar conversa com ${escapeHtml(phoneLabel(phone))} no WhatsApp</a>`;
+  }
+  // A Meta avisa depois quando a mensagem não chega. Mostra o motivo em português simples.
+  function failedNote(delivery) {
+    if (delivery?.status !== "failed") return "";
+    const code = Number(delivery.code);
+    const why = code === 131042 ? "falta acertar o pagamento na Meta"
+      : code === 131047 ? "a pessoa não escreve há mais de 24 horas"
+        : code === 131026 ? "este número não recebe pelo WhatsApp"
+          : "a Meta recusou" + (code ? " (código " + code + ")" : "");
+    return `<small class="wa-failed">Não entregue: ${escapeHtml(why)}.</small>`;
+  }
+
   function renderList() {
     $("#wa-list-count").textContent = wa.items.length ? `${wa.items.length}` : "";
     if (!wa.items.length) {
       $("#wa-list").innerHTML = '<p class="muted">Nenhuma conversa ainda. Quando alguém mandar mensagem, aparece aqui.</p>';
       return;
     }
-    $("#wa-list").innerHTML = wa.items.map(item => {
+    const shown = searched();
+    if (!shown.length) {
+      $("#wa-list").innerHTML = '<p class="muted">Nenhuma conversa com esse nome ou número.</p>' + newChatLink();
+      return;
+    }
+    $("#wa-list").innerHTML = shown.map(item => {
       const human = Number(item.needs_human) === 1;
       const unread = Number(item.unread_count) || 0;
       const prefix = item.last_direction === "outbound" ? "Você/robô: " : "";
@@ -108,7 +140,7 @@
         const out = msg.direction === "outbound";
         const auto = msg.status === "sent_auto";
         const label = out ? (auto ? "Robô" : "Você") : "Cliente";
-        return `<div class="wa-msg ${out ? "out" : "in"}${auto ? " auto" : ""}">${escapeHtml(msg.text || "(" + (msg.message_type || "mídia") + ")")}<small>${label} · ${escapeHtml(when(msg.created_at))}</small></div>`;
+        return `<div class="wa-msg ${out ? "out" : "in"}${auto ? " auto" : ""}">${escapeHtml(msg.text || "(" + (msg.message_type || "mídia") + ")")}<small>${label} · ${escapeHtml(when(msg.created_at))}</small>${out ? failedNote(msg.delivery) : ""}</div>`;
       }).join("") || '<p class="muted">Sem mensagens.</p>';
       if (!quiet || nearBottom) box.scrollTop = box.scrollHeight;
       await loadDraft(phone);
@@ -263,6 +295,7 @@
     await refresh();
   }
 
+  $("#wa-search")?.addEventListener("input", renderList);
   $("#wa-list").addEventListener("click", event => {
     const item = event.target.closest(".wa-item");
     if (item) openThread(item.dataset.phone);

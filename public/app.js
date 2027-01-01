@@ -751,6 +751,19 @@ async function loadCostReport() {
   }
 }
 
+// Avisos do início (01/01/2027): quem está sem post e qual Instagram caiu. Sem nada para avisar, não aparece.
+async function loadHomeAvisos() {
+  const box = $("#home-avisos");
+  if (!box) return;
+  const data = await api("/api/master/avisos").catch(() => null);
+  const nameOf = id => state.clients.find(client => client.id === id)?.name || id;
+  const lines = [];
+  if (data?.instagramCaiu?.length) lines.push(["Instagram desconectado", data.instagramCaiu.map(nameOf)]);
+  if (data?.semPost?.length) lines.push(["Sem nada marcado até depois de amanhã", data.semPost.map(item => item.name)]);
+  box.hidden = !lines.length;
+  box.innerHTML = lines.map(([title, names]) => `<p><strong>${title}:</strong> ${names.map(escapeHtml).join(", ")}.</p>`).join("");
+}
+
 async function load() {
   try {
     const [clients, support, posts, leads, agentCore] = await Promise.all([api("/api/clients"), api("/api/master/support"), api("/api/master/posts"), api("/api/master/leads"), api("/api/master/agent-core")]);
@@ -760,6 +773,7 @@ async function load() {
     state.leadData = leads || state.leadData;
     state.agentCore = agentCore || state.agentCore;
     render();
+    loadHomeAvisos();
     loadCostReport();
     renderSupportNotifications(support);
     renderPostLedger();

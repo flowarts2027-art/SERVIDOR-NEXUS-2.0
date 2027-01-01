@@ -3,6 +3,7 @@
 // Regra de 05/11/2026: a foto ocupa a tela toda. Nada de fundo desfocado, margem ou faixa de cor, e nada é
 // cortado. O Nexus só escreve logo, título, vantagens e botão por cima, e só em foto 4:5 ou 9:16.
 // Daniela Martins não recebe nada escrito.
+import { isFlatPng } from "./flat-area.js";
 import { artShape } from "./art-format.js";
 
 const FEED = { width: 1080, height: 1350 };
@@ -328,6 +329,12 @@ async function areaBusy(env, bytes, place, W, H) {
   const pad = Math.round(W * 0.02);
   const left = Math.max(0, place.left - pad), top = Math.max(0, place.top - pad);
   const width = Math.min(W - left, place.w + pad * 2), height = Math.min(H - top, place.h + pad * 2);
+  // 01/01/2027: canto liso é livre sem perguntar. A IA dizia "ocupado" em canto vazio e a arte saía sem logo.
+  try {
+    const small = await (await env.IMAGES.input(stream(bytes)).transform({ trim: { left, top, width, height } })
+      .transform({ width: 300, height: 300, fit: "scale-down" }).output({ format: "image/png" })).response();
+    if (small.ok && await isFlatPng(new Uint8Array(await small.arrayBuffer()))) return false;
+  } catch { /* segue para a IA */ }
   try {
     const crop = await (await env.IMAGES.input(stream(bytes)).transform({ trim: { left, top, width, height } })
       .output({ format: "image/jpeg", quality: 85 })).response();

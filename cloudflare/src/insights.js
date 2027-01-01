@@ -14,6 +14,8 @@ function parseJson(raw, fallback = {}) {
   }
 }
 
+// Número que a Meta não mandou fica null ("sem dado"), nunca zero.
+const known = value => (value == null || !Number.isFinite(Number(value)) ? null : Math.max(0, Number(value)));
 const num = value => (Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0);
 
 export function summarizeSnapshot(snapshot = {}, previous = {}, now = new Date()) {
@@ -29,15 +31,15 @@ export function summarizeSnapshot(snapshot = {}, previous = {}, now = new Date()
       caption: String(item.caption || "").slice(0, 160),
       likes: num(item.likeCount),
       comments: num(item.commentsCount),
-      reach: num(insights.reach),
-      views: num(insights.views),
-      saved: num(insights.saved),
-      shares: num(insights.shares),
+      reach: known(insights.reach),
+      views: known(insights.views),
+      saved: known(insights.saved),
+      shares: known(insights.shares),
       follows: num(insights.follows),
       profileVisits: num(insights.profile_visits)
     };
   });
-  const sum = key => posts.reduce((total, post) => total + post[key], 0);
+  const sum = key => posts.reduce((total, post) => total + (post[key] || 0), 0);
   const followers = snapshot.followersCount == null ? null : num(snapshot.followersCount);
   const day = now.toISOString().slice(0, 10);
   const history = (Array.isArray(previous.followersHistory) ? previous.followersHistory : [])
@@ -95,7 +97,7 @@ export async function clientInsights(env, client, { fetchSnapshot, force = false
   if (!force && Number.isFinite(age) && now.getTime() - age < CACHE_MINUTES * 60000) {
     return { ok: true, cached: true, ...cached };
   }
-  const snapshot = await fetchSnapshot(env, client).catch(error => ({ error: String(error?.message || error) }));
+  const snapshot = await fetchSnapshot(env, client, { detail: 12, followDetail: 6 }).catch(error => ({ error: String(error?.message || error) }));
   if (snapshot?.error || !String(snapshot?.source || "").startsWith("instagram-api") || snapshot.source === "instagram-api-error") {
     if (cached.updatedAt) return { ok: true, cached: true, stale: true, ...cached };
     return { ok: false, error: snapshot?.error === "instagram_not_connected" ? "instagram_not_connected" : "instagram_unavailable" };

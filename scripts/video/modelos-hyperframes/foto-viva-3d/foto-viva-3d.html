@@ -21,7 +21,7 @@
     #fv-topo-sombra { position: absolute; left: 0; right: 0; top: 0; height: 560px; opacity: 0;
       background: linear-gradient(180deg, rgba(0,0,0,.7), transparent); }
     #fv-video, #fv-giro { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-    #fv-raios { position: absolute; left: 540px; top: 860px; width: 1700px; height: 1700px; margin: -850px 0 0 -850px; opacity: 0;
+    #fv-raios { position: absolute; left: 800px; top: 860px; width: 1700px; height: 1700px; margin: -850px 0 0 -850px; opacity: 0;
       background: repeating-conic-gradient(rgba(255,255,255,.09) 0 6deg, transparent 6deg 18deg); border-radius: 50%;
       -webkit-mask: radial-gradient(circle, #000 20%, transparent 62%); mask: radial-gradient(circle, #000 20%, transparent 62%); }
     /* abertura: etiqueta e frase embaixo, nunca na cara do pet */
@@ -38,17 +38,18 @@
     /* segunda parte */
     #fv-topo { position: absolute; top: 120px; left: 60px; right: 60px; text-align: center; }
     #fv-t2 { font-size: 92px; font-weight: 900; line-height: 1.03; text-shadow: 0 6px 24px rgba(0,0,0,.45); }
-    #fv-palco { position: absolute; left: 540px; top: 860px; width: 660px; height: 860px; margin: -430px 0 0 -330px; perspective: 1400px; }
+    /* 01/01/2027: embalagem ao lado, no chão da cena; no meio ela tapava o cão */
+    #fv-palco { position: absolute; left: 780px; top: 965px; width: 560px; height: 660px; margin: -330px 0 0 -280px; perspective: 1400px; }
     #fv-produto { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
-    #fv-produto img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 40px 50px rgba(0,0,0,.55)); }
+    #fv-produto img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 40px 50px rgba(0,0,0,.55)); }
     #fv-brilho { position: absolute; inset: 0; pointer-events: none;
       -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-      -webkit-mask-position: center; mask-position: center; overflow: hidden; }
+      -webkit-mask-position: 50% 100%; mask-position: 50% 100%; overflow: hidden; }
     #fv-faixa { position: absolute; top: -10%; left: 0; width: 34%; height: 120%; transform: translateX(-160%) skewX(-18deg);
       background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); }
-    #fv-sombra { position: absolute; left: 270px; width: 540px; top: 1250px; height: 70px; border-radius: 50%;
+    #fv-sombra { position: absolute; left: 530px; width: 500px; top: 1255px; height: 70px; border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%); filter: blur(4px); opacity: 0; }
-    #fv-selo { position: absolute; left: 770px; top: 540px; width: 220px; height: 220px; border-radius: 50%;
+    #fv-selo { position: absolute; left: 70px; top: 1060px; width: 220px; height: 220px; border-radius: 50%;
       background: var(--destaque, #ffd166); color: #111; display: flex; align-items: center; justify-content: center;
       text-align: center; font-weight: 900; font-size: 36px; line-height: 1.05; padding: 24px; box-sizing: border-box;
       box-shadow: 0 14px 30px rgba(0,0,0,.35); border: 8px dashed rgba(0,0,0,.18); }
@@ -156,7 +157,8 @@
         .from("#fv-t2", { y: -60, opacity: 0, duration: 0.6, ease: "power3.out" }, ABRE + 0.45);
       if (temVideo && temGiro) tl.set("#fv-giro", { opacity: 0 }, 0).set("#fv-giro", { opacity: 1 }, ABRE + 0.3).set("#fv-video", { opacity: 0 }, ABRE + 0.3);
       tl.set(FUNDO, { filter: "blur(0px) brightness(1)" }, 0)   // começa do normal (sem isso a tela ficava preta na troca)
-        .fromTo("#fv-pet", { scale: 1.0 }, { scale: 1.06, duration: TOT, ease: "none" }, 0)
+        // zoom lento em tudo (foto, vídeo e giro): quando o clipe acaba, a cena não fica congelada
+        .fromTo(FUNDO, { scale: 1.0, transformOrigin: "50% 0%" }, { scale: 1.12, duration: TOT, ease: "none" }, 0)
         // 3) a foto 3D fica no fundo, escurecida (sem cor de fundo), e a embalagem entra girando na frente
         .to(FUNDO, { filter: "blur(3px) brightness(.8)", duration: 0.9, ease: "power2.out" }, P)
         .to("#fv-pe", { opacity: 0, duration: 0.4 }, P)

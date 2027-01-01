@@ -190,7 +190,6 @@
         "produto-destaque": {
           "etiqueta": [
             "PARA SUA LOJA",
-            "MAIS VENDIDO",
             "NOVIDADE",
             "DESTAQUE DA SEMANA",
             "LINHA {LINHA}"
@@ -294,7 +293,6 @@
         "foto-viva-3d": {
           "etiqueta": [
             "PARA SUA LOJA",
-            "MAIS VENDIDO",
             "NOVIDADE",
             "DESTAQUE DA SEMANA",
             "LINHA {LINHA}"
@@ -490,7 +488,6 @@
         "produto-destaque": {
           "etiqueta": [
             "OFERTA",
-            "MAIS VENDIDO",
             "NOVIDADE"
           ],
           "vantagem1": [
@@ -505,7 +502,6 @@
         "foto-viva-3d": {
           "etiqueta": [
             "OFERTA",
-            "MAIS VENDIDO",
             "NOVIDADE"
           ],
           "vantagem1": [

@@ -756,3 +756,14 @@ table.client-sheet td.client-brand-cell,.group-edit-row.client-brand-row{box-sha
 }
 /* pedido de correção com a arte (11/12/2026) */
 .support-art{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px}.support-art figure{margin:0;width:220px}.support-art img{width:100%;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid #c7d2e1;background:#f3f6fa}.support-art figcaption{font-size:13px;color:#52765f;margin-top:6px}.support-art-missing{color:#a15c00!important;font-size:14px}
+
+/* 01/01/2027: avisos do início e busca do WhatsApp (letra grande) */
+.home-avisos{border-left:6px solid #d97706;padding:18px 22px;margin:0 0 16px;font-size:18px;line-height:1.5}
+.home-avisos[hidden]{display:none}
+.home-avisos p{margin:0 0 6px}
+.home-avisos p:last-child{margin-bottom:0}
+.wa-search{display:block;padding:12px 18px;border-bottom:1px solid var(--line)}
+.wa-search input{width:100%;box-sizing:border-box;min-height:48px;font-size:18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+.wa-search .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wa-open-app{display:block;margin:12px 18px;font-size:18px}
+.wa-msg .wa-failed{opacity:1;color:#b42318;font-weight:800;font-size:15px}

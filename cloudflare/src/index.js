@@ -26,7 +26,7 @@ import { runPublisherRound } from "./publisher-round.js";
 import { finishComposedArt, isWatcherMinute, runPostWatcher } from "./post-watcher.js";
 import { handleBrand } from "./client-identity.js";
 import { handleClientName } from "./client-name.js";
-import { missingPostsBoard, sendMissingPostsAlert } from "./missing-posts.js";
+import { clientsWithoutPosts, missingPostsBoard, sendMissingPostsAlert } from "./missing-posts.js";
 import { createAgentArt } from "./agent-art.js";
 import { handleWhatsAppWebhook, handleWhatsAppProtected, whatsappConfigStatus, retryWhatsAppReplies } from "./whatsapp-agent.js";
 import { instagramCredentialStatus, instagramPublishingHealth } from "./instagram-credentials.js";
@@ -1025,6 +1025,17 @@ export default {
       const master = await resolveMasterSession(env, request).catch(() => null);
       if (!master) return json({ error: "unauthorized" }, 401);
       return json(await missingPostsBoard(env));
+    }
+
+    // Avisos do início do Master: cliente sem post nos próximos 3 dias e Instagram que caiu. Só com login do Master.
+    if (url.pathname === "/api/master/avisos" && request.method === "GET") {
+      const master = await resolveMasterSession(env, request).catch(() => null);
+      if (!master) return json({ error: "unauthorized" }, 401);
+      const [semPost, instagram] = await Promise.all([clientsWithoutPosts(env), instagramPublishingHealth(env)]);
+      // Falha de rede ou da própria Meta (5xx, limite) não é conta desligada: não assusta à toa.
+      const caiu = (instagram.clients || []).filter(item => !item.accountMatches
+        && /^(not_connected|http_40[013]|invalid_response|account_mismatch)$/.test(item.validation)).map(item => item.clientId);
+      return json({ ok: true, semPost, instagramCaiu: caiu });
     }
 
     // Botão "Criar com agente (grátis)": uma arte por chamada. Só com login do Master.

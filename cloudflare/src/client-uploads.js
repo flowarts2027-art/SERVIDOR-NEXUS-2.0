@@ -11,7 +11,7 @@ import { VISUAL_REVIEW_POLICY } from "./visual-review.js";
 import { loadFrames, hasFrames, pickFrame, composeFramed, imageHasText, imageTextAnswer, TEXT_ART_CLIENTS_RE, TEXT_CHECK_VERSION, NEXUS_WRITES_TEXT_ON_ARRIVAL, stampLogo, logoPositionFor, hasPanel, pickPanel, composePanel, panelThemeFor, nextPanelCounter, visionText } from "./art-frame.js";
 import { packshotOnUpload, packshotCaption, readArtProduct, productCaption } from "./packshot.js";
 import { PHOTO_CAMPAIGNS } from "./client-photo-plans.js";
-import { withOrderCode } from "./caption-templates.js";
+import { withOrderCode, isReadyCaption } from "./caption-templates.js";
 import { ART_MESSAGES, artShape, assertArtFits, assertVideoFits, keepArt, readImageSize } from "./art-format.js";
 
 export const UPLOAD_TYPES = Object.freeze(["feed", "carousel", "reel", "story"]);
@@ -87,9 +87,13 @@ export async function createClientUpload(env, client, form, now = new Date(), op
   // Arte com texto de cliente com catálogo (Adimax, Quatree): a legenda fala do produto escrito na arte.
   const marcaCatalogo = PHOTO_CAMPAIGNS[frameClientId]?.packshot === true ? String(PHOTO_CAMPAIGNS[frameClientId].marca || "") : "";
   let artHasText = alreadyText;
+  // 01/01/2027: legenda escrita por quem enviou fica como veio. O Nexus só troca a automática (a pronta do nicho ou a da IA);
+  // antes ele lia o produto na arte e trocava até a escrita à mão, às vezes pela ração errada.
+  const ownCaption = Boolean(caption) && options.createdBy !== "agente-ia"
+    && String(form.get("legendaAutomatica") || "") !== "1" && !isReadyCaption(client, caption);
   let productRead = null;
   const readProduct = async bytes => {
-    if (!marcaCatalogo || productRead) return;
+    if (!marcaCatalogo || productRead || ownCaption) return;
     productRead = await readArtProduct(env, { marca: marcaCatalogo, bytes, askVision: (b, q) => visionText(env, b, q, { maxTokens: 60, width: 1024 }) })
       .catch(() => ({ lido: "", produto: null }));
     textReport.push("produto:" + String(productRead.produto?.nome || (productRead.lido ? "nao-achado" : "nao-lido")).slice(0, 60));
@@ -237,9 +241,9 @@ export async function createClientUpload(env, client, form, now = new Date(), op
   // 02/12/2026: com embalagem colada, a legenda passa a dizer o nome exato do produto (diretriz de venda da Quatree).
   // A estação (Natal até 25/12, Ano Novo de 26 a 31/12) é a do dia em que o post SAI, não a do envio.
   const captionDay = scheduledFor ? new Date(scheduledFor) : now;
-  if (packProduct && type !== "story") caption = withOrderCode(client, packshotCaption(packProduct, captionDay)) || caption;
+  if (packProduct && type !== "story" && !ownCaption) caption = withOrderCode(client, packshotCaption(packProduct, captionDay)) || caption;
   // Arte que já chegou com texto: legenda do produto escrito nela (nunca de outro); sem produto lido, legenda da marca.
-  else if (productRead && type !== "story") caption = withOrderCode(client, productCaption(marcaCatalogo, productRead.produto, captionDay)) || caption;
+  else if (productRead && type !== "story" && !ownCaption) caption = withOrderCode(client, productCaption(marcaCatalogo, productRead.produto, captionDay)) || caption;
   const requestedFormat = type === "feed" ? "post" : type;
   const title = (caption.split("\n").map(line => line.trim()).find(Boolean) || ({ story: "Story", reel: "Reel", feed: "Post", carousel: "Carrossel" })[type]).slice(0, 160);
   const payload = {

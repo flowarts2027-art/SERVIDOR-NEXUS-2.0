@@ -435,3 +435,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Banco: tirado de novo o `bulldog-frances-abertura.mp4` (mecha de pelo voando; saiu em 11/12 e voltou em 13/12 com o pacote do Muse). Trava nova: `scripts/banco-imagens/retirados.json` + teste (nome e conteúdo).
 - Vitrine (pedidos do Rodrigo no mesmo dia): saiu o painel de cor embaixo da ração e a cor lisa do final. Com pet, o cão cobre a tela toda, com a embalagem e o nome por cima; no final o último cão segue se mexendo no fundo, desfocado. Sem pet, continua a cor do cliente.
 - Vitrine v3 (Rodrigo: "parece que a ração tá voando", "o final tá tapando o cachorro"): cão nos vídeos com chão de verdade (`-fundo.mp4`), embalagem em pé no chão, na frente das patas, com sombra; vem andando até a câmera e PARA (nada de balançar). O `render_modelo.py` mede a borda vazia de cada foto (`window.__caixas`, até 31% embaixo). Final: linha inteira no chão, cão aparecendo por trás, texto e botão em cima. `petPara(..., chao)` no editor escolhe pet com chão para a Vitrine.
+
+## 2027-01-01 — Pacote de correções da auditoria
+- Arte e legenda: legenda escrita à mão não é mais sobrescrita; canto liso recebe a logo mesmo quando a IA diz "ocupado" (mede as bordas do recorte em PNG).
+- Números: relatório busca o detalhe dos 12 posts; sem número da Meta aparece "sem dado", não zero. Nichos novos de legenda: despachante, depilação, empadas e loja pet.
+- Master: aviso simples no início (sem post até depois de amanhã e Instagram desconectado). WhatsApp: busca por nome/número, motivo do "não entregue" e link para começar conversa no WhatsApp do celular.
+- Reels: etiqueta do nutriente não cai mais na frase; no Pet em 3D a embalagem fica ao lado do cão e a cena segue em zoom lento; saiu "Mais vendido". Testado em quadros parados, falta gerar 1 vídeo com narração pelo painel.
