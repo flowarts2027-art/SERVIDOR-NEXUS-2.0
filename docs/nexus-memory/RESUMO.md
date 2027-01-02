@@ -14,7 +14,7 @@ em vez de só acrescentar texto no fim.
 - Mapa do código: `graphify-out/` (atualizado em 27/11/2026, commit `3f79ba65`).
 
 ## Como trabalhar
-- Testes: `cd cloudflare && node --test test/*.test.mjs` (1155 testes em 01/01/2027). Rodar antes de todo commit.
+- Testes: `cd cloudflare && node --test test/*.test.mjs` (1156 testes em 01/01/2027). Rodar antes de todo commit.
 - Sempre em branch + pull request. O Rodrigo faz o merge (mande o link direto do PR).
 - **Merge na `main` que mexe em `cloudflare/**` ou `public/**` publica o Nexus** (`deploy-nexus-cloudflare.yml`,
   que roda os testes antes). Avise isso no PR.
@@ -55,9 +55,12 @@ em vez de só acrescentar texto no fim.
 - Não gastar com API paga nem ligar automação nova sem OK do Rodrigo.
 
 ## Editor de Reels (11/12/2026)
-- Modelo "Histórias com cenas reais" (01/01/2027, só Flow Arts/Nexus): seis histórias e quatro ramos em
-  `scripts/video/modelos-hyperframes/historias-reais/` (`pt.json` = falas, `historia.py` = montagem, `pausas.py` = tempos).
-  As cenas ficam na branch `banco-cenas-reels` (não apagar). História nova: fala no `pt.json` + bloco em `montar()`.
+- Modelo "Histórias com cenas reais" (01/01/2027, só Flow Arts/Nexus, o único modelo dela): em
+  `scripts/video/modelos-hyperframes/historias-reais/` (`pt.json` = falas e quantas pessoas cada história usa, `historia.py` =
+  montagem, `pausas.py` = tempos). Seis histórias com 3 falas, 4 ramos, 4 formatos (cinema, moldura, celular, dividida) e 4 cores.
+- Banco de pessoas: `public/banco/pessoas/indice.json` (162 cenas do Pexels). Pessoa nova = linha no índice (`id`, `papel`, `ramo`,
+  `url`, `cab` = altura da cabeça de 0 a 1) + foto `<id>.jpg` 180x320. O editor usa primeiro quem nunca saiu (`usados.cenas`).
+  As 45 cenas antigas ficam na branch `banco-cenas-reels` (não apagar).
 - Gerador automático (aba ⚡): sorteia as rações sem repetir (memória por cliente na rota `/usados`), põe o pet da raça
   da embalagem e gera; o Rodrigo escolhe só a velocidade da voz e as cores. Toda mudança em `public/reels.js` troca o
   `?v=` no `reels.html`.

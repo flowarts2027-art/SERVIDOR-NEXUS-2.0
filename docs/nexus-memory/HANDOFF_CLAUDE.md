@@ -461,3 +461,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - O Rodrigo viu modelos de ração, pet e obra em Flow Arts/Nexus. Ele pediu só o modelo de hoje: `modelosLiberados` da Flow Arts = `historias-reais`. Os outros continuam nos clientes deles.
 - "Gerar automático" (sorteio de rações) some para cliente sem banco de produtos.
 - "Histórias com cenas reais" publicado (#808) e testado pelo painel. Próximo: mais cenas, rodízio sem repetir e mais falas.
+
+## 01/01/2027 (noite) — Banco de pessoas e quatro formatos nas Histórias com cenas reais (Claude, sessão na nuvem)
+- O Rodrigo achou o modelo repetitivo (sempre as mesmas pessoas) e pediu um banco como o da Adimax e formatos diferentes.
+- `public/banco/pessoas/` com 162 cenas; o workflow baixa a cena do Pexels na hora e recorta a pessoa da abertura com o isnet.
+- Editor: "Surpreenda-me", clicar na pessoa troca, "Trocar a fala". Campo novo do catálogo: `elenco`. Memória em `usados.cenas`.
+- ATENÇÃO deploy: mexe em `cloudflare/**` e `public/**`. O Rodrigo autorizou o merge.
