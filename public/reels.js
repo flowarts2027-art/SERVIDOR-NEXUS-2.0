@@ -127,6 +127,7 @@
         return el("label", {}, c.rotulo,
           el("input", { type: "color", name: c.id, value: c.padrao || "#000000", class: "cor-campo" }));
       }
+      if (c.tipo === "elenco") return el("input", { type: "hidden", name: c.id });
       if (c.tipo === "opcao") {
         const s = el("select", { name: c.id, class: "opcao-campo" }, ...c.opcoes.map(o => el("option", { value: o.id, text: o.nome })));
         s.value = c.padrao;
@@ -262,23 +263,112 @@
     abrir("editar");
   }
 
-  // Histórias com cenas reais (01/01/2027, pedido do Rodrigo): escolher a história e o ramo já escreve a fala.
+  // Histórias com cenas reais (01/01/2027, pedido do Rodrigo): gente diferente em cada vídeo, como as rações da Adimax.
+  // O Nexus lembra (usados.cenas) as pessoas, falas, formatos e cores que já saíram e usa primeiro as que nunca saíram.
   // Cada linha da fala é uma cena; as palavras podem mudar, a quantidade de linhas não.
+  let pessoas = null, cenasUsadas = [], elencoAtual = {}, falaAtual = 0;
+  const PAPEIS = { noite: "Cliente no celular à noite", preoc: "Preocupado", sorri: "Cliente feliz", dono: "Dono do negócio", trab: "Trabalhando", familia: "Em família", fome: "Cliente com fome", come: "Comendo" };
+  const campoHist = n => $("campos").querySelector(`[name="${n}"]`);
+  // nunca usado primeiro (embaralhado); depois, o usado há mais tempo
+  const menosUsados = (lista, chave = x => x) => embaralha(lista).sort((a, b) => cenasUsadas.indexOf(chave(a)) - cenasUsadas.indexOf(chave(b)));
+  function candidatos(papel, abertura) {
+    const ramo = campoHist("ramo").value;
+    let l = pessoas.filter(p => p.papel === papel && (!["trab", "dono"].includes(papel) || ramo === "geral" || p.ramo === ramo));
+    if (papel === "dono" && ramo !== "geral" && l.length < 4) l = l.concat(pessoas.filter(p => p.papel === "dono" && p.ramo === "geral"));
+    if (abertura) l = l.filter(p => p.cab >= .14 && p.cab <= .55);  // a palavra grande passa atrás da cabeça
+    return menosUsados(l, p => p.id).map(p => p.id);
+  }
+  function sortearElenco() {
+    if (!pessoas) return;
+    const h = atual.historias[campoHist("historia").value];
+    elencoAtual = {};
+    for (const [papel, n] of Object.entries(h.elenco)) {
+      const abre = papel === h.abre ? candidatos(papel, true).slice(0, 1) : [];
+      elencoAtual[papel] = abre.concat(candidatos(papel).filter(i => !abre.includes(i))).slice(0, n);
+    }
+    mostrarElenco();
+  }
+  function mostrarElenco() {
+    const h = atual.historias[campoHist("historia").value];
+    campoHist("elenco").value = Object.entries(elencoAtual).filter(([, v]) => v.length).map(([k, v]) => k + ":" + v.join(",")).join(";");
+    const ordem = Object.keys(elencoAtual).sort((a, b) => (b === h.abre) - (a === h.abre));
+    $("elenco").replaceChildren(...ordem.flatMap(papel => elencoAtual[papel].map((id, k) => {
+      const abre = papel === h.abre && k === 0;
+      const b = el("button", { type: "button", class: "pessoa" + (abre ? " abre" : ""), title: "Clique para trocar" },
+        el("img", { src: "/banco/pessoas/" + id + ".jpg", alt: PAPEIS[papel], loading: "lazy" }), el("span", { text: abre ? "Abertura" : PAPEIS[papel] }));
+      b.onclick = () => {
+        // próxima pessoa da fila do mesmo papel que ainda não está no vídeo
+        const pode = candidatos(papel), fila = pessoas.filter(p => p.papel === papel && pode.includes(p.id) && (!abre || p.cab >= .06)).map(p => p.id);
+        const dentro = Object.values(elencoAtual).flat(), i0 = fila.indexOf(id);
+        const nova = fila.slice(i0 + 1).concat(fila.slice(0, i0 + 1)).find(i => !dentro.includes(i));
+        if (nova) { elencoAtual[papel][k] = nova; mostrarElenco(); }
+      };
+      return b;
+    })));
+  }
+  function falasDe(h, ramo) {
+    const troca = h.trocas?.[ramo] || [];
+    return [troca.concat(h.linhas.slice(troca.length)), ...(h.versoes || [])];
+  }
+  function escreverFala() {
+    const hid = campoHist("historia").value, todas = falasDe(atual.historias[hid], campoHist("ramo").value);
+    falaAtual %= todas.length;
+    $("voz-texto").value = todas[falaAtual].join("\n").replaceAll("*", "");
+    vozAuto = $("voz-texto").value;
+    $("fala-qual").textContent = "Fala " + (falaAtual + 1) + " de " + todas.length;
+  }
+  const falaNova = () => {
+    const hid = campoHist("historia").value, n = falasDe(atual.historias[hid], campoHist("ramo").value).length;
+    falaAtual = Number(menosUsados([...Array(n).keys()].map(k => "fala-" + hid + "-" + k))[0].split("-").pop());
+  };
+  // "sortear" vira um formato e uma cor de verdade na hora de gerar, sem repetir o último
+  function fecharSorteio(campos) {
+    for (const n of ["formato", "cor"]) {
+      if (campos[n] && campos[n] !== "sortear") continue;
+      campos[n] = menosUsados(atual.campos.find(c => c.id === n).opcoes.map(o => o.id).filter(i => i !== "sortear"), i => n + "-" + i)[0];
+    }
+  }
+  async function guardarHistoria(campos) {
+    const novas = Object.values(elencoAtual).flat().concat("hist-" + campos.historia, "fala-" + campos.historia + "-" + falaAtual, "formato-" + campos.formato, "cor-" + campos.cor);
+    cenasUsadas = cenasUsadas.filter(x => !novas.includes(x)).concat(novas);
+    // o vídeo já foi mandado: se a memória falhar, só avisa no console
+    await api("/usados", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cliente: cliente.id, cenas: novas }) }).catch(e => console.warn("memória do elenco", e));
+    sortearElenco(); falaNova(); escreverFala();  // já deixa o próximo vídeo diferente
+  }
   function prepararHistoria(m) {
-    const campo = n => $("campos").querySelector(`select[name="${n}"]`);
-    const hist = campo("historia"), ramo = campo("ramo");
+    const hist = campoHist("historia"), ramo = campoHist("ramo");
     let antes = ramo.value;
-    const escrever = () => {
+    const travarRamo = () => {
       const h = m.historias[hist.value];
       if (h.ramo) { if (!ramo.disabled) antes = ramo.value; ramo.value = h.ramo; ramo.disabled = true; }
       else if (ramo.disabled) { ramo.disabled = false; ramo.value = antes; }
-      const troca = h.trocas?.[ramo.value] || [];
-      $("voz-texto").value = troca.concat(h.linhas.slice(troca.length)).join("\n").replaceAll("*", "");
-      vozAuto = $("voz-texto").value;
     };
-    hist.onchange = escrever; ramo.onchange = escrever;
-    $("campos").prepend(el("p", { class: "hint linha-inteira", text: "Escolha a história e o ramo. A fala, as cenas, a música e os sons entram sozinhos. Na fala, pode trocar as palavras, mas deixe uma frase em cada linha." }));
-    escrever();
+    const mudar = () => { travarRamo(); falaNova(); escreverFala(); sortearElenco(); };
+    hist.onchange = mudar; ramo.onchange = mudar;
+    const surpresa = el("button", { type: "button", class: "send", text: "🎲 Surpreenda-me (tudo diferente)" });
+    surpresa.onclick = () => {
+      hist.value = menosUsados(Object.keys(m.historias).filter(h => h !== hist.value), h => "hist-" + h)[0];
+      if (!m.historias[hist.value].ramo) { ramo.disabled = false; ramo.value = antes = sorteia([...ramo.options].map(o => o.value)); }
+      campoHist("formato").value = "sortear"; campoHist("cor").value = "sortear";
+      mudar(); aviso("");
+    };
+    const outraFala = el("button", { type: "button", class: "send secundario", text: "Trocar a fala" });
+    outraFala.onclick = () => { falaAtual++; escreverFala(); };
+    const outras = el("button", { type: "button", class: "send secundario", text: "Trocar todas as pessoas" });
+    outras.onclick = () => {
+      const agora = Object.values(elencoAtual).flat(), guarda = cenasUsadas;
+      cenasUsadas = cenasUsadas.filter(x => !agora.includes(x)).concat(agora); sortearElenco(); cenasUsadas = guarda;
+    };
+    $("campos").prepend(el("div", { class: "linha-inteira" }, surpresa,
+      el("p", { class: "hint", text: "Ou escolha você mesmo aqui embaixo. A música e os sons entram sozinhos. O Nexus lembra quem já apareceu e usa primeiro quem nunca saiu." })));
+    $("campos").append(el("div", { class: "linha-inteira" }, el("h3", { text: "Quem aparece (clique na pessoa para trocar)" }), el("div", { id: "elenco", class: "elenco" }), outras,
+      el("h3", { text: "O que é falado" }), outraFala, el("span", { id: "fala-qual", class: "hint" }),
+      el("p", { class: "hint", text: "Na fala, pode trocar as palavras, mas deixe uma frase em cada linha." })));
+    falaAtual = 0; travarRamo(); escreverFala();
+    Promise.all([pessoas || fetch("/banco/pessoas/indice.json", { cache: "no-store" }).then(r => r.json()).then(d => d.cenas),
+      api("/usados?cliente=" + encodeURIComponent(cliente.id)).then(d => d.usados?.cenas || []).catch(() => [])])
+      .then(([p, u]) => { pessoas = p; cenasUsadas = u; if (atual === m) { falaNova(); escreverFala(); sortearElenco(); } })
+      .catch(() => aviso("Não consegui abrir o banco de pessoas. O vídeo sai com pessoas sorteadas.", "bad"));
   }
 
   function mostrarMusicas() {
@@ -370,6 +460,7 @@
     confirmarRepetido = false;
     $("gerar").disabled = true; $("gerar").textContent = "Mandando…";
     try {
+      if (atual.historias) fecharSorteio(campos);
       avisoGerar("Preparando a voz…");
       const v = await prepararVoz();
       avisoGerar("Mandando para montar…");
@@ -377,6 +468,7 @@
         // vozTexto vai sempre (11/12/2026): com a voz do Gemini, o GitHub usa o texto para saber onde começa cada cena
         body: JSON.stringify({ modelo: atual.id, campos, musica, voz: v.url || "", vozTexto: v.texto || (v.url ? $("voz-texto").value.trim() : ""), vozMs: v.ms || "", cliente: cliente.nexus || "" }) });
       enviadoChave = chave;
+      if (atual.historias) await guardarHistoria(campos);
       avisoGerar("✓ Pedido enviado (1 vídeo). Fica pronto em uns " + (atual.historias ? "5 a 8" : "4 a 6") + " minutos na aba 3. Meus vídeos.", "ok");
     } catch (e) { avisoGerar(e.message, "bad"); }
     $("gerar").disabled = false; $("gerar").textContent = "Gerar vídeo";

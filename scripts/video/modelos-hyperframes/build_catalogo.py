@@ -18,7 +18,7 @@ def catalogo():
         campos = []
         for v in item.get("variables", []):
             c = pt["campos"][v["id"]]
-            tipo = "imagem" if v["type"] == "image" else "cor" if v["type"] == "color" else "opcao" if v["type"] == "select" else "texto"
+            tipo = "imagem" if v["type"] == "image" else "cor" if v["type"] == "color" else "opcao" if v["type"] == "select" else "elenco" if v["type"] == "cast" else "texto"
             campo = {"id": v["id"], "tipo": tipo, "rotulo": c["rotulo"], "padrao": c["padrao"]}
             if tipo == "opcao":
                 campo["opcoes"] = [{"id": i, "nome": n} for i, n in c["opcoes"]]

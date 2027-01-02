@@ -444,7 +444,7 @@ export const REELS_MODELOS = Object.freeze([
  {
   "id": "historias-reais",
   "titulo": "Histórias com cenas reais",
-  "descricao": "Propaganda do Nexus e da Flow Arts com pessoas filmadas de verdade: cortes no ritmo da fala, palavras passando atrás da pessoa, mensagens, aprovação e botão. Escolha a história e o ramo.",
+  "descricao": "Propaganda do Nexus e da Flow Arts com pessoas filmadas de verdade. Banco de pessoas que não repete, quatro formatos, quatro cores e três falas por história.",
   "duracao": 22.0,
   "largura": 1080,
   "altura": 1920,
@@ -506,11 +506,73 @@ export const REELS_MODELOS = Object.freeze([
     ]
    },
    {
+    "id": "formato",
+    "tipo": "opcao",
+    "rotulo": "Formato do vídeo",
+    "padrao": "sortear",
+    "opcoes": [
+     {
+      "id": "sortear",
+      "nome": "🎲 Sortear (não repete o último)"
+     },
+     {
+      "id": "cinema",
+      "nome": "Tela cheia"
+     },
+     {
+      "id": "moldura",
+      "nome": "Cartão colorido"
+     },
+     {
+      "id": "celular",
+      "nome": "Dentro do celular"
+     },
+     {
+      "id": "dividida",
+      "nome": "Tela dividida"
+     }
+    ]
+   },
+   {
+    "id": "cor",
+    "tipo": "opcao",
+    "rotulo": "Cor",
+    "padrao": "sortear",
+    "opcoes": [
+     {
+      "id": "sortear",
+      "nome": "🎲 Sortear (não repete a última)"
+     },
+     {
+      "id": "azul",
+      "nome": "Azul"
+     },
+     {
+      "id": "laranja",
+      "nome": "Laranja"
+     },
+     {
+      "id": "verde",
+      "nome": "Verde"
+     },
+     {
+      "id": "rosa",
+      "nome": "Rosa"
+     }
+    ]
+   },
+   {
     "id": "botao",
     "tipo": "texto",
     "rotulo": "Botão do final",
     "padrao": "Link na bio",
     "max": 40
+   },
+   {
+    "id": "elenco",
+    "tipo": "elenco",
+    "rotulo": "Quem aparece",
+    "padrao": ""
    }
   ],
   "duracaoVariavel": true,
@@ -536,7 +598,47 @@ export const REELS_MODELOS = Object.freeze([
      "O Nexus cuida do *Instagram*.",
      "Toque no *link da bio*."
     ],
-    "chamada": "Seu cliente chama às dez da noite. Quem responde?"
+    "chamada": "Seu cliente chama às dez da noite. Quem responde?",
+    "versoes": [
+     [
+      "São quase *onze da noite*.",
+      "A sua loja já *apagou a luz*.",
+      "Mas tem gente *acordada*.",
+      "Querendo *comprar*.",
+      "E ninguém para *atender*.",
+      "A venda foi *para outro*.",
+      "Com o *Nexus*, quem chama tem resposta *na hora*.",
+      "E o post de *amanhã cedo*?",
+      "Já está *esperando você*.",
+      "É só *aprovar*.",
+      "O *trabalho* continua com você.",
+      "O *Instagram* fica com o Nexus.",
+      "Toque no *link da bio*."
+     ],
+     [
+      "Você foi *dormir*.",
+      "A loja está *fechada*.",
+      "O seu cliente está no *celular*.",
+      "Manda uma *mensagem*.",
+      "E fica *sem resposta*.",
+      "Amanhã ele já *comprou*.",
+      "Com o *Nexus*, ele é respondido *na mesma hora*.",
+      "E o Instagram de *amanhã*?",
+      "O post já está *pronto*.",
+      "Falta só o seu *toque*.",
+      "Você faz o que *sabe fazer*.",
+      "O Nexus faz o seu *Instagram andar*.",
+      "Toque no *link da bio*."
+     ]
+    ],
+    "abre": "noite",
+    "elenco": {
+     "noite": 1,
+     "preoc": 1,
+     "sorri": 1,
+     "dono": 3,
+     "trab": 4
+    }
    },
    "parado": {
     "titulo": "Perfil parado",
@@ -554,7 +656,43 @@ export const REELS_MODELOS = Object.freeze([
      "sem você *parar* pra postar.",
      "Toque no *link da bio*."
     ],
-    "chamada": "Perfil parado parece loja fechada."
+    "chamada": "Perfil parado parece loja fechada.",
+    "versoes": [
+     [
+      "Faz *quanto tempo* que você não posta?",
+      "O cliente *olha* o seu perfil.",
+      "O último post tem *três meses*.",
+      "Ele *desiste*.",
+      "Com o *Nexus*, o post já vem *pronto*.",
+      "Com *legenda* e tudo.",
+      "Você *confere*,",
+      "*aprova*,",
+      "e segue o seu *dia*.",
+      "O perfil fica *vivo*,",
+      "mesmo quando você está *sem tempo*.",
+      "Toque no *link da bio*."
+     ],
+     [
+      "A sua loja está *aberta*, mas o Instagram diz que *não*.",
+      "Alguém te *procura*.",
+      "E encontra um perfil parado há *três meses*.",
+      "Vai *embora*.",
+      "Com o *Nexus*, você recebe a arte *pronta*.",
+      "A *legenda* vem junto.",
+      "Você *lê*,",
+      "*aprova*,",
+      "e volta a *atender*.",
+      "Tem post *toda semana*,",
+      "sem tirar você do *balcão*.",
+      "Toque no *link da bio*."
+     ]
+    ],
+    "abre": "preoc",
+    "elenco": {
+     "preoc": 1,
+     "dono": 3,
+     "trab": 6
+    }
    },
    "correria": {
     "titulo": "Correria do dia",
@@ -587,6 +725,45 @@ export const REELS_MODELOS = Object.freeze([
       "*Vender*.",
       "*Embalar*."
      ]
+    },
+    "versoes": [
+     [
+      "*Abrir*.",
+      "*Atender*.",
+      "*Cobrar*.",
+      "*Fechar*.",
+      "Que horas você ia *postar*?",
+      "Pode deixar isso com o *Nexus*.",
+      "A arte chega *pronta* para você ver.",
+      "Gostou? *Aprovou*.",
+      "E quando perguntam o *preço*?",
+      "A resposta sai *na hora*.",
+      "O seu tempo é do *seu cliente*.",
+      "O Instagram é com o *Nexus*.",
+      "Toque no *link da bio*."
+     ],
+     [
+      "*Correr*.",
+      "*Atender*.",
+      "*Resolver*.",
+      "*Repetir*.",
+      "E o *Instagram*, quem cuida?",
+      "Deixa com o *Nexus*.",
+      "Ele manda o post *pronto*.",
+      "Você dá *um toque*, e pronto.",
+      "Chegou *pergunta* no direct?",
+      "Ele responde *na hora*.",
+      "Você cuida do *balcão*.",
+      "Ele cuida do *Instagram*.",
+      "Toque no *link da bio*."
+     ]
+    ],
+    "abre": "preoc",
+    "elenco": {
+     "preoc": 1,
+     "sorri": 1,
+     "dono": 3,
+     "trab": 8
     }
    },
    "fome": {
@@ -605,7 +782,42 @@ export const REELS_MODELOS = Object.freeze([
      "Toque no *link da bio*."
     ],
     "chamada": "O cliente está a duas ruas e não sabe que você existe.",
-    "ramo": "comida"
+    "ramo": "comida",
+    "versoes": [
+     [
+      "Tem gente com *fome* aqui perto.",
+      "E você *nem imagina*.",
+      "A *barriga* roncou.",
+      "Ele pegou o *celular*.",
+      "E foi *procurar*.",
+      "Se você *não postou*,",
+      "ele escolhe *outro*.",
+      "Com o *Nexus*, o seu prato aparece *todo dia*.",
+      "É só *aprovar*.",
+      "E quem está com fome *acha você*.",
+      "Toque no *link da bio*."
+     ],
+     [
+      "O seu próximo cliente está *na rua de trás*.",
+      "Ele ainda *não te conhece*.",
+      "Deu *fome*.",
+      "Abriu o *celular*.",
+      "*Procurou*.",
+      "Se você *sumiu*,",
+      "o pedido vai para *o vizinho*.",
+      "Com o *Nexus*, você posta *sem sair da cozinha*.",
+      "Um *toque*, e pronto.",
+      "O seu negócio fica *na frente* de quem tem fome.",
+      "Toque no *link da bio*."
+     ]
+    ],
+    "abre": "fome",
+    "elenco": {
+     "fome": 2,
+     "come": 1,
+     "dono": 2,
+     "trab": 3
+    }
    },
    "domingo": {
     "titulo": "Domingo em família",
@@ -623,7 +835,42 @@ export const REELS_MODELOS = Object.freeze([
      "te *esperando*.",
      "Toque no *link da bio*."
     ],
-    "chamada": "Domingo é dia de descanso. E o seu direct?"
+    "chamada": "Domingo é dia de descanso. E o seu direct?",
+    "versoes": [
+     [
+      "*Domingo*.",
+      "Hoje é dia de *família*.",
+      "E o celular *não para*.",
+      "*Uma* mensagem.",
+      "*Duas*.",
+      "*Dez*.",
+      "E todo mundo *te esperando*.",
+      "Com o *Nexus*, quem chama já tem *resposta*.",
+      "Você *guarda* o celular.",
+      "Na *segunda*, está tudo lá,",
+      "é só *continuar*.",
+      "Toque no *link da bio*."
+     ],
+     [
+      "*Domingo*.",
+      "A mesa está *cheia*.",
+      "E o direct *também*.",
+      "*Uma* mensagem.",
+      "*Duas*.",
+      "*Dez*.",
+      "E você *sem saber* o que fazer.",
+      "Com o *Nexus*, a resposta sai *por você*.",
+      "Você *aproveita* o almoço.",
+      "E na *segunda*, os clientes estão lá,",
+      "*esperando você*.",
+      "Toque no *link da bio*."
+     ]
+    ],
+    "abre": "familia",
+    "elenco": {
+     "familia": 8,
+     "dono": 1
+    }
    },
    "duas": {
     "titulo": "Duas lojas (só loja de roupa)",
@@ -641,7 +888,40 @@ export const REELS_MODELOS = Object.freeze([
      "Toque no *link da bio*."
     ],
     "chamada": "Mesma rua, mesmo produto. Qual das duas você chama?",
-    "ramo": "loja"
+    "ramo": "loja",
+    "versoes": [
+     [
+      "*Duas* vitrines.",
+      "Mesmo *bairro*.",
+      "Mesmo *preço*.",
+      "Esta postou *hoje*.",
+      "Esta parou em *outubro*.",
+      "Em qual delas *você entra*?",
+      "Com o *Nexus*, o post da sua loja já vem *pronto*.",
+      "Você *aprova*,",
+      "e ele sai no *horário certo*.",
+      "Seja a loja *lembrada*.",
+      "Toque no *link da bio*."
+     ],
+     [
+      "Olha essas *duas* lojas.",
+      "São *vizinhas*.",
+      "Vendem a *mesma roupa*.",
+      "Uma aparece *todo dia*.",
+      "A outra *sumiu* em outubro.",
+      "Quem vai *vender mais*?",
+      "Com o *Nexus*, aparecer fica *fácil*.",
+      "É só *aprovar* o post,",
+      "e ele sai *sozinho*.",
+      "Fique do lado de quem *aparece*.",
+      "Toque no *link da bio*."
+     ]
+    ],
+    "abre": "",
+    "elenco": {
+     "dono": 3,
+     "trab": 3
+    }
    }
   }
  },

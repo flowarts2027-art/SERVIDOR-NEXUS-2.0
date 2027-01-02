@@ -22,8 +22,20 @@
       "type": "select"
     },
     {
+      "id": "formato",
+      "type": "select"
+    },
+    {
+      "id": "cor",
+      "type": "select"
+    },
+    {
       "id": "botao",
       "type": "string"
+    },
+    {
+      "id": "elenco",
+      "type": "cast"
     }
   ]
 }

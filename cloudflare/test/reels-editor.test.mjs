@@ -405,7 +405,7 @@ test("usados: guarda por cliente o que já virou vídeo e começa a rodada nova 
   const post = body => call(handleReelsEditorMaster, env, "/api/master/reels-editor/usados", {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const ler = async c => (await (await call(handleReelsEditorMaster, env, "/api/master/reels-editor/usados?cliente=" + c)).json()).usados;
-  assert.deepEqual(await ler("adimax"), { produtos: [], linhas: [], pets: [] });
+  assert.deepEqual(await ler("adimax"), { produtos: [], linhas: [], pets: [], cenas: [] });
   await post({ cliente: "adimax", produtos: ["a", "b"], pets: ["/banco/pets/x.jpg"] });
   await post({ cliente: "adimax", produtos: ["c", "a"] });
   assert.deepEqual((await ler("adimax")).produtos, ["b", "c", "a"], "sem repetir na lista; o último usado fica no fim");
@@ -498,4 +498,24 @@ test("Flow Arts/Nexus só vê o modelo Histórias com cenas reais (pedido do Rod
   const c = JSON.parse(fs.readFileSync(new URL("../../public/reels-clientes.json", import.meta.url), "utf8")).clientes.find(x => x.id === "flowarts");
   assert.deepEqual(c.modelosLiberados, ["historias-reais"]);
   assert.ok(modeloPorId("historias-reais"));
+});
+
+test("banco de pessoas: toda cena tem foto, papel e endereço certo; elenco estranho é recusado", () => {
+  const raiz = new URL("../../public/banco/pessoas/", import.meta.url);
+  const cenas = JSON.parse(fs.readFileSync(new URL("indice.json", raiz), "utf8")).cenas;
+  assert.ok(cenas.length >= 150);
+  assert.equal(new Set(cenas.map(c => c.id)).size, cenas.length);
+  for (const c of cenas) {
+    assert.ok(fs.existsSync(new URL(c.id + ".jpg", raiz)), c.id);
+    if (c.url) assert.match(c.url, /^\d+\/[\w-]+$/);
+  }
+  const m = modeloPorId("historias-reais");
+  const nos = (papel, ramo) => cenas.filter(c => c.papel === papel && (!ramo || c.ramo === ramo)).length;
+  for (const h of Object.values(m.historias)) {
+    for (const v of h.versoes) assert.equal(v.length, h.linhas.length);
+    assert.equal(h.versoes.length, 2);
+    for (const [papel, n] of Object.entries(h.elenco)) assert.ok(nos(papel) >= n, papel);
+  }
+  assert.equal(montarCampos(m, { elenco: "noite:7815128;dono:5404975,7423912" }, BASE).elenco, "noite:7815128;dono:5404975,7423912");
+  assert.equal(montarCampos(m, { elenco: "noite:../../x" }, BASE).elenco, "");
 });

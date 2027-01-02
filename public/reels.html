@@ -46,6 +46,10 @@
     .img-campo img { max-width: 120px; border-radius: 10px; display: block; margin-top: 6px; }
     select.opcao-campo { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px; min-height: 56px; width: 100%; }
     select.opcao-campo:disabled { background: #eef2f6; color: #333; }
+    .elenco { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 8px 0 12px; }
+    .pessoa { font: inherit; font-size: .9rem; font-weight: 700; line-height: 1.2; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 5px; cursor: pointer; text-align: center; }
+    .pessoa img { width: 100%; aspect-ratio: 9/14; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 4px; }
+    .pessoa:hover, .pessoa.abre { border-color: var(--blue); }
     .audio-campo audio { width: 100%; margin-top: 6px; }
     .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .video { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 12px; }
@@ -100,7 +104,7 @@
     [hidden] { display: none !important; }
   </style>
   <script src="/tema.js?v=1"></script>
-  <script src="/reels.js?v=20270101c" defer></script>
+  <script src="/reels.js?v=20270101d" defer></script>
 </head>
 <body>
   <nav class="barra" role="tablist" aria-label="Editor de Reels">

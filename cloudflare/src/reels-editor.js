@@ -9,7 +9,7 @@ const NS = "reels-editor";
 const MAX_JOBS = 60;
 // Gerador automático sem repetir (Rodrigo, 11/12/2026): o Nexus lembra, por cliente, as rações, as linhas e os
 // pets que já viraram vídeo. Só repete uma ração depois que todas as do cliente já foram usadas.
-const USADOS_LIMITE = Object.freeze({ produtos: 1500, linhas: 200, pets: 60 });
+const USADOS_LIMITE = Object.freeze({ produtos: 1500, linhas: 200, pets: 60, cenas: 600 });
 // velocidade da voz (1 = normal). O GitHub ajusta a voz pronta com o ffmpeg (vale para todas as vozes).
 export const VELOCIDADES_VOZ = Object.freeze(["0.9", "1", "1.1", "1.2"]);
 const MAX_IMG = 8 * 1024 * 1024;
@@ -185,6 +185,10 @@ export function montarCampos(modelo, entrada, base) {
       campos[c.id] = /^#[0-9a-f]{6}$/i.test(bruto) ? bruto.toLowerCase() : c.padrao;
       continue;
     }
+    if (c.tipo === "elenco") {  // "noite:123,456;dono:789": quem aparece, na ordem
+      campos[c.id] = /^[a-z]{3,10}:\d{5,9}(?:,\d{5,9})*(?:;[a-z]{3,10}:\d{5,9}(?:,\d{5,9})*)*$/.test(bruto) && bruto.length < 900 ? bruto : "";
+      continue;
+    }
     if (c.tipo === "opcao") {  // lista fechada (Histórias com cenas reais)
       campos[c.id] = c.opcoes.some(o => o.id === bruto) ? bruto : c.padrao;
       continue;
@@ -222,7 +226,8 @@ export function conferirHistoria(modelo, campos, texto) {
 }
 
 const usadosNs = cliente => "reels-usados:" + cliente;
-const usadosVazio = () => ({ produtos: [], linhas: [], pets: [] });
+// cenas (01/01/2027): pessoas, falas, formatos e cores das Histórias com cenas reais, da mais antiga para a mais nova
+const usadosVazio = () => ({ produtos: [], linhas: [], pets: [], cenas: [] });
 const clienteUsadosValido = c => /^[a-z0-9-]{2,40}$/.test(String(c || ""));
 
 export async function lerUsados(env, cliente) {
