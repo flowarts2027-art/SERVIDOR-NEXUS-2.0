@@ -18,8 +18,10 @@ def catalogo():
         campos = []
         for v in item.get("variables", []):
             c = pt["campos"][v["id"]]
-            tipo = "imagem" if v["type"] == "image" else "cor" if v["type"] == "color" else "texto"
+            tipo = "imagem" if v["type"] == "image" else "cor" if v["type"] == "color" else "opcao" if v["type"] == "select" else "texto"
             campo = {"id": v["id"], "tipo": tipo, "rotulo": c["rotulo"], "padrao": c["padrao"]}
+            if tipo == "opcao":
+                campo["opcoes"] = [{"id": i, "nome": n} for i, n in c["opcoes"]]
             if tipo == "texto":
                 campo["max"] = int(c["max"]) if c.get("max") else min(160, max(40, len(c["padrao"] or "") * 2))
             campos.append(campo)
@@ -27,7 +29,10 @@ def catalogo():
         modelos.append({"id": pasta.name, "titulo": pt["titulo"], "descricao": pt["descricao"],
                         "duracao": round(float(item.get("duration") or 10), 2),
                         "largura": dims["width"], "altura": dims["height"], "campos": campos,
-                        **({"duracaoVariavel": True} if pt.get("duracaoVariavel") else {})})
+                        **({"duracaoVariavel": True} if pt.get("duracaoVariavel") else {}),
+                        # histórias prontas (01/01/2027): fala por história e clientes que veem o modelo
+                        **({"soPara": pt["soPara"]} if pt.get("soPara") else {}),
+                        **({"historias": pt["historias"]} if pt.get("historias") else {})})
     return modelos
 
 

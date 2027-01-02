@@ -442,6 +442,210 @@ export const REELS_MODELOS = Object.freeze([
   "duracaoVariavel": true
  },
  {
+  "id": "historias-reais",
+  "titulo": "Histórias com cenas reais",
+  "descricao": "Propaganda do Nexus e da Flow Arts com pessoas filmadas de verdade: cortes no ritmo da fala, palavras passando atrás da pessoa, mensagens, aprovação e botão. Escolha a história e o ramo.",
+  "duracao": 22.0,
+  "largura": 1080,
+  "altura": 1920,
+  "campos": [
+   {
+    "id": "historia",
+    "tipo": "opcao",
+    "rotulo": "História",
+    "padrao": "noite",
+    "opcoes": [
+     {
+      "id": "noite",
+      "nome": "Loja fechada à noite"
+     },
+     {
+      "id": "parado",
+      "nome": "Perfil parado"
+     },
+     {
+      "id": "correria",
+      "nome": "Correria do dia"
+     },
+     {
+      "id": "fome",
+      "nome": "Cliente com fome (só comida)"
+     },
+     {
+      "id": "domingo",
+      "nome": "Domingo em família"
+     },
+     {
+      "id": "duas",
+      "nome": "Duas lojas (só loja de roupa)"
+     }
+    ]
+   },
+   {
+    "id": "ramo",
+    "tipo": "opcao",
+    "rotulo": "Ramo (muda as cenas e as mensagens)",
+    "padrao": "geral",
+    "opcoes": [
+     {
+      "id": "geral",
+      "nome": "Vários negócios"
+     },
+     {
+      "id": "comida",
+      "nome": "Comida: pizzaria, lanche, padaria"
+     },
+     {
+      "id": "beleza",
+      "nome": "Beleza: salão e barbearia"
+     },
+     {
+      "id": "loja",
+      "nome": "Loja de roupa"
+     }
+    ]
+   },
+   {
+    "id": "botao",
+    "tipo": "texto",
+    "rotulo": "Botão do final",
+    "padrao": "Link na bio",
+    "max": 40
+   }
+  ],
+  "duracaoVariavel": true,
+  "soPara": [
+   "flowarts",
+   "geral"
+  ],
+  "historias": {
+   "noite": {
+    "titulo": "Loja fechada à noite",
+    "linhas": [
+     "São dez da noite.",
+     "Você já *fechou* a loja.",
+     "Mas o seu *cliente*, não.",
+     "Ele *pergunta*.",
+     "Ninguém *responde*.",
+     "Ele compra *do outro*.",
+     "Com o *Nexus*, a resposta sai *na hora*.",
+     "E o post de *amanhã*?",
+     "Já está *pronto*.",
+     "Você só *aprova*.",
+     "Você cuida do *negócio*.",
+     "O Nexus cuida do *Instagram*.",
+     "Toque no *link da bio*."
+    ],
+    "chamada": "Seu cliente chama às dez da noite. Quem responde?"
+   },
+   "parado": {
+    "titulo": "Perfil parado",
+    "linhas": [
+     "Perfil *parado* parece loja *fechada*.",
+     "O cliente *entra*.",
+     "Vê um post de *três meses* atrás.",
+     "E *sai*.",
+     "Com o *Nexus*, a arte chega *pronta*.",
+     "A *legenda* também.",
+     "Você *olha*,",
+     "*aprova*,",
+     "e volta pro *trabalho*.",
+     "Todo dia *no ar*,",
+     "sem você *parar* pra postar.",
+     "Toque no *link da bio*."
+    ],
+    "chamada": "Perfil parado parece loja fechada."
+   },
+   "correria": {
+    "titulo": "Correria do dia",
+    "linhas": [
+     "*Cortar*.",
+     "*Atender*.",
+     "*Receber*.",
+     "*Limpar*.",
+     "E ainda postar no *Instagram*?",
+     "Deixa essa parte com o *Nexus*.",
+     "O post chega *pronto* no seu celular.",
+     "Um *toque*, e está *aprovado*.",
+     "Perguntaram o *preço*?",
+     "Ele responde *na hora*.",
+     "Você faz o que *sabe fazer*.",
+     "O Nexus cuida do *Instagram*.",
+     "Toque no *link da bio*."
+    ],
+    "chamada": "Cortar, atender, receber, limpar. E o Instagram?",
+    "trocas": {
+     "comida": [
+      "*Cozinhar*.",
+      "*Atender*.",
+      "*Servir*.",
+      "*Limpar*."
+     ],
+     "loja": [
+      "*Arrumar*.",
+      "*Atender*.",
+      "*Vender*.",
+      "*Embalar*."
+     ]
+    }
+   },
+   "fome": {
+    "titulo": "Cliente com fome (só comida)",
+    "linhas": [
+     "Ele está a *duas ruas* de você.",
+     "E *não sabe* que você existe.",
+     "Está com *fome*.",
+     "Está no *celular*.",
+     "*Procurando*.",
+     "Se o seu perfil *não aparece*,",
+     "ele pede no *concorrente*.",
+     "Com o *Nexus*, tem post pronto *todo dia*.",
+     "Você só *aprova*.",
+     "E o seu negócio continua *aparecendo*.",
+     "Toque no *link da bio*."
+    ],
+    "chamada": "O cliente está a duas ruas e não sabe que você existe.",
+    "ramo": "comida"
+   },
+   "domingo": {
+    "titulo": "Domingo em família",
+    "linhas": [
+     "*Domingo*.",
+     "Seu dia de *descanso*.",
+     "Mas o direct *não descansa*.",
+     "*Uma* mensagem.",
+     "*Duas*.",
+     "*Dez*.",
+     "E a sua comida *esfriando*.",
+     "Com o *Nexus*, a resposta sai *sozinha*.",
+     "Você *volta* para a mesa.",
+     "E na *segunda*, a conversa está lá,",
+     "te *esperando*.",
+     "Toque no *link da bio*."
+    ],
+    "chamada": "Domingo é dia de descanso. E o seu direct?"
+   },
+   "duas": {
+    "titulo": "Duas lojas (só loja de roupa)",
+    "linhas": [
+     "*Duas* lojas.",
+     "Mesma *rua*.",
+     "Mesmo *produto*.",
+     "Uma postou *hoje*.",
+     "A outra, em *outubro*.",
+     "Qual das duas *você chama*?",
+     "Com o *Nexus*, o seu post já chega *pronto*.",
+     "Você aprova num *toque*,",
+     "e ele sai na *hora marcada*.",
+     "Seja a loja que *aparece*.",
+     "Toque no *link da bio*."
+    ],
+    "chamada": "Mesma rua, mesmo produto. Qual das duas você chama?",
+    "ramo": "loja"
+   }
+  }
+ },
+ {
   "id": "ingredientes-da-racao",
   "titulo": "Ingredientes da ração",
   "descricao": "O pet abre, os ingredientes de verdade passam com o benefício de cada um, o pet come na vasilha e fecha com a embalagem. O vídeo acompanha a narração.",

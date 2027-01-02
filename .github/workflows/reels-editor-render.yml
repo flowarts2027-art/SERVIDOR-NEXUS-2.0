@@ -58,7 +58,7 @@ jobs:
             echo "$(dirname "$FF")" >> "$GITHUB_PATH"; export PATH="$(dirname "$FF"):$PATH"
           fi
           ffmpeg -version | head -1; ffprobe -version | head -1
-          pip install -q playwright==1.48.0 pillow
+          pip install -q playwright==1.48.0 pillow numpy
           # edge-tts sempre na versão mais nova: a Microsoft recusa (403) versões antigas (10/12/2026)
           pip install -q -U edge-tts
           # tirar o fundo branco das embalagens do Muse (se falhar, o vídeo sai com a foto original)
@@ -149,12 +149,22 @@ jobs:
             [ -f /tmp/tempos-exatos.json ] && cp /tmp/tempos-exatos.json /tmp/voz.wav.tempos.json || true
             fi
             DV="$DV" python scripts/video/modelos-hyperframes/tempos_cenas.py /tmp/campos.json /tmp/voz-cenas.txt /tmp/voz.wav.tempos.json
+            if [ "$MODELO" = "historias-reais" ]; then  # frases curtas: as pausas da voz acertam mais que o Whisper
+              ffmpeg -v error -y -i /tmp/voz.bin /tmp/voz-pausas.wav && python scripts/video/modelos-hyperframes/historias-reais/pausas.py /tmp/voz-pausas.wav /tmp/voz-cenas.txt /tmp/campos.json || echo "ficam os tempos do Whisper"
+            fi
           fi
       - name: Renderizar
         run: |
           set -euo pipefail
           M=scripts/video/modelos-hyperframes
           test -f "$M/$MODELO/pt.json"
+          if [ "$MODELO" = "historias-reais" ]; then
+            # histórias com cenas filmadas (01/01/2027): cenas e recortes ficam na branch banco-cenas-reels
+            pip install -q opencv-python-headless numpy
+            git clone -q --depth 1 --single-branch -b banco-cenas-reels "https://github.com/$GITHUB_REPOSITORY" /tmp/banco-cenas
+            python $M/historias-reais/historia.py /tmp/campos.json /tmp/reel.mp4 --cenas /tmp/banco-cenas --fala /tmp/voz-cenas.txt
+            exit 0
+          fi
           python $M/tirar_fundo.py /tmp/campos.json || true
           python $M/render_modelo.py "$M/$MODELO" /tmp/campos.json /tmp/reel.mp4 --gsap /tmp/gsap/package/dist/gsap.min.js
       - name: Juntar voz, música e sons dos cortes
@@ -166,7 +176,9 @@ jobs:
           rm -f /tmp/sons.wav; python scripts/video/modelos-hyperframes/sons.py /tmp/reel.mp4.sons.json /tmp/sons.wav || echo "sem sons nos cortes"
           if [ -z "$MUSICA" ] && [ ! -f /tmp/voz.bin ] && [ ! -f /tmp/sons.wav ]; then echo "vídeo sem som"; exit 0; fi
           IN=(-i /tmp/reel.mp4); FILTRO=""; N=1; MIX=""
-          if [ -n "$MUSICA" ]; then
+          if [ -f /tmp/reel.mp4.musica.wav ]; then  # a história já traz a música pronta (tensa e depois animada)
+            IN+=(-i /tmp/reel.mp4.musica.wav); FILTRO+="[$N:a]volume=0.28[m];"; MIX+="[m]"; N=$((N+1))
+          elif [ -n "$MUSICA" ]; then
             case "$MUSICA" in biblioteca:*) M="public/reels-musicas/${MUSICA#biblioteca:}.mp3";; *) curl -fsS --max-filesize 16000000 -o /tmp/musica.bin "$MUSICA"; M=/tmp/musica.bin;; esac
             VOL=0.9; [ -f /tmp/voz.bin ] && VOL=0.28
             IN+=(-stream_loop -1 -i "$M"); FILTRO+="[$N:a]volume=$VOL[m];"; MIX+="[m]"; N=$((N+1))
@@ -185,7 +197,9 @@ jobs:
           mv /tmp/reel-som.mp4 /tmp/reel.mp4
       - name: Devolver ao Nexus
         run: |
+          if [ -f /tmp/reel.mp4.capa.jpg ]; then cp /tmp/reel.mp4.capa.jpg /tmp/capa.jpg; else
           ffmpeg -v error -y -ss 2.5 -i /tmp/reel.mp4 -frames:v 1 -q:v 3 /tmp/capa.jpg || ffmpeg -v error -y -i /tmp/reel.mp4 -frames:v 1 -q:v 3 /tmp/capa.jpg
+          fi
           curl -fsS -X PUT "$CALLBACK_URL" -H "content-type: image/jpeg" -H "x-nexus-capa: 1" \
             -H "x-nexus-job-id: $JOB_ID" -H "x-nexus-callback-token: $CALLBACK_TOKEN" --data-binary @/tmp/capa.jpg
           curl -fsS -X PUT "$CALLBACK_URL" -H "content-type: video/mp4" \
