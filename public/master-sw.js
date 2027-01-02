@@ -23,14 +23,14 @@ self.addEventListener("push", event => {
     await self.registration.showNotification("Nexus · Falar hoje", {
       body, tag: "nexus-crm-hoje", renotify: true,
       icon: "/assets/app-master-192.png", badge: "/assets/app-master-192.png",
-      data: { url: "/portal.html?tab=crm" }
+      data: { url: "/portal.html" }
     });
   })());
 });
 
 self.addEventListener("notificationclick", event => {
   event.notification.close();
-  const url = event.notification.data?.url || "/portal.html?tab=crm";
+  const url = event.notification.data?.url || "/portal.html";
   event.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const client of all) {

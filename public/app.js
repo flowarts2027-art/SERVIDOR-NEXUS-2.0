@@ -1450,8 +1450,7 @@ setInterval(()=>{if(document.getElementById("campaigns")?.classList.contains("ac
 // Abrir uma tela direto (ex.: toque no aviso do celular → ?view=crm).
 (() => {
   const open = view => {
-    // 22/10: o CRM saiu do Master; o link antigo (?view=crm) abre o painel da Flow Arts.
-    if (view === "crm") { location.href = "/portal.html?tab=crm"; return; }
+    if (view === "crm") return;  // 02/01/2027: o CRM saiu dos painéis
     const button = document.querySelector(`.nav-item[data-view="${view}"]`);
     if (button) button.click();
   };

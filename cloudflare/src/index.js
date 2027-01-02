@@ -53,7 +53,7 @@ import { runCompetitorWatch } from "./radar-competitor-watch.js";
 import { runRadarDiscovery } from "./radar-discovery-feed.js";
 import { canonicalSiteRedirect } from "./site-host.js";
 import { handleCrmSendRoute } from "./crm-send.js";
-import { handleDailyRoute, runDailyProspects } from "./daily-prospects.js";
+import { handleDailyRoute } from "./daily-prospects.js";
 import { handleViralRadarRoute, handleFacebookCallback, runViralRadar } from "./viral-radar.js";
 import { handleFacebookPageRoute, runFacebookCrosspostQueue } from "./facebook-page.js";
 import { handlePushRoute } from "./push.js";
@@ -682,10 +682,7 @@ export default {
         return runLibraryAutoSchedule(env, list, at);
       })().catch(error => console.warn("art_library_failed", String(error?.message || error).slice(0, 140))));
     }
-    // Caçador diário (a partir das 9h): separa empresas para o Rodrigo chamar e avisa o celular. Não envia nada.
-    ctx.waitUntil(runDailyProspects(env, at).catch(error =>
-      console.warn("daily_prospects_failed", String(error?.message || error).slice(0, 140))
-    ));
+    // 02/01/2027: a busca diária do CRM do Rodrigo (runDailyProspects) foi desligada junto com a aba CRM, que ele não usa.
     // Busca diária do Captador de cada cliente (22/10): separa até 10 empresas por dia. Não envia nada.
     ctx.waitUntil(runAllClientDaily(env, at, listClients).catch(error =>
       console.warn("client_daily_prospects_failed", String(error?.message || error).slice(0, 140))

@@ -126,11 +126,11 @@ test("chave do Google salva com criptografia e o painel sabe se falta", async ()
   await assert.rejects(setProspectStatus(env, "ChIJ_place_0001", "apagar"), /status_invalid/);
 });
 
-test("caçador fica no painel da Flow Arts (22/10); rota exige login do Master ou da Flow Arts", () => {
+test("caçador saiu dos painéis (02/01/2027); rota exige login do Master ou da Flow Arts", () => {
   const html = fs.readFileSync(new URL("../../public/portal.html", import.meta.url), "utf8");
   assert.match(html, /id="prospect-panel"/);
   const lite = fs.readFileSync(new URL("../../public/client-lite.js", import.meta.url), "utf8");
-  assert.match(lite, /prospects-ui\.js/);
+  assert.doesNotMatch(lite, /prospects-ui\.js/);  // 02/01/2027: aba CRM retirada; a rota continua protegida
   assert.match(lite, /NEXUS_API = "\/api\/portal\/flow"/);
   const master = fs.readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(master, /id="prospect-panel"|id="crm-list"/);

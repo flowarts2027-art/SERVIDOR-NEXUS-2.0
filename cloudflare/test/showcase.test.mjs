@@ -70,7 +70,7 @@ test("rotas e caixa do Master ligadas", () => {
   const html = fs.readFileSync(new URL("../../public/portal.html", import.meta.url), "utf8");
   assert.match(html, /id="examples-panel"/);
   const lite = fs.readFileSync(new URL("../../public/client-lite.js", import.meta.url), "utf8");
-  assert.match(lite, /\/examples\.js/);
+  assert.doesNotMatch(lite, /\/examples\.js/);  // 02/01/2027: saiu junto com a aba CRM
 });
 
 // ---- Exemplo só para vendas (17/10): carrossel ou vídeo por nicho, sem virar post ----

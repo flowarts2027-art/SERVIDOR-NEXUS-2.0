@@ -12,7 +12,8 @@ test("global mobile nav has five visible slots, with Flow-only options under Mai
   assert.match(css,/\.tabbar\s*>\s*#more-btn\s*\{\s*display:\s*flex/);
   assert.match(html,/class="flow-only" hidden/);
   assert.match(css,/\.flow-only\[hidden\]/);
-  assert.match(js,/state\.flowCrm\s*\?\s*\["crm",\s*"radar"\]/);
+  assert.match(js,/state\.flowCrm\s*\?\s*\["radar"\]/);
+  assert.doesNotMatch(html,/<button[^>]*data-tab="crm"/);  // CRM retirado em 02/01/2027
 });
 
 test("radar only shows measured campaign events, not mocked leads",()=>{
