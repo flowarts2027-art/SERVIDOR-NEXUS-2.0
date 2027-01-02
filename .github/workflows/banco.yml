@@ -1,0 +1,21 @@
+name: Banco de pessoas (Pexels)
+on:
+  push:
+    branches: [artes/banco-pessoas]
+    paths: [pedido.txt]
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p p
+          while read -r r u; do i=${u%%/*}; [ -f p/$i.mp4 ] && continue
+            curl -fsSL -A "Mozilla/5.0" -o /tmp/v.mp4 "https://videos.pexels.com/video-files/$u.mp4" </dev/null || { echo "$u" >> falhou.txt; continue; }
+            ffmpeg -nostdin -v error -y -t 9 -i /tmp/v.mp4 -vf "scale=540:960:force_original_aspect_ratio=increase,crop=540:960,fps=30" -an -c:v libx264 -crf 27 -preset medium -pix_fmt yuv420p p/$i.mp4
+          done < pedido.txt
+          git config user.name nexus; git config user.email nexus@users.noreply.github.com; git add -A; git commit -qm "previas"; git push -q
