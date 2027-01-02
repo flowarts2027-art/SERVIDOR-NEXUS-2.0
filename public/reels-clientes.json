@@ -535,6 +535,9 @@
         "rodape": "CHAMA NO DIRECT"
       },
       "modelos": {
+        "historias-reais": {
+          "botao": "Link na bio"
+        },
         "nexus-em-movimento": {
           "logo": "/banco/marcas/nexus-marca.png",
           "corFundo": "#000000",

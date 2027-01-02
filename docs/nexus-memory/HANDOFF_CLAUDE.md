@@ -449,3 +449,10 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 
 ## 01/01/2027 - Giltec Locações (Sheila) pausada
 - A pedido do Rodrigo, `giltec-locacoes` entrou em `NEXUS_PAUSED_CLIENTS`. Para voltar: tirar o id do wrangler.jsonc.
+
+## 01/01/2027 — Editor de Reels: "Histórias com cenas reais" (Claude, sessão na nuvem)
+- Pedido do Rodrigo: gerar pelo Master os Reels com gente filmada, no mesmo jeito dos seis feitos à mão.
+- Modelo novo `historias-reais` com renderizador próprio; cenas do Pexels e recortes na branch `banco-cenas-reels`, que o workflow baixa.
+- Cada linha da fala é uma cena: `conferirHistoria` recusa a fala com número de linhas diferente. Campo novo do catálogo: `opcao` (lista).
+- Tempos pelas pausas da voz (`pausas.py`), porque o Whisper errava mais de 1 s em frases curtas. Montagem levou uns 3 minutos no GitHub.
+- ATENÇÃO deploy: mexe em `cloudflare/**` e `public/**`.
