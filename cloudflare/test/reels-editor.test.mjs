@@ -493,3 +493,9 @@ test("histórias com cenas reais: lista fechada, fala com as linhas certas e só
     headers: { "content-type": "application/json" }, body: JSON.stringify({ modelo: m.id, campos: { historia: "noite" }, vozTexto: "Oi", vozMs: "ms:pt-BR-ThalitaMultilingualNeural" }) });
   assert.equal(r.status, 400);
 });
+
+test("Flow Arts/Nexus só vê o modelo Histórias com cenas reais (pedido do Rodrigo, 01/01/2027)", () => {
+  const c = JSON.parse(fs.readFileSync(new URL("../../public/reels-clientes.json", import.meta.url), "utf8")).clientes.find(x => x.id === "flowarts");
+  assert.deepEqual(c.modelosLiberados, ["historias-reais"]);
+  assert.ok(modeloPorId("historias-reais"));
+});

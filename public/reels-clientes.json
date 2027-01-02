@@ -534,6 +534,9 @@
         "botao": "Comenta QUERO",
         "rodape": "CHAMA NO DIRECT"
       },
+      "modelosLiberados": [
+        "historias-reais"
+      ],
       "modelos": {
         "historias-reais": {
           "botao": "Link na bio"
