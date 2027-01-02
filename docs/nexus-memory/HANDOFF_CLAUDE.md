@@ -456,3 +456,8 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - Cada linha da fala é uma cena: `conferirHistoria` recusa a fala com número de linhas diferente. Campo novo do catálogo: `opcao` (lista).
 - Tempos pelas pausas da voz (`pausas.py`), porque o Whisper errava mais de 1 s em frases curtas. Montagem levou uns 3 minutos no GitHub.
 - ATENÇÃO deploy: mexe em `cloudflare/**` e `public/**`.
+
+## 01/01/2027 (noite) — Editor de Reels: modelos certos por cliente (Claude, sessão na nuvem)
+- O Rodrigo viu modelos de ração, pet e obra em Flow Arts/Nexus. Agora `modelosLiberados` da Flow Arts tem só os 7 dela.
+- "Gerar automático" (sorteio de rações) some para cliente sem banco de produtos.
+- "Histórias com cenas reais" publicado (#808) e testado pelo painel. Próximo: mais cenas, rodízio sem repetir e mais falas.

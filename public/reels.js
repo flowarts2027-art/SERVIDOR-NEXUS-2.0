@@ -1327,6 +1327,9 @@
       $("cliente").value = cliente.id;
       try { localStorage.setItem("reels-cliente", cliente.id); } catch { /* sem memória do navegador */ }
       if (modelos.length) mostrarGaleria();
+      // "Gerar automático" sorteia rações do banco: sem banco de produtos (Flow Arts, geral) o botão não serve
+      abas.auto.hidden = !cliente.banco;
+      if (!cliente.banco && !$("tela-auto").hidden) abrir("modelos");
       if (atual && !liberado(atual)) { atual = null; abrir("modelos"); }
       if (atual) escolher(atual); // reabre o modelo com os textos do cliente
       corAuto = "sortear";

@@ -493,3 +493,10 @@ test("histórias com cenas reais: lista fechada, fala com as linhas certas e só
     headers: { "content-type": "application/json" }, body: JSON.stringify({ modelo: m.id, campos: { historia: "noite" }, vozTexto: "Oi", vozMs: "ms:pt-BR-ThalitaMultilingualNeural" }) });
   assert.equal(r.status, 400);
 });
+
+test("Flow Arts/Nexus só vê os modelos dela: nada de ração, pet ou equipamento de obra", () => {
+  const c = JSON.parse(fs.readFileSync(new URL("../../public/reels-clientes.json", import.meta.url), "utf8")).clientes.find(x => x.id === "flowarts");
+  assert.equal(c.modelosLiberados.length, 7);
+  for (const id of c.modelosLiberados) assert.ok(modeloPorId(id), id);
+  for (const id of ["foto-viva-3d", "ingredientes-da-racao", "vitrine-da-linha", "equipamentos-da-obra"]) assert.ok(!c.modelosLiberados.includes(id));
+});

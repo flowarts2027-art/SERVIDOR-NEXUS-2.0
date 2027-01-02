@@ -534,6 +534,15 @@
         "botao": "Comenta QUERO",
         "rodape": "CHAMA NO DIRECT"
       },
+      "modelosLiberados": [
+        "historias-reais",
+        "nexus-em-movimento",
+        "reels-todo-dia",
+        "message-thread-reveal",
+        "notification-cascade",
+        "ai-chat-reveal",
+        "notes-reveal"
+      ],
       "modelos": {
         "historias-reais": {
           "botao": "Link na bio"
