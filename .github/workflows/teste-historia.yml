@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: {ref: claude/historias-reais}
+        with: {ref: claude/banco-pessoas}
       - uses: actions/checkout@v4
         with: {path: artes}
       - uses: actions/setup-python@v5
