@@ -458,6 +458,6 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - ATENÇÃO deploy: mexe em `cloudflare/**` e `public/**`.
 
 ## 01/01/2027 (noite) — Editor de Reels: modelos certos por cliente (Claude, sessão na nuvem)
-- O Rodrigo viu modelos de ração, pet e obra em Flow Arts/Nexus. Agora `modelosLiberados` da Flow Arts tem só os 7 dela.
+- O Rodrigo viu modelos de ração, pet e obra em Flow Arts/Nexus. Ele pediu só o modelo de hoje: `modelosLiberados` da Flow Arts = `historias-reais`. Os outros continuam nos clientes deles.
 - "Gerar automático" (sorteio de rações) some para cliente sem banco de produtos.
 - "Histórias com cenas reais" publicado (#808) e testado pelo painel. Próximo: mais cenas, rodízio sem repetir e mais falas.
