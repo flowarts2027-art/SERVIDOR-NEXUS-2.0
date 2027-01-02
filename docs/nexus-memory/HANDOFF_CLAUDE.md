@@ -467,3 +467,9 @@ Escreva no FIM, 3 a 6 linhas por entrada.
 - `public/banco/pessoas/` com 162 cenas; o workflow baixa a cena do Pexels na hora e recorta a pessoa da abertura com o isnet.
 - Editor: "Surpreenda-me", clicar na pessoa troca, "Trocar a fala". Campo novo do catálogo: `elenco`. Memória em `usados.cenas`.
 - ATENÇÃO deploy: mexe em `cloudflare/**` e `public/**`. O Rodrigo autorizou o merge.
+
+## 02/01/2027 — CRM saiu do painel da Flow Arts (Claude, sessão na nuvem)
+- O Rodrigo não usa: saíram a aba CRM (com Caçador e Exemplos), o atalho no Início do Master e a busca diária de empresas dele.
+- Nada foi apagado: tabelas `crm_*`, rotas e a seção escondida `#tab-crm` continuam. Para voltar, reverter este PR.
+- O Radar da Flow Arts e o Captador dos clientes não mudaram.
+- Radar Comercial testado no ar em 02/01: a vigia de concorrentes segue recusada pela Meta (#10, app sem permissão para Business Discovery).
